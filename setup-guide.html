@@ -27,7 +27,7 @@
 <main>
 <nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>Setup guide</h1>
-<p class="meta">Temporary root on a Samsung Galaxy phone, then Zygisk, Vector (LSPosed) and the HexNext-QS-Notifications-Module, so #Hex Next can also theme the parts only the module reaches: full-colour Quick panel tiles and notification card art. The module is tested on One UI 9 and has not been tried on One UI 7 or 8 yet.</p>
+<p class="meta">Temporary root on a Samsung Galaxy phone, then Zygisk, Vector (LSPosed) and the HexNext-QS-Notifications-Module, so #Hex Next can also theme the parts only the module reaches: full-colour Quick panel tiles and notification card art. The module is tested on One UI 9 and has not been tried on One UI 7, 8 or 9.5 yet.</p>
 
 <div class="card warn"><p style="margin:0">Rooting can void your warranty, trip Samsung Knox and, in rare cases, stop a phone from starting normally. These tools are made by independent developers, not by #Hex Next. Follow each project's own instructions, keep a backup, and only use them on a phone you own.</p></div>
 
@@ -80,19 +80,19 @@
 
 <h2 id="hook">3. Install the HexNext-QS-Notifications-Module</h2>
 <p><a class="btn" href="downloads/HexNext-QS-Notifications-Module.apk" download>Download HexNext-QS-Notifications-Module.apk</a></p>
-<p>Owner and beta builds of #Hex Next can also install it for you: Theme Packs › System UI hook › Install module.</p>
+<p>Zygisk and Vector come first (step 2). The community guide keeps their current list for temporary root: <a href="https://github.com/fynks/awesome-temporary-root#modules" rel="noopener">Awesome Temporary Root › Modules</a>.</p>
 <ol>
   <li>Install the APK.</li>
   <li>Open Vector from its notification, or from KernelSU › Modules › Vector.</li>
   <li>With Vector open, go to the Modules tab and tap <b>HexNext-QS-Notifications-Module</b>. <b>Don't enable it yet.</b></li>
   <li>Tick <b>System UI</b> in its scope first. You may need to use the filter to show system apps.</li>
-  <li>Once System UI is ticked, switch the module on with the toggle in the top right corner. Then force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads the hook when System UI starts, so on some phones a force stop is not enough. If the card's badge stays yellow (Module Hook Installed but Not Running), do a soft reboot.</li>
+  <li>Once System UI is ticked, switch the module on with the toggle in the top right corner. Then force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads the hook when System UI starts, so on some phones a force stop is not enough. If the System UI hook card in #Hex Next's Settings stays yellow (<b>Module Hook Installed but Not Running</b>), do a soft reboot.</li>
 </ol>
-<div class="card note"><p style="margin:0"><b>Updating the module?</b> Install the new APK over the old one, then do a soft reboot before you apply a theme again. System UI keeps running the old version until it restarts, and until version 1.9 or newer runs, #Hex Next leaves the Quick panel music player icons as One UI draws them.</p></div>
+<div class="card note"><p style="margin:0"><b>Updating the module?</b> When a newer version is out, the System UI hook card in #Hex Next's Settings says so, and the main screen of beta and owner builds shows <b>Module update available</b>: tap <b>Update module</b> and Android asks before it installs the new version. You can also install the new APK over the old one yourself. Either way, do a soft reboot before you apply a theme again, because System UI keeps running the old version until it restarts.</p></div>
 
 <h2 id="done">You're set</h2>
 <p>#Hex Next can now theme your phone to its fullest, with no further setup. The hook loads by itself every time you grant root after a restart. Just don't forget the soft reboot each time, or Zygisk won't load and the modules that depend on it won't run.</p>
-<p>In #Hex Next, Theme Packs › System UI hook shows a green <b>Module Hook Running</b> badge once it is running. Turn on <b>Quick panel tiles in full colour</b> and <b>Notification card art</b> there.</p>
+<p>In #Hex Next, Settings › System UI hook shows a green <b>Module Hook Running</b> badge once it is running, with the module version on your phone and the newest one. Then open <b>Custom Theming</b> and turn on <b>Quick panel tiles in full color</b> under Quick panel tiles and <b>Custom notification art</b> under Notifications.</p>
 
 <p class="meta" style="margin-top:48px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
 </main>
