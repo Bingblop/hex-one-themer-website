@@ -41,19 +41,29 @@
 <ul>
   <li>Quick panel tiles in full colour, with the theme's art inside each tile icon</li>
   <li>the circles of the tiles that are on, in up to three colours</li>
-  <li>the volume popup and the Quick panel's volume and brightness bars, in up to three colours</li>
-  <li>the status bar icon colours on the lock screen and the closed status bar</li>
-  <li>notification card art and the Quick panel music player icons</li>
+  <li>the volume popup and the Quick panel's volume and brightness bars, in up to three colours, with a pack's art filling the bars</li>
+  <li>the status bar icon colours on the lock screen and the closed status bar, with the battery's charging and power saving marks and the mobile signal in a pack's colours</li>
+  <li>notification card art, an outline round each card in up to three colours, and the Quick panel music player icons</li>
 </ul>
-<p>The multi-colour tile circles, the Quick panel's bars and the lock screen's status bar colours need One UI 9. Without the module, #Hex Next still themes everything else, and these parts keep One UI's own look or a single colour.</p>
+<p>The multi-colour tile circles, the Quick panel's bars, the notification outlines and the lock screen's status bar colours need One UI 9. The module has not been tried on One UI 9.5 yet. Without the module, #Hex Next still themes everything else, and these parts keep One UI's own look or a single colour.</p>
 <h3>What the module needs</h3>
 <ol>
   <li>A rooted phone with <b>Zygisk</b>, for example Zygisk Next with KernelSU, or Magisk's own Zygisk.</li>
   <li><b>Vector</b> or <b>LSPosed</b>, the framework that runs the module inside System UI.</li>
   <li>The module itself, with <b>System UI</b> ticked in its scope.</li>
 </ol>
-<p><a class="btn" href="index.html#module">Get the module and its steps</a></p>
-<div class="card note"><p style="margin:0">Once the module runs, the System UI card in #Hex Next (Theme Packs) says it is active, and its switches turn each part on or off. After installing or updating the module, restart System UI with a soft reboot before you apply a theme again.</p></div>
+
+<h2 id="setup">How to set up the module</h2>
+<ol>
+  <li>Have root with <b>Zygisk</b>: for example KernelSU with Zygisk Next, or Magisk with its own Zygisk turned on.</li>
+  <li>Install <b>Vector</b> (or LSPosed) as a module in your root manager, then restart as it asks.</li>
+  <li>Get the module from the #Hex Next website and install it.</li>
+  <li>Open Vector, go to <b>Modules</b> and tap <b>HexNext-QS-Notifications-Module</b>. Tick <b>System UI</b> in its scope first (you may need the filter to show system apps), then switch the module on.</li>
+  <li>Force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. If the System UI card in #Hex Next's Settings does not say the module is running, do a soft reboot.</li>
+  <li>In #Hex Next, open <b>Custom Theming</b>. Turn on <b>Quick panel tiles in full color</b> under Quick panel tiles and <b>Custom notification art</b> under Notifications, then apply your theme again.</li>
+</ol>
+<p><a class="btn" href="index.html#module">Get the module</a></p>
+<div class="card note"><p style="margin:0">The System UI card in #Hex Next's Settings (<b>System UI features</b> in the Google Play version) shows whether the module runs, the version on your phone and the newest one. When a newer version is out, install it over the old one, then restart System UI with a soft reboot before you apply a theme again: System UI keeps running the old version until it restarts.</p></div>
 
 <h2 id="safety">Before you install anything</h2>
 <div class="card warn"><p style="margin:0">Root managers, Zygisk and module frameworks are made by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Follow each project's own instructions. The module only changes how System UI draws the parts listed above, only for themes from #Hex Next, reads nothing else and sends nothing anywhere.</p></div>

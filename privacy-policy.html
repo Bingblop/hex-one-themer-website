@@ -17,7 +17,7 @@
 <body>
 <main>
 <h1>#Hex Next Privacy Policy</h1>
-<p class="meta">Effective 28 November 2026 · Applies to the Android app "#Hex Next" (package com.hexnext.themer) · <a href="terms-of-service.html">Terms of service</a></p>
+<p class="meta">Effective 1 December 2026 · Applies to the Android app "#Hex Next" (package com.hexnext.themer) · <a href="terms-of-service.html">Terms of service</a></p>
 
 <p>Hex Next is a theming app for Samsung phones running One UI. It is built to work on your device, not in the cloud. This policy explains what the app does with information, in plain terms.</p>
 
@@ -53,17 +53,20 @@
 <h2 id="reports">Reports from the app</h2>
 <p>Settings › Report Issue / Request Feature sends our server the title and description you write, the files you attach (up to 25 MB) and, if you leave the boxes ticked, your phone model, Android and One UI version, the app version, the last apply and the newest log lines. The report and its attachments become a public issue on GitHub. Before it is sent, the app replaces the names of apps you installed with [app 1], [app 2] and so on, so the issue never lists your apps; files you attach yourself are sent as they are. An email address, if you give one, is kept privately for a reply and is never posted. Reports are kept until you ask us to delete them; we remove the issue, its files and your address within 30 days.</p>
 
+<h2 id="module-version">System UI module version</h2>
+<p>The System UI card in Settings shows the newest version of the optional System UI module. To show it, the app reads a small public file on the #Hex Next website that holds only that version number. Versions of the app from the website also read it once when the app opens on a phone that has the module, to offer an update, and fetch the update from the same website only when you tap it. These requests carry no account, device identifier, theme or anything you typed. The website is hosted on GitHub Pages, so GitHub receives each request, with your phone's IP address, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+
 <h2 id="delete-data">Deleting your data</h2>
 <p>Everything the app keeps on your phone is removed when you uninstall it or clear its storage. Our server keeps no account. It holds the reports you sent, the hashed download counts and gift code records described above, which we delete on request; your purchase record is held by Google Play under your Google account and is covered by <a href="https://policies.google.com/privacy">Google's privacy policy</a>. If you believe we hold any information about you, email <a href="mailto:kyle.tameirao@gmail.com?subject=Hex%20Next%20data%20deletion">kyle.tameirao@gmail.com</a> and we will confirm or delete it within 30 days.</p>
 
 <h2>Permissions</h2>
 <table>
   <tr><th>Permission</th><th>Why</th></tr>
-  <tr><td>Internet</td><td>Downloading theme packs you own, verifying purchases, sending the reports you file, and optional AI requests.</td></tr>
+  <tr><td>Internet</td><td>Downloading theme packs you own, verifying purchases, checking the newest System UI module version, sending the reports you file, and optional AI requests.</td></tr>
   <tr><td>Root or Shizuku access</td><td>Installing and removing system theme overlays. Hex Next themes Samsung and Android system apps and only the resources needed for your theme. Your other apps change only when you turn on App icons, which redraws their Home screen icons.</td></tr>
   <tr><td>Query installed packages</td><td>Detecting which Samsung system apps are present so the right overlays are built and missing (debloated) apps are skipped. With <a href="#app-icons">App icons</a> on, the list of all installed apps is read through root to draw their icons; it stays on your phone.</td></tr>
   <tr><td>Run at boot</td><td>Re-applying your theme after a restart and running the safe-mode check that undoes a theme if the system fails to start properly.</td></tr>
-  <tr><td>Appear on top and Usage access</td><td>Optional Edge lighting uses Appear on top to draw a border across apps. All apps is the default and does not read usage events. If you choose Samsung apps only, Usage access lets Hex Next check recent foreground activity changes on this phone to decide when to show the border. Activity names stay in memory and are discarded. You can stop the effect in Theme options or its notification and revoke either permission in Android Settings.</td></tr>
+  <tr><td>Appear on top and Usage access</td><td>Optional Edge lighting uses Appear on top to draw a border across apps. All apps is the default and does not read usage events. If you choose Samsung apps only, Usage access lets Hex Next check recent foreground activity changes on this phone to decide when to show the border. Activity names stay in memory and are discarded. You can stop the effect in the Everything else section of Custom Theming or from its notification and revoke either permission in Android Settings.</td></tr>
   <tr><td>Photos and files (via the system picker)</td><td>Importing images and fonts you choose. The app only receives the files you pick.</td></tr>
 </table>
 
