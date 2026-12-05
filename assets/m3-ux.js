@@ -34,7 +34,6 @@
     var lite = isLite();
     if (lite) {
       docEl.dataset.lite = 'true';
-      docEl.classList.remove('js-reveal');
     } else {
       delete docEl.dataset.lite;
     }
@@ -119,9 +118,9 @@
       });
     }
 
-    /* Material 3 Expressive staggered reveal on scroll (skipped in lite / reduced motion) */
+    /* Material 3 Expressive staggered reveal on scroll (CSS bypasses in lite / reduced motion) */
     var revealNodes = document.querySelectorAll('[data-reveal]');
-    if (!isLite() && revealNodes.length && 'IntersectionObserver' in window) {
+    if (revealNodes.length && 'IntersectionObserver' in window) {
       docEl.classList.add('js-reveal');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
