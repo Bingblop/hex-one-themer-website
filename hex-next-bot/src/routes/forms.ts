@@ -1,11 +1,29 @@
 import { Hono } from 'hono';
 import type { UiResponse } from '@devvit/web/shared';
-import { fetchCatalog, loadConfig, loadState, saveState } from '../features/publisher.ts';
+import {
+  acquireLock,
+  fetchCatalog,
+  loadConfig,
+  loadState,
+  releaseLock,
+  saveState,
+} from '../features/publisher.ts';
 import { parseQueueInput } from '../features/logic.ts';
 
 export const forms = new Hono();
 
 forms.post('/queue-themes-submit', async (c) => {
+  const locked = await acquireLock();
+  if (!locked) {
+    return c.json<UiResponse>(
+      {
+        showToast: {
+          text: 'Bot is currently publishing; please retry saving the queue in a moment.',
+        },
+      },
+      200
+    );
+  }
   try {
     const body = (await c.req.json()) as { values?: { queueInput?: string } };
     const rawInput = String(body.values?.queueInput ?? '');
@@ -51,5 +69,7 @@ forms.post('/queue-themes-submit', async (c) => {
       },
       200
     );
+  } finally {
+    await releaseLock();
   }
 });

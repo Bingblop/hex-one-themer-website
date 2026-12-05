@@ -66,7 +66,7 @@ export async function saveState(state: BotState): Promise<void> {
  * `redis.set(..., { nx: true })` resolves to 'OK' when the lock is acquired and
  * '' (empty string) when another invocation already holds the key.
  */
-async function acquireLock(): Promise<boolean> {
+export async function acquireLock(): Promise<boolean> {
   const result = await redis.set(LOCK_KEY, String(Date.now()), {
     nx: true,
     expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
@@ -74,7 +74,7 @@ async function acquireLock(): Promise<boolean> {
   return result === 'OK';
 }
 
-async function releaseLock(): Promise<void> {
+export async function releaseLock(): Promise<void> {
   await redis.del(LOCK_KEY);
 }
 

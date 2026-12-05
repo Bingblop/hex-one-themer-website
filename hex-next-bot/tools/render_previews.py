@@ -603,7 +603,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             res = im.resize((48, 48), Image.Resampling.LANCZOS)
             scr.paste(res, (38, ry), _rounded_mask((48, 48), 14))
             sd.text((102, ry + 11), lbl[:22], fill=_rgba(s_ink, 245), font=_load_font(21, bold=True))
-            if idx < 7:
+            if idx < len(picked) - 1:
                 sd.line([(102, ry + 56), (sw - 40, ry + 56)], fill=_rgba(s_ink, 30), width=1)
             ry += 64
 
