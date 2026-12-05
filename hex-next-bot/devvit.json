@@ -85,7 +85,7 @@
         "label": "Hosted Preview Catalog Base URL",
         "helpText": "Base HTTPS URL hosting hex-next-bot/previews/catalog.json and assets (must be in allowed HTTP domains).",
         "defaultValue": "https://bingblop.github.io/hexnext-site",
-        "validationEndpoint": "/internal/settings/validate-url"
+        "validationEndpoint": "/internal/settings/validate-site-url"
       }
     }
   },

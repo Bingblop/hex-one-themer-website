@@ -84,8 +84,8 @@ export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
   if (!resp.ok) {
     throw new Error(`Failed to fetch theme catalog (${resp.status}) from ${url}`);
   }
-  const data = (await resp.json()) as PreviewCatalog;
-  if (!Array.isArray(data.packs) || data.packs.length === 0) {
+  const data = (await resp.json()) as PreviewCatalog | null;
+  if (!data || !Array.isArray(data.packs) || data.packs.length === 0) {
     throw new Error('Theme catalog returned zero packs.');
   }
   return data;
@@ -111,8 +111,8 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
       const payload = (await ghResp.json()) as { content?: string; encoding?: string };
       if (payload.content && payload.encoding === 'base64') {
         const decoded = decodeBase64Utf8(payload.content);
-        const parsed = JSON.parse(decoded) as ChangelogQueueDocument;
-        if (Array.isArray(parsed.pending)) {
+        const parsed = JSON.parse(decoded) as ChangelogQueueDocument | null;
+        if (parsed && Array.isArray(parsed.pending)) {
           return parsed;
         }
       }
@@ -128,8 +128,8 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
   if (!resp.ok) {
     throw new Error(`Failed to fetch changelog queue (${resp.status}) from ${pagesUrl}`);
   }
-  const data = (await resp.json()) as ChangelogQueueDocument;
-  return { pending: Array.isArray(data.pending) ? data.pending : [] };
+  const data = (await resp.json()) as ChangelogQueueDocument | null;
+  return { pending: data && Array.isArray(data.pending) ? data.pending : [] };
 }
 
 async function resolveFlairId(subredditName: string, desiredFlair: string): Promise<string | undefined> {
@@ -172,13 +172,18 @@ async function uploadPlayBadgeIfConfigured(
   if (!config.playStoreUrl) {
     return undefined;
   }
-  const badgeUrl = `${config.siteBaseUrl}/${playBadgePath.replace(/^\/+/, '')}`;
+  const normalizedPath = playBadgePath.replace(/^\/+/, '');
+  const badgeUrl = `${config.siteBaseUrl}/${normalizedPath}`;
+  const cacheKey = `hex_next_bot:cached_badge:v1:${badgeUrl}`;
+  const caption = `Get #Hex Next on Google Play — ${config.playStoreUrl}`;
   try {
+    const cachedMediaUrl = await redis.get(cacheKey);
+    if (cachedMediaUrl) {
+      return { mediaUrl: cachedMediaUrl, caption };
+    }
     const uploaded = await media.upload({ url: badgeUrl, type: 'image' });
-    return {
-      mediaUrl: uploaded.mediaUrl,
-      caption: `Get #Hex Next on Google Play — ${config.playStoreUrl}`,
-    };
+    await redis.set(cacheKey, uploaded.mediaUrl);
+    return { mediaUrl: uploaded.mediaUrl, caption };
   } catch (err) {
     console.error('Failed to upload Google Play badge:', err);
     return undefined;
@@ -216,7 +221,7 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
     }));
 
     const uploadedSlides = await uploadImagesBatched(slideInputs);
-    if (slideInputs.length > 0 && uploadedSlides.length === 0) {
+    if (slideInputs.length > 0 && uploadedSlides.length !== slideInputs.length) {
       return { posted: false, reason: 'media_upload_failed', packId: pack.id, packName: pack.name };
     }
     const playBadge = await uploadPlayBadgeIfConfigured(config, catalog.playBadgePath);
@@ -231,8 +236,7 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
       subredditName,
       title: copyPlan.title,
       richtext: rt,
-      ...(flairId ? { flairId } : {}),
-      flairText: config.themeShareFlair,
+      ...(flairId ? { flairId, flairText: config.themeShareFlair } : {}),
       runAs: 'APP',
     });
 
@@ -288,8 +292,7 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
         subredditName,
         title: plan.title,
         richtext: rt,
-        ...(flairId ? { flairId } : {}),
-        flairText: config.announcementFlair,
+        ...(flairId ? { flairId, flairText: config.announcementFlair } : {}),
         runAs: 'APP',
       });
 
@@ -316,8 +319,23 @@ export async function runHourlyCheck(): Promise<{
   theme: PublishOutcome;
   changelogs: PublishOutcome[];
 }> {
-  // Run changelogs first so release announcements are never delayed behind theme runs.
-  const changelogs = await publishDueChangelogs({ force: false });
-  const theme = await publishNextThemePack({ force: false });
+  // Run changelogs and theme showcases independently so a transient failure
+  // in one workflow never blocks the other.
+  let changelogs: PublishOutcome[];
+  try {
+    changelogs = await publishDueChangelogs({ force: false });
+  } catch (err) {
+    console.error('Failed to publish due changelogs during hourly check:', err);
+    changelogs = [{ posted: false, reason: 'changelog_error' }];
+  }
+
+  let theme: PublishOutcome;
+  try {
+    theme = await publishNextThemePack({ force: false });
+  } catch (err) {
+    console.error('Failed to publish next theme pack during hourly check:', err);
+    theme = { posted: false, reason: 'theme_error' };
+  }
+
   return { theme, changelogs };
 }

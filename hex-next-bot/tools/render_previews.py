@@ -30,6 +30,8 @@ def _hex_to_rgb(value: str, fallback: tuple[int, int, int] = (18, 24, 38)) -> tu
     raw = str(value or "").strip().lstrip("#")
     if len(raw) == 8:
         raw = raw[2:]
+    if len(raw) == 3:
+        raw = "".join(ch * 2 for ch in raw)
     if len(raw) != 6:
         return fallback
     try:
@@ -58,11 +60,11 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     key = (size, bold)
     if key in _FONT_CACHE:
         return _FONT_CACHE[key]
+    prefix = os.environ.get("PREFIX", "").strip()
     bold_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
         "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-        "/data/user/0/com.agy/files/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
         "/system/fonts/Roboto-Bold.ttf",
         "/system/fonts/Roboto-Regular.ttf",
@@ -71,11 +73,13 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
         "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-        "/data/user/0/com.agy/files/usr/share/fonts/TTF/DejaVuSans.ttf",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/system/fonts/Roboto-Regular.ttf",
     ]
-    font: ImageFont.FreeTypeFont | ImageFont.ImageFont = ImageFont.load_default()
+    if prefix:
+        bold_candidates.insert(3, f"{prefix}/share/fonts/TTF/DejaVuSans-Bold.ttf")
+        regular_candidates.insert(3, f"{prefix}/share/fonts/TTF/DejaVuSans.ttf")
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont | None = None
     for path in (bold_candidates if bold else regular_candidates):
         if Path(path).is_file():
             try:
@@ -83,6 +87,11 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
                 break
             except OSError:
                 continue
+    if font is None:
+        try:
+            font = ImageFont.load_default(size=size)
+        except TypeError:
+            font = ImageFont.load_default()
     _FONT_CACHE[key] = font
     return font
 

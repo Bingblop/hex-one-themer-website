@@ -15,6 +15,7 @@ import {
   syncSettingsQueue,
   validateHoursRange,
   validateHttpsUrl,
+  validateSiteBaseUrl,
 } from './logic.ts';
 import type { CatalogPack, ChangelogEntry } from './types.ts';
 
@@ -239,6 +240,9 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(validateHttpsUrl('', true), undefined);
     assert.equal(validateHttpsUrl('https://play.google.com/store', true), undefined);
     assert.ok(validateHttpsUrl('http://insecure.example.com', true));
+    assert.equal(validateSiteBaseUrl('https://bingblop.github.io/hexnext-site'), undefined);
+    assert.ok(validateSiteBaseUrl('https://example.com/hexnext-site'));
+    assert.ok(validateSiteBaseUrl(''));
 
     const devvitConfig = JSON.parse(
       readFileSync(new URL('../../devvit.json', import.meta.url), 'utf8')

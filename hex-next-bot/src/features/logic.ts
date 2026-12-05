@@ -274,6 +274,8 @@ export function validateHoursRange(
   return undefined;
 }
 
+export const ALLOWED_SITE_HOSTS = ['bingblop.github.io'] as const;
+
 export function validateHttpsUrl(value: unknown, allowEmpty: boolean): string | undefined {
   const text = String(value ?? '').trim();
   if (!text) {
@@ -288,4 +290,17 @@ export function validateHttpsUrl(value: unknown, allowEmpty: boolean): string | 
   } catch {
     return 'Please enter a valid https:// URL.';
   }
+}
+
+export function validateSiteBaseUrl(value: unknown): string | undefined {
+  const baseErr = validateHttpsUrl(value, false);
+  if (baseErr) {
+    return baseErr;
+  }
+  const parsed = new URL(String(value).trim());
+  const host = parsed.hostname.toLowerCase();
+  if (!(ALLOWED_SITE_HOSTS as readonly string[]).includes(host)) {
+    return `Host must be one of the allowed domains (${ALLOWED_SITE_HOSTS.join(', ')}).`;
+  }
+  return undefined;
 }
