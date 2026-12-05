@@ -28,10 +28,7 @@ import type {
 const STATE_KEY = 'hex_next_bot:state:v1';
 const LOCK_KEY = 'hex_next_bot:lock:v1';
 const LOCK_TTL_SECONDS = 300;
-const GITHUB_CHANGELOG_API_URL =
-  'https://api.github.com/repos/Bingblop/hexnext-site/contents/hex-next-bot/changelog_queue.json';
-const GITHUB_MODULE_MANIFEST_API_URL =
-  'https://api.github.com/repos/Bingblop/hexnext-site/contents/downloads/module.json';
+const RAW_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/Bingblop/hexnext-site/main';
 
 export async function loadConfig(): Promise<BotConfig> {
   const all = await settings.getAll();
@@ -100,34 +97,22 @@ export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
   return data;
 }
 
-function decodeBase64Utf8(base64: string): string {
-  const binString = atob(base64.replace(/\s+/g, ''));
-  const bytes = Uint8Array.from(binString, (ch) => ch.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
-
 export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQueueDocument> {
-  // Prefer GitHub Contents API first so newly pushed Play Store .aab changelogs
-  // are visible immediately without waiting on GitHub Pages CDN propagation.
+  // Fetch from raw.githubusercontent.com first (no GitHub REST API rate limit and
+  // reflects main immediately even after [skip ci] commits), falling back to Pages.
+  const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json`;
   try {
-    const ghResp = await fetch(GITHUB_CHANGELOG_API_URL, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'hex-next-bot/1.0',
-      },
+    const rawResp = await fetch(rawUrl, {
+      headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
     });
-    if (ghResp.ok) {
-      const payload = (await ghResp.json()) as { content?: string; encoding?: string };
-      if (payload.content && payload.encoding === 'base64') {
-        const decoded = decodeBase64Utf8(payload.content);
-        const parsed = JSON.parse(decoded) as ChangelogQueueDocument | null;
-        if (parsed && Array.isArray(parsed.pending)) {
-          return parsed;
-        }
+    if (rawResp.ok) {
+      const parsed = (await rawResp.json()) as ChangelogQueueDocument | null;
+      if (parsed && Array.isArray(parsed.pending)) {
+        return parsed;
       }
     }
   } catch (err) {
-    console.warn('GitHub API changelog fetch failed, falling back to Pages URL:', err);
+    console.warn('Raw GitHub changelog fetch failed, falling back to Pages URL:', err);
   }
 
   const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`;
@@ -265,44 +250,25 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
 export async function fetchLatestVectorModuleVersion(
   config: BotConfig
 ): Promise<string | undefined> {
-  // Prefer GitHub Contents API first so newly published Vector Module versions
-  // appear immediately without waiting for GitHub Pages cache propagation.
-  try {
-    const ghResp = await fetch(GITHUB_MODULE_MANIFEST_API_URL, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'hex-next-bot/1.0',
-      },
-    });
-    if (ghResp.ok) {
-      const payload = (await ghResp.json()) as { content?: string; encoding?: string } | null;
-      if (payload?.content && payload.encoding === 'base64') {
-        const decoded = decodeBase64Utf8(payload.content);
-        const manifest = JSON.parse(decoded) as { versionName?: unknown } | null;
+  const candidates = [
+    `${RAW_GITHUB_BASE_URL}/downloads/module.json`,
+    `${config.siteBaseUrl}/downloads/module.json`,
+  ];
+  for (const url of candidates) {
+    try {
+      const resp = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
+      });
+      if (resp.ok) {
+        const manifest = (await resp.json()) as { versionName?: unknown } | null;
         if (manifest && typeof manifest.versionName === 'string' && manifest.versionName.trim()) {
           return manifest.versionName.trim();
         }
       }
+    } catch (err) {
+      console.warn(`Module manifest fetch failed for ${url}:`, err);
     }
-  } catch (err) {
-    console.warn('GitHub API module manifest fetch failed, falling back to Pages URL:', err);
   }
-
-  try {
-    const pagesUrl = `${config.siteBaseUrl}/downloads/module.json`;
-    const resp = await fetch(pagesUrl, {
-      headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
-    });
-    if (resp.ok) {
-      const manifest = (await resp.json()) as { versionName?: unknown } | null;
-      if (manifest && typeof manifest.versionName === 'string' && manifest.versionName.trim()) {
-        return manifest.versionName.trim();
-      }
-    }
-  } catch (err) {
-    console.warn('Pages module manifest fetch failed:', err);
-  }
-
   return undefined;
 }
 
@@ -331,6 +297,10 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
       return [{ posted: false, reason: 'no_due_changelogs' }];
     }
 
+    // Publish at most 1 due changelog per execution to avoid rate limits, spam,
+    // and Devvit serverless execution timeouts.
+    const toProcess = due.slice(0, 1);
+
     const subredditName = context.subredditName;
     const flairId = await resolveFlairId(subredditName, config.announcementFlair);
     const playBadge = await uploadPlayBadgeIfConfigured(config);
@@ -338,7 +308,7 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
     const outcomes: PublishOutcome[] = [];
     let currentState = state;
 
-    for (const entry of due) {
+    for (const entry of toProcess) {
       const announcedModuleVersion =
         normalizeModuleVersion(latestVectorModuleVersion) ??
         normalizeModuleVersion(entry.vector_module_version);

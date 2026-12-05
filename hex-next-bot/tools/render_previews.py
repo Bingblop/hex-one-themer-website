@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import io
 import json
 import os
 import re
@@ -120,7 +121,8 @@ def _open_img(path: Path) -> Image.Image | None:
     if not path.is_file():
         return None
     try:
-        return Image.open(path).convert("RGBA")
+        with Image.open(path) as img:
+            return img.convert("RGBA")
     except Exception:
         return None
 
@@ -128,28 +130,37 @@ def _open_img(path: Path) -> Image.Image | None:
 def _save_highest_quality(canvas: Image.Image, out_dir: Path, stem: str, force_png: bool = False) -> str:
     """Saves lossless PNG; for photo-heavy wallpaper backdrops exceeding cap, uses 4:4:4 q97 JPEG."""
     rgb = canvas.convert("RGB")
-    png_path = out_dir / f"{stem}.png"
-    rgb.save(png_path, "PNG", optimize=True)
-    if force_png or png_path.stat().st_size <= PNG_SIZE_CAP_BYTES:
+    if force_png:
+        png_path = out_dir / f"{stem}.png"
+        rgb.save(png_path, "PNG", optimize=True)
         return png_path.name
+
+    buf = io.BytesIO()
+    rgb.save(buf, "PNG", optimize=True)
+    if buf.tell() <= PNG_SIZE_CAP_BYTES:
+        png_path = out_dir / f"{stem}.png"
+        png_path.write_bytes(buf.getvalue())
+        return png_path.name
+
     jpg_path = out_dir / f"{stem}.jpg"
     rgb.save(jpg_path, "JPEG", quality=97, subsampling=0, optimize=True)
-    png_path.unlink(missing_ok=True)
     return jpg_path.name
 
 
 def _slice_atlas_all(
     atlas_img: Image.Image,
     part: dict[str, Any],
-    atlas_dims: list[int],
+    atlas_dims: list[int] | None,
 ) -> list[tuple[str, Image.Image]]:
     """Extracts ALL individual icon tiles for a category from look-multicolor.webp."""
     tile = max(1, int(part.get("t", 72)))
     y_start = int(part.get("y", 0))
-    atlas_w = int(atlas_dims[0]) if atlas_dims else atlas_img.width
+    dims = atlas_dims if (atlas_dims and len(atlas_dims) >= 2) else [atlas_img.width, atlas_img.height]
+    atlas_w = max(1, int(dims[0]))
+    atlas_h = max(1, int(dims[1]))
     cols = max(1, atlas_w // max(1, tile))
-    sx = atlas_img.width / float(atlas_w) if atlas_w else 1.0
-    sy = atlas_img.height / float(atlas_dims[1]) if len(atlas_dims) > 1 and atlas_dims[1] else sx
+    sx = atlas_img.width / float(atlas_w)
+    sy = atlas_img.height / float(atlas_h)
 
     out: list[tuple[str, Image.Image]] = []
     for idx, label in enumerate(part.get("names") or []):
@@ -166,13 +177,14 @@ def _slice_atlas_all(
 
 def _slice_parts(
     parts_img: Image.Image,
-    sheet_meta: list[Any],
+    sheet_meta: list[Any] | None,
     col: int,
     row: int,
     span_cols: int = 1,
 ) -> Image.Image | None:
-    cols = max(1, int(sheet_meta[1])) if len(sheet_meta) >= 3 else 8
-    rows = max(1, int(sheet_meta[2])) if len(sheet_meta) >= 3 else 7
+    meta = sheet_meta if sheet_meta else ["parts.webp", 8, 7]
+    cols = max(1, int(meta[1])) if len(meta) >= 3 else 8
+    rows = max(1, int(meta[2])) if len(meta) >= 3 else 7
     tw = parts_img.width / float(cols)
     th = parts_img.height / float(rows)
     x0 = int(round(col * tw))

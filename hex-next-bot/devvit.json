@@ -12,6 +12,7 @@
       "enable": true,
       "domains": [
         "bingblop.github.io",
+        "raw.githubusercontent.com",
         "api.github.com"
       ]
     },
