@@ -144,10 +144,10 @@ def _slice_atlas_all(
     atlas_dims: list[int],
 ) -> list[tuple[str, Image.Image]]:
     """Extracts ALL individual icon tiles for a category from look-multicolor.webp."""
-    tile = int(part.get("t", 72))
+    tile = max(1, int(part.get("t", 72)))
     y_start = int(part.get("y", 0))
     atlas_w = int(atlas_dims[0]) if atlas_dims else atlas_img.width
-    cols = max(1, atlas_w // tile)
+    cols = max(1, atlas_w // max(1, tile))
     sx = atlas_img.width / float(atlas_w) if atlas_w else 1.0
     sy = atlas_img.height / float(atlas_dims[1]) if len(atlas_dims) > 1 and atlas_dims[1] else sx
 
