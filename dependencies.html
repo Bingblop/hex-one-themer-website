@@ -3,54 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
 <title>#Hex Next Dependencies</title>
-<meta name="description" content="What #Hex Next needs on your phone: root or Shizuku for theming, and the System UI module for full-colour Quick panel tiles, the volume popup, the status bar and notification art.">
+<meta name="description" content="What #Hex Next needs on your phone: root or Shizuku for theming, and the optional companion module for System UI, Settings, One UI Home, AOD, Weather, Camera, and keyboard enhancements.">
 <link rel="icon" href="assets/favicon.png">
-<style>
-  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; --card:#f5f6f8; --accent:#0a8fa8; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaee; --bg:#16181e; --muted:#9aa0ad; --line:#2a2e38; --card:#1e2129; --accent:#45d4e6; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
-  a { color:var(--accent); overflow-wrap:anywhere; }
-  h1 { font-size:30px; margin:0 0 4px; } h2 { font-size:22px; margin:40px 0 10px; scroll-margin-top:16px; } h3 { font-size:18px; margin:24px 0 6px; }
-  p.meta { color:var(--muted); margin:0 0 24px; }
-  ol, ul { padding-left:22px; } li { margin:6px 0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:14px 0; }
-  .note { border-left:4px solid var(--accent); }
-  .warn { border-left:4px solid #e0703a; }
-  .btn { display:inline-block; padding:12px 20px; border-radius:999px; background:var(--accent); color:#06121a; font-weight:600; text-decoration:none; margin:6px 0; }
-  .btn:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
-  nav.top { margin:0 0 24px; font-size:15px; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/m3-ux.js"></script>
 </head>
 <body>
-<main>
+<main class="doc">
 <nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>Dependencies</h1>
 <p class="meta">What #Hex Next needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, the part it is waiting for is on this page.</p>
 
 <h2 id="theming">For theming: root or Shizuku</h2>
 <ul>
-  <li><b>Root</b> with any root manager, such as KernelSU, Magisk or APatch, or <b>Shizuku running as root</b>: every part of a theme, from colours to icons, fonts, pictures and pack art.</li>
-  <li><b>Shizuku over wireless debugging</b>, without root: the accent colour only.</li>
+  <li><b>Root</b> with any root manager, such as KernelSU, Magisk or APatch, or <b>Shizuku running as root</b>: every part of a theme, from colors to icons, fonts, pictures, standalone home screen widgets, and pack artwork.</li>
+  <li><b>Shizuku over wireless debugging</b>, without root: the accent color only.</li>
 </ul>
 <p>#Hex Next asks for root or Shizuku itself the first time it needs it. It never roots a phone.</p>
 
-<h2 id="system-ui">For the System UI features: the System UI module</h2>
-<p>System UI draws some of its parts in code, so a theme's overlays cannot reach them on their own. The free <b>HexNext-QS-Notifications-Module</b> is an LSPosed module that lets #Hex Next theme those parts too:</p>
+<h2 id="system-ui">For System UI and companion app features: the companion module</h2>
+<p>Samsung draws many parts of One UI in code rather than static theme files, so standard overlays cannot reach them on their own. The free <b>HexNext-QS-Notifications-Module</b> is an LSPosed module that lets #Hex Next enhance <b>System UI</b> plus up to <b>14 optional companion apps</b> — you only tick the apps you want enhanced:</p>
+
+<h3>System UI (core scope)</h3>
 <ul>
-  <li>Quick panel tiles in full colour, with the theme's art inside each tile icon</li>
-  <li>the circles of the tiles that are on, in up to three colours</li>
-  <li>the volume popup and the Quick panel's volume and brightness bars, in up to three colours, with a pack's art filling the bars</li>
-  <li>the status bar icon colours on the lock screen and the closed status bar, with the battery's charging and power saving marks and the mobile signal in a pack's colours</li>
-  <li>notification card art, an outline round each card in up to three colours, and the Quick panel music player icons</li>
+  <li>Quick panel tiles in full color with the pack's artwork inside each tile icon, plus multi-color active tile circles in up to three colors</li>
+  <li>The volume popup, Quick panel volume and brightness bars (including the alternate horizontal brightness bar), in up to three colors with optional pack artwork</li>
+  <li>Status bar icon colors on the lock screen and closed status bar, including charging, power-saving, and mobile signal colors</li>
+  <li>Notification card art, multi-color outlines around each card, notification card theme modes, and Quick panel media player icons</li>
+  <li>Lock screen clock colors, gradients, glow, glass style, custom imported fonts, pattern dots &amp; trace styles, and custom PIN shapes (including hexagon and diamond)</li>
 </ul>
-<p>The multi-colour tile circles, the Quick panel's bars, the notification outlines and the lock screen's status bar colours need One UI 9. The module has not been tried on One UI 9.5 yet. Without the module, #Hex Next still themes everything else, and these parts keep One UI's own look or a single colour.</p>
+
+<h3>Optional companion apps (tick only what you want)</h3>
+<div class="scope-grid">
+  <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, Device Care, Samsung Account, Permission Controller, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, and custom fonts.</span></div>
+  <div class="scope-card"><b>One UI Home</b><span>Themed folder backgrounds, surface styling, and app icon presentation right on the launcher.</span></div>
+  <div class="scope-card"><b>Always On Display</b><span>Matches your lock screen clock colors, gradients, glow, and imported fonts on AOD.</span></div>
+  <div class="scope-card"><b>Samsung Weather</b><span>Custom weather artwork styling and imported custom fonts without touching system partitions.</span></div>
+  <div class="scope-card"><b>Samsung Camera</b><span>Matches camera controls and interface accents to your active theme palette.</span></div>
+  <div class="scope-card"><b>Gboard &amp; Samsung Keyboard</b><span>Apply any imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> font cleanly to your keyboard alongside pack keyboard themes.</span></div>
+</div>
+
+<p>The multi-color tile circles, Quick panel bars, notification outlines, lock screen clock styling, and companion app enhancements are built and tested on One UI 9. The module has not been tried on One UI 9.5 yet. Without the module, #Hex Next still themes everything overlays reach, and these parts keep One UI's own look or a single color.</p>
+
 <h3>What the module needs</h3>
 <ol>
   <li>A rooted phone with <b>Zygisk</b>, for example Zygisk Next with KernelSU, or Magisk's own Zygisk.</li>
-  <li><b>Vector</b> or <b>LSPosed</b>, the framework that runs the module inside System UI.</li>
-  <li>The module itself, with <b>System UI</b> ticked in its scope.</li>
+  <li><b>Vector</b> or <b>LSPosed</b>, the framework that runs the module inside the apps you select.</li>
+  <li>The module itself, with <b>System UI</b> (and any optional companion apps you want) ticked in its scope.</li>
 </ol>
 
 <h2 id="setup">How to set up the module</h2>
@@ -58,17 +62,20 @@
   <li>Have root with <b>Zygisk</b>: for example KernelSU with Zygisk Next, or Magisk with its own Zygisk turned on.</li>
   <li>Install <b>Vector</b> (or LSPosed) as a module in your root manager, then restart as it asks.</li>
   <li>Get the module from the #Hex Next website and install it.</li>
-  <li>Open Vector, go to <b>Modules</b> and tap <b>HexNext-QS-Notifications-Module</b>. Tick <b>System UI</b> in its scope first (you may need the filter to show system apps), then switch the module on.</li>
-  <li>Force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. If the System UI card in #Hex Next's Settings does not say the module is running, do a soft reboot.</li>
-  <li>In #Hex Next, open <b>Custom Theming</b>. Turn on <b>Quick panel tiles in full color</b> under Quick panel tiles and <b>Custom notification art</b> under Notifications, then apply your theme again.</li>
+  <li>Open Vector, go to <b>Modules</b> and tap <b>HexNext-QS-Notifications-Module</b>. Tick <b>System UI</b> in its scope first (use the filter to show system apps), plus any of the 14 optional companion apps you want themed, then switch the module on.</li>
+  <li>Force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. If the module card in #Hex Next's Settings does not say the module is running, do a soft reboot.</li>
+  <li>In #Hex Next, open <b>Custom Theming</b>. Turn on <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, and any Lock Screen, Settings, Home, Weather, Camera, or custom font options you want, then apply your theme again.</li>
 </ol>
-<p><a class="btn" href="index.html#module">Get the module</a></p>
-<div class="card note"><p style="margin:0">The System UI card in #Hex Next's Settings (<b>System UI features</b> in the Google Play version) shows whether the module runs, the version on your phone and the newest one. When a newer version is out, install it over the old one, then restart System UI with a soft reboot before you apply a theme again: System UI keeps running the old version until it restarts.</p></div>
+<p><a class="btn btn-primary" href="index.html#module">Get the module</a></p>
+<div class="card note"><p style="margin:0">The System UI card in #Hex Next's Settings (<b>System UI features</b> in the Google Play version) shows whether the module runs, the version on your phone and the newest one. When a newer version is out, install it over the old one, then restart System UI with a soft reboot before you apply a theme again: System UI and scoped apps keep running the old version until they restart.</p></div>
 
 <h2 id="safety">Before you install anything</h2>
-<div class="card warn"><p style="margin:0">Root managers, Zygisk and module frameworks are made by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Follow each project's own instructions. The module only changes how System UI draws the parts listed above, only for themes from #Hex Next, reads nothing else and sends nothing anywhere.</p></div>
+<div class="card warn"><p style="margin:0">Root managers, Zygisk and module frameworks are made by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Follow each project's own instructions. The module only changes how the apps you tick in its scope draw the visual parts listed above, only for themes from #Hex Next, reads nothing else and sends nothing anywhere.</p></div>
 
-<p class="meta" style="margin-top:48px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
+<div class="footer-status" style="margin-top:44px">
+  <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
+</div>
+<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
 </main>
 </body>
 </html>

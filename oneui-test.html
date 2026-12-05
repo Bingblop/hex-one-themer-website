@@ -3,36 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
 <title>#Hex Next One UI 7 and 8 test</title>
 <meta name="description" content="Step-by-step instructions for volunteers who test #Hex Next on a rooted Samsung Galaxy phone with One UI 7 or One UI 8.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/m3-ux.js"></script>
 <style>
-  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; --card:#f5f6f8; --accent:#0a8fa8; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaee; --bg:#16181e; --muted:#9aa0ad; --line:#2a2e38; --card:#1e2129; --accent:#45d4e6; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
-  a { color:var(--accent); overflow-wrap:anywhere; }
-  h1 { font-size:30px; margin:0 0 4px; } h2 { font-size:22px; margin:40px 0 10px; } h3 { font-size:18px; margin:24px 0 6px; }
-  p.meta { color:var(--muted); margin:0 0 24px; }
-  ol, ul { padding-left:22px; } li { margin:6px 0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:14px 0; }
-  .note { border-left:4px solid var(--accent); }
-  .warn { border-left:4px solid #e0703a; }
-  .btn { display:inline-block; padding:12px 20px; border-radius:999px; background:var(--accent); color:#06121a; font-weight:600; text-decoration:none; margin:6px 0; }
-  code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:14px; }
-  nav.top { margin:0 0 24px; font-size:15px; }
-  /* The command to copy: the page's card, code and button, put together. */
-  .cmd code { display:block; background:var(--bg); padding:10px 12px; overflow-wrap:anywhere; -webkit-user-select:all; user-select:all; }
-  button.btn { border:0; font:inherit; font-weight:600; cursor:pointer; margin:10px 0 0; }
-  .cmd .said { display:block; color:var(--muted); min-height:1.6em; }
+  .cmd code { display: block; background: var(--md-bg); padding: 12px 14px; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+  .cmd .btn { margin: 12px 0 0; }
+  .cmd .said { display: block; color: var(--md-muted); min-height: 1.6em; margin-top: 6px; font-size: 14px; }
 </style>
 </head>
 <body>
-<main>
+<main class="doc">
 <nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>One UI 7 and 8 test</h1>
-<p class="meta">Thank you for helping. This test shows how One UI 7 and One UI 8 name their colours and pictures, so #Hex Next can theme those versions properly. It takes about 20 minutes, and most of that is waiting. You do not need to know anything about rooting or terminals: do the steps in order, exactly as written.</p>
+<p class="meta">Thank you for helping. This test shows how One UI 7 and One UI 8 name their colors and pictures, so #Hex Next can theme those versions properly. It takes about 20 minutes, and most of that is waiting. You do not need to know anything about rooting or terminals: do the steps in order, exactly as written.</p>
 
 <div class="card warn"><p style="margin:0"><b>Only do this on your own phone, and only if it is rooted right now.</b> The test theme is applied in Test mode, so a restart removes it completely. If the screen ever freezes or looks wrong, hold the <b>Side button</b> and the <b>Volume down</b> button together for about 10 seconds, until the phone restarts. After the restart the phone looks normal again. With temporary root, a restart also ends root until you root the phone again.</p></div>
 
@@ -45,20 +36,20 @@
 </ul>
 
 <h2 id="privacy">What the test reads, and what it never reads</h2>
-<p><b>It reads:</b> technical files from Samsung's own system apps (the names of their colours and icons), Samsung's colour palette files, #Hex Next's own logs, the phone's model and software version, and about 16 pictures of system screens that it takes by itself: the Quick panel, Display settings, Sound settings, the App info page of #Hex Next, the phone keypad, the volume slider and the terminal with the keyboard.</p>
+<p><b>It reads:</b> technical files from Samsung's own system apps (the names of their colors and icons), Samsung's color palette files, #Hex Next's own logs, the phone's model and software version, and about 16 pictures of system screens that it takes by itself: the Quick panel, Display settings, Sound settings, the App info page of #Hex Next, the phone keypad, the volume slider and the terminal with the keyboard.</p>
 <p><b>It never opens</b> your photos, messages, contacts, accounts or passwords, and it does not list your apps. Where a file would name another app, such as an overlay for it, a #Hex Next App icons overlay or a log line about one, the test leaves that out or writes "(app)" instead, and only counts them. An e-mail address or a chat id in a crash line is written "(id)". Each picture comes with the screen's layout: where each part sits, without the words on the screen. Of your root modules, only #Hex Next's, LSPosed and Zygisk are named; the others are counted. The test sends nothing anywhere. It makes one file, and you decide to send it.</p>
 <div class="card note"><p style="margin:0">The Quick panel picture shows what is on your Quick panel at that moment, such as the name of your Wi-Fi network, a connected Bluetooth device or the song that is playing. Part 1 clears your notifications, so none of them are in the picture.</p></div>
 
 <h2 id="part1">Part 1: Get the phone ready</h2>
 <ol>
-  <li><b>Turn on Samsung's colour palette.</b> Open <b>Settings</b>. Tap <b>Wallpaper and style</b>. Tap <b>Color palette</b>. If there is a switch at the top, turn it on. Tap any one of the colour sets. Tap <b>Apply</b>. If you already use a colour palette, leave it as it is.</li>
+  <li><b>Turn on Samsung's color palette.</b> Open <b>Settings</b>. Tap <b>Wallpaper and style</b>. Tap <b>Color palette</b>. If there is a switch at the top, turn it on. Tap any one of the color sets. Tap <b>Apply</b>. If you already use a color palette, leave it as it is.</li>
   <li><b>Clear your notifications.</b> Swipe down from the top of the screen and tap <b>Clear</b>.</li>
   <li><b>Stay on Wi-Fi</b> until the test is finished.</li>
 </ol>
 
 <h2 id="part2">Part 2: Install #Hex Next Beta and apply the test theme</h2>
 <p>Open this page on the phone you are testing, then tap the button.</p>
-<p><a class="btn" href="https://hexnext-license-server.hexnext.workers.dev/v1/beta/download" rel="nofollow" download>Download #Hex Next Beta</a></p>
+<p><a class="btn btn-primary" href="https://hexnext-license-server.hexnext.workers.dev/v1/beta/download" rel="nofollow" download>Download #Hex Next Beta</a></p>
 <ol>
   <li>If the browser asks, tap <b>Download</b> (or <b>Download anyway</b>).</li>
   <li>When the download is finished, tap <b>Open</b>. No <b>Open</b> button? Open the <b>My Files</b> app, tap <b>Downloads</b> and tap the file whose name starts with <code>HexNext-Beta</code>.</li>
@@ -85,7 +76,7 @@
   <li>You now see the main screen. Near the bottom there is a ticked box that says <b>Test Mode: Overlays reset on reboot</b>. It is locked on. That is correct.</li>
   <li>Tap <b>Apply theme</b> at the bottom right. Wait. It takes one to three minutes and shows a progress bar, and the screen may flicker once or twice. It is finished when you see <b>Theme applied</b>. Do not tap anything else in the app.</li>
 </ol>
-<div class="card note"><p style="margin:0">Some colours on the phone now look different. That is the test theme, and Part 5 removes it. If the app says <b>Couldn't apply the theme</b> instead, that is useful to know as well: carry on with Part 3, and the test records what went wrong.</p></div>
+<div class="card note"><p style="margin:0">Some colors on the phone now look different. That is the test theme, and Part 5 removes it. If the app says <b>Couldn't apply the theme</b> instead, that is useful to know as well: carry on with Part 3, and the test records what went wrong.</p></div>
 
 <h2 id="part3">Part 3: Run the test</h2>
 <ol>
@@ -100,7 +91,7 @@
   <li><b>Copy this command.</b> Tap <b>Copy</b>:
     <div class="card cmd">
       <code id="cmd">curl -fsSL https://bingblop.github.io/hexnext-site/oneui-test.sh -o t.sh &amp;&amp; su -c "sh $PWD/t.sh"</code>
-      <button class="btn" type="button" id="copy">Copy</button><span class="said" id="said" role="status" aria-live="polite"></span>
+      <button class="btn btn-primary" type="button" id="copy">Copy</button><span class="said" id="said" role="status" aria-live="polite"></span>
     </div>
   </li>
   <li>Go back to Termux. Touch and hold the black screen until a small menu appears, then tap <b>Paste</b>. The command appears. Tap the <b>Enter</b> key on the keyboard (the key at the bottom right). <b>Magisk:</b> when the box appears, tap <b>Grant</b>.</li>
@@ -117,7 +108,7 @@
 <h2 id="part5">Part 5: Put your phone back</h2>
 <ol>
   <li>Open <b>#Hex Next Beta</b>. Tap <b>Remove</b> at the bottom left, then tap <b>Remove</b> again in the box that asks. Wait until it says <b>Theme removed</b>.</li>
-  <li>If you turned the colour palette on only for this test, turn it off again: Settings › Wallpaper and style › Color palette.</li>
+  <li>If you turned the color palette on only for this test, turn it off again: Settings › Wallpaper and style › Color palette.</li>
   <li>You can now uninstall #Hex Next Beta and Termux if you do not want to keep them: touch and hold the app's icon and tap <b>Uninstall</b>. After you have sent the result file, you can delete it from Downloads.</li>
 </ol>
 
@@ -133,7 +124,10 @@
 </ul>
 <p>Still stuck? Take a screenshot of what you see and send it to the person who gave you this page.</p>
 
-<p class="meta" style="margin-top:48px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
+<div class="footer-status" style="margin-top:44px">
+  <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
+</div>
+<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
 </main>
 <script>
 (function () {
@@ -149,6 +143,7 @@
   }
   function done(ok) {
     said.textContent = ok ? 'Copied' : 'Touch and hold the command, then tap Copy';
+    if (ok && window.hexSite) window.hexSite.haptic('confirm');
     setTimeout(function () { said.textContent = ''; }, 4000);
   }
   button.addEventListener('click', function () {

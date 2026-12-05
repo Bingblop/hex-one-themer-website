@@ -3,48 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
 <title>Contact #Hex Next</title>
 <meta name="description" content="Report an issue with #Hex Next or send the developer a message.">
 <link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/m3-ux.js"></script>
 <style>
-  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; --card:#f5f6f8; --accent:#0a8fa8; --err:#c2410c; --ok:#15803d; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaee; --bg:#16181e; --muted:#9aa0ad; --line:#2a2e38; --card:#1e2129; --accent:#45d4e6; --err:#fb923c; --ok:#4ade80; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:640px; margin:0 auto; padding:32px 16px 64px; }
-  a { color:var(--accent); overflow-wrap:anywhere; }
-  h1 { font-size:30px; margin:0 0 4px; }
-  p.meta { color:var(--muted); margin:0 0 24px; }
-  nav.top { margin:0 0 24px; font-size:15px; }
-  .seg { display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; margin:0 0 20px; }
-  .seg label { flex:1; text-align:center; padding:10px 12px; border-radius:999px; cursor:pointer; font-weight:600; color:var(--muted); }
-  .seg input { position:absolute; opacity:0; pointer-events:none; }
-  .seg input:checked + span { color:#06121a; }
-  .seg label:has(input:checked) { background:var(--accent); }
-  .seg label:has(input:focus-visible) { outline:2px solid var(--fg); outline-offset:2px; }
-  .field { margin:0 0 16px; }
-  .field label { display:block; font-weight:600; margin:0 0 6px; }
-  .field small { display:block; color:var(--muted); margin:4px 0 0; }
-  input[type=email], input[type=text], textarea { box-sizing:border-box; width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; }
-  textarea { min-height:180px; resize:vertical; }
-  input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
-  .hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
-  button { display:inline-block; padding:12px 22px; border:0; border-radius:999px; background:var(--accent); color:#06121a; font:inherit; font-weight:600; cursor:pointer; }
-  button[disabled] { opacity:.6; cursor:progress; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:14px 0; }
-  .note { border-left:4px solid var(--accent); }
-  #status { margin:16px 0 0; min-height:1.6em; }
-  #status.err { color:var(--err); } #status.ok { color:var(--ok); }
-  .counter { float:right; font-weight:400; color:var(--muted); font-size:14px; }
+  main.doc { max-width: 660px; }
+  .contact-seg { display: flex; gap: 6px; background: var(--md-card); border: 1px solid var(--md-line); border-radius: var(--radius-pill); padding: 5px; margin: 0 0 22px; }
+  .contact-seg label { flex: 1; text-align: center; padding: 10px 14px; border-radius: var(--radius-pill); cursor: pointer; font-weight: 600; color: var(--md-muted); transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-spring); }
+  .contact-seg label:active { transform: scale(0.97); }
+  .contact-seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .contact-seg input:checked + span { color: var(--md-on-primary); }
+  .contact-seg label:has(input:checked) { background: var(--md-primary); }
+  .contact-seg label:has(input:focus-visible) { outline: 2.5px solid var(--md-primary); outline-offset: 2px; }
+  .field { margin: 0 0 18px; }
+  .field label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .field small { display: block; color: var(--md-muted); margin: 5px 0 0; font-size: 13.5px; }
+  input[type=email], input[type=text], textarea { box-sizing: border-box; width: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--md-line); background: var(--md-card); color: var(--md-fg); font: inherit; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+  textarea { min-height: 180px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--md-primary); outline-offset: 1px; border-color: transparent; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  #send[disabled] { opacity: .6; cursor: progress; }
+  #status { margin: 16px 0 0; min-height: 1.6em; font-weight: 500; }
+  #status.err { color: var(--md-err); }
+  #status.ok { color: var(--md-ok); }
+  .counter { float: right; font-weight: 400; color: var(--md-muted); font-size: 14px; }
 </style>
 </head>
 <body>
-<main>
+<main class="doc">
 <nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>Contact</h1>
 <p class="meta">Report a problem with #Hex Next or send the developer a message. Replies come by email.</p>
 
 <form id="form" novalidate>
-  <div class="seg" role="radiogroup" aria-label="What would you like to do?">
+  <div class="contact-seg" role="radiogroup" aria-label="What would you like to do?">
     <label><input type="radio" name="kind" value="issue" checked><span>Report an issue</span></label>
     <label><input type="radio" name="kind" value="contact"><span>Contact the developer</span></label>
   </div>
@@ -73,11 +71,14 @@
   </div>
   <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
-  <button type="submit" id="send">Send report</button>
+  <button type="submit" id="send" class="btn btn-primary">Send report</button>
   <p id="status" role="status" aria-live="polite"></p>
 </form>
 
-<p class="meta" style="margin-top:48px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
+<div class="footer-status" style="margin-top:44px">
+  <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
+</div>
+<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
 </main>
 <script>
 (function () {
@@ -104,7 +105,12 @@
   }
   var params = new URLSearchParams(location.search);
   if (params.get('type') === 'contact') form.querySelector('input[value=contact]').checked = true;
-  form.querySelectorAll('input[name=kind]').forEach(function (r) { r.addEventListener('change', apply); });
+  form.querySelectorAll('input[name=kind]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      apply();
+      if (window.hexSite) window.hexSite.haptic('tick');
+    });
+  });
   msg.addEventListener('input', function () { counter.textContent = msg.value.length + ' / 5000'; });
   apply();
 
@@ -133,6 +139,7 @@
       .then(function (res) {
         if (res.r.ok && res.j.ok) {
           form.reset(); apply(); counter.textContent = '0 / 5000';
+          if (window.hexSite) window.hexSite.haptic('confirm');
           if (k === 'issue' && res.j.issueUrl) {
             status.className = 'ok';
             status.textContent = 'Thanks, your report is in. You can follow it ';
