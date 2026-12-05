@@ -13,18 +13,19 @@ import { parseQueueInput } from '../features/logic.ts';
 export const forms = new Hono();
 
 forms.post('/queue-themes-submit', async (c) => {
-  const lockValue = await acquireLock();
-  if (!lockValue) {
-    return c.json<UiResponse>(
-      {
-        showToast: {
-          text: 'Bot is currently publishing; please retry saving the queue in a moment.',
-        },
-      },
-      200
-    );
-  }
+  let lockValue: string | null = null;
   try {
+    lockValue = await acquireLock();
+    if (!lockValue) {
+      return c.json<UiResponse>(
+        {
+          showToast: {
+            text: 'Bot is currently publishing; please retry saving the queue in a moment.',
+          },
+        },
+        200
+      );
+    }
     const body = (await c.req.json()) as { values?: { queueInput?: string } };
     const rawInput = String(body.values?.queueInput ?? '');
     const config = await loadConfig();
@@ -70,6 +71,8 @@ forms.post('/queue-themes-submit', async (c) => {
       200
     );
   } finally {
-    await releaseLock(lockValue);
+    if (lockValue) {
+      await releaseLock(lockValue);
+    }
   }
 });

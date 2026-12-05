@@ -295,6 +295,14 @@ export function validateHoursRange(
   max: number,
   label: string
 ): string | undefined {
+  if (
+    value === null ||
+    value === undefined ||
+    typeof value === 'boolean' ||
+    String(value).trim() === ''
+  ) {
+    return `${label} must be a number between ${min} and ${max}.`;
+  }
   const num = Number(value);
   if (!Number.isFinite(num) || num < min || num > max) {
     return `${label} must be a number between ${min} and ${max}.`;
