@@ -78,18 +78,21 @@ export async function saveState(state: BotState): Promise<void> {
  * then verifies ownership via `redis.get` so lock acquisition works reliably across
  * Devvit Redis client versions regardless of `set` return value shape.
  */
-export async function acquireLock(): Promise<boolean> {
+export async function acquireLock(): Promise<string | null> {
   const lockValue = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
   await redis.set(LOCK_KEY, lockValue, {
     nx: true,
     expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
   });
   const currentVal = await redis.get(LOCK_KEY);
-  return currentVal === lockValue;
+  return currentVal === lockValue ? lockValue : null;
 }
 
-export async function releaseLock(): Promise<void> {
-  await redis.del(LOCK_KEY);
+export async function releaseLock(lockValue: string): Promise<void> {
+  const currentVal = await redis.get(LOCK_KEY);
+  if (currentVal === lockValue) {
+    await redis.del(LOCK_KEY);
+  }
 }
 
 async function fetchWithTimeout(
@@ -226,8 +229,8 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
     return { posted: false, reason: 'interval_not_elapsed' };
   }
 
-  const locked = await acquireLock();
-  if (!locked) {
+  const lockValue = await acquireLock();
+  if (!lockValue) {
     return { posted: false, reason: 'already_running' };
   }
 
@@ -273,7 +276,7 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
       cycleReset: selection.cycleReset,
     };
   } finally {
-    await releaseLock();
+    await releaseLock(lockValue);
   }
 }
 
@@ -311,8 +314,8 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
     return [{ posted: false, reason: 'changelog_auto_post_disabled' }];
   }
 
-  const locked = await acquireLock();
-  if (!locked) {
+  const lockValue = await acquireLock();
+  if (!lockValue) {
     return [{ posted: false, reason: 'already_running' }];
   }
 
@@ -378,7 +381,7 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
 
     return outcomes;
   } finally {
-    await releaseLock();
+    await releaseLock(lockValue);
   }
 }
 

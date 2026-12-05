@@ -13,8 +13,8 @@ import { parseQueueInput } from '../features/logic.ts';
 export const forms = new Hono();
 
 forms.post('/queue-themes-submit', async (c) => {
-  const locked = await acquireLock();
-  if (!locked) {
+  const lockValue = await acquireLock();
+  if (!lockValue) {
     return c.json<UiResponse>(
       {
         showToast: {
@@ -70,6 +70,6 @@ forms.post('/queue-themes-submit', async (c) => {
       200
     );
   } finally {
-    await releaseLock();
+    await releaseLock(lockValue);
   }
 });
