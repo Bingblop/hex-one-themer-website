@@ -1,0 +1,165 @@
+name: Reddit Bot (r/HexNext)
+
+on:
+  schedule:
+    # Check hourly whether a theme pack post or delayed changelog announcement is due.
+    - cron: "15 * * * *"
+  repository_dispatch:
+    types: [hexnext-changelog-release]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action to run"
+        type: choice
+        default: run
+        options:
+          - run
+          - post-theme
+          - post-changelog
+          - render-preview
+          - status
+      pack:
+        description: "Optional theme pack ID (e.g. galaxy, heroes) for post-theme or render-preview"
+        type: string
+        default: ""
+      force:
+        description: "Ignore frequency / delay timers"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Render & log without posting to Reddit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reddit-bot-main
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    name: Run #HexNext Reddit Bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install bot dependencies
+        run: python -m pip install --upgrade pip && pip install -r reddit-bot/requirements.txt
+
+      - name: Enqueue changelog from repository_dispatch payload
+        if: github.event_name == 'repository_dispatch' && github.event.action == 'hexnext-changelog-release'
+        env:
+          PAYLOAD_JSON: ${{ toJson(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          payload = json.loads(os.environ["PAYLOAD_JSON"])
+          version = str(payload.get("version", "")).strip()
+          version_code = int(payload.get("version_code", 0))
+          changes = payload.get("changes", [])
+          run_url = str(payload.get("run_url", "")).strip()
+          aab = str(payload.get("aab_filename", "")).strip()
+          notes_path = Path("/tmp/dispatch-notes.json")
+          notes_path.write_text(json.dumps(changes, ensure_ascii=False), encoding="utf-8")
+          cmd = [
+              "python3", "reddit-bot/bot.py", "enqueue-changelog",
+              "--version", version,
+              "--version-code", str(version_code),
+              "--notes-json", str(notes_path),
+              "--run-url", run_url,
+              "--aab", aab,
+          ]
+          subprocess.run(cmd, check=True)
+          PY
+
+      - name: Run bot action
+        id: bot-run
+        if: github.event_name != 'repository_dispatch'
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
+          REDDIT_PASSWORD: ${{ secrets.REDDIT_PASSWORD }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          ACTION: ${{ inputs.action || 'run' }}
+          PACK: ${{ inputs.pack || '' }}
+          FORCE: ${{ inputs.force || false }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/reddit-preview
+
+          if [ "$ACTION" = "status" ]; then
+            python3 reddit-bot/bot.py status
+            exit 0
+          fi
+
+          if [ "$ACTION" = "render-preview" ]; then
+            TARGET_PACK="${PACK:-galaxy}"
+            python3 reddit-bot/bot.py render-preview --pack "$TARGET_PACK" --out /tmp/reddit-preview
+            echo "has_preview=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ "$DRY_RUN" != "true" ] && [ -z "${REDDIT_CLIENT_ID:-}" ]; then
+            echo "::notice::REDDIT_CLIENT_ID secret is not configured yet. Add Reddit script API secrets (see reddit-bot/README.md) to enable live posting."
+            python3 reddit-bot/bot.py status
+            exit 0
+          fi
+
+          ARGS=(reddit-bot/bot.py "$ACTION")
+          if [ "$ACTION" = "post-theme" ] && [ -n "$PACK" ]; then
+            ARGS+=(--pack "$PACK")
+          fi
+          if [ "$FORCE" = "true" ] && [ "$ACTION" != "run" ]; then
+            ARGS+=(--force)
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+            if [ "$ACTION" = "run" ] || [ "$ACTION" = "post-theme" ]; then
+              ARGS+=(--out /tmp/reddit-preview)
+              echo "has_preview=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+          python3 "${ARGS[@]}"
+
+      - name: Upload rendered preview images (dry-run / render-preview)
+        if: steps.bot-run.outputs.has_preview == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reddit-bot-preview
+          path: /tmp/reddit-preview/*
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Commit updated bot state & queues
+        if: >-
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+          && (inputs.dry_run != true)
+        run: |
+          set -euo pipefail
+          git add reddit-bot/state.json reddit-bot/settings.json reddit-bot/changelog_queue.json
+          if git diff --cached --quiet; then
+            echo "No bot state changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update r/HexNext Reddit bot state"
+          git push

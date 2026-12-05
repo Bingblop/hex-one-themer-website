@@ -1,0 +1,20 @@
+{
+  "subreddit": "HexNext",
+  "enabled": true,
+  "theme_posts_enabled": true,
+  "changelog_posts_enabled": true,
+  "post_interval_hours": 24,
+  "theme_queue": [],
+  "changelog_delay_hours": 24,
+  "website_url": "https://bingblop.github.io/hexnext-site/",
+  "play_store_url": "",
+  "play_badge_image_url": "https://bingblop.github.io/hexnext-site/reddit-bot/assets/google-play-badge.png",
+  "include_play_badge_slide": true,
+  "flairs": {
+    "theme_share": "Theme Share",
+    "announcement": "Announcement",
+    "theme_share_id": "",
+    "announcement_id": ""
+  },
+  "image_format": "PNG"
+}
