@@ -28,11 +28,15 @@ export function createInitialState(): BotState {
   };
 }
 
-export function normalizeModuleVersion(version?: string | null): string | undefined {
-  if (!version) {
+export function normalizeModuleVersion(version?: unknown): string | undefined {
+  if (version === null || version === undefined) {
     return undefined;
   }
-  const cleaned = version.trim().replace(/^v+/i, '');
+  const str = String(version).trim();
+  if (!str) {
+    return undefined;
+  }
+  const cleaned = str.replace(/^v+/i, '');
   return cleaned || undefined;
 }
 

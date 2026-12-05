@@ -27,7 +27,7 @@ export interface ChangelogCopyPlan {
 }
 
 function totalArtworkCount(pack: CatalogPack): number {
-  return pack.partCounts.reduce((acc, part) => acc + (Number(part.count) || 0), 0);
+  return (pack.partCounts || []).reduce((acc, part) => acc + (Number(part?.count) || 0), 0);
 }
 
 /**
@@ -37,13 +37,13 @@ function totalArtworkCount(pack: CatalogPack): number {
  */
 export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCopyPlan {
   const iconTotal = totalArtworkCount(pack);
-  const partBreakdown = pack.partCounts
-    .filter((p) => p.count > 0)
+  const partBreakdown = (pack.partCounts || [])
+    .filter((p) => p && p.count > 0)
     .map((p) => `${p.count} ${p.label}`)
     .join(' · ');
 
   const surfacesList =
-    pack.surfaces.length > 0
+    Array.isArray(pack.surfaces) && pack.surfaces.length > 0
       ? pack.surfaces.join(', ')
       : 'Full-Bleed Wallpaper, Notification Cards, Settings Backgrounds & Headers, Samsung Keyboard, and Phone Dialer';
 
@@ -78,8 +78,10 @@ export function composeChangelogCopy(
   latestVectorModuleVersion?: string,
   previousVectorModuleVersion: string | null = null
 ): ChangelogCopyPlan {
-  const version = entry.version.trim();
-  const changes = entry.changes.map((line) => line.trim()).filter(Boolean);
+  const version = String(entry.version ?? '').trim();
+  const changes = (Array.isArray(entry.changes) ? entry.changes : [])
+    .map((line) => String(line ?? '').trim())
+    .filter(Boolean);
   const intro =
     entry.summary?.trim() ||
     `#Hex Next v${version} is rolling out on Google Play! Here is everything new in this release:`;

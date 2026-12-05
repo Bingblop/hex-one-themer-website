@@ -51,6 +51,14 @@ export async function loadState(): Promise<BotState> {
       postedInCycle: Array.isArray(parsed.postedInCycle) ? parsed.postedInCycle : [],
       themeQueue: Array.isArray(parsed.themeQueue) ? parsed.themeQueue : [],
       postedChangelogs: Array.isArray(parsed.postedChangelogs) ? parsed.postedChangelogs : [],
+      lastThemePostAtMs:
+        typeof parsed.lastThemePostAtMs === 'number' && Number.isFinite(parsed.lastThemePostAtMs)
+          ? parsed.lastThemePostAtMs
+          : null,
+      totalThemePosts:
+        typeof parsed.totalThemePosts === 'number' && Number.isFinite(parsed.totalThemePosts)
+          ? parsed.totalThemePosts
+          : 0,
       lastAnnouncedVectorModuleVersion:
         typeof parsed.lastAnnouncedVectorModuleVersion === 'string'
           ? normalizeModuleVersion(parsed.lastAnnouncedVectorModuleVersion) ?? null
@@ -66,27 +74,45 @@ export async function saveState(state: BotState): Promise<void> {
 }
 
 /**
- * Atomically acquires a short-lived Redis lock using @devvit/redis SetOptions.nx.
- * `redis.set(..., { nx: true })` resolves to 'OK' when the lock is acquired and
- * '' (empty string) when another invocation already holds the key.
+ * Atomically acquires a short-lived Redis lock using a unique value with `nx: true`,
+ * then verifies ownership via `redis.get` so lock acquisition works reliably across
+ * Devvit Redis client versions regardless of `set` return value shape.
  */
 export async function acquireLock(): Promise<boolean> {
-  const result = await redis.set(LOCK_KEY, String(Date.now()), {
+  const lockValue = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  await redis.set(LOCK_KEY, lockValue, {
     nx: true,
     expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
   });
-  return result === 'OK';
+  const currentVal = await redis.get(LOCK_KEY);
+  return currentVal === lockValue;
 }
 
 export async function releaseLock(): Promise<void> {
   await redis.del(LOCK_KEY);
 }
 
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
   const url = `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json`;
-  const resp = await fetch(url, {
-    headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
-  });
+  const resp = await fetchWithTimeout(
+    url,
+    { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+    8000
+  );
   if (!resp.ok) {
     throw new Error(`Failed to fetch theme catalog (${resp.status}) from ${url}`);
   }
@@ -102,9 +128,11 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
   // reflects main immediately even after [skip ci] commits), falling back to Pages.
   const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json`;
   try {
-    const rawResp = await fetch(rawUrl, {
-      headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
-    });
+    const rawResp = await fetchWithTimeout(
+      rawUrl,
+      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+      5000
+    );
     if (rawResp.ok) {
       const parsed = (await rawResp.json()) as ChangelogQueueDocument | null;
       if (parsed && Array.isArray(parsed.pending)) {
@@ -116,9 +144,11 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
   }
 
   const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`;
-  const resp = await fetch(pagesUrl, {
-    headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
-  });
+  const resp = await fetchWithTimeout(
+    pagesUrl,
+    { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+    5000
+  );
   if (!resp.ok) {
     throw new Error(`Failed to fetch changelog queue (${resp.status}) from ${pagesUrl}`);
   }
@@ -256,13 +286,16 @@ export async function fetchLatestVectorModuleVersion(
   ];
   for (const url of candidates) {
     try {
-      const resp = await fetch(url, {
-        headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
-      });
+      const resp = await fetchWithTimeout(
+        url,
+        { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+        5000
+      );
       if (resp.ok) {
         const manifest = (await resp.json()) as { versionName?: unknown } | null;
-        if (manifest && typeof manifest.versionName === 'string' && manifest.versionName.trim()) {
-          return manifest.versionName.trim();
+        const normalized = normalizeModuleVersion(manifest?.versionName);
+        if (normalized) {
+          return normalized;
         }
       }
     } catch (err) {
