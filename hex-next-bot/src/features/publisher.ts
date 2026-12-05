@@ -352,8 +352,8 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
 
     for (const entry of toProcess) {
       const announcedModuleVersion =
-        normalizeModuleVersion(latestVectorModuleVersion) ??
-        normalizeModuleVersion(entry.vector_module_version);
+        normalizeModuleVersion(entry.vector_module_version) ??
+        normalizeModuleVersion(latestVectorModuleVersion);
       const plan = composeChangelogCopy(
         entry,
         config,

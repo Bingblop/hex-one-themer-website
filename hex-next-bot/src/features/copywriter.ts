@@ -86,8 +86,8 @@ export function composeChangelogCopy(
     entry.summary?.trim() ||
     `#Hex Next v${version} is rolling out on Google Play! Here is everything new in this release:`;
   const normalizedModuleVersion =
-    normalizeModuleVersion(latestVectorModuleVersion) ??
-    normalizeModuleVersion(entry.vector_module_version);
+    normalizeModuleVersion(entry.vector_module_version) ??
+    normalizeModuleVersion(latestVectorModuleVersion);
   const vectorModuleLine = normalizedModuleVersion
     ? `Latest Vector Module Version: v${normalizedModuleVersion} (${
         isVectorModuleUpdated(

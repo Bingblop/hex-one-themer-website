@@ -223,12 +223,12 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     const changelogCopy = composeChangelogCopy(
       {
         version: '3.0.2',
-        vector_module_version: '3.7',
+        vector_module_version: '3.8',
         received_at: '2026-12-05T00:00:00Z',
         changes: ['Crisp new multicolor icons'],
       },
       config,
-      '3.8',
+      '3.9',
       '3.7'
     );
     assert.match(changelogCopy.title, /3\.0\.2/);
