@@ -1,0 +1,59 @@
+name: Hex Next Bot CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "hex-next-bot/**"
+      - ".github/workflows/hex-next-bot-tests.yml"
+      - ".github/workflows/deploy-devvit-bot.yml"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "hex-next-bot/**"
+      - ".github/workflows/hex-next-bot-tests.yml"
+      - ".github/workflows/deploy-devvit-bot.yml"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hex-next-bot-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-bot:
+    name: Validate Devvit bot & preview renderer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hex-next-bot/package-lock.json
+
+      - name: Install bot dependencies & run TypeScript checks, unit tests, and build
+        working-directory: hex-next-bot
+        run: |
+          npm ci
+          npm run test
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow & run preview renderer unit tests
+        run: |
+          python3 -m pip install --no-cache-dir pillow
+          python3 -m unittest discover -s hex-next-bot/tools -p "test_*.py" -v

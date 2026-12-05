@@ -22,6 +22,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python for theme preview rendering
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Render high-res multicolor previews for hex-next-bot
+        run: |
+          python3 -m pip install --no-cache-dir pillow
+          python3 hex-next-bot/tools/render_previews.py --out hex-next-bot/previews
       - uses: actions/configure-pages@v5
         with:
           enablement: true

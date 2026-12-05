@@ -1,0 +1,7 @@
+node_modules/
+dist/
+previews/
+.devvit/
+__pycache__/
+*.pyc
+*.log

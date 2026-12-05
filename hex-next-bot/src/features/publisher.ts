@@ -1,0 +1,298 @@
+import { context, media, reddit, redis, RichTextBuilder, settings } from '@devvit/web/server';
+import {
+  buildChangelogRichText,
+  buildThemeRichText,
+  composeChangelogCopy,
+  composeThemeCopy,
+} from './copywriter.ts';
+import {
+  createInitialState,
+  getDueChangelogs,
+  isThemePostDue,
+  matchFlairId,
+  normalizeConfig,
+  selectNextThemePack,
+  selectSlidesForPost,
+  syncSettingsQueue,
+} from './logic.ts';
+import type {
+  BotConfig,
+  BotState,
+  ChangelogQueueDocument,
+  PreviewCatalog,
+  PublishOutcome,
+  UploadedImage,
+} from './types.ts';
+
+const STATE_KEY = 'hex_next_bot:state:v1';
+const LOCK_KEY = 'hex_next_bot:lock:v1';
+const LOCK_TTL_SECONDS = 300;
+const GITHUB_CHANGELOG_API_URL =
+  'https://api.github.com/repos/Bingblop/hexnext-site/contents/hex-next-bot/changelog_queue.json';
+
+export async function loadConfig(): Promise<BotConfig> {
+  const all = await settings.getAll();
+  return normalizeConfig(all as Record<string, unknown>);
+}
+
+export async function loadState(): Promise<BotState> {
+  const raw = await redis.get(STATE_KEY);
+  if (!raw) {
+    return createInitialState();
+  }
+  try {
+    const parsed = JSON.parse(raw) as Partial<BotState>;
+    return {
+      ...createInitialState(),
+      ...parsed,
+      postedInCycle: Array.isArray(parsed.postedInCycle) ? parsed.postedInCycle : [],
+      themeQueue: Array.isArray(parsed.themeQueue) ? parsed.themeQueue : [],
+      postedChangelogs: Array.isArray(parsed.postedChangelogs) ? parsed.postedChangelogs : [],
+    };
+  } catch {
+    return createInitialState();
+  }
+}
+
+export async function saveState(state: BotState): Promise<void> {
+  await redis.set(STATE_KEY, JSON.stringify(state));
+}
+
+async function acquireLock(): Promise<boolean> {
+  const result = await redis.set(LOCK_KEY, String(Date.now()), {
+    nx: true,
+    expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
+  });
+  return Boolean(result);
+}
+
+async function releaseLock(): Promise<void> {
+  await redis.del(LOCK_KEY);
+}
+
+export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
+  const url = `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json`;
+  const resp = await fetch(url, {
+    headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
+  });
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch theme catalog (${resp.status}) from ${url}`);
+  }
+  const data = (await resp.json()) as PreviewCatalog;
+  if (!Array.isArray(data.packs) || data.packs.length === 0) {
+    throw new Error('Theme catalog returned zero packs.');
+  }
+  return data;
+}
+
+export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQueueDocument> {
+  // Prefer GitHub Contents API first so newly pushed Play Store .aab changelogs
+  // are visible immediately without waiting on GitHub Pages CDN propagation.
+  try {
+    const ghResp = await fetch(GITHUB_CHANGELOG_API_URL, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'hex-next-bot/1.0',
+      },
+    });
+    if (ghResp.ok) {
+      const payload = (await ghResp.json()) as { content?: string; encoding?: string };
+      if (payload.content && payload.encoding === 'base64') {
+        const decoded = Buffer.from(payload.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+        const parsed = JSON.parse(decoded) as ChangelogQueueDocument;
+        if (Array.isArray(parsed.pending)) {
+          return parsed;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('GitHub API changelog fetch failed, falling back to Pages URL:', err);
+  }
+
+  const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`;
+  const resp = await fetch(pagesUrl, {
+    headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
+  });
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch changelog queue (${resp.status}) from ${pagesUrl}`);
+  }
+  const data = (await resp.json()) as ChangelogQueueDocument;
+  return { pending: Array.isArray(data.pending) ? data.pending : [] };
+}
+
+async function resolveFlairId(subredditName: string, desiredFlair: string): Promise<string | undefined> {
+  try {
+    const templates = await reddit.getPostFlairTemplates(subredditName);
+    return matchFlairId(templates, desiredFlair);
+  } catch (err) {
+    console.warn(`Unable to load post flair templates for r/${subredditName}:`, err);
+    return undefined;
+  }
+}
+
+async function uploadImagesBatched(
+  items: readonly { url: string; caption: string }[],
+  batchSize = 4
+): Promise<UploadedImage[]> {
+  const uploaded: UploadedImage[] = [];
+  for (let i = 0; i < items.length; i += batchSize) {
+    const slice = items.slice(i, i + batchSize);
+    const settled = await Promise.all(
+      slice.map(async (item) => {
+        const asset = await media.upload({ url: item.url, type: 'image' });
+        return { mediaUrl: asset.mediaUrl, caption: item.caption };
+      })
+    );
+    uploaded.push(...settled);
+  }
+  return uploaded;
+}
+
+async function uploadPlayBadgeIfConfigured(
+  config: BotConfig,
+  playBadgePath = 'hex-next-bot/assets/google-play-badge.png'
+): Promise<UploadedImage | undefined> {
+  if (!config.playStoreUrl) {
+    return undefined;
+  }
+  const badgeUrl = `${config.siteBaseUrl}/${playBadgePath.replace(/^\/+/, '')}`;
+  const uploaded = await media.upload({ url: badgeUrl, type: 'image' });
+  return {
+    mediaUrl: uploaded.mediaUrl,
+    caption: `Get #Hex Next on Google Play — ${config.playStoreUrl}`,
+  };
+}
+
+export async function publishNextThemePack(options: { force?: boolean } = {}): Promise<PublishOutcome> {
+  const config = await loadConfig();
+  if (!options.force && !config.themeAutoPostEnabled) {
+    return { posted: false, reason: 'theme_auto_post_disabled' };
+  }
+
+  const nowMs = Date.now();
+  const stateBeforeSync = await loadState();
+  if (!options.force && !isThemePostDue(stateBeforeSync.lastThemePostAtMs, config.postIntervalHours, nowMs)) {
+    return { posted: false, reason: 'interval_not_elapsed' };
+  }
+
+  const locked = await acquireLock();
+  if (!locked) {
+    return { posted: false, reason: 'already_running' };
+  }
+
+  try {
+    const catalog = await fetchCatalog(config);
+    const syncedState = syncSettingsQueue(stateBeforeSync, config.themeQueueRaw, catalog.packs);
+    const selection = selectNextThemePack(syncedState, catalog.packs, nowMs);
+    const pack = selection.pack;
+
+    const includePlayBadge = Boolean(config.playStoreUrl);
+    const chosenSlides = selectSlidesForPost(pack.slides, includePlayBadge);
+    const slideInputs = chosenSlides.map((slide) => ({
+      url: `${config.siteBaseUrl}/hex-next-bot/previews/${encodeURIComponent(pack.id)}/${encodeURIComponent(slide.file)}`,
+      caption: slide.caption,
+    }));
+
+    const uploadedSlides = await uploadImagesBatched(slideInputs);
+    const playBadge = await uploadPlayBadgeIfConfigured(config, catalog.playBadgePath);
+
+    const copyPlan = composeThemeCopy(pack, config);
+    const rt = buildThemeRichText(new RichTextBuilder(), copyPlan, uploadedSlides, playBadge);
+
+    const subredditName = context.subredditName;
+    const flairId = await resolveFlairId(subredditName, config.themeShareFlair);
+
+    const post = await reddit.submitPost({
+      subredditName,
+      title: copyPlan.title,
+      richtext: rt,
+      ...(flairId ? { flairId } : {}),
+      flairText: config.themeShareFlair,
+      runAs: 'APP',
+    });
+
+    await saveState(selection.nextState);
+    return {
+      posted: true,
+      postId: post.id,
+      packId: pack.id,
+      packName: pack.name,
+      cycleReset: selection.cycleReset,
+    };
+  } finally {
+    await releaseLock();
+  }
+}
+
+export async function publishDueChangelogs(options: { force?: boolean } = {}): Promise<PublishOutcome[]> {
+  const config = await loadConfig();
+  if (!options.force && !config.changelogAutoPostEnabled) {
+    return [{ posted: false, reason: 'changelog_auto_post_disabled' }];
+  }
+
+  const locked = await acquireLock();
+  if (!locked) {
+    return [{ posted: false, reason: 'already_running' }];
+  }
+
+  try {
+    const state = await loadState();
+    const queueDoc = await fetchChangelogQueue(config);
+    const due = getDueChangelogs(
+      queueDoc.pending,
+      state.postedChangelogs,
+      config.changelogDelayHours,
+      Date.now()
+    );
+
+    if (due.length === 0) {
+      return [{ posted: false, reason: 'no_due_changelogs' }];
+    }
+
+    const subredditName = context.subredditName;
+    const flairId = await resolveFlairId(subredditName, config.announcementFlair);
+    const playBadge = await uploadPlayBadgeIfConfigured(config);
+    const outcomes: PublishOutcome[] = [];
+    let currentState = state;
+
+    for (const entry of due) {
+      const plan = composeChangelogCopy(entry, config);
+      const rt = buildChangelogRichText(new RichTextBuilder(), plan, playBadge);
+
+      const post = await reddit.submitPost({
+        subredditName,
+        title: plan.title,
+        richtext: rt,
+        ...(flairId ? { flairId } : {}),
+        flairText: config.announcementFlair,
+        runAs: 'APP',
+      });
+
+      currentState = {
+        ...currentState,
+        postedChangelogs: [...currentState.postedChangelogs, entry.version.trim()],
+      };
+      await saveState(currentState);
+
+      outcomes.push({
+        posted: true,
+        postId: post.id,
+        version: entry.version.trim(),
+      });
+    }
+
+    return outcomes;
+  } finally {
+    await releaseLock();
+  }
+}
+
+export async function runHourlyCheck(): Promise<{
+  theme: PublishOutcome;
+  changelogs: PublishOutcome[];
+}> {
+  // Run changelogs first so release announcements are never delayed behind theme runs.
+  const changelogs = await publishDueChangelogs({ force: false });
+  const theme = await publishNextThemePack({ force: false });
+  return { theme, changelogs };
+}
