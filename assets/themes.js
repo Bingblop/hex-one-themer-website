@@ -50,14 +50,14 @@
   function hexRgb(hex) {
     if (!hex || hex.length < 7) return [99, 226, 255];
     return [
-      parseInt(hex.substr(1, 2), 16) || 0,
-      parseInt(hex.substr(3, 2), 16) || 0,
-      parseInt(hex.substr(5, 2), 16) || 0
+      parseInt(hex.slice(1, 3), 16) || 0,
+      parseInt(hex.slice(3, 5), 16) || 0,
+      parseInt(hex.slice(5, 7), 16) || 0
     ];
   }
   function lum(hex) {
     var c = [1, 3, 5].map(function (i) {
-      var v = parseInt(hex.substr(i, 2), 16) / 255;
+      var v = parseInt(hex.slice(i, i + 2), 16) / 255;
       return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -72,17 +72,21 @@
   /* ---------- Material 3 primary accent resolver & sprite recolor ---------- */
   var accentCache = {};
   var cachedPrimaryKey = '';
+  var cachedPrimaryRgb = null;
   var primaryProbe = null;
   var primaryCanvas = null;
 
   function resolveM3PrimaryRgb() {
+    if (cachedPrimaryRgb) return cachedPrimaryRgb;
     var fallback = (mqScheme && mqScheme.matches) ? [0, 106, 138] : [99, 226, 255];
+    if (!document.body) return fallback;
     try {
       if (!primaryProbe) {
-        primaryProbe = document.createElement('span');
-        primaryProbe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;pointer-events:none;color:var(--md-primary);';
-        primaryProbe.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(primaryProbe);
+        var probe = document.createElement('span');
+        probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;pointer-events:none;color:var(--md-primary);';
+        probe.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(probe);
+        primaryProbe = probe;
       }
       var computed = window.getComputedStyle(primaryProbe).color;
       if (!computed) return fallback;
@@ -98,7 +102,8 @@
       pctx.fillRect(0, 0, 1, 1);
       var px = pctx.getImageData(0, 0, 1, 1).data;
       if (px[3] === 0) return fallback;
-      return [px[0], px[1], px[2]];
+      cachedPrimaryRgb = [px[0], px[1], px[2]];
+      return cachedPrimaryRgb;
     } catch (e) {
       return fallback;
     }
@@ -342,6 +347,17 @@
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'Tab') {
+        var focusable = [closeBtn, prev, next].filter(function (btn) { return !btn.hidden; });
+        if (!focusable.length) return;
+        var idx = focusable.indexOf(document.activeElement);
+        e.preventDefault();
+        if (e.shiftKey) {
+          focusable[idx <= 0 ? focusable.length - 1 : idx - 1].focus();
+        } else {
+          focusable[idx < 0 || idx >= focusable.length - 1 ? 0 : idx + 1].focus();
+        }
+      }
     });
 
     lightbox = { root: root, img: img, title: title, count: count, prev: prev, next: next, closeBtn: closeBtn };
@@ -856,6 +872,7 @@
   /* ---------- live refresh Accent tint when OS color scheme / M3 primary changes ---------- */
   if (mqScheme) {
     var onSchemeChange = function () {
+      cachedPrimaryRgb = null;
       requestAnimationFrame(function () {
         if (activeAccentRefresh) activeAccentRefresh();
       });
