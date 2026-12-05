@@ -19,21 +19,7 @@
   var nextBtn = rail.querySelector('.rail-btn.next');
   var section = document.getElementById('themes');
   function isLiteFallback() {
-    if (window.hexSite && typeof window.hexSite.isLite === 'function') return window.hexSite.isLite();
-    try {
-      var saved = sessionStorage.getItem('hexnext_lite');
-      if (saved === '1') return true;
-      if (saved === '0') return false;
-    } catch (e) {}
-    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) return true;
-    if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) return true;
-    if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2) return true;
-    if (window.matchMedia) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-      if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return true;
-    }
-    return false;
+    return !!(window.hexSite && typeof window.hexSite.isLite === 'function' && window.hexSite.isLite());
   }
   function isCalm() {
     return isLiteFallback() ||
