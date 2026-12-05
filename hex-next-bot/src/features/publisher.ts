@@ -61,15 +61,17 @@ export async function saveState(state: BotState): Promise<void> {
   await redis.set(STATE_KEY, JSON.stringify(state));
 }
 
+/**
+ * Atomically acquires a short-lived Redis lock using @devvit/redis SetOptions.nx.
+ * `redis.set(..., { nx: true })` resolves to 'OK' when the lock is acquired and
+ * '' (empty string) when another invocation already holds the key.
+ */
 async function acquireLock(): Promise<boolean> {
-  const existing = await redis.get(LOCK_KEY);
-  if (existing) {
-    return false;
-  }
-  await redis.set(LOCK_KEY, String(Date.now()), {
+  const result = await redis.set(LOCK_KEY, String(Date.now()), {
+    nx: true,
     expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
   });
-  return true;
+  return result === 'OK';
 }
 
 async function releaseLock(): Promise<void> {
