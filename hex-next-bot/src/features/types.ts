@@ -40,6 +40,8 @@ export interface PreviewCatalog {
 export interface ChangelogEntry {
   version: string;
   version_code?: number;
+  vector_module_version?: string;
+  vector_module_updated?: boolean;
   received_at: string;
   summary?: string;
   changes: string[];
@@ -70,6 +72,7 @@ export interface BotState {
   lastThemePostAtMs: number | null;
   lastThemePackId: string | null;
   postedChangelogs: string[];
+  lastAnnouncedVectorModuleVersion: string | null;
   totalThemePosts: number;
 }
 

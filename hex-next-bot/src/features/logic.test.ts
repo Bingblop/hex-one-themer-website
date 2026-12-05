@@ -223,15 +223,51 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     const changelogCopy = composeChangelogCopy(
       {
         version: '3.0.2',
+        vector_module_version: '3.7',
         received_at: '2026-12-05T00:00:00Z',
         changes: ['Crisp new multicolor icons'],
       },
-      config
+      config,
+      '3.8',
+      '3.7'
     );
     assert.match(changelogCopy.title, /3\.0\.2/);
+    assert.equal(changelogCopy.vectorModuleLine, 'Latest Vector Module Version: v3.8 (Updated)');
     assert.equal(changelogCopy.footerHashtag, '#HexNext');
     assert.equal(changelogCopy.websiteLabel, 'Hex Next Website');
     assert.deepEqual(changelogCopy.changes, ['Crisp new multicolor icons']);
+
+    const changelogUnchanged = composeChangelogCopy(
+      {
+        version: '3.0.3',
+        received_at: '2026-12-06T00:00:00Z',
+        changes: ['Bug fixes'],
+      },
+      config,
+      'v3.8',
+      '3.8'
+    );
+    assert.equal(
+      changelogUnchanged.vectorModuleLine,
+      'Latest Vector Module Version: v3.8 (Unchanged)'
+    );
+
+    const changelogExplicitUnchanged = composeChangelogCopy(
+      {
+        version: '3.0.4',
+        vector_module_version: 'v3.9',
+        vector_module_updated: false,
+        received_at: '2026-12-07T00:00:00Z',
+        changes: ['Polish'],
+      },
+      config,
+      undefined,
+      null
+    );
+    assert.equal(
+      changelogExplicitUnchanged.vectorModuleLine,
+      'Latest Vector Module Version: v3.9 (Unchanged)'
+    );
   });
 
   it('validates settings inputs and devvit.json contract', () => {

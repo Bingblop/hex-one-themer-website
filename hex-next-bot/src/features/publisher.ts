@@ -11,6 +11,7 @@ import {
   isThemePostDue,
   matchFlairId,
   normalizeConfig,
+  normalizeModuleVersion,
   selectNextThemePack,
   selectSlidesForPost,
   syncSettingsQueue,
@@ -29,6 +30,8 @@ const LOCK_KEY = 'hex_next_bot:lock:v1';
 const LOCK_TTL_SECONDS = 300;
 const GITHUB_CHANGELOG_API_URL =
   'https://api.github.com/repos/Bingblop/hexnext-site/contents/hex-next-bot/changelog_queue.json';
+const GITHUB_MODULE_MANIFEST_API_URL =
+  'https://api.github.com/repos/Bingblop/hexnext-site/contents/downloads/module.json';
 
 export async function loadConfig(): Promise<BotConfig> {
   const all = await settings.getAll();
@@ -51,6 +54,10 @@ export async function loadState(): Promise<BotState> {
       postedInCycle: Array.isArray(parsed.postedInCycle) ? parsed.postedInCycle : [],
       themeQueue: Array.isArray(parsed.themeQueue) ? parsed.themeQueue : [],
       postedChangelogs: Array.isArray(parsed.postedChangelogs) ? parsed.postedChangelogs : [],
+      lastAnnouncedVectorModuleVersion:
+        typeof parsed.lastAnnouncedVectorModuleVersion === 'string'
+          ? normalizeModuleVersion(parsed.lastAnnouncedVectorModuleVersion) ?? null
+          : null,
     };
   } catch {
     return createInitialState();
@@ -255,6 +262,50 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
   }
 }
 
+export async function fetchLatestVectorModuleVersion(
+  config: BotConfig
+): Promise<string | undefined> {
+  // Prefer GitHub Contents API first so newly published Vector Module versions
+  // appear immediately without waiting for GitHub Pages cache propagation.
+  try {
+    const ghResp = await fetch(GITHUB_MODULE_MANIFEST_API_URL, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'hex-next-bot/1.0',
+      },
+    });
+    if (ghResp.ok) {
+      const payload = (await ghResp.json()) as { content?: string; encoding?: string } | null;
+      if (payload?.content && payload.encoding === 'base64') {
+        const decoded = decodeBase64Utf8(payload.content);
+        const manifest = JSON.parse(decoded) as { versionName?: unknown } | null;
+        if (manifest && typeof manifest.versionName === 'string' && manifest.versionName.trim()) {
+          return manifest.versionName.trim();
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('GitHub API module manifest fetch failed, falling back to Pages URL:', err);
+  }
+
+  try {
+    const pagesUrl = `${config.siteBaseUrl}/downloads/module.json`;
+    const resp = await fetch(pagesUrl, {
+      headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' },
+    });
+    if (resp.ok) {
+      const manifest = (await resp.json()) as { versionName?: unknown } | null;
+      if (manifest && typeof manifest.versionName === 'string' && manifest.versionName.trim()) {
+        return manifest.versionName.trim();
+      }
+    }
+  } catch (err) {
+    console.warn('Pages module manifest fetch failed:', err);
+  }
+
+  return undefined;
+}
+
 export async function publishDueChangelogs(options: { force?: boolean } = {}): Promise<PublishOutcome[]> {
   const config = await loadConfig();
   if (!options.force && !config.changelogAutoPostEnabled) {
@@ -283,11 +334,20 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
     const subredditName = context.subredditName;
     const flairId = await resolveFlairId(subredditName, config.announcementFlair);
     const playBadge = await uploadPlayBadgeIfConfigured(config);
+    const latestVectorModuleVersion = await fetchLatestVectorModuleVersion(config);
     const outcomes: PublishOutcome[] = [];
     let currentState = state;
 
     for (const entry of due) {
-      const plan = composeChangelogCopy(entry, config);
+      const announcedModuleVersion =
+        normalizeModuleVersion(latestVectorModuleVersion) ??
+        normalizeModuleVersion(entry.vector_module_version);
+      const plan = composeChangelogCopy(
+        entry,
+        config,
+        latestVectorModuleVersion,
+        currentState.lastAnnouncedVectorModuleVersion
+      );
       const rt = buildChangelogRichText(new RichTextBuilder(), plan, playBadge);
 
       const post = await reddit.submitPost({
@@ -301,6 +361,8 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
       currentState = {
         ...currentState,
         postedChangelogs: [...currentState.postedChangelogs, entry.version.trim()],
+        lastAnnouncedVectorModuleVersion:
+          announcedModuleVersion ?? currentState.lastAnnouncedVectorModuleVersion,
       };
       await saveState(currentState);
 

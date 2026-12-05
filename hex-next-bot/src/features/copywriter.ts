@@ -1,4 +1,5 @@
 import type { RichTextBuilder } from '@devvit/web/server';
+import { isVectorModuleUpdated, normalizeModuleVersion } from './logic.ts';
 import type { BotConfig, CatalogPack, ChangelogEntry, UploadedImage } from './types.ts';
 
 export interface ThemeCopyPlan {
@@ -17,6 +18,7 @@ export interface ChangelogCopyPlan {
   title: string;
   headline: string;
   intro: string;
+  vectorModuleLine?: string;
   changes: string[];
   footerHashtag: string;
   websiteLabel: string;
@@ -70,17 +72,37 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
   };
 }
 
-export function composeChangelogCopy(entry: ChangelogEntry, config: BotConfig): ChangelogCopyPlan {
+export function composeChangelogCopy(
+  entry: ChangelogEntry,
+  config: BotConfig,
+  latestVectorModuleVersion?: string,
+  previousVectorModuleVersion: string | null = null
+): ChangelogCopyPlan {
   const version = entry.version.trim();
   const changes = entry.changes.map((line) => line.trim()).filter(Boolean);
   const intro =
     entry.summary?.trim() ||
     `#Hex Next v${version} is rolling out on Google Play! Here is everything new in this release:`;
+  const normalizedModuleVersion =
+    normalizeModuleVersion(latestVectorModuleVersion) ??
+    normalizeModuleVersion(entry.vector_module_version);
+  const vectorModuleLine = normalizedModuleVersion
+    ? `Latest Vector Module Version: v${normalizedModuleVersion} (${
+        isVectorModuleUpdated(
+          normalizedModuleVersion,
+          previousVectorModuleVersion,
+          entry.vector_module_updated
+        )
+          ? 'Updated'
+          : 'Unchanged'
+      })`
+    : undefined;
 
   return {
     title: `#Hex Next v${version} Update — What's New!`,
     headline: `#Hex Next v${version} Release Notes`,
     intro,
+    ...(vectorModuleLine ? { vectorModuleLine } : {}),
     changes:
       changes.length > 0
         ? changes
@@ -185,6 +207,12 @@ export function buildChangelogRichText(
   rt.paragraph((p) => {
     p.text({ text: plan.intro });
   });
+
+  if (plan.vectorModuleLine) {
+    rt.paragraph((p) => {
+      p.text({ text: plan.vectorModuleLine! });
+    });
+  }
 
   rt.list({ ordered: false }, (list) => {
     for (const itemText of plan.changes) {

@@ -13,6 +13,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
   - When the queue is empty, packs are chosen randomly without repeating any pack until all 50 new theme packs have been shared (queued or random), then the gate automatically resets.
 - **Delayed Play Store Changelog Announcements (`Announcement` flair)**:
   - Watches `hex-next-bot/changelog_queue.json`, populated automatically by `Hex-Next`'s `Android Universal APK` workflow whenever a new Play Store `.aab` version is built.
+  - Automatically fetches the latest **Vector Module** version from `downloads/module.json` and includes it in every changelog announcement post with `(Updated)` or `(Unchanged)` indicated in parentheses.
   - Waits the configured **Changelog Post Delay** (default: **24 hours**, adjustable live in Mod Tools) before publishing with `Announcement` flair.
 - **Native Live Settings Panel (Mod Tools → Installed Apps → hex-next-bot)**:
   - Separate **ON/OFF** switch for automatic theme pack posting.

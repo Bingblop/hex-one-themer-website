@@ -23,8 +23,32 @@ export function createInitialState(): BotState {
     lastThemePostAtMs: null,
     lastThemePackId: null,
     postedChangelogs: [],
+    lastAnnouncedVectorModuleVersion: null,
     totalThemePosts: 0,
   };
+}
+
+export function normalizeModuleVersion(version?: string | null): string | undefined {
+  if (!version) {
+    return undefined;
+  }
+  const cleaned = version.trim().replace(/^v+/i, '');
+  return cleaned || undefined;
+}
+
+export function isVectorModuleUpdated(
+  currentVersion: string,
+  previousVersion: string | null,
+  explicitUpdated?: boolean
+): boolean {
+  const prev = normalizeModuleVersion(previousVersion);
+  if (prev !== undefined) {
+    return normalizeModuleVersion(currentVersion) !== prev;
+  }
+  if (typeof explicitUpdated === 'boolean') {
+    return explicitUpdated;
+  }
+  return true;
 }
 
 export function normalizeConfig(raw: Record<string, unknown>): BotConfig {
