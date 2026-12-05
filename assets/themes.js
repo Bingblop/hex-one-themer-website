@@ -18,8 +18,25 @@
   var prevBtn = rail.querySelector('.rail-btn.prev');
   var nextBtn = rail.querySelector('.rail-btn.next');
   var section = document.getElementById('themes');
+  function isLiteFallback() {
+    if (window.hexSite && typeof window.hexSite.isLite === 'function') return window.hexSite.isLite();
+    try {
+      var saved = sessionStorage.getItem('hexnext_lite');
+      if (saved === '1') return true;
+      if (saved === '0') return false;
+    } catch (e) {}
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) return true;
+    if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) return true;
+    if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2) return true;
+    if (window.matchMedia) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return true;
+    }
+    return false;
+  }
   function isCalm() {
-    return (window.hexSite && window.hexSite.isLite()) ||
+    return isLiteFallback() ||
       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
   var LIST_ROWS = 9;
@@ -62,7 +79,7 @@
     img.width = w; img.height = h;
     img.decoding = 'async';
     img.loading = 'lazy';
-    if (window.hexSite && window.hexSite.isLite()) img.fetchPriority = 'low';
+    if (isLiteFallback()) img.fetchPriority = 'low';
     whenNear(function () { img.src = src(theme, file); });
     return img;
   }
@@ -424,7 +441,7 @@
     pending.splice(0).forEach(function (fn) { fn(); });
   }
   if ('IntersectionObserver' in window) {
-    var margin = (window.hexSite && window.hexSite.isLite()) ? '160px 0px' : '900px 0px';
+    var margin = isLiteFallback() ? '160px 0px' : '900px 0px';
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); arrive(); }
     }, { rootMargin: margin });

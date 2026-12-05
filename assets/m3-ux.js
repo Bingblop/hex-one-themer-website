@@ -58,8 +58,11 @@
     }
     if (!document.body) return;
     var bg = getComputedStyle(document.body).backgroundColor;
-    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-      meta.setAttribute('content', bg);
+    if (bg) {
+      var normalized = bg.replace(/\s+/g, '').toLowerCase();
+      if (normalized !== 'transparent' && !/^rgba\(\d+,\d+,\d+,0(?:\.0+)?\)$/.test(normalized)) {
+        meta.setAttribute('content', bg);
+      }
     }
   }
 
