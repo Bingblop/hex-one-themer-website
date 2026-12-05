@@ -885,7 +885,11 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
 def load_site_manifest(repo_root: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     order = json.loads((repo_root / "tools" / "themes.json").read_text(encoding="utf-8")).get("order", [])
     html_text = (repo_root / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'<script type="application/json" id="themes-data">(.*?)</script>', html_text, re.S)
+    m = re.search(
+        r'<script\s+[^>]*id=["\']themes-data["\'][^>]*>(.*?)</script>',
+        html_text,
+        re.S | re.IGNORECASE,
+    )
     if not m:
         raise RuntimeError("index.html is missing #themes-data manifest")
     manifest = json.loads(m.group(1))

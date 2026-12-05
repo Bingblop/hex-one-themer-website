@@ -100,15 +100,22 @@ async function fetchWithTimeout(
   init: RequestInit,
   timeoutMs: number
 ): Promise<Response> {
+  const controller = typeof AbortController === 'function' ? new AbortController() : undefined;
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
   const timeoutPromise = new Promise<never>((_, reject) => {
-    timeoutId = setTimeout(
-      () => reject(new Error(`Request timed out after ${timeoutMs}ms`)),
-      timeoutMs
-    );
+    timeoutId = setTimeout(() => {
+      controller?.abort();
+      reject(new Error(`Request timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
   });
+  const fetchInit: RequestInit = controller ? { ...init, signal: controller.signal } : init;
   try {
-    return await Promise.race([fetch(url, init), timeoutPromise]);
+    return await Promise.race([fetch(url, fetchInit), timeoutPromise]);
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new Error(`Request timed out after ${timeoutMs}ms`);
+    }
+    throw error;
   } finally {
     if (timeoutId !== undefined) {
       clearTimeout(timeoutId);
