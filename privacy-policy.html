@@ -17,7 +17,7 @@
 <body>
 <main>
 <h1>#Hex Next Privacy Policy</h1>
-<p class="meta">Effective 1 December 2026 · Applies to the Android app "#Hex Next" (package com.hexnext.themer) · <a href="terms-of-service.html">Terms of service</a></p>
+<p class="meta">Effective 4 December 2026 · Applies to the Android app "#Hex Next" (package com.hexnext.themer) · <a href="terms-of-service.html">Terms of service</a></p>
 
 <p>Hex Next is a theming app for Samsung phones running One UI. It is built to work on your device, not in the cloud. This policy explains what the app does with information, in plain terms.</p>
 
@@ -34,6 +34,10 @@
   <li><strong>AI provider keys</strong> you choose to enter. They are encrypted with a key held in your phone's hardware-backed keystore, are excluded from backups, and are never sent anywhere except to the provider they belong to.</li>
 </ul>
 <p>Uninstalling the app removes all of this data. "Remove theme" inside the app restores Samsung's defaults.</p>
+
+<h2 id="weather-widgets">Home screen weather widgets</h2>
+<p>When you add a weather widget, Hex Next requests the forecast for its station from Open-Meteo. The default station is Mountain View, California. The request includes the station coordinates and the app version. Open-Meteo receives your IP address as part of the connection. The widget does not request your phone's location. Hex Next keeps the last forecast on your phone for use offline. Removing your last Hex Next weather widget stops these requests. See the <a href="https://open-meteo.com/en/terms">Open-Meteo terms and privacy policy</a>.</p>
+<p>Weather data come from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Hex Next rounds temperatures and wind speeds, converts temperature units, selects upcoming hours and draws its own condition icons.</p>
 
 <h2>Optional AI features</h2>
 <p>If you turn on icon or theme generation, the prompt you type, and any files you attach in the AI chat (pictures as small copies), are sent directly from your phone to the AI provider you selected (for example OpenAI, Google, Anthropic, xAI, Perplexity or Stability AI), using your own API key. Those providers process your prompt under their own privacy policies. Nothing is routed through servers operated by us.</p>
@@ -62,7 +66,7 @@
 <h2>Permissions</h2>
 <table>
   <tr><th>Permission</th><th>Why</th></tr>
-  <tr><td>Internet</td><td>Downloading theme packs you own, verifying purchases, checking the newest System UI module version, sending the reports you file, and optional AI requests.</td></tr>
+  <tr><td>Internet</td><td>Downloading theme packs you own, verifying purchases, checking the newest System UI module version, updating installed weather widgets, sending the reports you file, and optional AI requests.</td></tr>
   <tr><td>Root or Shizuku access</td><td>Installing and removing system theme overlays. Hex Next themes Samsung and Android system apps and only the resources needed for your theme. Your other apps change only when you turn on App icons, which redraws their Home screen icons.</td></tr>
   <tr><td>Query installed packages</td><td>Detecting which Samsung system apps are present so the right overlays are built and missing (debloated) apps are skipped. With <a href="#app-icons">App icons</a> on, the list of all installed apps is read through root to draw their icons; it stays on your phone.</td></tr>
   <tr><td>Run at boot</td><td>Re-applying your theme after a restart and running the safe-mode check that undoes a theme if the system fails to start properly.</td></tr>

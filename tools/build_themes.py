@@ -48,7 +48,7 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is the card colour around it
 PARTS_COLS = 8
-OWNED = re.compile(r"(wallpaper|card|card-night|keyboard|keyboard-night|dialpad|dialpad-night|parts|look-[a-z0-9]+)\.webp")
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|parts|look-[a-z0-9]+)\.webp")
 SWITCH_SPAN = 2      # a switch takes two tiles
 MAX_ENTRY = 16 * 1024 * 1024
 IMAGE = re.compile(r".*\.(png|jpg|jpeg|webp)$", re.I)
@@ -64,6 +64,7 @@ ICON_PARTS = [
     ("powermenu", "Power menu", "grid", 90),
     ("navbar", "Navigation bar", "grid", 60),
     ("appinfo", "App info buttons", "grid", 72),
+    ("lockscreen", "Lock screen & fingerprint", "grid", 72),
 ]
 OTHER_TILE = 72
 CONTROL, DIALPAD = "control", "dialpad"
@@ -107,6 +108,8 @@ NAMES = {
     "ic_quick_panel_icon_cmc": "calls on other devices", "quick_panel_icon_s_finder": "search",
     "dialpad_fab_bg_image": "call button", "file_type_image": "image", "home_category_image": "images",
     "quick_panel_icon": "tile", "ic_quick_panel": "quick panel",
+    "lock_fingerprint_": "fingerprint sensor", "lock_icon_locked_": "lock icon (locked)",
+    "lock_icon_unlocked_": "lock icon (unlocked)",
 }
 PREFIXES = ("sec_ic_settings_", "sec_st_ic_", "sec_ic_", "ic_samsung_", "ic_quick_panel_icon_", "ic_quick_panel_",
             "quick_panel_icon_", "tile_icon_", "tw_ic_do_", "phone_keypad_ic_", "phone_keypad_", "file_type_",
@@ -473,23 +476,33 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     card_colour = pack.colour("xx5", "#1B2230")
     page_colour = pack.colour("lxx0", "#F2F4F8")
 
-    # Wallpaper and notification cards.
+    # Wallpaper, notification cards, Settings backgrounds/headers, and Samsung Keyboard.
     wallpaper = pack.json.get("wallpaper")
     wall = pack.folder / wallpaper if isinstance(wallpaper, str) and (pack.folder / wallpaper).is_file() else None
     if wall is None:
         wall = next((p for stem, p in pack.files.items() if stem == "wallpaper"), None)
     if wall is not None:
-        photo(wall, out / "wallpaper.webp", 540, 76)
+        photo(wall, out / "wallpaper.webp", 640, 84)
         layout["pics"].append(["wallpaper.webp", "Wallpaper", "wall"])
     cards = sorted((p for stem, p in pack.files.items() if stem.startswith("notification/")), key=lambda p: ("night" in p.name, p.name))
     for i, card in enumerate(cards[:2]):
         name = "card-night.webp" if "night" in card.name else "card.webp"
-        photo(card, out / name, 720, 74)
+        photo(card, out / name, 840, 84)
         layout["pics"].append([name, "Notification card, dark mode" if "night" in card.name else "Notification card", "card"])
+    for stem, out_name, label, kind, max_w in (
+        ("settings/bg_day", "settings-bg.webp", "Settings background", "sbg", 540),
+        ("settings/bg_night", "settings-bg-night.webp", "Settings background, dark mode", "sbg", 540),
+        ("settings/header_day", "settings-header.webp", "Settings header", "shdr", 720),
+        ("settings/header_night", "settings-header-night.webp", "Settings header, dark mode", "shdr", 720),
+    ):
+        src_img = pack.files.get(stem)
+        if src_img is not None:
+            photo(src_img, out / out_name, max_w, 84)
+            layout["pics"].append([out_name, label, kind])
     for category, name, label in (("keyboard", "keyboard.webp", "Samsung Keyboard"), ("keyboard_night", "keyboard-night.webp", "Samsung Keyboard, dark mode")):
         picture = keyboard(pack, category) if category in pack.by_category else None
         if picture is not None:
-            save(picture.convert("RGB"), out / name, 76)
+            save(picture.convert("RGB"), out / name, 84)
             layout["pics"].append([name, label, "keys"])
 
     # Icon looks: one sprite sheet per look, every part in the same tile order.
@@ -525,7 +538,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                     continue
                 sheet.alpha_composite(on(card_colour, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
         name = f"look-{re.sub(r'[^a-z0-9]+', '', key.lower()) or index}.webp"
-        save(sheet.convert("RGB"), out / name, 74)
+        save(sheet.convert("RGB"), out / name, 82)
         layout["looks"].append({"k": key, "label": label, "file": name})
     layout["atlas"] = [ATLAS_W, y]
     for part in layout["parts"]:
@@ -573,7 +586,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                     continue
                 if resource in PANEL_PIECES:
                     name = f"dialpad{'-night' if night else ''}.webp"
-                    photo(stack[0][0], out / name, 480, 76)
+                    photo(stack[0][0], out / name, 560, 84)
                     mode["panel"] = name
                     continue
                 picture = compose(pack, stack)
@@ -592,7 +605,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         sheet = Image.new("RGBA", (PARTS_COLS * TILE, (row + 1) * TILE), rgb(card_colour) + (255,))
         for (picture, _), (c, r) in zip(cells, places):
             sheet.alpha_composite(picture, (c * TILE, r * TILE))
-        save(sheet.convert("RGB"), out / "parts.webp", 80)
+        save(sheet.convert("RGB"), out / "parts.webp", 84)
         for mode in modes:
             for key in ("switches", "controls", "dial"):
                 mode[key] = [[label, *places[i]] for label, i in mode[key]]

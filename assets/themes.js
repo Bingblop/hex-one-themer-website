@@ -18,7 +18,10 @@
   var prevBtn = rail.querySelector('.rail-btn.prev');
   var nextBtn = rail.querySelector('.rail-btn.next');
   var section = document.getElementById('themes');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isCalm() {
+    return (window.hexSite && window.hexSite.isLite()) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
   var LIST_ROWS = 9;
   var current = -1;
   var lookKey = null;       // the icon look stays chosen from pack to pack
@@ -59,6 +62,7 @@
     img.width = w; img.height = h;
     img.decoding = 'async';
     img.loading = 'lazy';
+    if (window.hexSite && window.hexSite.isLite()) img.fetchPriority = 'low';
     whenNear(function () { img.src = src(theme, file); });
     return img;
   }
@@ -116,16 +120,20 @@
     head.appendChild(stepper(index, false));
     root.appendChild(head);
 
-    /* wallpaper and notification cards, side by side as in the app */
+    /* wallpaper, notification cards, Settings backgrounds/headers, and Samsung Keyboard */
     if (layout.pics && layout.pics.length) {
       var pics = el('div', 'pics');
       pics.tabIndex = 0;
       pics.setAttribute('role', 'group');
-      pics.setAttribute('aria-label', theme.name + ' wallpaper and notification cards');
+      pics.setAttribute('aria-label', theme.name + ' wallpaper, notification cards, Settings artwork and keyboard');
       layout.pics.forEach(function (p) {
         var fig = el('figure', p[2]);
-        var wall = p[2] === 'wall';
-        fig.appendChild(picture(theme, p[0], theme.name + ': ' + p[1].toLowerCase(), wall ? 540 : 720, wall ? 1170 : 320));
+        var dims = p[2] === 'wall' ? [640, 1146]
+          : p[2] === 'sbg' ? [540, 960]
+          : p[2] === 'shdr' ? [720, 240]
+          : p[2] === 'keys' ? [720, 504]
+          : [840, 373];
+        fig.appendChild(picture(theme, p[0], theme.name + ': ' + p[1].toLowerCase(), dims[0], dims[1]));
         fig.appendChild(el('figcaption', null, p[1]));
         pics.appendChild(fig);
       });
@@ -139,14 +147,14 @@
     if (looks.length && layout.parts.length) {
       var chosen = Math.max(0, looks.map(function (l) { return l.k; }).indexOf(lookKey));
       var bar = el('div', 'looks');
-      bar.appendChild(el('span', 'looks-label', 'Icon colours'));
+      bar.appendChild(el('span', 'looks-label', 'Icon colors'));
       var group = el('div', 'seg');
       group.setAttribute('role', 'radiogroup');
-      group.setAttribute('aria-label', 'Icon colours');
+      group.setAttribute('aria-label', 'Icon colors');
       var note = el('p', 'looks-note');
       var cards = [];
       var buttons = looks.map(function (look, i) {
-        var b = el('button', null, look.label);
+        var b = el('button', null, look.label.replace(/colour/gi, function (m) { return m[0] === 'C' ? 'Color' : 'color'; }));
         b.type = 'button';
         b.setAttribute('role', 'radio');
         b.addEventListener('click', function () { pick(i, true); });
@@ -167,10 +175,11 @@
           b.setAttribute('aria-checked', n === i ? 'true' : 'false');
           b.tabIndex = n === i ? 0 : -1;
         });
+        var label = looks[i].label.replace(/colour/gi, function (m) { return m[0] === 'C' ? 'Color' : 'color'; });
         note.textContent = looks[i].k === 'accent'
-          ? 'Accent tint follows your own accent colour in the app. Shown here in the pack’s accent.'
+          ? 'Accent tint follows your own accent color in the app. Shown here in the pack’s accent.'
           : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
-        cards.forEach(function (cd) { cd.card.sub.textContent = looks[i].label + ' · ' + cd.count; });
+        cards.forEach(function (cd) { cd.card.sub.textContent = label + ' · ' + cd.count; });
         sheet(arts, theme, looks[i].file);
       };
       if (looks.length > 1) bar.appendChild(group);
@@ -317,12 +326,12 @@
     var body = build(index);
     var old = panel.querySelector('.pack-body');
     if (old) panel.replaceChild(body, old); else panel.appendChild(body);
-    if (!calm && old) { body.classList.add('in'); }
+    if (!isCalm() && old) { body.classList.add('in'); }
     reveal(tabs[index], opts.instant);
     if (opts.focus) tabs[index].focus({ preventScroll: true });
     if (opts.top) {
-      var y = panel.getBoundingClientRect().top + window.pageYOffset - 64 - rail.offsetHeight - 8;
-      window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+      var y = panel.getBoundingClientRect().top + window.pageYOffset - 66 - rail.offsetHeight - 8;
+      window.scrollTo({ top: y, behavior: isCalm() ? 'auto' : 'smooth' });
     }
     if (opts.hash !== false && window.history && history.replaceState) {
       try { history.replaceState(null, '', '#theme-' + theme.id); } catch (e) { /* file: pages */ }
@@ -337,7 +346,7 @@
     var to = strip.scrollLeft;
     if (left < strip.scrollLeft) to = left;
     else if (right > strip.scrollLeft + strip.clientWidth) to = right - strip.clientWidth;
-    if (to !== strip.scrollLeft) strip.scrollTo({ left: Math.max(0, to), behavior: instant || calm ? 'auto' : 'smooth' });
+    if (to !== strip.scrollLeft) strip.scrollTo({ left: Math.max(0, to), behavior: instant || isCalm() ? 'auto' : 'smooth' });
   }
 
   tabs.forEach(function (tab, i) {
@@ -366,7 +375,7 @@
     rail.classList.toggle('at-end', end);
   }
   function page(dir) {
-    strip.scrollBy({ left: dir * Math.max(160, strip.clientWidth * 0.8), behavior: calm ? 'auto' : 'smooth' });
+    strip.scrollBy({ left: dir * Math.max(160, strip.clientWidth * 0.8), behavior: isCalm() ? 'auto' : 'smooth' });
   }
   prevBtn.addEventListener('click', function () { page(-1); });
   nextBtn.addEventListener('click', function () { page(1); });
@@ -415,9 +424,10 @@
     pending.splice(0).forEach(function (fn) { fn(); });
   }
   if ('IntersectionObserver' in window) {
+    var margin = (window.hexSite && window.hexSite.isLite()) ? '160px 0px' : '900px 0px';
     var io = new IntersectionObserver(function (entries) {
       if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); arrive(); }
-    }, { rootMargin: '900px 0px' });
+    }, { rootMargin: margin });
     io.observe(section || panel);
   } else {
     arrive();

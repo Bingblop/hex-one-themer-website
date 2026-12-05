@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
 <title>#Hex Next Terms of Service</title>
-<style>
-  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaee; --bg:#16181e; --muted:#9aa0ad; --line:#2a2e38; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-  h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:20px; margin:32px 0 8px; }
-  p.meta { color:var(--muted); margin:0 0 24px; } ul { padding-left:20px; } li { margin:4px 0; }
-</style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
+<main class="doc">
+<nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>#Hex Next Terms of Service</h1>
 <p class="meta">Effective 11 November 2026 · Applies to the Android app "#Hex Next" (package com.hexnext.themer) · <a href="privacy-policy.html">Privacy policy</a></p>
 
@@ -66,6 +65,12 @@
 
 <h2>Contact</h2>
 <p>Kyle Tameirao · <a href="mailto:kyle.tameirao@gmail.com">kyle.tameirao@gmail.com</a></p>
+
+<div class="footer-status" style="margin-top:44px">
+  <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
+</div>
+<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="contact.html">Contact</a></p>
 </main>
+<script src="assets/m3-ux.js" defer></script>
 </body>
 </html>

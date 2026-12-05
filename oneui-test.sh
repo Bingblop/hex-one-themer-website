@@ -30,7 +30,7 @@
 # Written for /system/bin/sh (mksh) and the tools every Android 15+ phone has. Keep it that way:
 # no bash, no Termux packages.
 
-SCRIPT_VERSION=4
+SCRIPT_VERSION=5
 
 PATH=/system/bin:/system/xbin:/vendor/bin:/apex/com.android.art/bin:$PATH
 export PATH
@@ -297,14 +297,15 @@ grep -i -E 'hexnext|SemWT_|themedesigner|monet' "$R/overlay-list.txt" 2>/dev/nul
   sec "/data/overlays"; ls -laR /data/overlays 2>&1 | grep -v -E 'HexNextIcons_|data@app@' | head -400 | only_system_lines
 } >"$R/resource-cache.txt"
 mkdir -p "$R/frro"
-for f in /data/resource-cache/*.frro; do
+for f in /data/resource-cache/android-SemWT_*.frro; do
   [ -f "$f" ] || continue
-  # An App icons overlay, or one for another app, would say which apps are installed.
-  case "$f" in *HexNextIcons_*) continue ;; esac
-  names_other_app "${f##*/}" && continue
+  target=${f##*/android-SemWT_}
+  target=${target%.frro}
+  target=${target%-*}
+  printf '%s\n' "$target" | grep -q -E "$SYSTEM_PKG" || continue
   size=$(wc -c <"$f" 2>/dev/null | tr -d ' ')
   case "$size" in ''|*[!0-9]*) continue ;; esac
-  # Samsung's palette overlays are a few KB; a Hex Next overlay with pictures can be far bigger.
+  # Keep only the system-owned Samsung palette overlays. A custom overlay may embed private art.
   [ "$size" -le 4000000 ] && cp "$f" "$R/frro/" 2>/dev/null
 done
 
@@ -523,7 +524,7 @@ for pkg in $HN_ALL; do
   D=$R/app/$pkg
   mkdir -p "$D/logs"
   t 15 dumpsys package "$pkg" 2>/dev/null | grep -E 'versionName=|versionCode=|firstInstallTime=|lastUpdateTime=' | head -4 >"$D/version.txt"
-  { ls -la "$A" 2>&1; for d in reports logs scan requests activity; do sec "$d"; ls -laR "$A/$d" 2>&1 | head -600; done; } | no_app_names >"$D/files-list.txt"
+  { ls -la "$A" 2>&1; for d in reports logs activity; do sec "$d"; ls -laR "$A/$d" 2>&1 | head -600; done; } | no_app_names >"$D/files-list.txt"
   mkdir -p "$D/reports"
   for f in "$A"/reports/*.json "$A"/reports/*.txt; do
     [ -f "$f" ] || continue
@@ -534,10 +535,19 @@ for pkg in $HN_ALL; do
   for f in $(ls -t "$A"/logs/*.jsonl 2>/dev/null | head -5); do
     head -c 8000000 "$f" 2>/dev/null | no_app_names >"$D/logs/${f##*/}"
   done
-  [ -f "$A/theme.json" ] && head -c 2000000 "$A/theme.json" >"$D/theme.json"
   [ -f "$A/activity/activity.log" ] && head -c 4000000 "$A/activity/activity.log" | no_app_names >"$D/activity.log"
-  [ -d "$A/requests" ] && cp -r "$A/requests" "$D/requests" 2>/dev/null
-  [ -d "$A/scan/semwt" ] && cp -r "$A/scan/semwt" "$D/scan-semwt" 2>/dev/null
+  # Saved build requests contain the actual PNG data, including pictures chosen by the tester.
+  # The technical report needs the names of the resources, never their drawable payloads.
+  mkdir -p "$D/requests" "$D/scan-semwt"
+  for target in $TARGETS; do
+    request="$A/requests/$target.json"
+    if [ -f "$request" ]; then
+      sed 's#\\/#/#g' "$request" | grep -o -E '"([A-Za-z0-9_.]+:)?(color|drawable|bool|dimen|integer)/[A-Za-z0-9_.]+"' |
+        sed -E 's/^"([A-Za-z0-9_.]+:)?//; s/"$//' | sort -u >"$D/requests/$target.txt"
+    fi
+    mapping="$A/scan/semwt/$target.json"
+    [ ! -f "$mapping" ] || cp "$mapping" "$D/scan-semwt/"
+  done
 done
 
 # What a handful of well-known colours resolve to right now (the theme's value, Samsung's palette
@@ -566,10 +576,10 @@ lookup() { printf '%s %s -> %s\n' "$1" "$2" "$(t 10 cmd overlay lookup --user cu
   done
   # The first names Hex Next itself asked for, per app, when the app kept its requests.
   for pkg in $HN_ALL; do
-    for f in /data/data/"$pkg"/files/requests/*.json; do
+    for f in "$R/app/$pkg/requests/"*.txt; do
       [ -f "$f" ] || continue
-      target=${f##*/}; target=${target%.json}
-      for n in $(grep -o -E '(color|bool|dimen|integer)/[A-Za-z0-9_.]+' "$f" 2>/dev/null | sort -u | head -12); do
+      target=${f##*/}; target=${target%.txt}
+      for n in $(grep -E '^(color|bool|dimen|integer)/[A-Za-z0-9_.]+$' "$f" 2>/dev/null | sort -u | head -12); do
         lookup "$target" "$n"
       done
     done
