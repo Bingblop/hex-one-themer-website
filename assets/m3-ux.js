@@ -143,8 +143,12 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });
+    window.addEventListener('load', syncThemeColor, { once: true });
   } else {
     init();
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', syncThemeColor, { once: true });
+    }
   }
 
   /* React to live OS / browser changes */
