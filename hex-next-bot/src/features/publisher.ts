@@ -100,12 +100,19 @@ async function fetchWithTimeout(
   init: RequestInit,
   timeoutMs: number
 ): Promise<Response> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(
+      () => reject(new Error(`Request timed out after ${timeoutMs}ms`)),
+      timeoutMs
+    );
+  });
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    return await Promise.race([fetch(url, init), timeoutPromise]);
   } finally {
-    clearTimeout(timeoutId);
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+    }
   }
 }
 
@@ -263,8 +270,7 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
       subredditName,
       title: copyPlan.title,
       richtext: rt,
-      ...(flairId ? { flairId, flairText: config.themeShareFlair } : {}),
-      runAs: 'APP',
+      ...(flairId ? { flairId } : {}),
     });
 
     await saveState(selection.nextState);
@@ -360,8 +366,7 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
         subredditName,
         title: plan.title,
         richtext: rt,
-        ...(flairId ? { flairId, flairText: config.announcementFlair } : {}),
-        runAs: 'APP',
+        ...(flairId ? { flairId } : {}),
       });
 
       currentState = {
