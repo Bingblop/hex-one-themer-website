@@ -230,20 +230,25 @@ h1, h2, h3, h4 {
 }
 
 .btn-primary {
+  background: var(--md-primary);
   background: linear-gradient(110deg, var(--md-primary), color-mix(in oklch, var(--md-primary) 72%, var(--md-secondary) 28%));
   color: var(--md-on-primary);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
   box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--md-primary) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 .btn-primary:hover {
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.55);
   box-shadow: 0 18px 38px -12px color-mix(in oklch, var(--md-primary) 82%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-tonal {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
+  border-color: var(--md-line);
   border-color: color-mix(in oklch, var(--md-primary) 26%, transparent);
 }
 .btn-tonal:hover {
+  border-color: var(--md-primary);
   border-color: color-mix(in oklch, var(--md-primary) 54%, transparent);
   box-shadow: var(--md-shadow-sm);
 }
@@ -251,6 +256,7 @@ h1, h2, h3, h4 {
 .btn-ghost {
   border-color: var(--md-line);
   color: var(--md-fg);
+  background: var(--md-card);
   background: color-mix(in oklch, var(--md-card) 82%, transparent);
 }
 .btn-ghost:hover {
@@ -918,6 +924,7 @@ section { padding: 84px 0; position: relative; }
 .price:hover { transform: translateY(-4px); border-color: var(--md-line-strong); box-shadow: var(--md-shadow-md); }
 .price.best {
   border-color: var(--md-primary);
+  background: var(--md-card);
   background: linear-gradient(180deg, color-mix(in oklch, var(--md-primary) 12%, transparent), var(--md-card) 44%);
 }
 .price .badge {
@@ -967,6 +974,7 @@ section { padding: 84px 0; position: relative; }
   display: flex;
   gap: 16px;
   align-items: center;
+  background: var(--md-card);
   background: color-mix(in oklch, var(--md-bg) 72%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);

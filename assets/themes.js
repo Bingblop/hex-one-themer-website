@@ -171,7 +171,7 @@
       var note = el('p', 'looks-note');
       var cards = [];
       var buttons = looks.map(function (look, i) {
-        var b = el('button', null, look.label.replace(/colour/gi, function (m) { return m[0] === 'C' ? 'Color' : 'color'; }));
+        var b = el('button', null, look.label.replace(/colour/g, 'color').replace(/Colour/g, 'Color'));
         b.type = 'button';
         b.setAttribute('role', 'radio');
         b.addEventListener('click', function () { pick(i, true); });
@@ -192,7 +192,7 @@
           b.setAttribute('aria-checked', n === i ? 'true' : 'false');
           b.tabIndex = n === i ? 0 : -1;
         });
-        var label = looks[i].label.replace(/colour/gi, function (m) { return m[0] === 'C' ? 'Color' : 'color'; });
+        var label = looks[i].label.replace(/colour/g, 'color').replace(/Colour/g, 'Color');
         note.textContent = looks[i].k === 'accent'
           ? 'Accent tint follows your own accent color in the app. Shown here in the pack’s accent.'
           : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
@@ -347,7 +347,7 @@
     reveal(tabs[index], opts.instant);
     if (opts.focus) tabs[index].focus({ preventScroll: true });
     if (opts.top) {
-      var y = panel.getBoundingClientRect().top + window.pageYOffset - 66 - rail.offsetHeight - 8;
+      var y = panel.getBoundingClientRect().top + window.scrollY - 66 - rail.offsetHeight - 8;
       window.scrollTo({ top: y, behavior: isCalm() ? 'auto' : 'smooth' });
     }
     if (opts.hash !== false && window.history && history.replaceState) {
