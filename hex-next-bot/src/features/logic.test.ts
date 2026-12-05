@@ -1,0 +1,305 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+import { composeChangelogCopy, composeThemeCopy } from './copywriter.ts';
+import {
+  createInitialState,
+  getDueChangelogs,
+  isThemePostDue,
+  matchFlairId,
+  MAX_REDDIT_IMAGES,
+  normalizeConfig,
+  parseQueueInput,
+  selectNextThemePack,
+  selectSlidesForPost,
+  syncSettingsQueue,
+  validateHoursRange,
+  validateHttpsUrl,
+  validateSiteBaseUrl,
+} from './logic.ts';
+import type { CatalogPack, ChangelogEntry } from './types.ts';
+
+function makePacks(count: number): CatalogPack[] {
+  return Array.from({ length: count }, (_, i) => {
+    const id = `pack-${String(i + 1).padStart(2, '0')}`;
+    const name = `Pack ${i + 1}`;
+    return {
+      id,
+      name,
+      colors: {
+        bg: '#05070D',
+        card: '#141A24',
+        ink: '#FFFFFF',
+        accent: '#FFE81F',
+        second: '#3FA9FF',
+        page: '#EEF1F5',
+        pageCard: '#D5DBE4',
+        pageInk: '#0B0F17',
+        pageAccent: '#1E6FD9',
+      },
+      slides: Array.from({ length: 19 }, (_, s) => ({
+        file: `${String(s + 1).padStart(2, '0')}-slide.png`,
+        caption: `${name} — Slide ${s + 1}`,
+      })),
+      surfaces: ['Full-Bleed Wallpaper', 'Notification Cards', 'Samsung Keyboard'],
+      partCounts: [
+        { key: 'settingsicon', label: 'Settings icons', count: 54 },
+        { key: 'myfilesicon', label: 'My Files icons', count: 42 },
+        { key: 'qsglyph', label: 'Quick panel glyphs', count: 129 },
+      ],
+    };
+  });
+}
+
+describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
+  it('posts all 50 packs without repeating randomly before resetting the gate', () => {
+    const packs = makePacks(50);
+    let state = createInitialState();
+    const seen = new Set<string>();
+
+    for (let step = 0; step < 50; step += 1) {
+      const res = selectNextThemePack(state, packs, step * 3_600_000, () => 0);
+      assert.equal(res.source, 'random');
+      assert.equal(res.cycleReset, false);
+      assert.equal(seen.has(res.pack.id), false, `Duplicate pack ${res.pack.id} before 50 completed`);
+      seen.add(res.pack.id);
+      state = res.nextState;
+    }
+
+    assert.equal(seen.size, 50);
+    assert.equal(state.postedInCycle.length, 50);
+
+    // 51st selection must reset the randomizer gate cleanly.
+    const nextCycle = selectNextThemePack(state, packs, 50 * 3_600_000, () => 0);
+    assert.equal(nextCycle.cycleReset, true);
+    assert.equal(nextCycle.nextState.postedInCycle.length, 1);
+    assert.equal(nextCycle.nextState.postedInCycle[0], nextCycle.pack.id);
+  });
+
+  it('posts queued theme packs in exact FIFO order and counts them toward the 50-pack gate', () => {
+    const packs = makePacks(50);
+    let state = createInitialState();
+    state = syncSettingsQueue(state, 'pack-10, Pack 3\npack-42', packs);
+    assert.deepEqual(state.themeQueue, ['pack-10', 'pack-03', 'pack-42']);
+
+    const first = selectNextThemePack(state, packs, 1_000);
+    assert.equal(first.source, 'queue');
+    assert.equal(first.pack.id, 'pack-10');
+    assert.deepEqual(first.nextState.themeQueue, ['pack-03', 'pack-42']);
+
+    const second = selectNextThemePack(first.nextState, packs, 2_000);
+    assert.equal(second.source, 'queue');
+    assert.equal(second.pack.id, 'pack-03');
+
+    const third = selectNextThemePack(second.nextState, packs, 3_000);
+    assert.equal(third.source, 'queue');
+    assert.equal(third.pack.id, 'pack-42');
+    assert.deepEqual(third.nextState.themeQueue, []);
+
+    // Re-syncing the unchanged Mod Tools string must NOT re-queue already popped packs.
+    const resynced = syncSettingsQueue(third.nextState, 'pack-10, Pack 3\npack-42', packs);
+    assert.deepEqual(resynced.themeQueue, []);
+
+    // Next 47 random posts must never pick pack-10, pack-03, or pack-42 until all 50 are done.
+    let current = resynced;
+    const randomIds = new Set<string>();
+    for (let i = 0; i < 47; i += 1) {
+      const pick = selectNextThemePack(current, packs, (i + 4) * 1_000, () => 0);
+      assert.equal(pick.source, 'random');
+      assert.equal(pick.cycleReset, false);
+      assert.equal(['pack-10', 'pack-03', 'pack-42'].includes(pick.pack.id), false);
+      randomIds.add(pick.pack.id);
+      current = pick.nextState;
+    }
+    assert.equal(randomIds.size, 47);
+    assert.equal(current.postedInCycle.length, 50);
+
+    // 51st post resets the gate.
+    const resetPick = selectNextThemePack(current, packs, 999_000, () => 0);
+    assert.equal(resetPick.cycleReset, true);
+  });
+
+  it('parses queue input case-insensitively and ignores unknown entries', () => {
+    const packs = makePacks(5);
+    assert.deepEqual(parseQueueInput('PACK-05, nonexistent, Pack 2; pack-05', packs), [
+      'pack-05',
+      'pack-02',
+    ]);
+  });
+
+  it('honors separate ON/OFF switches and default settings', () => {
+    const defaults = normalizeConfig({});
+    assert.equal(defaults.themeAutoPostEnabled, true);
+    assert.equal(defaults.changelogAutoPostEnabled, true);
+    assert.equal(defaults.postIntervalHours, 24);
+    assert.equal(defaults.changelogDelayHours, 24);
+    assert.equal(defaults.themeShareFlair, 'Theme Share');
+    assert.equal(defaults.announcementFlair, 'Announcement');
+
+    const themeOffOnly = normalizeConfig({
+      themeAutoPostEnabled: false,
+      changelogAutoPostEnabled: true,
+    });
+    assert.equal(themeOffOnly.themeAutoPostEnabled, false);
+    assert.equal(themeOffOnly.changelogAutoPostEnabled, true);
+
+    const changelogOffOnly = normalizeConfig({
+      themeAutoPostEnabled: true,
+      changelogAutoPostEnabled: false,
+    });
+    assert.equal(changelogOffOnly.themeAutoPostEnabled, true);
+    assert.equal(changelogOffOnly.changelogAutoPostEnabled, false);
+  });
+
+  it('enforces theme post interval hours', () => {
+    const start = Date.UTC(2026, 11, 5, 12, 0, 0);
+    assert.equal(isThemePostDue(null, 24, start), true);
+    assert.equal(isThemePostDue(start, 24, start + 23 * 3_600_000), false);
+    assert.equal(isThemePostDue(start, 24, start + 24 * 3_600_000), true);
+    assert.equal(isThemePostDue(start, 12, start + 12 * 3_600_000), true);
+  });
+
+  it('waits configured changelog delay hours (default 24h) and skips already-posted versions', () => {
+    const t0 = Date.UTC(2026, 11, 5, 0, 0, 0);
+    const entries: ChangelogEntry[] = [
+      {
+        version: '3.0.1',
+        received_at: new Date(t0).toISOString(),
+        changes: ['Faster theme switching'],
+      },
+      {
+        version: '3.0.0',
+        received_at: new Date(t0 - 48 * 3_600_000).toISOString(),
+        changes: ['Already announced'],
+      },
+    ];
+
+    // After 23 hours: not yet due at default 24h delay
+    assert.equal(getDueChangelogs(entries, ['3.0.0'], 24, t0 + 23 * 3_600_000).length, 0);
+    // After 24 hours: due
+    const due = getDueChangelogs(entries, ['3.0.0'], 24, t0 + 24 * 3_600_000);
+    assert.equal(due.length, 1);
+    assert.equal(due[0]?.version, '3.0.1');
+    // Lowering delay to 6h in settings makes it due after 6h
+    assert.equal(getDueChangelogs(entries, ['3.0.0'], 6, t0 + 6 * 3_600_000).length, 1);
+  });
+
+  it('respects Reddit 20-image cap with 19 slides + Play badge', () => {
+    const slides = makePacks(1)[0]!.slides;
+    assert.equal(selectSlidesForPost(slides, true).length, 19);
+    assert.equal(selectSlidesForPost(slides, true).length + 1, MAX_REDDIT_IMAGES);
+    assert.equal(selectSlidesForPost(slides, false).length, 19);
+  });
+
+  it('matches flair templates case-insensitively', () => {
+    const templates = [
+      { id: 'flair-1', text: 'Theme Share' },
+      { id: 'flair-2', text: 'Announcement' },
+    ];
+    assert.equal(matchFlairId(templates, 'theme share'), 'flair-1');
+    assert.equal(matchFlairId(templates, 'Announcement'), 'flair-2');
+    assert.equal(matchFlairId(templates, 'Missing'), undefined);
+  });
+
+  it('composes factual theme & changelog copy with required footer fields', () => {
+    const pack = makePacks(1)[0]!;
+    const config = normalizeConfig({
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.example.hexnext',
+    });
+
+    const themeCopy = composeThemeCopy(pack, config);
+    assert.match(themeCopy.title, /Pack 1/);
+    assert.match(themeCopy.intro, /Pack 1/);
+    assert.equal(themeCopy.footerHashtag, '#HexNext');
+    assert.equal(themeCopy.websiteLabel, 'Hex Next Website');
+    assert.equal(themeCopy.websiteUrl, 'https://bingblop.github.io/hexnext-site/');
+    assert.equal(
+      themeCopy.playStoreUrl,
+      'https://play.google.com/store/apps/details?id=com.example.hexnext'
+    );
+    assert.ok(themeCopy.techSpecs.some((s) => s.includes('225+')));
+    assert.ok(themeCopy.techSpecs.some((s) => s.includes('FRRO')));
+
+    const changelogCopy = composeChangelogCopy(
+      {
+        version: '3.0.2',
+        vector_module_version: '3.8',
+        received_at: '2026-12-05T00:00:00Z',
+        changes: ['Crisp new multicolor icons'],
+      },
+      config,
+      '3.9',
+      '3.7'
+    );
+    assert.match(changelogCopy.title, /3\.0\.2/);
+    assert.equal(changelogCopy.vectorModuleLine, 'Latest Vector Module Version: v3.8 (Updated)');
+    assert.equal(changelogCopy.footerHashtag, '#HexNext');
+    assert.equal(changelogCopy.websiteLabel, 'Hex Next Website');
+    assert.deepEqual(changelogCopy.changes, ['Crisp new multicolor icons']);
+
+    const changelogUnchanged = composeChangelogCopy(
+      {
+        version: '3.0.3',
+        received_at: '2026-12-06T00:00:00Z',
+        changes: ['Bug fixes'],
+      },
+      config,
+      'v3.8',
+      '3.8'
+    );
+    assert.equal(
+      changelogUnchanged.vectorModuleLine,
+      'Latest Vector Module Version: v3.8 (Unchanged)'
+    );
+
+    const changelogExplicitUnchanged = composeChangelogCopy(
+      {
+        version: '3.0.4',
+        vector_module_version: 'v3.9',
+        vector_module_updated: false,
+        received_at: '2026-12-07T00:00:00Z',
+        changes: ['Polish'],
+      },
+      config,
+      undefined,
+      null
+    );
+    assert.equal(
+      changelogExplicitUnchanged.vectorModuleLine,
+      'Latest Vector Module Version: v3.9 (Unchanged)'
+    );
+  });
+
+  it('validates settings inputs and devvit.json contract', () => {
+    assert.equal(validateHoursRange(24, 1, 720, 'Interval'), undefined);
+    assert.ok(validateHoursRange(0, 1, 720, 'Interval'));
+    assert.equal(validateHttpsUrl('', true), undefined);
+    assert.equal(validateHttpsUrl('https://play.google.com/store', true), undefined);
+    assert.ok(validateHttpsUrl('http://insecure.example.com', true));
+    assert.equal(validateSiteBaseUrl('https://bingblop.github.io/hexnext-site'), undefined);
+    assert.ok(validateSiteBaseUrl('https://example.com/hexnext-site'));
+    assert.ok(validateSiteBaseUrl(''));
+
+    const devvitConfig = JSON.parse(
+      readFileSync(new URL('../../devvit.json', import.meta.url), 'utf8')
+    ) as {
+      name: string;
+      permissions: { http: { domains: string[] }; redis: boolean; media: boolean };
+      settings: { subreddit: Record<string, { defaultValue: unknown }> };
+      dev: { subreddit: string };
+    };
+
+    assert.equal(devvitConfig.name, 'hex-next-bot');
+    assert.equal(devvitConfig.dev.subreddit, 'hex_next_bot_dev');
+    assert.equal(devvitConfig.permissions.redis, true);
+    assert.equal(devvitConfig.permissions.media, true);
+    assert.ok(devvitConfig.permissions.http.domains.includes('bingblop.github.io'));
+    assert.ok(devvitConfig.permissions.http.domains.includes('api.github.com'));
+    assert.equal(devvitConfig.settings.subreddit.themeAutoPostEnabled?.defaultValue, true);
+    assert.equal(devvitConfig.settings.subreddit.changelogAutoPostEnabled?.defaultValue, true);
+    assert.equal(devvitConfig.settings.subreddit.changelogDelayHours?.defaultValue, 24);
+    assert.equal(devvitConfig.settings.subreddit.themeShareFlair?.defaultValue, 'Theme Share');
+    assert.equal(devvitConfig.settings.subreddit.announcementFlair?.defaultValue, 'Announcement');
+    assert.equal(devvitConfig.settings.subreddit.playStoreUrl?.defaultValue, '');
+  });
+});

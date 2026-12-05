@@ -1,0 +1,56 @@
+name: Deploy Devvit Bot
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "hex-next-bot/**"
+      - ".github/workflows/deploy-devvit-bot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-devvit-bot
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and upload hex-next-bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hex-next-bot
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hex-next-bot/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run typecheck, unit tests, and build
+        run: npm run test
+
+      - name: Skip upload when DEVVIT_TOKEN secret is not configured
+        if: ${{ env.HAS_DEVVIT_TOKEN != 'true' }}
+        env:
+          HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN != '' }}
+        run: |
+          echo "::notice::DEVVIT_TOKEN secret is not configured yet. Add your ~/.devvit/token as DEVVIT_TOKEN in Repository Settings -> Secrets and variables -> Actions to enable automatic Devvit uploads."
+
+      - name: Upload bot to Reddit Devvit
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
+        env:
+          HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN != '' }}
+          DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN }}
+        run: npx devvit upload

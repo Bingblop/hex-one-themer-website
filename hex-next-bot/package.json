@@ -1,0 +1,28 @@
+{
+  "name": "hex-next-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:watch": "vite build --watch",
+    "dev": "devvit playtest r/hex_next_bot_dev",
+    "deploy": "devvit upload",
+    "launch": "devvit publish",
+    "test:types": "tsc --noEmit",
+    "test:unit": "node --test src/features/logic.test.ts",
+    "test": "npm run test:types && npm run test:unit && npm run build"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.6",
+    "@devvit/web": "0.15.6",
+    "@hono/node-server": "^1.19.5",
+    "hono": "^4.10.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "devvit": "0.15.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

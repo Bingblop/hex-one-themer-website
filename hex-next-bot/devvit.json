@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "hex-next-bot",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "media": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "bingblop.github.io",
+        "raw.githubusercontent.com",
+        "api.github.com"
+      ]
+    },
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "themeAutoPostEnabled": {
+        "type": "boolean",
+        "label": "Enable Automatic Theme Pack Posting",
+        "helpText": "Turn ON to automatically share #Hex Next custom theme pack showcases on schedule, or OFF to pause automatic theme posts.",
+        "defaultValue": true
+      },
+      "changelogAutoPostEnabled": {
+        "type": "boolean",
+        "label": "Enable Automatic Changelog Posting",
+        "helpText": "Turn ON to automatically publish new Play Store version changelogs after the configured delay, or OFF to pause changelog posts.",
+        "defaultValue": true
+      },
+      "postIntervalHours": {
+        "type": "number",
+        "label": "Theme Post Frequency (Hours)",
+        "helpText": "Hours between automatic theme pack posts (e.g. 24 for daily, 48 for every two days, 168 for weekly).",
+        "defaultValue": 24,
+        "validationEndpoint": "/internal/settings/validate-interval"
+      },
+      "themeQueue": {
+        "type": "paragraph",
+        "label": "Theme Pack Queue (Posted Next in Order)",
+        "helpText": "Optional comma- or newline-separated theme pack IDs or names to post next in exact order (e.g. galaxy, solar, emerald). Leave blank to pick randomly without repeating until all 50 packs have been posted.",
+        "defaultValue": ""
+      },
+      "changelogDelayHours": {
+        "type": "number",
+        "label": "Changelog Post Delay (Hours)",
+        "helpText": "Hours to wait after a Play Store .aab changelog is received before posting it with Announcement flair (default: 24).",
+        "defaultValue": 24,
+        "validationEndpoint": "/internal/settings/validate-delay"
+      },
+      "playStoreUrl": {
+        "type": "string",
+        "label": "Google Play Store Link",
+        "helpText": "Paste the Google Play Store URL for Hex Next. Shown with the standard Google Play badge at the bottom of every post.",
+        "defaultValue": "",
+        "validationEndpoint": "/internal/settings/validate-url"
+      },
+      "websiteUrl": {
+        "type": "string",
+        "label": "Hex Next Website URL",
+        "helpText": "URL opened when readers tap 'Hex Next Website' in the post footer.",
+        "defaultValue": "https://bingblop.github.io/hexnext-site/",
+        "validationEndpoint": "/internal/settings/validate-url"
+      },
+      "themeShareFlair": {
+        "type": "string",
+        "label": "Theme Pack Post Flair",
+        "helpText": "Subreddit post flair name applied to automated theme pack showcases.",
+        "defaultValue": "Theme Share"
+      },
+      "announcementFlair": {
+        "type": "string",
+        "label": "Changelog Post Flair",
+        "helpText": "Subreddit post flair name applied to version changelog announcements.",
+        "defaultValue": "Announcement"
+      },
+      "siteBaseUrl": {
+        "type": "string",
+        "label": "Hosted Preview Catalog Base URL",
+        "helpText": "Base HTTPS URL hosting hex-next-bot/previews/catalog.json and assets (must be in allowed HTTP domains).",
+        "defaultValue": "https://bingblop.github.io/hexnext-site",
+        "validationEndpoint": "/internal/settings/validate-site-url"
+      }
+    }
+  },
+  "scheduler": {
+    "tasks": {
+      "hourlyCheck": {
+        "endpoint": "/internal/scheduler/hourly-check",
+        "cron": "15 * * * *"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Hex Next Bot: Queue Theme Packs",
+        "description": "Edit the ordered queue of upcoming theme packs",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-queue-form"
+      },
+      {
+        "label": "Hex Next Bot: Post Next Theme Pack Now",
+        "description": "Immediately publish the next queued or random unposted theme pack",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-theme-now"
+      },
+      {
+        "label": "Hex Next Bot: Check Changelogs Now",
+        "description": "Check for due Play Store version changelogs and publish any ready posts",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/check-changelogs-now"
+      },
+      {
+        "label": "Hex Next Bot: Status",
+        "description": "View 50-pack cycle progress, active queue, and toggle states",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/status"
+      }
+    ]
+  },
+  "forms": {
+    "queueThemes": "/internal/form/queue-themes-submit"
+  },
+  "marketingAssets": {
+    "icon": "assets/app-icon.png"
+  },
+  "scripts": {
+    "build": "npm run build",
+    "dev": "npm run build:watch"
+  },
+  "dev": {
+    "subreddit": "hex_next_bot_dev"
+  }
+}
