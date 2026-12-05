@@ -47,7 +47,9 @@ menu.post('/open-queue-form', async (c) => {
     console.error('Failed to open queue form:', error);
     return c.json<UiResponse>(
       {
-        showToast: `Unable to load theme catalog: ${error instanceof Error ? error.message : 'error'}`,
+        showToast: {
+          text: `Unable to load theme catalog: ${error instanceof Error ? error.message : 'error'}`,
+        },
       },
       200
     );
@@ -70,14 +72,20 @@ menu.post('/post-theme-now', async (c) => {
       );
     }
     return c.json<UiResponse>(
-      { showToast: `Theme post skipped: ${outcome.reason ?? 'unknown'}` },
+      {
+        showToast: {
+          text: `Theme post skipped: ${outcome.reason ?? 'unknown'}`,
+        },
+      },
       200
     );
   } catch (error) {
     console.error('Manual theme post failed:', error);
     return c.json<UiResponse>(
       {
-        showToast: `Theme post failed: ${error instanceof Error ? error.message : 'error'}`,
+        showToast: {
+          text: `Theme post failed: ${error instanceof Error ? error.message : 'error'}`,
+        },
       },
       200
     );
@@ -102,7 +110,9 @@ menu.post('/check-changelogs-now', async (c) => {
     }
     return c.json<UiResponse>(
       {
-        showToast: `No due changelogs ready to post (${outcomes[0]?.reason ?? 'none'}).`,
+        showToast: {
+          text: `No due changelogs ready to post (${outcomes[0]?.reason ?? 'none'}).`,
+        },
       },
       200
     );
@@ -110,7 +120,9 @@ menu.post('/check-changelogs-now', async (c) => {
     console.error('Manual changelog check failed:', error);
     return c.json<UiResponse>(
       {
-        showToast: `Changelog check failed: ${error instanceof Error ? error.message : 'error'}`,
+        showToast: {
+          text: `Changelog check failed: ${error instanceof Error ? error.message : 'error'}`,
+        },
       },
       200
     );
@@ -137,7 +149,9 @@ menu.post('/status', async (c) => {
 
     return c.json<UiResponse>(
       {
-        showToast: `Themes:${themesState} (${config.postIntervalHours}h) | Changelogs:${changelogState} (${config.changelogDelayHours}h, ${dueChangelogs.length} due) | Cycle:${synced.postedInCycle.length}/${catalog.packs.length} | Next:${nextQueued}`,
+        showToast: {
+          text: `Themes:${themesState} (${config.postIntervalHours}h) | Changelogs:${changelogState} (${config.changelogDelayHours}h, ${dueChangelogs.length} due) | Cycle:${synced.postedInCycle.length}/${catalog.packs.length} | Next:${nextQueued}`,
+        },
       },
       200
     );
@@ -145,7 +159,9 @@ menu.post('/status', async (c) => {
     console.error('Status check failed:', error);
     return c.json<UiResponse>(
       {
-        showToast: `Status error: ${error instanceof Error ? error.message : 'error'}`,
+        showToast: {
+          text: `Status error: ${error instanceof Error ? error.message : 'error'}`,
+        },
       },
       200
     );

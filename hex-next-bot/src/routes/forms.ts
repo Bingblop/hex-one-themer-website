@@ -45,7 +45,9 @@ forms.post('/queue-themes-submit', async (c) => {
     console.error('Failed to save theme queue:', error);
     return c.json<UiResponse>(
       {
-        showToast: `Failed to update queue: ${error instanceof Error ? error.message : 'error'}`,
+        showToast: {
+          text: `Failed to update queue: ${error instanceof Error ? error.message : 'error'}`,
+        },
       },
       200
     );

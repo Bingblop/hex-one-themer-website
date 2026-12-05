@@ -68,6 +68,8 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
         "/system/fonts/Roboto-Bold.ttf",
         "/system/fonts/Roboto-Regular.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\segoeuib.ttf",
     ]
     regular_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -75,6 +77,8 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
         "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/system/fonts/Roboto-Regular.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
+        r"C:\Windows\Fonts\segoeui.ttf",
     ]
     if prefix:
         bold_candidates.insert(3, f"{prefix}/share/fonts/TTF/DejaVuSans-Bold.ttf")
@@ -167,8 +171,8 @@ def _slice_parts(
     row: int,
     span_cols: int = 1,
 ) -> Image.Image | None:
-    cols = int(sheet_meta[1]) if len(sheet_meta) >= 3 else 8
-    rows = int(sheet_meta[2]) if len(sheet_meta) >= 3 else 7
+    cols = max(1, int(sheet_meta[1])) if len(sheet_meta) >= 3 else 8
+    rows = max(1, int(sheet_meta[2])) if len(sheet_meta) >= 3 else 7
     tw = parts_img.width / float(cols)
     th = parts_img.height / float(rows)
     x0 = int(round(col * tw))
