@@ -56,7 +56,8 @@
       document.head.appendChild(meta);
     }
     if (!document.body) return;
-    var bg = getComputedStyle(document.body).backgroundColor;
+    var computedStyle = window.getComputedStyle ? window.getComputedStyle(document.body) : null;
+    var bg = computedStyle ? computedStyle.backgroundColor : null;
     if (bg) {
       var normalized = bg.replace(/\s+/g, '').toLowerCase();
       if (normalized !== 'transparent' && !/^rgba\(\d+,\d+,\d+,0(?:\.0+)?\)$/.test(normalized)) {
