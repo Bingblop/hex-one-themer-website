@@ -60,7 +60,11 @@
     var bg = computedStyle ? computedStyle.backgroundColor : null;
     if (bg) {
       var normalized = bg.replace(/\s+/g, '').toLowerCase();
-      if (normalized !== 'transparent' && !/^rgba\(\d+,\d+,\d+,0(?:\.0+)?\)$/.test(normalized)) {
+      var isZeroAlpha =
+        normalized === 'transparent' ||
+        /^rgba?\(\d+,\d+,\d+,0(?:\.0+)?%?\)$/.test(normalized) ||
+        /^rgba?\([^)]*\/0(?:\.0+)?%?\)$/.test(normalized);
+      if (!isZeroAlpha) {
         meta.setAttribute('content', bg);
       }
     }
@@ -133,7 +137,7 @@
           io.unobserve(el);
         });
       }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
-      revealNodes.forEach(function (n) { io.observe(n); });
+      Array.prototype.forEach.call(revealNodes, function (n) { io.observe(n); });
     }
   }
 
