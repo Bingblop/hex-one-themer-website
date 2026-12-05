@@ -41,7 +41,10 @@ export async function loadState(): Promise<BotState> {
     return createInitialState();
   }
   try {
-    const parsed = JSON.parse(raw) as Partial<BotState>;
+    const parsed = JSON.parse(raw) as Partial<BotState> | null;
+    if (!parsed || typeof parsed !== 'object') {
+      return createInitialState();
+    }
     return {
       ...createInitialState(),
       ...parsed,
@@ -59,11 +62,14 @@ export async function saveState(state: BotState): Promise<void> {
 }
 
 async function acquireLock(): Promise<boolean> {
-  const result = await redis.set(LOCK_KEY, String(Date.now()), {
-    nx: true,
+  const existing = await redis.get(LOCK_KEY);
+  if (existing) {
+    return false;
+  }
+  await redis.set(LOCK_KEY, String(Date.now()), {
     expiration: new Date(Date.now() + LOCK_TTL_SECONDS * 1000),
   });
-  return Boolean(result);
+  return true;
 }
 
 async function releaseLock(): Promise<void> {
@@ -85,6 +91,12 @@ export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
   return data;
 }
 
+function decodeBase64Utf8(base64: string): string {
+  const binString = atob(base64.replace(/\s+/g, ''));
+  const bytes = Uint8Array.from(binString, (ch) => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQueueDocument> {
   // Prefer GitHub Contents API first so newly pushed Play Store .aab changelogs
   // are visible immediately without waiting on GitHub Pages CDN propagation.
@@ -98,7 +110,7 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
     if (ghResp.ok) {
       const payload = (await ghResp.json()) as { content?: string; encoding?: string };
       if (payload.content && payload.encoding === 'base64') {
-        const decoded = Buffer.from(payload.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+        const decoded = decodeBase64Utf8(payload.content);
         const parsed = JSON.parse(decoded) as ChangelogQueueDocument;
         if (Array.isArray(parsed.pending)) {
           return parsed;
@@ -139,11 +151,16 @@ async function uploadImagesBatched(
     const slice = items.slice(i, i + batchSize);
     const settled = await Promise.all(
       slice.map(async (item) => {
-        const asset = await media.upload({ url: item.url, type: 'image' });
-        return { mediaUrl: asset.mediaUrl, caption: item.caption };
+        try {
+          const asset = await media.upload({ url: item.url, type: 'image' });
+          return { mediaUrl: asset.mediaUrl, caption: item.caption };
+        } catch (err) {
+          console.error(`Failed to upload preview image ${item.url}:`, err);
+          return null;
+        }
       })
     );
-    uploaded.push(...settled);
+    uploaded.push(...settled.filter((img): img is UploadedImage => img !== null));
   }
   return uploaded;
 }
@@ -156,11 +173,16 @@ async function uploadPlayBadgeIfConfigured(
     return undefined;
   }
   const badgeUrl = `${config.siteBaseUrl}/${playBadgePath.replace(/^\/+/, '')}`;
-  const uploaded = await media.upload({ url: badgeUrl, type: 'image' });
-  return {
-    mediaUrl: uploaded.mediaUrl,
-    caption: `Get #Hex Next on Google Play — ${config.playStoreUrl}`,
-  };
+  try {
+    const uploaded = await media.upload({ url: badgeUrl, type: 'image' });
+    return {
+      mediaUrl: uploaded.mediaUrl,
+      caption: `Get #Hex Next on Google Play — ${config.playStoreUrl}`,
+    };
+  } catch (err) {
+    console.error('Failed to upload Google Play badge:', err);
+    return undefined;
+  }
 }
 
 export async function publishNextThemePack(options: { force?: boolean } = {}): Promise<PublishOutcome> {
@@ -194,6 +216,9 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
     }));
 
     const uploadedSlides = await uploadImagesBatched(slideInputs);
+    if (slideInputs.length > 0 && uploadedSlides.length === 0) {
+      return { posted: false, reason: 'media_upload_failed', packId: pack.id, packName: pack.name };
+    }
     const playBadge = await uploadPlayBadgeIfConfigured(config, catalog.playBadgePath);
 
     const copyPlan = composeThemeCopy(pack, config);

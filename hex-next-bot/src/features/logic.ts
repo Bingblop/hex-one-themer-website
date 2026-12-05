@@ -1,4 +1,3 @@
-import { randomInt } from 'node:crypto';
 import type {
   BotConfig,
   BotState,
@@ -127,7 +126,7 @@ export function selectNextThemePack(
   state: BotState,
   packs: readonly CatalogPack[],
   nowMs: number,
-  randomIndexFn: (maxExclusive: number) => number = (max) => randomInt(0, max)
+  randomIndexFn: (maxExclusive: number) => number = (max) => Math.floor(Math.random() * max)
 ): SelectionResult {
   if (packs.length === 0) {
     throw new Error('Catalog contains no theme packs.');

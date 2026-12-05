@@ -868,8 +868,9 @@ def load_site_manifest(repo_root: Path) -> tuple[list[dict[str, Any]], list[dict
     by_id = {t["id"]: t for t in manifest["themes"]}
     packs = []
     for pid in order:
-        meta = by_id[pid]
-        packs.append({"id": pid, "name": meta["name"], "colors": meta["c"], "l": meta.get("l", 0)})
+        meta = by_id.get(pid)
+        if meta:
+            packs.append({"id": pid, "name": meta["name"], "colors": meta["c"], "l": meta.get("l", 0)})
     return packs, layouts
 
 
