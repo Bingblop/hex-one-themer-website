@@ -86,6 +86,65 @@
     } catch (e) {}
   }
 
+  /* ---------- Site-wide image download & copy protection ---------- */
+  var PROTECTED_SELECTOR = 'img, picture, figure, .sp, .pics, .arts, .phones, .phone, .keypad, .banner-top, .art-lightbox, .img-shield';
+
+  function hardenImages(root) {
+    if (!root || !root.querySelectorAll) return;
+    var imgs = root.tagName === 'IMG' ? [root] : root.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      imgs[i].draggable = false;
+      imgs[i].setAttribute('draggable', 'false');
+    }
+  }
+
+  function isProtectedTarget(node) {
+    var el = node && node.nodeType === 1 ? node : node && node.parentElement;
+    return !!(el && el.closest && el.closest(PROTECTED_SELECTOR));
+  }
+
+  function installImageProtection() {
+    hardenImages(document);
+
+    document.addEventListener('contextmenu', function (e) {
+      if (isProtectedTarget(e.target)) {
+        e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener('dragstart', function (e) {
+      if (isProtectedTarget(e.target)) {
+        e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener('copy', function (e) {
+      if (isProtectedTarget(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && sel.rangeCount) {
+        var common = sel.getRangeAt(0).commonAncestorContainer;
+        if (isProtectedTarget(common)) {
+          e.preventDefault();
+        }
+      }
+    }, true);
+
+    if ('MutationObserver' in window && document.body) {
+      var mo = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            if (added[j].nodeType === 1) hardenImages(added[j]);
+          }
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   /* ---------- Expose lightweight API for themes.js and subpages ---------- */
   window.hexSite = {
     isLite: isLite,
@@ -98,10 +157,11 @@
   function init() {
     applyLiteState();
     syncThemeColor();
+    installImageProtection();
 
     /* Delegate haptics to interactive elements */
     document.addEventListener('click', function (e) {
-      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for]') : null;
+      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for], .pics figure') : null;
       if (!target || target.disabled) return;
       if (target.classList.contains('btn-primary') || target.hasAttribute('download')) {
         haptic('confirm');

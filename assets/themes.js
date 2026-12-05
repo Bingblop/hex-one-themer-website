@@ -1,7 +1,8 @@
 /* #Hex Next website: the theme pack gallery.
- * A rolling tab strip of every pack and, for the chosen one, all of its art laid out the way the
- * app's press-and-hold sheet shows it. The tabs and the manifest (#themes-data) are written into
- * index.html by tools/build_themes.py; a panel and its pictures are only built when it is chosen. */
+ * An endless rolling tab carousel of every pack and, for the chosen one, all of its art laid out
+ * the way the app's press-and-hold sheet shows it. The tabs and the manifest (#themes-data) are
+ * written into index.html by tools/build_themes.py; a panel and its pictures are only built when
+ * it is chosen. */
 (function () {
   'use strict';
   var dataEl = document.getElementById('themes-data');
@@ -18,6 +19,7 @@
   var prevBtn = rail.querySelector('.rail-btn.prev');
   var nextBtn = rail.querySelector('.rail-btn.next');
   var section = document.getElementById('themes');
+  var mqScheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function isLiteFallback() {
     return !!(window.hexSite && typeof window.hexSite.isLite === 'function' && window.hexSite.isLite());
   }
@@ -26,10 +28,17 @@
       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
   var LIST_ROWS = 9;
+  var DIAL_KEYS = [
+    ['1', ''], ['2', 'ABC'], ['3', 'DEF'],
+    ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
+    ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
+    ['*', ''], ['0', '+'], ['#', '']
+  ];
   var current = -1;
   var lookKey = null;       // the icon look stays chosen from pack to pack
   var near = false;         // the gallery is close to the screen: pictures may load
   var pending = [];         // work waiting for that
+  var activeAccentRefresh = null;
 
   /* ---------- small helpers ---------- */
   function el(tag, cls, text) {
@@ -37,6 +46,14 @@
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+  function hexRgb(hex) {
+    if (!hex || hex.length < 7) return [99, 226, 255];
+    return [
+      parseInt(hex.substr(1, 2), 16) || 0,
+      parseInt(hex.substr(3, 2), 16) || 0,
+      parseInt(hex.substr(5, 2), 16) || 0
+    ];
   }
   function lum(hex) {
     var c = [1, 3, 5].map(function (i) {
@@ -47,9 +64,109 @@
   }
   function inkOn(hex) { return lum(hex) > 0.4 ? '#10141C' : '#FFFFFF'; }
   function src(theme, file) { return data.base + theme.id + '/' + file + '?v=' + theme.v; }
-  function cssUrl(theme, file) { return 'url("' + new URL(src(theme, file), document.baseURI).href + '")'; }
+  function absUrl(rel) { return new URL(rel, document.baseURI).href; }
+  function cssUrl(theme, file) { return 'url("' + absUrl(src(theme, file)) + '")'; }
   function whenNear(fn) { if (near) fn(); else pending.push(fn); }
   function pct(v) { return (Math.round(v * 1000) / 1000) + '%'; }
+
+  /* ---------- Material 3 primary accent resolver & sprite recolor ---------- */
+  var accentCache = {};
+  var cachedPrimaryKey = '';
+  var primaryProbe = null;
+  var primaryCanvas = null;
+
+  function resolveM3PrimaryRgb() {
+    var fallback = (mqScheme && mqScheme.matches) ? [0, 106, 138] : [99, 226, 255];
+    try {
+      if (!primaryProbe) {
+        primaryProbe = document.createElement('span');
+        primaryProbe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;pointer-events:none;color:var(--md-primary);';
+        primaryProbe.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(primaryProbe);
+      }
+      var computed = window.getComputedStyle(primaryProbe).color;
+      if (!computed) return fallback;
+      if (!primaryCanvas) {
+        primaryCanvas = document.createElement('canvas');
+        primaryCanvas.width = 1;
+        primaryCanvas.height = 1;
+      }
+      var pctx = primaryCanvas.getContext('2d', { willReadFrequently: true });
+      if (!pctx) return fallback;
+      pctx.clearRect(0, 0, 1, 1);
+      pctx.fillStyle = computed;
+      pctx.fillRect(0, 0, 1, 1);
+      var px = pctx.getImageData(0, 0, 1, 1).data;
+      if (px[3] === 0) return fallback;
+      return [px[0], px[1], px[2]];
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function clearAccentCache() {
+    Object.keys(accentCache).forEach(function (k) {
+      try { URL.revokeObjectURL(accentCache[k]); } catch (e) {}
+    });
+    accentCache = {};
+  }
+
+  function recolorAccentSprite(img, theme, targetRgb, done) {
+    try {
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      if (!w || !h) { done(null); return; }
+      var bg = hexRgb(theme.c.card);
+      var fg = hexRgb(theme.c.accent);
+      var dr = fg[0] - bg[0];
+      var dg = fg[1] - bg[1];
+      var db = fg[2] - bg[2];
+      var denom = dr * dr + dg * dg + db * db;
+      if (denom < 64) { done(null); return; }
+      var nr = targetRgb[0] - bg[0];
+      var ng = targetRgb[1] - bg[1];
+      var nb = targetRgb[2] - bg[2];
+
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { done(null); return; }
+      ctx.drawImage(img, 0, 0, w, h);
+      var imgData = ctx.getImageData(0, 0, w, h);
+      var d = imgData.data;
+      var bgR = bg[0], bgG = bg[1], bgB = bg[2];
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i] - bgR;
+        var g = d[i + 1] - bgG;
+        var b = d[i + 2] - bgB;
+        if (r === 0 && g === 0 && b === 0) continue;
+        var t = (r * dr + g * dg + b * db) / denom;
+        if (t <= 0) continue;
+        if (t > 1) t = 1;
+        var resR = r - t * dr;
+        var resG = g - t * dg;
+        var resB = b - t * db;
+        var outR = Math.round(bgR + t * nr + resR);
+        var outG = Math.round(bgG + t * ng + resG);
+        var outB = Math.round(bgB + t * nb + resB);
+        d[i] = outR < 0 ? 0 : outR > 255 ? 255 : outR;
+        d[i + 1] = outG < 0 ? 0 : outG > 255 ? 255 : outG;
+        d[i + 2] = outB < 0 ? 0 : outB > 255 ? 255 : outB;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { done(null); return; }
+          done(URL.createObjectURL(blob));
+        }, 'image/png');
+      } else {
+        done(canvas.toDataURL('image/png'));
+      }
+    } catch (e) {
+      done(null);
+    }
+  }
 
   /** A square (or [span] tiles wide) window onto one tile of a sprite sheet [w] x [h] px. */
   function sprite(x, y, tile, w, h, span) {
@@ -65,18 +182,58 @@
     img.width = w; img.height = h;
     img.decoding = 'async';
     img.loading = 'lazy';
+    img.draggable = false;
+    img.setAttribute('draggable', 'false');
     if (isLiteFallback()) img.fetchPriority = 'low';
     whenNear(function () { img.src = src(theme, file); });
     return img;
   }
-  /** Sets a sprite sheet on [node] as --sheet once it has loaded, so tiles never show half a picture. */
-  function sheet(node, theme, file) {
+  /** Sets a sprite sheet on [node] as --sheet once it has loaded, optionally recoloring to M3 primary. */
+  function sheet(node, theme, file, tintToM3Primary) {
     whenNear(function () {
-      var probe = new Image();
       var url = src(theme, file);
-      node.dataset.sheet = url;
-      probe.onload = probe.onerror = function () {
-        if (node.dataset.sheet !== url) return;   // a newer look was chosen meanwhile
+      var primaryRgb = tintToM3Primary ? resolveM3PrimaryRgb() : null;
+      var pKey = primaryRgb ? primaryRgb.join(',') : '';
+      if (tintToM3Primary && pKey !== cachedPrimaryKey) {
+        clearAccentCache();
+        cachedPrimaryKey = pKey;
+      }
+      var token = url + (tintToM3Primary ? '|m3:' + pKey : '');
+      node.dataset.sheet = token;
+
+      if (tintToM3Primary && accentCache[token]) {
+        node.style.setProperty('--sheet', 'url("' + accentCache[token] + '")');
+        node.classList.add('ready');
+        return;
+      }
+
+      var probe = new Image();
+      if (tintToM3Primary) probe.crossOrigin = 'anonymous';
+      probe.onload = function () {
+        if (node.dataset.sheet !== token) return;
+        if (!tintToM3Primary) {
+          node.style.setProperty('--sheet', cssUrl(theme, file));
+          node.classList.add('ready');
+          return;
+        }
+        recolorAccentSprite(probe, theme, primaryRgb, function (tintedUrl) {
+          if (node.dataset.sheet !== token) {
+            if (tintedUrl && tintedUrl.indexOf('blob:') === 0) {
+              try { URL.revokeObjectURL(tintedUrl); } catch (e) {}
+            }
+            return;
+          }
+          if (tintedUrl) {
+            accentCache[token] = tintedUrl;
+            node.style.setProperty('--sheet', 'url("' + tintedUrl + '")');
+          } else {
+            node.style.setProperty('--sheet', cssUrl(theme, file));
+          }
+          node.classList.add('ready');
+        });
+      };
+      probe.onerror = function () {
+        if (node.dataset.sheet !== token) return;
         node.style.setProperty('--sheet', cssUrl(theme, file));
         node.classList.add('ready');
       };
@@ -94,6 +251,138 @@
     return c;
   }
 
+  /* ---------- Material 3 Artwork Lightbox Popup ---------- */
+  var lightbox = null;
+  var lbItems = [];
+  var lbIndex = 0;
+  var lbThemeName = '';
+  var lbReturnFocus = null;
+  var lbSwipe = null;
+
+  function ensureLightbox() {
+    if (lightbox) return lightbox;
+    var root = el('div', 'art-lightbox');
+    root.id = 'art-lightbox';
+    root.hidden = true;
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-labelledby', 'art-lightbox-title');
+
+    var box = el('div', 'art-lightbox-card');
+    var bar = el('div', 'art-lightbox-bar');
+    var meta = el('div', 'art-lightbox-meta');
+    var title = el('h4', 'art-lightbox-title');
+    title.id = 'art-lightbox-title';
+    var count = el('p', 'art-lightbox-count');
+    meta.appendChild(title);
+    meta.appendChild(count);
+
+    var closeBtn = el('button', 'art-lightbox-close');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close enlarged image');
+    closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    bar.appendChild(meta);
+    bar.appendChild(closeBtn);
+
+    var stage = el('div', 'art-lightbox-stage');
+    var img = new Image();
+    img.draggable = false;
+    img.setAttribute('draggable', 'false');
+    var shield = el('div', 'img-shield');
+    shield.setAttribute('aria-hidden', 'true');
+
+    var prev = el('button', 'art-lightbox-nav prev');
+    prev.type = 'button';
+    prev.setAttribute('aria-label', 'Previous artwork');
+    prev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+
+    var next = el('button', 'art-lightbox-nav next');
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Next artwork');
+    next.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+    stage.appendChild(img);
+    stage.appendChild(shield);
+    stage.appendChild(prev);
+    stage.appendChild(next);
+
+    box.appendChild(bar);
+    box.appendChild(stage);
+    root.appendChild(box);
+    document.body.appendChild(root);
+
+    function step(delta) {
+      if (lbItems.length < 2) return;
+      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+      renderLightbox();
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    root.addEventListener('click', function (e) {
+      if (e.target === root) closeLightbox();
+    });
+    stage.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      lbSwipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!lbSwipe || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - lbSwipe.x;
+      var dy = e.changedTouches[0].clientY - lbSwipe.y;
+      lbSwipe = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        step(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox || lightbox.root.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+
+    lightbox = { root: root, img: img, title: title, count: count, prev: prev, next: next, closeBtn: closeBtn };
+    return lightbox;
+  }
+
+  function renderLightbox() {
+    var lb = ensureLightbox();
+    var item = lbItems[lbIndex];
+    if (!item) return;
+    lb.img.src = item.url;
+    lb.img.alt = item.alt;
+    lb.title.textContent = lbThemeName + ' · ' + item.label;
+    lb.count.textContent = (lbIndex + 1) + ' of ' + lbItems.length;
+    var multi = lbItems.length > 1;
+    lb.prev.hidden = !multi;
+    lb.next.hidden = !multi;
+  }
+
+  function openLightbox(theme, items, index, trigger) {
+    lbThemeName = theme.name;
+    lbItems = items;
+    lbIndex = index;
+    lbReturnFocus = trigger || document.activeElement;
+    var lb = ensureLightbox();
+    renderLightbox();
+    lb.root.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    lb.closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.root.hidden) return;
+    lightbox.root.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lbReturnFocus && typeof lbReturnFocus.focus === 'function') {
+      try { lbReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lbReturnFocus = null;
+  }
+
   /* ---------- one pack ---------- */
   function build(index) {
     var theme = themes[index];
@@ -105,8 +394,9 @@
       '--p-accent': c.accent, '--p-page': c.page, '--p-page-ink': inkOn(c.page)
     };
     Object.keys(vars).forEach(function (k) { root.style.setProperty(k, vars[k]); });
+    activeAccentRefresh = null;
 
-    /* heading: name, colours, previous and next */
+    /* heading: name, colors, previous and next */
     var head = el('header', 'pack-head');
     var title = el('div', 'pack-title');
     title.appendChild(el('span', 'eyebrow', 'Pack ' + (index + 1) + ' of ' + themes.length));
@@ -115,7 +405,7 @@
     head.appendChild(title);
     var sw = el('div', 'swatches');
     sw.setAttribute('role', 'img');
-    sw.setAttribute('aria-label', theme.name + ' colours');
+    sw.setAttribute('aria-label', theme.name + ' colors');
     [c.bg, c.card, c.accent, c.second, c.page, c.pageAccent].forEach(function (hex) {
       var i = el('i'); i.style.background = hex; i.title = hex; sw.appendChild(i);
     });
@@ -129,15 +419,41 @@
       pics.tabIndex = 0;
       pics.setAttribute('role', 'group');
       pics.setAttribute('aria-label', theme.name + ' wallpaper, notification cards, Settings artwork and keyboard');
-      layout.pics.forEach(function (p) {
+      var lbList = layout.pics.map(function (p) {
+        return {
+          url: src(theme, p[0]),
+          label: p[1],
+          alt: theme.name + ': ' + p[1].toLowerCase()
+        };
+      });
+      layout.pics.forEach(function (p, picIndex) {
         var fig = el('figure', p[2]);
+        fig.tabIndex = 0;
+        fig.setAttribute('role', 'button');
+        fig.setAttribute('aria-label', 'Expand ' + theme.name + ' ' + p[1]);
         var dims = p[2] === 'wall' ? [640, 1146]
           : p[2] === 'sbg' ? [540, 960]
           : p[2] === 'shdr' ? [720, 240]
           : p[2] === 'keys' ? [720, 504]
           : [840, 373];
         fig.appendChild(picture(theme, p[0], theme.name + ': ' + p[1].toLowerCase(), dims[0], dims[1]));
+        var shield = el('span', 'img-shield');
+        shield.setAttribute('aria-hidden', 'true');
+        fig.appendChild(shield);
+        var zoom = el('span', 'pic-zoom');
+        zoom.setAttribute('aria-hidden', 'true');
+        zoom.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+        fig.appendChild(zoom);
         fig.appendChild(el('figcaption', null, p[1]));
+        fig.addEventListener('click', function () {
+          openLightbox(theme, lbList, picIndex, fig);
+        });
+        fig.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(theme, lbList, picIndex, fig);
+          }
+        });
         pics.appendChild(fig);
       });
       root.appendChild(pics);
@@ -157,7 +473,7 @@
       var note = el('p', 'looks-note');
       var cards = [];
       var buttons = looks.map(function (look, i) {
-        var b = el('button', null, look.label.replace(/colour/g, 'color').replace(/Colour/g, 'Color'));
+        var b = el('button', look.k === 'accent' ? 'is-m3-accent' : null, look.label.replace(/colour/g, 'color').replace(/Colour/g, 'Color'));
         b.type = 'button';
         b.setAttribute('role', 'radio');
         b.addEventListener('click', function () { pick(i, true); });
@@ -178,12 +494,14 @@
           b.setAttribute('aria-checked', n === i ? 'true' : 'false');
           b.tabIndex = n === i ? 0 : -1;
         });
+        var isAccent = looks[i].k === 'accent';
         var label = looks[i].label.replace(/colour/g, 'color').replace(/Colour/g, 'Color');
-        note.textContent = looks[i].k === 'accent'
-          ? 'Accent tint follows your own accent color in the app. Shown here in the pack’s accent.'
+        note.textContent = isAccent
+          ? 'Accent tint follows your own accent color in the app. Shown here in Material 3 primary accent.'
           : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
         cards.forEach(function (cd) { cd.card.sub.textContent = label + ' · ' + cd.count; });
-        sheet(arts, theme, looks[i].file);
+        sheet(arts, theme, looks[i].file, isAccent);
+        activeAccentRefresh = isAccent ? function () { sheet(arts, theme, looks[i].file, true); } : null;
       };
       if (looks.length > 1) bar.appendChild(group);
       bar.appendChild(note);
@@ -268,6 +586,18 @@
         if (mode.panel) {
           var fig = el('figure', 'keypad ' + mode.k);
           fig.appendChild(picture(theme, mode.panel, theme.name + ': picture behind the keypad, ' + mode.label.toLowerCase(), 480, 604));
+          var keysOverlay = el('div', 'keypad-keys');
+          keysOverlay.setAttribute('aria-hidden', 'true');
+          DIAL_KEYS.forEach(function (k) {
+            var key = el('span', 'keypad-key');
+            key.appendChild(el('span', 'keypad-num', k[0]));
+            key.appendChild(el('span', 'keypad-sub', k[1]));
+            keysOverlay.appendChild(key);
+          });
+          fig.appendChild(keysOverlay);
+          var padShield = el('span', 'img-shield');
+          padShield.setAttribute('aria-hidden', 'true');
+          fig.appendChild(padShield);
           box.appendChild(fig);
         }
         if (mode.dial.length) {
@@ -282,7 +612,7 @@
         cd.appendChild(box);
         parts.appendChild(cd);
       });
-      sheet(parts, theme, ps[0]);
+      sheet(parts, theme, ps[0], false);
       arts.appendChild(parts);
     }
     root.appendChild(arts);
@@ -315,6 +645,84 @@
     return box;
   }
 
+  /* ---------- endless looping carousel setup ---------- */
+  var endless = tabs.length > 1;
+  var leftClones = [];
+  var rightClones = [];
+  var wrapping = false;
+
+  function makeClone(tab, i) {
+    var clone = tab.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.removeAttribute('role');
+    clone.removeAttribute('aria-selected');
+    clone.removeAttribute('aria-controls');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    clone.addEventListener('click', function (e) {
+      if (dragged) { e.preventDefault(); return; }
+      select(i, { fromTab: clone });
+    });
+    return clone;
+  }
+
+  if (endless) {
+    var leftFrag = document.createDocumentFragment();
+    var rightFrag = document.createDocumentFragment();
+    tabs.forEach(function (tab, i) {
+      var lc = makeClone(tab, i);
+      var rc = makeClone(tab, i);
+      leftClones.push(lc);
+      rightClones.push(rc);
+      leftFrag.appendChild(lc);
+      rightFrag.appendChild(rc);
+    });
+    strip.insertBefore(leftFrag, tabs[0]);
+    strip.appendChild(rightFrag);
+  }
+
+  function loopWidth() {
+    if (!endless || !leftClones.length || !tabs.length) return 0;
+    return tabs[0].offsetLeft - leftClones[0].offsetLeft;
+  }
+
+  function wrapLoop() {
+    if (!endless || wrapping) return;
+    var w = loopWidth();
+    if (w <= 0 || strip.scrollWidth <= strip.clientWidth + 4) return;
+    var sl = strip.scrollLeft;
+    if (sl < w * 0.45) {
+      wrapping = true;
+      strip.scrollLeft = sl + w;
+      if (drag) drag.left += w;
+      wrapping = false;
+    } else if (sl >= w * 1.55) {
+      wrapping = true;
+      strip.scrollLeft = sl - w;
+      if (drag) drag.left -= w;
+      wrapping = false;
+    }
+  }
+
+  function nearestTabCopy(index) {
+    var real = tabs[index];
+    if (!endless) return real;
+    var center = strip.scrollLeft + strip.clientWidth / 2;
+    var candidates = [leftClones[index], real, rightClones[index]];
+    var best = real;
+    var bestDist = Infinity;
+    for (var k = 0; k < candidates.length; k++) {
+      var c = candidates[k];
+      if (!c) continue;
+      var dist = Math.abs((c.offsetLeft + c.offsetWidth / 2) - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = c;
+      }
+    }
+    return best;
+  }
+
   /* ---------- choosing a pack ---------- */
   function select(index, opts) {
     opts = opts || {};
@@ -322,15 +730,19 @@
     current = index;
     var theme = themes[index];
     tabs.forEach(function (t, i) {
-      t.setAttribute('aria-selected', i === index ? 'true' : 'false');
-      t.tabIndex = i === index ? 0 : -1;
+      var active = i === index;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.tabIndex = active ? 0 : -1;
+      if (leftClones[i]) leftClones[i].classList.toggle('is-selected', active);
+      if (rightClones[i]) rightClones[i].classList.toggle('is-selected', active);
     });
     panel.setAttribute('aria-labelledby', tabs[index].id);
     var body = build(index);
     var old = panel.querySelector('.pack-body');
     if (old) panel.replaceChild(body, old); else panel.appendChild(body);
     if (!isCalm() && old) { body.classList.add('in'); }
-    reveal(tabs[index], opts.instant);
+    var targetTab = opts.fromTab || (opts.instant ? tabs[index] : nearestTabCopy(index));
+    reveal(targetTab, opts.instant);
     if (opts.focus) tabs[index].focus({ preventScroll: true });
     if (opts.top) {
       var y = panel.getBoundingClientRect().top + window.scrollY - 66 - rail.offsetHeight - 8;
@@ -341,8 +753,15 @@
     }
   }
 
-  /** Scrolls the strip, never the page, so that [tab] is in view with some room around it. */
+  /** Scrolls the strip, never the page, so that [tab] is comfortably in view. */
   function reveal(tab, instant) {
+    if (!tab) return;
+    if (instant && endless) {
+      var centered = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+      strip.scrollLeft = Math.max(0, centered);
+      wrapLoop();
+      return;
+    }
     var room = 56;
     var left = tab.offsetLeft - room;
     var right = tab.offsetLeft + tab.offsetWidth + room;
@@ -355,7 +774,7 @@
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function (e) {
       if (dragged) { e.preventDefault(); return; }
-      select(i);
+      select(i, { fromTab: tab });
     });
   });
   strip.addEventListener('keydown', function (e) {
@@ -368,8 +787,17 @@
     select(n, { focus: true });
   });
 
-  /* ---------- the rolling strip: arrows, wheel, drag ---------- */
+  /* ---------- the rolling endless strip: arrows, wheel, drag ---------- */
   function edges() {
+    wrapLoop();
+    if (endless) {
+      var overflowing = loopWidth() > strip.clientWidth + 4;
+      prevBtn.hidden = !overflowing;
+      nextBtn.hidden = !overflowing;
+      rail.classList.toggle('at-start', !overflowing);
+      rail.classList.toggle('at-end', !overflowing);
+      return;
+    }
     var max = strip.scrollWidth - strip.clientWidth;
     var start = strip.scrollLeft <= 2, end = strip.scrollLeft >= max - 2;
     prevBtn.hidden = max <= 4 || start;
@@ -378,7 +806,8 @@
     rail.classList.toggle('at-end', end);
   }
   function page(dir) {
-    strip.scrollBy({ left: dir * Math.max(160, strip.clientWidth * 0.8), behavior: isCalm() ? 'auto' : 'smooth' });
+    wrapLoop();
+    strip.scrollBy({ left: dir * Math.max(160, strip.clientWidth * 0.72), behavior: isCalm() ? 'auto' : 'smooth' });
   }
   prevBtn.addEventListener('click', function () { page(-1); });
   nextBtn.addEventListener('click', function () { page(1); });
@@ -387,11 +816,14 @@
 
   strip.addEventListener('wheel', function (e) {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // a sideways wheel scrolls it already
-    var max = strip.scrollWidth - strip.clientWidth;
     var d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
-    if ((d < 0 && strip.scrollLeft <= 0) || (d > 0 && strip.scrollLeft >= max - 1)) return;   // at an end the page scrolls on
+    if (!endless) {
+      var max = strip.scrollWidth - strip.clientWidth;
+      if ((d < 0 && strip.scrollLeft <= 0) || (d > 0 && strip.scrollLeft >= max - 1)) return;
+    }
     e.preventDefault();
     strip.scrollBy({ left: d, behavior: 'auto' });
+    wrapLoop();
   }, { passive: false });
 
   var dragged = false;
@@ -409,6 +841,7 @@
     dragged = true;
     rail.classList.add('dragging');
     strip.scrollLeft = drag.left - dx;
+    wrapLoop();
   });
   function drop() {
     if (!drag) return;
@@ -419,6 +852,17 @@
   window.addEventListener('pointerup', drop);
   window.addEventListener('pointercancel', drop);
   strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* ---------- live refresh Accent tint when OS color scheme / M3 primary changes ---------- */
+  if (mqScheme) {
+    var onSchemeChange = function () {
+      requestAnimationFrame(function () {
+        if (activeAccentRefresh) activeAccentRefresh();
+      });
+    };
+    if (mqScheme.addEventListener) mqScheme.addEventListener('change', onSchemeChange);
+    else if (mqScheme.addListener) mqScheme.addListener(onSchemeChange);
+  }
 
   /* ---------- pictures load when the gallery comes near ---------- */
   function arrive() {
@@ -446,10 +890,12 @@
   var first = fromHash();
   select(first < 0 ? 0 : first, { instant: true, hash: false });
   edges();
-  if (first >= 0 && section) {
-    arrive();
-    window.addEventListener('load', function () { section.scrollIntoView(); });
-  }
+  window.addEventListener('load', function () {
+    if (current >= 0) reveal(tabs[current], true);
+    edges();
+    if (first >= 0 && section) section.scrollIntoView();
+  });
+  if (first >= 0 && section) arrive();
   window.addEventListener('hashchange', function () {
     var i = fromHash();
     if (i >= 0) { select(i, { hash: false }); section.scrollIntoView(); }
