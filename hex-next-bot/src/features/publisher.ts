@@ -1,5 +1,10 @@
 import { context, media, reddit, redis, RichTextBuilder, settings } from '@devvit/web/server';
 import {
+  BUNDLED_CATALOG,
+  BUNDLED_CHANGELOG_QUEUE,
+  BUNDLED_MODULE_VERSION,
+} from '../data/bundled.ts';
+import {
   buildChangelogRichText,
   buildThemeRichText,
   composeChangelogCopy,
@@ -31,8 +36,8 @@ const LOCK_TTL_SECONDS = 300;
 const RAW_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/Bingblop/hexnext-site/main';
 
 export async function loadConfig(): Promise<BotConfig> {
-  const all = await settings.getAll();
-  return normalizeConfig(all as Record<string, unknown>);
+  const all = (await settings.getAll()) as Record<string, unknown>;
+  return normalizeConfig(all);
 }
 
 export async function loadState(): Promise<BotState> {
@@ -125,30 +130,37 @@ async function fetchWithTimeout(
 
 export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
   const url = `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json`;
-  const resp = await fetchWithTimeout(
-    url,
-    { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-    8000
-  );
-  if (!resp.ok) {
-    throw new Error(`Failed to fetch theme catalog (${resp.status}) from ${url}`);
+  try {
+    const resp = await fetchWithTimeout(
+      url,
+      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+      6000
+    );
+    if (resp.ok) {
+      const data = (await resp.json()) as PreviewCatalog | null;
+      if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+        return data;
+      }
+    }
+  } catch (err) {
+    console.warn(`Live catalog fetch unavailable (${url}); using bundled 50-pack catalog:`, err);
   }
-  const data = (await resp.json()) as PreviewCatalog | null;
-  if (!data || !Array.isArray(data.packs) || data.packs.length === 0) {
-    throw new Error('Theme catalog returned zero packs.');
+  if (BUNDLED_CATALOG && Array.isArray(BUNDLED_CATALOG.packs) && BUNDLED_CATALOG.packs.length > 0) {
+    return BUNDLED_CATALOG;
   }
-  return data;
+  throw new Error('Theme catalog returned zero packs.');
 }
 
 export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQueueDocument> {
   // Fetch from raw.githubusercontent.com first (no GitHub REST API rate limit and
-  // reflects main immediately even after [skip ci] commits), falling back to Pages.
+  // reflects main immediately even after [skip ci] commits), falling back to Pages,
+  // and finally to the bundled changelog_queue.json when HTTP domains are pending approval.
   const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json`;
   try {
     const rawResp = await fetchWithTimeout(
       rawUrl,
       { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-      5000
+      4000
     );
     if (rawResp.ok) {
       const parsed = (await rawResp.json()) as ChangelogQueueDocument | null;
@@ -157,20 +169,31 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
       }
     }
   } catch (err) {
-    console.warn('Raw GitHub changelog fetch failed, falling back to Pages URL:', err);
+    console.warn('Raw GitHub changelog fetch unavailable, trying Pages fallback:', err);
   }
 
   const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`;
-  const resp = await fetchWithTimeout(
-    pagesUrl,
-    { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-    5000
-  );
-  if (!resp.ok) {
-    throw new Error(`Failed to fetch changelog queue (${resp.status}) from ${pagesUrl}`);
+  try {
+    const resp = await fetchWithTimeout(
+      pagesUrl,
+      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+      4000
+    );
+    if (resp.ok) {
+      const data = (await resp.json()) as ChangelogQueueDocument | null;
+      if (data && Array.isArray(data.pending)) {
+        return data;
+      }
+    }
+  } catch (err) {
+    console.warn('Pages changelog fetch unavailable, using bundled changelog queue:', err);
   }
-  const data = (await resp.json()) as ChangelogQueueDocument | null;
-  return { pending: data && Array.isArray(data.pending) ? data.pending : [] };
+
+  return {
+    pending: Array.isArray(BUNDLED_CHANGELOG_QUEUE?.pending)
+      ? BUNDLED_CHANGELOG_QUEUE.pending
+      : [],
+  };
 }
 
 async function resolveFlairId(subredditName: string, desiredFlair: string): Promise<string | undefined> {
@@ -189,8 +212,9 @@ async function uploadImagesBatched(
   items: readonly { url: string; caption: string }[],
   cacheVersion = '',
   batchSize = 5
-): Promise<UploadedImage[]> {
+): Promise<{ uploaded: UploadedImage[]; firstError?: string }> {
   const uploaded: UploadedImage[] = [];
+  let firstError: string | undefined;
   for (let i = 0; i < items.length; i += batchSize) {
     const slice = items.slice(i, i + batchSize);
     const settled = await Promise.all(
@@ -213,6 +237,10 @@ async function uploadImagesBatched(
           }
           return { mediaUrl: asset.mediaUrl, caption: item.caption };
         } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          if (!firstError) {
+            firstError = msg;
+          }
           console.error(`Failed to upload preview image ${item.url}:`, err);
           return null;
         }
@@ -220,7 +248,7 @@ async function uploadImagesBatched(
     );
     uploaded.push(...settled.filter((img): img is UploadedImage => img !== null));
   }
-  return uploaded;
+  return { uploaded, firstError };
 }
 
 async function uploadPlayBadgeIfConfigured(
@@ -278,9 +306,18 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
       caption: slide.caption,
     }));
 
-    const uploadedSlides = await uploadImagesBatched(slideInputs, catalog.generatedAt);
+    const { uploaded: uploadedSlides, firstError } = await uploadImagesBatched(
+      slideInputs,
+      catalog.generatedAt
+    );
     if (slideInputs.length > 0 && uploadedSlides.length !== slideInputs.length) {
-      return { posted: false, reason: 'media_upload_failed', packId: pack.id, packName: pack.name };
+      return {
+        posted: false,
+        reason: 'media_upload_failed',
+        detail: firstError,
+        packId: pack.id,
+        packName: pack.name,
+      };
     }
     const playBadge = await uploadPlayBadgeIfConfigured(config, catalog.playBadgePath);
 
@@ -322,7 +359,7 @@ export async function fetchLatestVectorModuleVersion(
       const resp = await fetchWithTimeout(
         url,
         { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-        5000
+        4000
       );
       if (resp.ok) {
         const manifest = (await resp.json()) as { versionName?: unknown } | null;
@@ -332,10 +369,10 @@ export async function fetchLatestVectorModuleVersion(
         }
       }
     } catch (err) {
-      console.warn(`Module manifest fetch failed for ${url}:`, err);
+      console.warn(`Module manifest fetch unavailable for ${url}:`, err);
     }
   }
-  return undefined;
+  return normalizeModuleVersion(BUNDLED_MODULE_VERSION);
 }
 
 export async function publishDueChangelogs(options: { force?: boolean } = {}): Promise<PublishOutcome[]> {

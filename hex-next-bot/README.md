@@ -15,12 +15,20 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
   - Watches `hex-next-bot/changelog_queue.json`, populated automatically by `Hex-Next`'s `Android Universal APK` workflow whenever a new Play Store `.aab` version is built.
   - Automatically fetches the latest **Vector Module** version from `downloads/module.json` and includes it in every changelog announcement post with `(Updated)` or `(Unchanged)` indicated in parentheses.
   - Waits the configured **Changelog Post Delay** (default: **24 hours**, adjustable live in Mod Tools) before publishing with `Announcement` flair.
-- **Native Live Settings Panel (Mod Tools → Installed Apps → hex-next-bot)**:
+- **Native Live Settings Panel (`https://developers.reddit.com/r/HexNext/apps/hex-next-bot`)**:
+  - Accessible directly via **Hex Next Bot: Settings** in the subreddit moderator menu, **Mod Tools → Installed Apps → hex-next-bot**, or directly in a browser at `https://developers.reddit.com/r/HexNext/apps/hex-next-bot`.
   - Separate **ON/OFF** switch for automatic theme pack posting.
   - Separate **ON/OFF** switch for automatic changelog posting.
   - Configurable theme post frequency (hours) and changelog delay (hours).
   - Ordered theme pack queue input box.
   - **Google Play Store Link** input box (adds the clickable Play Store link and standard Google Play Store badge image at the bottom of every post alongside `#HexNext` and `Hex Next Website`).
+- **Bundled Data Fallback**:
+  - Builds bundle the 50-pack catalog snapshot (`src/data/catalog.snapshot.json`), `changelog_queue.json`, and `downloads/module.json` (`tools/sync_bundled_data.mjs`) so all moderator menu actions continue working cleanly even before Reddit approves external HTTP fetch domains.
+
+## Fetch Domains
+
+- `bingblop.github.io` — Hosts the official `#Hex Next` static preview catalog (`hex-next-bot/previews/catalog.json`), pre-rendered 1080×1350 theme preview images, Google Play badge asset, and Vector Module manifest (`downloads/module.json`) on GitHub Pages. No user data or Reddit data is ever transmitted to this domain; requests are strictly read-only HTTPS GET fetches of static JSON and image assets.
+- `raw.githubusercontent.com` — Read-only HTTPS GET fallback for `Bingblop/hexnext-site` static release metadata (`hex-next-bot/changelog_queue.json` and `downloads/module.json`) so changelog posts reflect new Play Store builds immediately. No user data or Reddit data is ever sent to this domain.
 
 ## One-Time Setup & Deployment
 
@@ -30,7 +38,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
    cat ~/.devvit/token
    ```
 2. Add the entire output of `~/.devvit/token` to **`Bingblop/hexnext-site` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback).
-3. Run **Actions → Deploy Devvit Bot → Run workflow** (with `install_subreddit` set to `HexNext`), which builds, uploads the bot to Reddit Devvit (`npx devvit upload --just-do-it`), and installs/upgrades it on `r/HexNext` (`npx devvit install r/HexNext`). Future pushes to `hex-next-bot/**` on `main` automatically build and upload new versions.
+3. Run **Actions → Deploy Devvit Bot → Run workflow** (with `install_subreddit` set to `HexNext`), which builds, uploads the bot to Reddit Devvit (`npx devvit upload --just-do-it`), and installs/upgrades it on `r/HexNext` (`npx devvit install r/HexNext`). Future pushes to `hex-next-bot/**` or `downloads/module.json` on `main` automatically build, upload, and upgrade `r/HexNext`.
 4. Or upload and upgrade manually from a terminal:
    ```bash
    cd hex-next-bot
@@ -40,7 +48,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
    npx devvit install r/HexNext
    ```
 5. In **`r/HexNext` → Mod Tools → Look and Feel → Post Flair**, ensure you have post flairs named **`Theme Share`** and **`Announcement`** (or update the flair names in the bot's settings).
-6. Open **`r/HexNext` → Mod Tools → Installed Apps → hex-next-bot** to configure your live settings (auto-post toggles, posting frequency, changelog delay, optional queue, and Google Play Store URL), then test with **Hex Next Bot: Status** from the subreddit mod menu.
+6. Open **`https://developers.reddit.com/r/HexNext/apps/hex-next-bot`** (or tap **Hex Next Bot: Settings** in the subreddit mod menu) to configure live settings, and check **`https://developers.reddit.com/apps/hex-next-bot/developer-settings`** for HTTP domain review status.
 
 ## Preview Rendering Pipeline
 

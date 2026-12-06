@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { context } from '@devvit/web/server';
 import type { UiResponse } from '@devvit/web/shared';
 import {
   fetchCatalog,
@@ -11,6 +12,16 @@ import {
 import { getDueChangelogs, syncSettingsQueue } from '../features/logic.ts';
 
 export const menu = new Hono();
+
+menu.post('/open-settings', (c) => {
+  const subredditName = context.subredditName || 'HexNext';
+  return c.json<UiResponse>(
+    {
+      navigateTo: `https://developers.reddit.com/r/${encodeURIComponent(subredditName)}/apps/hex-next-bot`,
+    },
+    200
+  );
+});
 
 menu.post('/open-queue-form', async (c) => {
   try {
@@ -71,10 +82,11 @@ menu.post('/post-theme-now', async (c) => {
         200
       );
     }
+    const detail = outcome.detail ? ` (${outcome.detail.slice(0, 120)})` : '';
     return c.json<UiResponse>(
       {
         showToast: {
-          text: `Theme post skipped: ${outcome.reason ?? 'unknown'}`,
+          text: `Theme post skipped: ${outcome.reason ?? 'unknown'}${detail}`,
         },
       },
       200

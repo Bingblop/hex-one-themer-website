@@ -12,14 +12,10 @@
       "enable": true,
       "domains": [
         "bingblop.github.io",
-        "raw.githubusercontent.com",
-        "api.github.com"
+        "raw.githubusercontent.com"
       ]
     },
-    "reddit": {
-      "enable": true,
-      "scope": "moderator"
-    }
+    "reddit": true
   },
   "settings": {
     "subreddit": {
@@ -104,6 +100,13 @@
   },
   "menu": {
     "items": [
+      {
+        "label": "Hex Next Bot: Settings",
+        "description": "Open the Hex Next Bot settings page for this subreddit",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-settings"
+      },
       {
         "label": "Hex Next Bot: Queue Theme Packs",
         "description": "Edit the ordered queue of upcoming theme packs",

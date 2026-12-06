@@ -89,6 +89,7 @@ export interface FlairTemplateLike {
 export interface PublishOutcome {
   posted: boolean;
   reason?: string;
+  detail?: string;
   postId?: string;
   packId?: string;
   packName?: string;
