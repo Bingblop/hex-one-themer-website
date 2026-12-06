@@ -101,13 +101,6 @@
   "menu": {
     "items": [
       {
-        "label": "Hex Next Bot: Settings",
-        "description": "Open the Hex Next Bot settings page for this subreddit",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/open-settings"
-      },
-      {
         "label": "Hex Next Bot: Queue Theme Packs",
         "description": "Edit the ordered queue of upcoming theme packs",
         "location": "subreddit",
@@ -134,6 +127,13 @@
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/status"
+      },
+      {
+        "label": "Hex Next Bot: Settings",
+        "description": "Open the Hex Next Bot settings page for this subreddit",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-settings"
       }
     ]
   },

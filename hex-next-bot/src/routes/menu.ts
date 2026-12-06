@@ -78,6 +78,7 @@ menu.post('/post-theme-now', async (c) => {
             text: `Posted ${outcome.packName ?? outcome.packId}${resetNote}`,
             appearance: 'success',
           },
+          ...(outcome.postUrl ? { navigateTo: outcome.postUrl } : {}),
         },
         200
       );
@@ -110,12 +111,14 @@ menu.post('/check-changelogs-now', async (c) => {
     const posted = outcomes.filter((o) => o.posted);
     if (posted.length > 0) {
       const versions = posted.map((o) => `v${o.version}`).join(', ');
+      const firstUrl = posted[0]?.postUrl;
       return c.json<UiResponse>(
         {
           showToast: {
             text: `Published changelog(s): ${versions}`,
             appearance: 'success',
           },
+          ...(firstUrl ? { navigateTo: firstUrl } : {}),
         },
         200
       );

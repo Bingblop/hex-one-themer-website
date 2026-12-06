@@ -573,7 +573,7 @@
         if (!mode.switches.length && !mode.controls.length) return;
         var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + (mode.switches.length + mode.controls.length));
         var surface = el('div', 'surface ' + mode.k);
-        if (mode.switches.length) {
+        if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
           var rows = el('ul', 'rows switches');
           mode.switches.forEach(function (s) {
             var li = el('li');
@@ -582,6 +582,16 @@
             pic.classList.add('switch');
             pic.setAttribute('role', 'img');
             pic.setAttribute('aria-label', 'Switch, ' + s[0].toLowerCase());
+            li.appendChild(pic);
+            rows.appendChild(li);
+          });
+          (mode.oneuiSwitches || []).forEach(function (s) {
+            var li = el('li');
+            li.appendChild(el('span', null, 'One UI · ' + s[0]));
+            var pic = at(s, 2);
+            pic.classList.add('switch');
+            pic.setAttribute('role', 'img');
+            pic.setAttribute('aria-label', 'One UI switch, ' + s[0].toLowerCase());
             li.appendChild(pic);
             rows.appendChild(li);
           });
@@ -625,7 +635,10 @@
           grid.setAttribute('role', 'img');
           grid.setAttribute('aria-label', 'Dialer buttons: ' + mode.dial.map(function (p) { return p[0]; }).join(', '));
           mode.dial.forEach(function (p) {
-            var cell = el('span', 'cell'); cell.title = p[0]; cell.appendChild(at(p)); grid.appendChild(cell);
+            var cell = el('span', p[3] === 'alt' ? 'cell alt' : 'cell');
+            cell.title = p[0];
+            cell.appendChild(at(p));
+            grid.appendChild(cell);
           });
           box.appendChild(grid);
         }

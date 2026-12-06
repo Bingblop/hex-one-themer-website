@@ -91,6 +91,7 @@ export interface PublishOutcome {
   reason?: string;
   detail?: string;
   postId?: string;
+  postUrl?: string;
   packId?: string;
   packName?: string;
   cycleReset?: boolean;

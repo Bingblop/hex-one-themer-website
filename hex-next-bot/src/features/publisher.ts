@@ -211,7 +211,7 @@ const SLIDE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 async function uploadImagesBatched(
   items: readonly { url: string; caption: string }[],
   cacheVersion = '',
-  batchSize = 5
+  batchSize = 10
 ): Promise<{ uploaded: UploadedImage[]; firstError?: string }> {
   const uploaded: UploadedImage[] = [];
   let firstError: string | undefined;
@@ -335,9 +335,15 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
     });
 
     await saveState(selection.nextState);
+    const shortId = post.id.replace(/^t3_/, '');
+    const postUrl =
+      typeof post.url === 'string' && post.url.startsWith('https://')
+        ? post.url
+        : `https://www.reddit.com/r/${encodeURIComponent(subredditName)}/comments/${encodeURIComponent(shortId)}/`;
     return {
       posted: true,
       postId: post.id,
+      postUrl,
       packId: pack.id,
       packName: pack.name,
       cycleReset: selection.cycleReset,
@@ -438,9 +444,16 @@ export async function publishDueChangelogs(options: { force?: boolean } = {}): P
       };
       await saveState(currentState);
 
+      const shortId = post.id.replace(/^t3_/, '');
+      const postUrl =
+        typeof post.url === 'string' && post.url.startsWith('https://')
+          ? post.url
+          : `https://www.reddit.com/r/${encodeURIComponent(subredditName)}/comments/${encodeURIComponent(shortId)}/`;
+
       outcomes.push({
         posted: true,
         postId: post.id,
+        postUrl,
         version: entry.version.trim(),
       });
     }

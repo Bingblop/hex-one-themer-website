@@ -6,7 +6,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
 
 - **Automated Multicolor Theme Pack Showcases (`Theme Share` flair)**:
   - Publishes one theme pack per post on your configured schedule.
-  - Embeds up to **20 high-resolution images per post** (19 crisp 1080×1350 phone-mockup previews covering wallpaper, lock screen, fingerprint art, Quick Panel, notification cards, dark/light Settings, Settings backgrounds & headers, Samsung Keyboard, Phone Dialer, controls, and **all multicolor icon sets** — skipping accent and signature color icon sets — plus the standard Google Play Store badge when configured).
+  - Embeds up to **20 high-resolution images per post** (19 crisp 1080×1350 phone-mockup previews covering wallpaper, lock screen clock/PIN keypad/pattern dots/fingerprint art, custom Status Bar icons, Quick Panel with pack-art brightness & volume bars, notification cards, dark/light Settings, Settings backgrounds & headers, Samsung Keyboard, Phone Dialer with custom keypad keys, pack & One UI pack-art switches/controls, and **all Framed & Frameless multicolor icon sets** — skipping accent and signature looks — plus the standard Google Play Store badge when configured).
   - Highlights the theme pack name along with factual `#Hex Next` architecture details and exact color palette tokens.
 - **50-Pack Non-Repeating Randomizer Gate + Ordered Queue**:
   - Queue upcoming theme packs in exact order from **Mod Tools → Installed Apps → hex-next-bot** or via the moderator menu action **Hex Next Bot: Queue Theme Packs**.
