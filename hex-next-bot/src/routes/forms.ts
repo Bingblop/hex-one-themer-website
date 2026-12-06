@@ -12,6 +12,17 @@ import { parseQueueInput } from '../features/logic.ts';
 
 export const forms = new Hono();
 
+function extractValues(body: unknown): Record<string, unknown> {
+  if (!body || typeof body !== 'object') {
+    return {};
+  }
+  const obj = body as Record<string, unknown>;
+  if (obj.values && typeof obj.values === 'object') {
+    return obj.values as Record<string, unknown>;
+  }
+  return obj;
+}
+
 forms.post('/queue-themes-submit', async (c) => {
   let lockValue: string | null = null;
   try {
@@ -26,8 +37,8 @@ forms.post('/queue-themes-submit', async (c) => {
         200
       );
     }
-    const body = (await c.req.json()) as { values?: { queueInput?: string } };
-    const rawInput = String(body.values?.queueInput ?? '');
+    const values = extractValues(await c.req.json());
+    const rawInput = String(values.queueInput ?? '');
     const config = await loadConfig();
     const state = await loadState();
     const catalog = await fetchCatalog(config);

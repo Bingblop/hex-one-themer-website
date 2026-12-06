@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "node tools/sync_bundled_data.mjs && vite build",
     "build:watch": "vite build --watch",
     "dev": "devvit playtest r/hex_next_bot_dev",
     "deploy": "devvit upload",

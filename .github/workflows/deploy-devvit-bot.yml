@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "hex-next-bot/**"
+      - "downloads/module.json"
       - ".github/workflows/deploy-devvit-bot.yml"
   workflow_dispatch:
     inputs:
@@ -61,10 +62,10 @@ jobs:
         run: npx devvit upload --just-do-it
 
       - name: Install or upgrade bot on target subreddit
-        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && inputs.install_subreddit != '' }}
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && (github.event_name == 'push' || inputs.install_subreddit != '') }}
         env:
           DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
-          TARGET_SUBREDDIT: ${{ inputs.install_subreddit }}
+          TARGET_SUBREDDIT: ${{ github.event_name == 'push' && 'HexNext' || inputs.install_subreddit }}
         run: |
           sub="${TARGET_SUBREDDIT#r/}"
           if [[ ! "$sub" =~ ^[A-Za-z0-9_]{2,21}$ ]]; then

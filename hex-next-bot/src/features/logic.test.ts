@@ -294,12 +294,17 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(devvitConfig.permissions.redis, true);
     assert.equal(devvitConfig.permissions.media, true);
     assert.ok(devvitConfig.permissions.http.domains.includes('bingblop.github.io'));
-    assert.ok(devvitConfig.permissions.http.domains.includes('api.github.com'));
+    assert.ok(devvitConfig.permissions.http.domains.includes('raw.githubusercontent.com'));
     assert.equal(devvitConfig.settings.subreddit.themeAutoPostEnabled?.defaultValue, true);
     assert.equal(devvitConfig.settings.subreddit.changelogAutoPostEnabled?.defaultValue, true);
     assert.equal(devvitConfig.settings.subreddit.changelogDelayHours?.defaultValue, 24);
     assert.equal(devvitConfig.settings.subreddit.themeShareFlair?.defaultValue, 'Theme Share');
     assert.equal(devvitConfig.settings.subreddit.announcementFlair?.defaultValue, 'Announcement');
     assert.equal(devvitConfig.settings.subreddit.playStoreUrl?.defaultValue, '');
+
+    const bundledSnapshot = JSON.parse(
+      readFileSync(new URL('../data/catalog.snapshot.json', import.meta.url), 'utf8')
+    ) as { packs: unknown[] };
+    assert.equal(bundledSnapshot.packs.length, 50);
   });
 });
