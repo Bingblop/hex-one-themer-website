@@ -28,6 +28,7 @@ class RenderPreviewsTest(unittest.TestCase):
     def test_strictly_skips_accent_and_signature_icon_atlases(self) -> None:
         source = (TOOLS_DIR / "render_previews.py").read_text(encoding="utf-8")
         self.assertIn("look-multicolor.webp", source)
+        self.assertIn("look-frameless.webp", source)
         self.assertNotIn("look-accent.webp", source)
         self.assertNotIn("look-signature.webp", source)
 
@@ -36,6 +37,14 @@ class RenderPreviewsTest(unittest.TestCase):
         galaxy = next(p for p in packs if p["id"] == "galaxy")
         layout = layouts[galaxy["l"]]
 
+        # Verify source sprite sheets preserve real alpha transparency (no opaque tile squares)
+        pack_dir = REPO_ROOT / "assets" / "themes" / "galaxy"
+        for asset_name in ("look-multicolor.webp", "look-frameless.webp", "parts.webp", "status-bar.webp"):
+            with Image.open(pack_dir / asset_name) as asset:
+                a_min, a_max = asset.convert("RGBA").getchannel("A").getextrema()
+                self.assertEqual(a_min, 0, f"{asset_name} should preserve transparent alpha")
+                self.assertEqual(a_max, 255)
+
         with tempfile.TemporaryDirectory() as tmp:
             entry = render_previews.render_single_pack((galaxy, layout, str(REPO_ROOT), tmp))
             self.assertEqual(entry["id"], "galaxy")
@@ -43,6 +52,13 @@ class RenderPreviewsTest(unittest.TestCase):
             self.assertEqual(len(entry["slides"]), 19)
 
             out_dir = Path(tmp) / "galaxy"
+            stems = {Path(s["file"]).stem for s in entry["slides"]}
+            self.assertIn("11-settings-icons-framed", stems)
+            self.assertIn("12-settings-icons-frameless", stems)
+            self.assertIn("13-myfiles-icons-framed", stems)
+            self.assertIn("14-myfiles-icons-frameless", stems)
+            self.assertIn("18-statusbar-navbar-comparison", stems)
+            self.assertIn("19-lockscreen-pin-pattern-fingerprint", stems)
             for slide in entry["slides"]:
                 slide_path = out_dir / slide["file"]
                 self.assertTrue(slide_path.is_file(), f"Missing {slide_path}")

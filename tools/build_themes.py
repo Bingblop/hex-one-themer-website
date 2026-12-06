@@ -48,8 +48,32 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is the card colour around it
 PARTS_COLS = 8
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|parts|look-[a-z0-9]+)\.webp")
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9]+)\.webp")
 SWITCH_SPAN = 2      # a switch takes two tiles
+STATUS_BAR_TILE = 72
+STATUS_BAR_COLS = 5
+STATUS_BAR_ICONS = [
+    ("Wi-Fi", "status-bar/stat_sys_wifi_signal_4"),
+    ("Wi-Fi 6", "status-bar/stat_sys_wifi6_signal_4"),
+    ("Wi-Fi 7", "status-bar/stat_sys_wifi7_signal_4"),
+    ("Signal", "status-bar/stat_sys_signal_4"),
+    ("5G", "status-bar/stat_sys_data_connected_5g"),
+    ("LTE", "status-bar/stat_sys_data_connected_lte"),
+    ("Charging", "status-bar/stat_sys_battery_charging"),
+    ("Power Save", "status-bar/stat_sys_power_saving_mode"),
+    ("Protect", "status-bar/stat_sys_battery_protection"),
+    ("Bluetooth", "status-bar/stat_sys_data_bluetooth_connected"),
+    ("Alarm", "status-bar/stat_sys_alarm"),
+    ("Airplane", "status-bar/stat_sys_airplane_mode"),
+    ("DND", "status-bar/stat_sys_do_not_disturb_mode"),
+    ("Vibrate", "status-bar/stat_sys_ringer_vibrate"),
+    ("Silent", "status-bar/stat_sys_ringer_silent"),
+    ("VPN", "status-bar/stat_sys_vpn_ic"),
+    ("Location", "status-bar/stat_sys_location"),
+    ("Data Saver", "status-bar/stat_sys_data_saver"),
+    ("Wi-Fi Call", "status-bar/stat_sys_wifi_signal_wifi_calling_4"),
+    ("In Call", "status-bar/ic_stat_sys_phone_call"),
+]
 MAX_ENTRY = 16 * 1024 * 1024
 IMAGE = re.compile(r".*\.(png|jpg|jpeg|webp)$", re.I)
 STAGES = {"base": 0, "first": 1, "second": 2, "third": 3}
@@ -269,9 +293,10 @@ def fit(picture: Image.Image, width: int, height: int) -> Image.Image:
     return tile
 
 
-def on(colour: str, picture: Image.Image, width: int, height: int, share: float = 1.0) -> Image.Image:
-    """[picture] centred on an opaque width x height tile of [colour], filling [share] of it at most."""
-    tile = Image.new("RGBA", (width, height), rgb(colour) + (255,))
+def on(colour: str | None, picture: Image.Image, width: int, height: int, share: float = 1.0) -> Image.Image:
+    """[picture] centred on a width x height tile (transparent when [colour] is None), filling [share] at most."""
+    bg = (0, 0, 0, 0) if colour is None else rgb(colour) + (255,)
+    tile = Image.new("RGBA", (width, height), bg)
     inner = fit(picture, max(1, round(width * share)), max(1, round(height * share)))
     tile.alpha_composite(inner, ((width - inner.width) // 2, (height - inner.height) // 2))
     return tile
@@ -449,14 +474,14 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
 
 
 def save(picture: Image.Image, path: Path, quality: int = 80) -> None:
-    """[picture] as WebP: lossy, or lossless when that is smaller (flat vector art often is)."""
+    """[picture] as WebP: lossy, or lossless when that is smaller on compact sprite sheets."""
     path.parent.mkdir(parents=True, exist_ok=True)
     lossy = io.BytesIO()
-    picture.save(lossy, "WEBP", quality=quality, method=6, alpha_quality=90, exact=False)
+    picture.save(lossy, "WEBP", quality=quality, method=4, alpha_quality=90, exact=False)
     best = lossy.getvalue()
-    if picture.mode == "RGBA" and len(best) < 400_000:
+    if picture.mode == "RGBA" and picture.width * picture.height <= 320_000 and len(best) < 160_000:
         exact = io.BytesIO()
-        picture.save(exact, "WEBP", lossless=True, quality=100, method=6, exact=False)
+        picture.save(exact, "WEBP", lossless=True, quality=80, method=4, exact=False)
         if exact.tell() < len(best):
             best = exact.getvalue()
     path.write_bytes(best)
@@ -506,6 +531,39 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         if src_img is not None:
             photo(src_img, out / out_name, max_w, 84)
             layout["pics"].append([out_name, label, kind])
+    for stem, out_name, max_w in (
+        ("bar/track", "bar.webp", 640),
+        ("bar/track_night", "bar-night.webp", 640),
+        ("lockscreen/clock_art", "lock-clock.webp", 360),
+        ("lockscreen/pin_btn", "lock-pin.webp", 192),
+        ("lockscreen/pattern_dot", "lock-pattern.webp", 96),
+    ):
+        src_img = pack.files.get(stem)
+        if src_img is not None:
+            photo(src_img, out / out_name, max_w, 88)
+
+    # Curated 20-icon RGBA Status Bar sprite sheet (5 x 4, 72x72 tiles).
+    sb_entries: list[tuple[str, Path]] = []
+    for sb_label, sb_stem in STATUS_BAR_ICONS:
+        src_img = pack.files.get(sb_stem)
+        if src_img is not None:
+            sb_entries.append((sb_label, src_img))
+    if sb_entries:
+        sb_rows = math.ceil(len(sb_entries) / STATUS_BAR_COLS)
+        sb_sheet = Image.new("RGBA", (STATUS_BAR_COLS * STATUS_BAR_TILE, sb_rows * STATUS_BAR_TILE), (0, 0, 0, 0))
+        sb_labels: list[str] = []
+        for idx_sb, (sb_label, sb_path) in enumerate(sb_entries):
+            with Image.open(sb_path) as raw_sb:
+                im_sb = raw_sb.convert("RGBA")
+            inner_sb = round(STATUS_BAR_TILE * 0.82)
+            im_sb.thumbnail((inner_sb, inner_sb), Image.LANCZOS)
+            cx = (idx_sb % STATUS_BAR_COLS) * STATUS_BAR_TILE + (STATUS_BAR_TILE - im_sb.width) // 2
+            cy = (idx_sb // STATUS_BAR_COLS) * STATUS_BAR_TILE + (STATUS_BAR_TILE - im_sb.height) // 2
+            sb_sheet.alpha_composite(im_sb, (cx, cy))
+            sb_labels.append(sb_label)
+        save(sb_sheet, out / "status-bar.webp", 90)
+        layout["statusBar"] = ["status-bar.webp", STATUS_BAR_COLS, sb_rows, sb_labels]
+
     for category, name, label in (("keyboard", "keyboard.webp", "Samsung Keyboard"), ("keyboard_night", "keyboard-night.webp", "Samsung Keyboard, dark mode")):
         picture = keyboard(pack, category) if category in pack.by_category else None
         if picture is not None:
@@ -533,7 +591,9 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     for index, (key, label) in enumerate(looks):
         if not y:
             break
-        sheet = Image.new("RGBA", (ATLAS_W, y), rgb(card_colour) + (255,))
+        keep_alpha = key.lower() != "accent"
+        sheet = Image.new("RGBA", (ATLAS_W, y), (0, 0, 0, 0) if keep_alpha else rgb(card_colour) + (255,))
+        tile_bg = None if keep_alpha else card_colour
         for part in layout["parts"]:
             own = part["k"] if index == 0 else f"{part['k']}-{key}"
             if index == 0 and not pack.stack(own, part["_res"][0]) and f"{part['k']}-{key}" in pack.by_category:
@@ -543,27 +603,35 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 picture = compose(pack, pack.stack(own, resource) or pack.stack(part["k"], resource), night_slots=True)
                 if picture is None:
                     continue
-                sheet.alpha_composite(on(card_colour, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
+                sheet.alpha_composite(on(tile_bg, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
         name = f"look-{re.sub(r'[^a-z0-9]+', '', key.lower()) or index}.webp"
-        save(sheet.convert("RGB"), out / name, 82)
+        save(sheet if keep_alpha else sheet.convert("RGB"), out / name, 82)
         layout["looks"].append({"k": key, "label": label, "file": name})
     layout["atlas"] = [ATLAS_W, y]
     for part in layout["parts"]:
         del part["_res"]
 
-    # Switches, checkboxes, radios and the dialer buttons, by day and by night, on one sheet.
+    # Switches, One UI pack-art switches, checkboxes, radios and the dialer buttons, by day and by night, on one RGBA sheet.
     cells: list[tuple[Image.Image, int]] = []   # picture, tiles wide
     modes = []
     for night in (False, True):
         suffix = "_night" if night else ""
         control = [c for c in (CONTROL + suffix, CONTROL) if c in pack.by_category]
+        oneui_cat = f"{CONTROL}{suffix}-oneuiswitch"
+        oneui_control = [c for c in (oneui_cat, f"{CONTROL}-oneuiswitch") if c in pack.by_category]
         dial = DIALPAD + suffix if DIALPAD + suffix in pack.by_category else (DIALPAD if DIALPAD in pack.by_category else None)
         if night and CONTROL + suffix not in pack.by_category and (dial is None or dial == DIALPAD):
             continue
-        mode = {"k": "night" if night else "day", "label": "Dark mode" if night else "Light mode", "switches": [], "controls": [], "dial": []}
+        mode = {
+            "k": "night" if night else "day",
+            "label": "Dark mode" if night else "Light mode",
+            "switches": [],
+            "oneuiSwitches": [],
+            "controls": [],
+            "dial": [],
+        }
         ink = rgb(pack.colour("xx3" if night else "lxx3", "#FFFFFF" if night else "#101010"))
         if control and (not night or control[0].endswith("_night")):
-            surface = card_colour if night else page_colour
             drawn = []
             for label, track_name, thumb_name in SWITCHES[night]:
                 track = patch(pack, control, ["sesl_" + track_name, track_name])
@@ -579,13 +647,29 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                     picture = picture.crop(box)
                     picture = picture.resize((round(picture.width * zoom), round(picture.height * zoom)), Image.LANCZOS)
                     mode["switches"].append([label, len(cells)])
-                    cells.append((on(surface, picture, SWITCH_SPAN * TILE, TILE), SWITCH_SPAN))
+                    cells.append((on(None, picture, SWITCH_SPAN * TILE, TILE), SWITCH_SPAN))
+            if oneui_control:
+                drawn_oneui = []
+                for label, track_name, thumb_name in SWITCHES[night]:
+                    track = patch(pack, oneui_control, ["sesl_" + track_name, track_name])
+                    thumb = patch(pack, oneui_control, ["sesl_" + thumb_name, thumb_name])
+                    if track is not None or thumb is not None:
+                        drawn_oneui.append((label, switch(track, thumb, label != "Off", ink)))
+                oboxes = [p.getbbox() for _, p in drawn_oneui if p.getbbox()]
+                if oboxes:
+                    obox = (min(b[0] for b in oboxes), min(b[1] for b in oboxes), max(b[2] for b in oboxes), max(b[3] for b in oboxes))
+                    ozoom = min(2.0, SWITCH_SPAN * TILE * 0.92 / (obox[2] - obox[0]), TILE * 0.88 / (obox[3] - obox[1]))
+                    for label, picture in drawn_oneui:
+                        picture = picture.crop(obox)
+                        picture = picture.resize((round(picture.width * ozoom), round(picture.height * ozoom)), Image.LANCZOS)
+                        mode["oneuiSwitches"].append([label, len(cells)])
+                        cells.append((on(None, picture, SWITCH_SPAN * TILE, TILE), SWITCH_SPAN))
             for resource in pack.resources(control[0]):
                 stack = pack.stack(control[0], resource)
                 if not stack or stack[0][0].name.endswith(".9.png"):
                     continue
                 mode["controls"].append([caption(resource), len(cells)])
-                cells.append((on(surface, compose(pack, stack), TILE, TILE, 0.8), 1))
+                cells.append((on(None, compose(pack, stack), TILE, TILE, 0.8), 1))
         if dial and (not night or dial.endswith("_night")):
             for resource in pack.resources(dial):
                 stack = pack.stack(dial, resource)
@@ -597,9 +681,10 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                     mode["panel"] = name
                     continue
                 picture = compose(pack, stack)
-                mode["dial"].append([caption(resource), len(cells)])
-                cells.append((on(backdrop(picture, card_colour, page_colour), picture, TILE, TILE, ICON_SHARE), 1))
-        if mode["switches"] or mode["controls"] or mode["dial"] or "panel" in mode:
+                use_alt = backdrop(picture, card_colour, page_colour) == page_colour
+                mode["dial"].append([caption(resource), len(cells), "alt" if use_alt else ""])
+                cells.append((on(None, picture, TILE, TILE, ICON_SHARE), 1))
+        if mode["switches"] or mode["oneuiSwitches"] or mode["controls"] or mode["dial"] or "panel" in mode:
             modes.append(mode)
     if cells:
         # Lay the tiles out row by row; a switch never wraps.
@@ -609,13 +694,17 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 col, row = 0, row + 1
             places.append((col, row))
             col += span
-        sheet = Image.new("RGBA", (PARTS_COLS * TILE, (row + 1) * TILE), rgb(card_colour) + (255,))
+        sheet = Image.new("RGBA", (PARTS_COLS * TILE, (row + 1) * TILE), (0, 0, 0, 0))
         for (picture, _), (c, r) in zip(cells, places):
             sheet.alpha_composite(picture, (c * TILE, r * TILE))
-        save(sheet.convert("RGB"), out / "parts.webp", 84)
+        save(sheet, out / "parts.webp", 86)
         for mode in modes:
-            for key in ("switches", "controls", "dial"):
+            for key in ("switches", "oneuiSwitches", "controls"):
                 mode[key] = [[label, *places[i]] for label, i in mode[key]]
+            mode["dial"] = [
+                [label, *places[i], flag] if flag else [label, *places[i]]
+                for label, i, flag in mode["dial"]
+            ]
         layout["sheet"] = ["parts.webp", PARTS_COLS, row + 1]
     layout["modes"] = modes
 
@@ -667,12 +756,29 @@ def page_block(manifest: dict) -> str:
     )
 
 
+def _build_one(task: tuple[str, str, str]) -> tuple[str, dict, dict, int]:
+    pack_id, source_str, work_str = task
+    import shutil
+    pack_work = Path(work_str) / pack_id
+    try:
+        pack = Pack(extract(Path(source_str), pack_work))
+        entry, layout = build(pack, OUT / pack_id)
+        entry["id"] = pack_id
+        size = sum(p.stat().st_size for p in (OUT / pack_id).glob("*.webp") if OWNED.fullmatch(p.name))
+        return pack_id, entry, layout, size
+    finally:
+        shutil.rmtree(pack_work, ignore_errors=True)
+
+
 def main() -> int:
+    import concurrent.futures
+    import os
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--packs", required=True, type=Path, help="folder with the pack files, <id>.zip")
     parser.add_argument("--work", required=True, type=Path, help="scratch folder the pictures are unpacked into")
     parser.add_argument("--only", default="", help="comma-separated ids to redraw; the others keep their pictures")
     parser.add_argument("--no-page", action="store_true", help="leave index.html alone")
+    parser.add_argument("--workers", type=int, default=max(1, min(8, os.cpu_count() or 2)), help="parallel pack workers")
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text("utf-8"))
@@ -681,24 +787,33 @@ def main() -> int:
     cache_path = SITE / "tools" / "themes.lock.json"
     cache = json.loads(cache_path.read_text("utf-8")) if cache_path.is_file() else {}
     missing, themes, layouts = [], [], []
+
+    to_build: list[tuple[str, str, str]] = []
     for pack_id in order:
         if not re.fullmatch(r"[a-z0-9_-]+", pack_id):
             raise SystemExit(f"bad pack id {pack_id!r}")
         if only and pack_id not in only:
-            if pack_id not in cache:
-                continue
-            entry, layout = cache[pack_id]["entry"], cache[pack_id]["layout"]
+            continue
+        source = args.packs / f"{pack_id}.zip"
+        if not source.is_file():
+            missing.append(pack_id)
+            continue
+        to_build.append((pack_id, str(source), str(args.work)))
+
+    if to_build:
+        if args.workers <= 1 or len(to_build) <= 1:
+            built_results = [_build_one(t) for t in to_build]
         else:
-            source = args.packs / f"{pack_id}.zip"
-            if not source.is_file():
-                missing.append(pack_id)
-                continue
-            pack = Pack(extract(source, args.work))
-            entry, layout = build(pack, OUT / pack_id)
-            entry["id"] = pack_id
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+                built_results = list(pool.map(_build_one, to_build))
+        for pack_id, entry, layout, size in built_results:
             cache[pack_id] = {"entry": entry, "layout": layout}
-            size = sum(p.stat().st_size for p in (OUT / pack_id).glob("*.webp") if OWNED.fullmatch(p.name))
             print(f"{pack_id:16} {entry['name']:18} {size / 1024:7.0f} KB", flush=True)
+
+    for pack_id in order:
+        if pack_id not in cache:
+            continue
+        entry, layout = cache[pack_id]["entry"], cache[pack_id]["layout"]
         if layout not in layouts:
             layouts.append(layout)
         themes.append({**entry, "l": layouts.index(layout)})

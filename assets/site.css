@@ -786,6 +786,7 @@ section { padding: 84px 0; position: relative; }
 .surface.day .cell, .surface.day .rows { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07) inset; }
 .rows.switches li > span { flex: 1; }
 .rows .sp.switch { flex: 0 0 88px; width: 88px; aspect-ratio: 2; }
+.grid.g-dial .cell.alt, .grid.g-dial .cell.alt .sp { background-color: var(--p-page); }
 .dial { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .keypad { position: relative; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 480 / 604; background: var(--p-card); }
 .keypad.day { background: var(--p-page); }
