@@ -286,6 +286,7 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
       name: string;
       permissions: { http: { domains: string[] }; redis: boolean; media: boolean };
       settings: { subreddit: Record<string, { defaultValue: unknown }> };
+      menu: { items: Array<{ label: string; endpoint: string }> };
       dev: { subreddit: string };
     };
 
@@ -295,6 +296,16 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(devvitConfig.permissions.media, true);
     assert.ok(devvitConfig.permissions.http.domains.includes('bingblop.github.io'));
     assert.ok(devvitConfig.permissions.http.domains.includes('raw.githubusercontent.com'));
+    assert.deepEqual(
+      devvitConfig.menu.items.map((item) => item.endpoint),
+      [
+        '/internal/menu/open-queue-form',
+        '/internal/menu/post-theme-now',
+        '/internal/menu/check-changelogs-now',
+        '/internal/menu/status',
+        '/internal/menu/open-settings',
+      ]
+    );
     assert.equal(devvitConfig.settings.subreddit.themeAutoPostEnabled?.defaultValue, true);
     assert.equal(devvitConfig.settings.subreddit.changelogAutoPostEnabled?.defaultValue, true);
     assert.equal(devvitConfig.settings.subreddit.changelogDelayHours?.defaultValue, 24);
