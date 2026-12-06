@@ -1,3 +1,27 @@
 {
-  "pending": []
+  "pending": [
+    {
+      "version": "3.0.0",
+      "received_at": "2026-12-06T03:54:43Z",
+      "changes": [
+        "⭐ Welcome to Hex Next 3.0.0! Enjoy upgraded Lock Screen & AOD artwork across all 50 packs, 50 bespoke fingerprint unlock animations, system-wide Liquid Glass & sculpted surfaces, custom app icons and badges, Weather widgets, imported fonts, and rich live previews. Companion features require version 3.10 or newer — open App Settings › Enhancement Features for the per-app summary.",
+        "All 50 New packs have refreshed Settings artwork and clearer labels in light and dark previews.",
+        "If a phone scan fails, Hex Next keeps your last usable scan. Pack actions pause while a build is running.",
+        "Home, Lock screen and App info previews more closely match your selected artwork, colors and button states.",
+        "Dialog artwork uses the native One UI frame. Applying a theme leaves Reduce transparency and blur as you set it. Upgrading restores a value Hex Next previously changed if it still owns that setting.",
+        "The font picker keeps its catalog offline, and the AI model list follows the account you select.",
+        "All-New 50-Pack Lock Screen Art & 50 Custom Fingerprint Unlock Animations: every one of the 50 New packs now ships bespoke Lock, Unlock, Fingerprint, PIN numpad, Pattern unlock, and Clock frame artwork plus its own unique fingerprint unlock animation (enabled by default and remembered). In Advanced mode, mix and match packs with live previews right next to every pack for Lock/Unlock icons, Fingerprint icon, Fingerprint animation, Pattern, PIN numpad, and Clock!",
+        "Frameless Icons Across All 50 Packs, Live Previews & AI Custom Icon Checkboxes: all 49 framed New packs now ship matching bespoke frameless icons (Multicolor, Signature color, and Accent tint across Settings, My Files, App info, and Power menu), while Moo Moo keeps its signature frameless icons and gains a new hollow squircle outline framed set. Turn on the Frameless icons switch in Settings to live-update the preview, Icon style strip, and Advanced mode pack dropdown previews; long-press any pack to inspect both Framed and Frameless Multicolor & Accent tint artwork. In New AI Theme › Draw custom art, choose Dark and Light custom icon art independently for both Framed and Frameless icons.",
+        "True Liquid Glass & Expanded Surface Finishes Everywhere: upgraded 4-layer refractive Liquid Glass plus Glass, Outlined, Gradient, Elevated, 3D Sculpted, Neon, and Dark Glow finishes now extend across Quick Panel tiles, Quick Panel containers & detail popups, Notification cards, Popup dialogs/menus/toasts, Brightness & Volume bars, Lock Screen clocks/shortcuts/PIN pads, Settings cards, SwitchBars, Search bars, One UI Home folders, and App Icon Badges across One UI 7, 8, 8.5, and 9 — and the AI theme engine knows every new option too!",
+        "Rock-Solid Polish & One UI 7–9 Stability: improved companion detection across One UI 7, 8, 8.5, and 9 (fixing shared-UID reporting, unlock/update reconnects, and concurrent status checks), fixed the Package Installer extra dialog frame, and kept Samsung Keyboard firmly in place whenever a theme is applied.",
+        "Settings & One UI Dashboard Enhancements: card outlines, gradients, glass & liquid-glass surfaces, Settings background dropdown (Color only, Import image, or all 50 pack Settings backgrounds), Auto-enhance Settings from pack, collapsing header banners & gradient titles, Samsung Account avatar ring, top-right overflow popup outlines, Quick Panel long-press detail popup switches & buttons, plus full theming for Samsung Account, Accessibility, Digital Wellbeing, Settings Search, Modes & Routines, Biometrics, and Device Care.",
+        "Upgraded Application Icons & Badges: new Liquid Glass, Aurora Mesh, 3D Sculpted, Dark Glass, 3D Depth, Frosted Satin, and Chrome styles, 5 new shapes (Octagon, Diamond, Shield, Arch, Heart), configurable rim thickness, Adaptive Color & Universal Icon modes, full App Icon Badge customization (all 9 finishes, 6 shapes, corner position, scale), One UI Home folder backgrounds, unclipped shapes and day/night palettes on supported versions, and a new App Icons & Badges live preview.",
+        "Standalone Theme Weather & Weather Frog Home Screen Widgets (Weather Pill, Weather Card, Forecast Card, and active-weather Weather Frog scenes) that automatically match your active theme colors and custom font.",
+        "Universal Custom Font Support (.ttf / .otf / .ttc across Lock Screen & AOD, Settings, Weather/Widgets, and Samsung Keyboard without modifying system partitions), Notification Card Theme dropdown at the top of Advanced mode Notifications, plus new Lock Screen (with live fingerprint animation), App Icons, Device Care, and upgraded Samsung Keyboard live previews.",
+        "New AI Theme adds an \"Icons without frames\" preference (also available in Create an art set and single-icon generation) that lets the AI draw standalone icons floating freely on a transparent background with no box, tile, disc, or badge — inspired by Moo Moo's frameless style, yet open to any shape, material, or artistic look imaginable."
+      ],
+      "version_code": 2488330,
+      "source_commit": "9cdfd683f5465c622e6395ca350ce9616688c4e7"
+    }
+  ]
 }
