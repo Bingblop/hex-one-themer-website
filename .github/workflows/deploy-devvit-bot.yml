@@ -8,6 +8,12 @@ on:
       - "hex-next-bot/**"
       - ".github/workflows/deploy-devvit-bot.yml"
   workflow_dispatch:
+    inputs:
+      install_subreddit:
+        description: "Subreddit to install/upgrade after uploading (blank to upload only)"
+        type: string
+        required: false
+        default: "HexNext"
 
 permissions:
   contents: read
@@ -21,6 +27,8 @@ jobs:
     name: Build and upload hex-next-bot
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN != '' || secrets.DEVVIT_TOKEN != '' }}
     defaults:
       run:
         working-directory: hex-next-bot
@@ -41,16 +49,26 @@ jobs:
       - name: Run typecheck, unit tests, and build
         run: npm run test
 
-      - name: Skip upload when DEVVIT_TOKEN secret is not configured
+      - name: Skip upload when DEVVIT_AUTH_TOKEN secret is not configured
         if: ${{ env.HAS_DEVVIT_TOKEN != 'true' }}
-        env:
-          HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN != '' }}
         run: |
-          echo "::notice::DEVVIT_TOKEN secret is not configured yet. Add your ~/.devvit/token as DEVVIT_TOKEN in Repository Settings -> Secrets and variables -> Actions to enable automatic Devvit uploads."
+          echo "::notice::DEVVIT_AUTH_TOKEN secret is not configured yet. Run 'npx devvit login --copy-paste', copy ~/.devvit/token, and add it as DEVVIT_AUTH_TOKEN in Repository Settings -> Secrets and variables -> Actions to enable automatic Devvit uploads."
 
       - name: Upload bot to Reddit Devvit
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
         env:
-          HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN != '' }}
-          DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN }}
-        run: npx devvit upload
+          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
+        run: npx devvit upload --just-do-it
+
+      - name: Install or upgrade bot on target subreddit
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && inputs.install_subreddit != '' }}
+        env:
+          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
+          TARGET_SUBREDDIT: ${{ inputs.install_subreddit }}
+        run: |
+          sub="${TARGET_SUBREDDIT#r/}"
+          if [[ ! "$sub" =~ ^[A-Za-z0-9_]{2,21}$ ]]; then
+            echo "::error::Invalid subreddit name: $TARGET_SUBREDDIT"
+            exit 1
+          fi
+          npx devvit install "r/$sub"

@@ -45,7 +45,7 @@
       "themeQueue": {
         "type": "paragraph",
         "label": "Theme Pack Queue (Posted Next in Order)",
-        "helpText": "Optional comma- or newline-separated theme pack IDs or names to post next in exact order (e.g. galaxy, solar, emerald). Leave blank to pick randomly without repeating until all 50 packs have been posted.",
+        "helpText": "Optional comma- or newline-separated theme pack IDs or names to post next in exact order (e.g. galaxy, aquatica, kameha). Leave blank to pick randomly without repeating until all 50 packs have been posted.",
         "defaultValue": ""
       },
       "changelogDelayHours": {

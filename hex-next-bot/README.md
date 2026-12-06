@@ -22,23 +22,25 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
   - Ordered theme pack queue input box.
   - **Google Play Store Link** input box (adds the clickable Play Store link and standard Google Play Store badge image at the bottom of every post alongside `#HexNext` and `Hex Next Website`).
 
-## One-Time Setup & Deployment (GitHub Option A)
+## One-Time Setup & Deployment
 
-1. Generate your Devvit CLI token locally once:
+1. Generate your Devvit CLI token locally once (works on any computer, phone/Termux, or SSH session):
    ```bash
-   npx devvit login
+   npx devvit login --copy-paste
    cat ~/.devvit/token
    ```
-2. Add that token to **`Bingblop/hexnext-site` → Settings → Secrets and variables → Actions** as **`DEVVIT_TOKEN`**.
-3. Pushing changes under `hex-next-bot/` to `main` automatically builds and uploads the bot via `.github/workflows/deploy-devvit-bot.yml`.
-4. To upload or playtest manually from a terminal:
+2. Add the entire output of `~/.devvit/token` to **`Bingblop/hexnext-site` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback).
+3. Run **Actions → Deploy Devvit Bot → Run workflow** (with `install_subreddit` set to `HexNext`), which builds, uploads the bot to Reddit Devvit (`npx devvit upload --just-do-it`), and installs/upgrades it on `r/HexNext` (`npx devvit install r/HexNext`). Future pushes to `hex-next-bot/**` on `main` automatically build and upload new versions.
+4. Or upload and upgrade manually from a terminal:
    ```bash
    cd hex-next-bot
    npm ci
    npm run build
-   npx devvit upload
+   npx devvit upload --just-do-it
+   npx devvit install r/HexNext
    ```
-5. Open your subreddit's **Mod Tools → Installed Apps → hex-next-bot** to configure your live settings and paste your Google Play Store link whenever ready.
+5. In **`r/HexNext` → Mod Tools → Look and Feel → Post Flair**, ensure you have post flairs named **`Theme Share`** and **`Announcement`** (or update the flair names in the bot's settings).
+6. Open **`r/HexNext` → Mod Tools → Installed Apps → hex-next-bot** to configure your live settings (auto-post toggles, posting frequency, changelog delay, optional queue, and Google Play Store URL), then test with **Hex Next Bot: Status** from the subreddit mod menu.
 
 ## Preview Rendering Pipeline
 

@@ -183,17 +183,34 @@ async function resolveFlairId(subredditName: string, desiredFlair: string): Prom
   }
 }
 
+const SLIDE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 async function uploadImagesBatched(
   items: readonly { url: string; caption: string }[],
-  batchSize = 4
+  cacheVersion = '',
+  batchSize = 5
 ): Promise<UploadedImage[]> {
   const uploaded: UploadedImage[] = [];
   for (let i = 0; i < items.length; i += batchSize) {
     const slice = items.slice(i, i + batchSize);
     const settled = await Promise.all(
       slice.map(async (item) => {
+        const cacheKey = cacheVersion
+          ? `hex_next_bot:slide_media:v1:${cacheVersion}:${item.url}`
+          : '';
         try {
+          if (cacheKey) {
+            const cached = await redis.get(cacheKey);
+            if (cached) {
+              return { mediaUrl: cached, caption: item.caption };
+            }
+          }
           const asset = await media.upload({ url: item.url, type: 'image' });
+          if (cacheKey) {
+            await redis.set(cacheKey, asset.mediaUrl, {
+              expiration: new Date(Date.now() + SLIDE_CACHE_TTL_MS),
+            });
+          }
           return { mediaUrl: asset.mediaUrl, caption: item.caption };
         } catch (err) {
           console.error(`Failed to upload preview image ${item.url}:`, err);
@@ -261,7 +278,7 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
       caption: slide.caption,
     }));
 
-    const uploadedSlides = await uploadImagesBatched(slideInputs);
+    const uploadedSlides = await uploadImagesBatched(slideInputs, catalog.generatedAt);
     if (slideInputs.length > 0 && uploadedSlides.length !== slideInputs.length) {
       return { posted: false, reason: 'media_upload_failed', packId: pack.id, packName: pack.name };
     }
