@@ -511,11 +511,15 @@
           b.tabIndex = n === i ? 0 : -1;
         });
         var isAccent = looks[i].k === 'accent';
+        var isFrameless = looks[i].k === 'frameless';
         var label = looks[i].label.replace(/colour/g, 'color').replace(/Colour/g, 'Color');
+        var cardLabel = isFrameless ? 'Frameless multicolor' : label;
         note.textContent = isAccent
           ? 'Accent tint follows your own accent color in the app. Shown here in Material 3 primary accent.'
-          : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
-        cards.forEach(function (cd) { cd.card.sub.textContent = label + ' · ' + cd.count; });
+          : isFrameless
+            ? 'Frameless multicolor icons — enabled by default in #Hex Next (switch between framed and frameless anytime in Settings).'
+            : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
+        cards.forEach(function (cd) { cd.card.sub.textContent = cardLabel + ' · ' + cd.count; });
         sheet(arts, theme, looks[i].file, isAccent);
         activeAccentRefresh = isAccent ? function () { sheet(arts, theme, looks[i].file, true); } : null;
       };

@@ -6,8 +6,8 @@ WebP files to assets/themes/<id>/:
 
     wallpaper.webp                     the pack wallpaper
     card.webp, card-night.webp         the notification card art
-    look-<key>.webp                    one sprite sheet per icon look (Multicolour, Signature
-                                       colour, Accent tint): Settings, My Files, Quick panel,
+    look-<key>.webp                    one sprite sheet per icon look (Multicolor, Frameless
+                                       multicolor, Accent tint): Settings, My Files, Quick panel,
                                        power menu and navigation bar art, one square tile each,
                                        drawn on the pack's card colour (no alpha: a third the size)
     parts.webp                         switches (composed from track and thumb), checkboxes,
@@ -90,7 +90,7 @@ WORDS = {
     "qr": "QR", "sos": "SOS", "wifi": "Wi-Fi", "ai": "AI", "devicecare": "device care",
     "digitalwellbeing": "digital wellbeing", "homescreen": "home screen", "lockscreen": "lock screen",
     "donotdisturb": "do not disturb", "donot": "do not", "autorotate": "auto rotate", "land": "landscape",
-    "port": "portrait", "colorcorrection": "colour correction", "extradim": "extra dim",
+    "port": "portrait", "colorcorrection": "color correction", "extradim": "extra dim",
     "eyecomfortshield": "eye comfort shield", "mobilehotspot": "mobile hotspot",
     "privacydisplay": "privacy display", "soundmode": "sound mode", "cameraaccess": "camera access",
     "microphoneaccess": "microphone access", "nearbydevices": "nearby devices", "sharesos": "share SOS",
@@ -198,12 +198,19 @@ class Pack:
 
     def looks(self) -> list[tuple[str, str]]:
         """The icon looks a person can pick, (option key, label); one plain look when none."""
+        has_frameless = any(c.endswith("-frameless") for c in self.by_category)
         for option in self.json.get("options", []):
             keys = option.get("keys") or []
             if option.get("type") == "select" and keys:
                 choices = option.get("choices") or []
-                return [(k, re.sub(r"\s*\([^)]*\)\s*$", "", choices[i]).strip() if i < len(choices) else k.title())
-                        for i, k in enumerate(keys)]
+                result = []
+                for i, k in enumerate(keys):
+                    if k == "signature" and has_frameless:
+                        result.append(("frameless", "Frameless"))
+                    else:
+                        label = re.sub(r"\s*\([^)]*\)\s*$", "", choices[i]).strip() if i < len(choices) else k.title()
+                        result.append((k, label))
+                return result
         return [("standard", "Standard")]
 
     def stack(self, category: str, resource: str) -> list[tuple[Path, str | None]]:
