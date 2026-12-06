@@ -40,7 +40,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           cache-dependency-path: hex-next-bot/package-lock.json
 
@@ -72,4 +72,15 @@ jobs:
             echo "::error::Invalid subreddit name: $TARGET_SUBREDDIT"
             exit 1
           fi
-          npx devvit install "r/$sub"
+          # Reddit needs a brief processing window after `devvit upload` before the new version can be installed.
+          sleep 10
+          for attempt in 1 2 3 4 5 6; do
+            if npx devvit install "r/$sub"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              exit 1
+            fi
+            echo "Version still processing on Reddit (attempt $attempt/6); retrying in 10s..."
+            sleep 10
+          done
