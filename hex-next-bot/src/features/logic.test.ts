@@ -315,7 +315,10 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
 
     const bundledSnapshot = JSON.parse(
       readFileSync(new URL('../data/catalog.snapshot.json', import.meta.url), 'utf8')
-    ) as { packs: unknown[] };
+    ) as { packs: Array<{ slides: Array<{ file: string; caption: string }> }> };
     assert.equal(bundledSnapshot.packs.length, 50);
+    assert.equal(bundledSnapshot.packs[0]!.slides.length, 14);
+    assert.equal(bundledSnapshot.packs[0]!.slides[9]!.file, '10-icons-unique-frameless-framed.png');
+    assert.equal(bundledSnapshot.packs[0]!.slides[10]!.file, '11-icons-universal-frameless-framed.png');
   });
 });

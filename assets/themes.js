@@ -505,10 +505,10 @@
         return b;
       });
       var lookNotes = {
-        'unique-frameless': 'Unique frameless multicolor icons — bespoke per-pack art enabled by default in #Hex Next.',
-        'unique-framed': 'Unique framed multicolor icons — bespoke per-pack art framed inside matching pack badges.',
-        'regular-frameless': 'Regular frameless multicolor icons — classic #Hex Next icons styled for this pack with no frame.',
-        'regular-framed': 'Regular framed multicolor icons — classic #Hex Next icons framed inside matching pack badges.'
+        'unique-frameless': 'Frameless Icons (Unique) — bespoke per-pack multicolor art enabled by default in #Hex Next.',
+        'regular-frameless': 'Frameless Icons (Universal) — classic #Hex Next multicolor icons styled for this pack with no frame.',
+        'unique-framed': 'Framed Icons (Unique) — bespoke per-pack multicolor art framed inside matching pack badges.',
+        'regular-framed': 'Framed Icons (Universal) — classic #Hex Next multicolor icons framed inside matching pack badges.'
       };
       var pick = function (i, remember) {
         if (remember) lookKey = looks[i].k;
@@ -519,7 +519,7 @@
         var key = looks[i].k;
         var isAccent = key === 'accent';
         var label = looks[i].label.replace(/colour/g, 'color').replace(/Colour/g, 'Color');
-        var cardLabel = lookNotes[key] ? label + ' multicolor' : label;
+        var cardLabel = label;
         note.textContent = lookNotes[key] || (isAccent
           ? 'Accent tint follows your own accent color in the app. Shown here in Material 3 primary accent.'
           : looks.length > 1 ? 'Every pack includes ' + looks.length + ' multicolor icon looks. Pick a tab to compare.' : '');

@@ -6,7 +6,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
 
 - **Automated Multicolor Theme Pack Showcases (`Theme Share` flair)**:
   - Publishes one theme pack per post on your configured schedule.
-  - Embeds up to **20 high-resolution images per post** (19 crisp 1080×1350 phone-mockup previews covering wallpaper, lock screen clock/PIN keypad/pattern dots/fingerprint art, custom Status Bar icons, Quick Panel with pack-art brightness & volume bars, notification cards, dark/light Settings, Settings backgrounds & headers, Samsung Keyboard, Phone Dialer with custom keypad keys, pack & One UI pack-art switches/scrubbers/controls, and **all 4 multicolor icon sets in order: Unique Frameless, Unique Framed, Regular Frameless, and Regular Framed** — skipping accent and signature looks — plus the standard Google Play Store badge when configured).
+  - Embeds up to **15 high-resolution images per post** (14 crisp 1080×1350 phone-mockup & close-up previews covering wallpaper, lock screen clock/PIN keypad/pattern dots/fingerprint art, custom Status Bar icons, Quick Panel with pack-art brightness & volume bars, notification cards, dark/light Settings, Settings backgrounds & headers, Samsung Keyboard, Phone Dialer with custom keypad keys, pack & One UI pack-art switches/scrubbers/controls, **2-up close-up icon showcase slides pairing Frameless & Framed (Unique) and Frameless & Framed (Universal)** with full per-pack icon counts in the headers, and close-up Quick Panel glyphs — plus the standard Google Play Store badge when configured).
   - Highlights the theme pack name along with factual `#Hex Next` architecture details and exact color palette tokens.
 - **50-Pack Non-Repeating Randomizer Gate + Ordered Queue**:
   - Queue upcoming theme packs in exact order from **Mod Tools → Installed Apps → hex-next-bot** or via the moderator menu action **Hex Next Bot: Queue Theme Packs**.
@@ -52,7 +52,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
 
 ## Preview Rendering Pipeline
 
-GitHub Pages runs `python3 hex-next-bot/tools/render_previews.py --out hex-next-bot/previews` during `.github/workflows/pages.yml` deployment, publishing all 50 packs' 19 high-resolution multicolor slides and `catalog.json` without bloating git history.
+GitHub Pages runs `python3 hex-next-bot/tools/render_previews.py --out hex-next-bot/previews` during `.github/workflows/pages.yml` deployment, publishing all 50 packs' 14 high-resolution multicolor close-up slides and `catalog.json` without bloating git history.
 
 ## Local Tests
 

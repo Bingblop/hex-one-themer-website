@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:18:02Z",
+  "generatedAt": "2026-12-07T22:08:09Z",
   "totalPacks": 50,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -55,43 +55,23 @@
           "caption": "Galaxy — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Galaxy — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Galaxy — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Galaxy — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Galaxy — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Galaxy — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Galaxy — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Galaxy — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Galaxy — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Galaxy — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Galaxy — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Galaxy — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Galaxy — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Galaxy — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Galaxy — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -195,43 +175,23 @@
           "caption": "Heroes — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Heroes — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Heroes — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Heroes — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Heroes — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Heroes — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Heroes — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Heroes — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Heroes — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Heroes — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Heroes — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Heroes — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Heroes — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Heroes — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Heroes — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -335,43 +295,23 @@
           "caption": "Kameha — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Kameha — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Kameha — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Kameha — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Kameha — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Kameha — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Kameha — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Kameha — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Kameha — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Kameha — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Kameha — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Kameha — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Kameha — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Kameha — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Kameha — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -475,43 +415,23 @@
           "caption": "Anime — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Anime — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Anime — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Anime — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Anime — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Anime — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Anime — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Anime — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Anime — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Anime — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Anime — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Anime — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Anime — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Anime — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Anime — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -615,43 +535,23 @@
           "caption": "Athletics — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Athletics — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Athletics — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Athletics — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Athletics — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Athletics — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Athletics — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Athletics — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Athletics — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Athletics — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Athletics — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Athletics — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Athletics — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Athletics — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Athletics — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -755,43 +655,23 @@
           "caption": "Beach Day — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Beach Day — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Beach Day — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Beach Day — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Beach Day — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Beach Day — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Beach Day — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Beach Day — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Beach Day — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Beach Day — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Beach Day — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Beach Day — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Beach Day — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Beach Day — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Beach Day — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -895,43 +775,23 @@
           "caption": "Medieval — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Medieval — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Medieval — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Medieval — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Medieval — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Medieval — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Medieval — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Medieval — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Medieval — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Medieval — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Medieval — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Medieval — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Medieval — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Medieval — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Medieval — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1035,43 +895,23 @@
           "caption": "Aquatica — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Aquatica — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Aquatica — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Aquatica — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Aquatica — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Aquatica — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Aquatica — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Aquatica — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Aquatica — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Aquatica — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Aquatica — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Aquatica — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Aquatica — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Aquatica — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Aquatica — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1175,43 +1015,23 @@
           "caption": "Rainforest — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Rainforest — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Rainforest — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Rainforest — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Rainforest — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Rainforest — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Rainforest — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Rainforest — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Rainforest — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Rainforest — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Rainforest — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Rainforest — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Rainforest — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Rainforest — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Rainforest — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1315,43 +1135,23 @@
           "caption": "Arctic Freeze — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Arctic Freeze — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Arctic Freeze — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Arctic Freeze — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Arctic Freeze — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Arctic Freeze — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Arctic Freeze — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Arctic Freeze — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Arctic Freeze — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Arctic Freeze — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Arctic Freeze — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Arctic Freeze — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Arctic Freeze — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Arctic Freeze — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Arctic Freeze — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1455,43 +1255,23 @@
           "caption": "Fluffkins — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Fluffkins — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Fluffkins — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Fluffkins — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Fluffkins — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Fluffkins — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Fluffkins — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Fluffkins — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Fluffkins — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Fluffkins — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Fluffkins — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Fluffkins — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Fluffkins — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Fluffkins — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Fluffkins — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1595,43 +1375,23 @@
           "caption": "Galactica — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Galactica — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Galactica — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Galactica — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Galactica — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Galactica — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Galactica — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Galactica — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Galactica — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Galactica — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Galactica — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Galactica — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Galactica — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Galactica — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Galactica — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1735,43 +1495,23 @@
           "caption": "Magical — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Magical — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Magical — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Magical — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Magical — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Magical — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Magical — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Magical — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Magical — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Magical — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Magical — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Magical — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Magical — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Magical — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Magical — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -1875,43 +1615,23 @@
           "caption": "America — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "America — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "America — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "America — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "America — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "America — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "America — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "America — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "America — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "America — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "America — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "America — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "America — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "America — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "America — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2015,43 +1735,23 @@
           "caption": "Earth — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Earth — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Earth — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Earth — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Earth — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Earth — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Earth — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Earth — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Earth — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Earth — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Earth — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Earth — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Earth — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Earth — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Earth — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2155,43 +1855,23 @@
           "caption": "Blue Dudes — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Blue Dudes — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Blue Dudes — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Blue Dudes — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Blue Dudes — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Blue Dudes — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Blue Dudes — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Blue Dudes — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Blue Dudes — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Blue Dudes — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Blue Dudes — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Blue Dudes — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Blue Dudes — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Blue Dudes — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Blue Dudes — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2295,43 +1975,23 @@
           "caption": "Nostalgia — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Nostalgia — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Nostalgia — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Nostalgia — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Nostalgia — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Nostalgia — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Nostalgia — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Nostalgia — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Nostalgia — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Nostalgia — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Nostalgia — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Nostalgia — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Nostalgia — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Nostalgia — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Nostalgia — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2435,43 +2095,23 @@
           "caption": "Video Games 1 — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Video Games 1 — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Video Games 1 — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Video Games 1 — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Video Games 1 — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Video Games 1 — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Video Games 1 — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Video Games 1 — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Video Games 1 — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Video Games 1 — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Video Games 1 — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Video Games 1 — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Video Games 1 — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Video Games 1 — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Video Games 1 — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2575,43 +2215,23 @@
           "caption": "Video Games 2 — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Video Games 2 — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Video Games 2 — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Video Games 2 — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Video Games 2 — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Video Games 2 — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Video Games 2 — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Video Games 2 — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Video Games 2 — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Video Games 2 — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Video Games 2 — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Video Games 2 — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Video Games 2 — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Video Games 2 — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Video Games 2 — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2715,43 +2335,23 @@
           "caption": "Poke — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Poke — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Poke — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Poke — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Poke — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Poke — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Poke — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Poke — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Poke — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Poke — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Poke — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Poke — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Poke — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Poke — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Poke — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2855,43 +2455,23 @@
           "caption": "Weather — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Weather — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Weather — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Weather — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Weather — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Weather — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Weather — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Weather — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Weather — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Weather — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Weather — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Weather — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Weather — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Weather — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Weather — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -2995,43 +2575,23 @@
           "caption": "Autumn — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Autumn — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Autumn — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Autumn — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Autumn — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Autumn — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Autumn — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Autumn — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Autumn — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Autumn — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Autumn — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Autumn — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Autumn — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Autumn — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Autumn — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3135,43 +2695,23 @@
           "caption": "Junkfood — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Junkfood — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Junkfood — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Junkfood — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Junkfood — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Junkfood — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Junkfood — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Junkfood — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Junkfood — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Junkfood — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Junkfood — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Junkfood — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Junkfood — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Junkfood — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Junkfood — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3275,43 +2815,23 @@
           "caption": "Luxury Cars — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Luxury Cars — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Luxury Cars — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Luxury Cars — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Luxury Cars — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Luxury Cars — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Luxury Cars — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Luxury Cars — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Luxury Cars — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Luxury Cars — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Luxury Cars — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Luxury Cars — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Luxury Cars — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Luxury Cars — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Luxury Cars — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3415,43 +2935,23 @@
           "caption": "Heart Attack — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Heart Attack — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Heart Attack — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Heart Attack — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Heart Attack — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Heart Attack — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Heart Attack — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Heart Attack — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Heart Attack — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Heart Attack — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Heart Attack — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Heart Attack — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Heart Attack — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Heart Attack — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Heart Attack — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3555,43 +3055,23 @@
           "caption": "Sky — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Sky — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Sky — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Sky — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Sky — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Sky — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Sky — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Sky — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Sky — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Sky — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Sky — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Sky — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Sky — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Sky — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Sky — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3695,43 +3175,23 @@
           "caption": "Upset Birds — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Upset Birds — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Upset Birds — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Upset Birds — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Upset Birds — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Upset Birds — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Upset Birds — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Upset Birds — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Upset Birds — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Upset Birds — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Upset Birds — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Upset Birds — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Upset Birds — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Upset Birds — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Upset Birds — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3835,43 +3295,23 @@
           "caption": "Zombie Planters — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Zombie Planters — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Zombie Planters — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Zombie Planters — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Zombie Planters — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Zombie Planters — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Zombie Planters — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Zombie Planters — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Zombie Planters — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Zombie Planters — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Zombie Planters — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Zombie Planters — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Zombie Planters — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Zombie Planters — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Zombie Planters — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -3975,43 +3415,23 @@
           "caption": "Fantasy — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Fantasy — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Fantasy — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Fantasy — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Fantasy — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Fantasy — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Fantasy — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Fantasy — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Fantasy — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Fantasy — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Fantasy — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Fantasy — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Fantasy — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Fantasy — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Fantasy — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4115,43 +3535,23 @@
           "caption": "MMO — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "MMO — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "MMO — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "MMO — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "MMO — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "MMO — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "MMO — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "MMO — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "MMO — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "MMO — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "MMO — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "MMO — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "MMO — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "MMO — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "MMO — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4255,43 +3655,23 @@
           "caption": "FF — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "FF — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "FF — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "FF — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "FF — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "FF — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "FF — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "FF — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "FF — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "FF — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "FF — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "FF — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "FF — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "FF — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "FF — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4395,43 +3775,23 @@
           "caption": "Pixelized — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Pixelized — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Pixelized — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Pixelized — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Pixelized — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Pixelized — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Pixelized — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Pixelized — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Pixelized — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Pixelized — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Pixelized — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Pixelized — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Pixelized — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Pixelized — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Pixelized — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4535,43 +3895,23 @@
           "caption": "Moo Moo — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Moo Moo — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Moo Moo — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Moo Moo — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Moo Moo — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Moo Moo — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Moo Moo — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Moo Moo — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Moo Moo — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Moo Moo — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Moo Moo — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Moo Moo — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Moo Moo — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Moo Moo — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Moo Moo — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4675,43 +4015,23 @@
           "caption": "Apples — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Apples — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Apples — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Apples — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Apples — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Apples — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Apples — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Apples — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Apples — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Apples — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Apples — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Apples — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Apples — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Apples — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Apples — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4815,43 +4135,23 @@
           "caption": "Color — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Color — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Color — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Color — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Color — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Color — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Color — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Color — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Color — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Color — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Color — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Color — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Color — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Color — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Color — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -4955,43 +4255,23 @@
           "caption": "Hyper — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Hyper — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Hyper — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Hyper — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Hyper — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Hyper — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Hyper — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Hyper — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Hyper — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Hyper — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Hyper — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Hyper — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Hyper — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Hyper — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Hyper — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5095,43 +4375,23 @@
           "caption": "Computer — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Computer — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Computer — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Computer — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Computer — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Computer — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Computer — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Computer — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Computer — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Computer — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Computer — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Computer — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Computer — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Computer — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Computer — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5235,43 +4495,23 @@
           "caption": "Mactop — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Mactop — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Mactop — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Mactop — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Mactop — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Mactop — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Mactop — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Mactop — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Mactop — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Mactop — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Mactop — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Mactop — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Mactop — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Mactop — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Mactop — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5375,43 +4615,23 @@
           "caption": "Fruity Tooty — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Fruity Tooty — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Fruity Tooty — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Fruity Tooty — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Fruity Tooty — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Fruity Tooty — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Fruity Tooty — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Fruity Tooty — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Fruity Tooty — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Fruity Tooty — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Fruity Tooty — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Fruity Tooty — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Fruity Tooty — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Fruity Tooty — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Fruity Tooty — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5515,43 +4735,23 @@
           "caption": "Beanie — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Beanie — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Beanie — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Beanie — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Beanie — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Beanie — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Beanie — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Beanie — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Beanie — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Beanie — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Beanie — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Beanie — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Beanie — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Beanie — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Beanie — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5655,43 +4855,23 @@
           "caption": "Stone Age — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Stone Age — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Stone Age — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Stone Age — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Stone Age — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Stone Age — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Stone Age — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Stone Age — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Stone Age — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Stone Age — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Stone Age — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Stone Age — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Stone Age — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Stone Age — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Stone Age — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5795,43 +4975,23 @@
           "caption": "Future — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Future — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Future — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Future — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Future — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Future — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Future — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Future — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Future — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Future — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Future — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Future — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Future — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Future — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Future — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -5935,43 +5095,23 @@
           "caption": "Oz — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Oz — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Oz — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Oz — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Oz — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Oz — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Oz — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Oz — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Oz — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Oz — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Oz — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Oz — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Oz — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Oz — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Oz — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6075,43 +5215,23 @@
           "caption": "Steroids — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Steroids — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Steroids — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Steroids — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Steroids — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Steroids — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Steroids — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Steroids — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Steroids — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Steroids — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Steroids — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Steroids — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Steroids — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Steroids — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Steroids — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6215,43 +5335,23 @@
           "caption": "Ocean Life — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Ocean Life — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Ocean Life — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Ocean Life — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Ocean Life — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Ocean Life — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Ocean Life — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Ocean Life — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Ocean Life — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Ocean Life — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Ocean Life — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Ocean Life — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Ocean Life — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Ocean Life — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Ocean Life — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6355,43 +5455,23 @@
           "caption": "Safari — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Safari — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Safari — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Safari — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Safari — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Safari — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Safari — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Safari — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Safari — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Safari — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Safari — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Safari — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Safari — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Safari — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Safari — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6495,43 +5575,23 @@
           "caption": "Overdrive — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Overdrive — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Overdrive — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Overdrive — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Overdrive — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Overdrive — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Overdrive — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Overdrive — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Overdrive — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Overdrive — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Overdrive — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Overdrive — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Overdrive — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Overdrive — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Overdrive — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6635,43 +5695,23 @@
           "caption": "Afterglow — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Afterglow — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Afterglow — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Afterglow — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Afterglow — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Afterglow — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Afterglow — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Afterglow — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Afterglow — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Afterglow — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Afterglow — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Afterglow — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Afterglow — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Afterglow — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Afterglow — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6775,43 +5815,23 @@
           "caption": "Rock Paper Scissors — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Rock Paper Scissors — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Rock Paper Scissors — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Rock Paper Scissors — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Rock Paper Scissors — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Rock Paper Scissors — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Rock Paper Scissors — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Rock Paper Scissors — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Rock Paper Scissors — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Rock Paper Scissors — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Rock Paper Scissors — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Rock Paper Scissors — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Rock Paper Scissors — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Rock Paper Scissors — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Rock Paper Scissors — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
@@ -6915,43 +5935,23 @@
           "caption": "Titanium — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls"
         },
         {
-          "file": "10-settings-unique-frameless.png",
-          "caption": "Titanium — All 54 Unique Frameless Multicolor Settings Icons"
+          "file": "10-icons-unique-frameless-framed.png",
+          "caption": "Titanium — Frameless (114) & Framed (114) Unique Icons Across One UI"
         },
         {
-          "file": "11-settings-unique-framed.png",
-          "caption": "Titanium — All 54 Unique Framed Multicolor Settings Icons"
+          "file": "11-icons-universal-frameless-framed.png",
+          "caption": "Titanium — Frameless (114) & Framed (114) Universal Icons Across One UI"
         },
         {
-          "file": "12-settings-regular-frameless.png",
-          "caption": "Titanium — All 54 Regular Frameless Multicolor Settings Icons"
+          "file": "12-qs-glyphs-closeup.png",
+          "caption": "Titanium — 129 Custom Quick Panel Glyphs (Close-Up Highlights)"
         },
         {
-          "file": "13-settings-regular-framed.png",
-          "caption": "Titanium — All 54 Regular Framed Multicolor Settings Icons"
+          "file": "13-statusbar-navbar-4looks.png",
+          "caption": "Titanium — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles"
         },
         {
-          "file": "14-myfiles-unique-icons.png",
-          "caption": "Titanium — All 42 Unique Frameless & Unique Framed My Files Icons"
-        },
-        {
-          "file": "15-myfiles-regular-icons.png",
-          "caption": "Titanium — All 42 Regular Frameless & Regular Framed My Files Icons"
-        },
-        {
-          "file": "16-power-appinfo-4looks.png",
-          "caption": "Titanium — Power Menu & App Info in All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "17-qs-glyphs-all.png",
-          "caption": "Titanium — All 129 Multicolor Quick Panel Glyphs"
-        },
-        {
-          "file": "18-statusbar-navbar-4looks.png",
-          "caption": "Titanium — Status Bar, Nav Bar & All 4 Multicolor Icon Styles"
-        },
-        {
-          "file": "19-lockscreen-pin-pattern-fingerprint.png",
+          "file": "14-lockscreen-pin-pattern-fingerprint.png",
           "caption": "Titanium — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art"
         }
       ],
