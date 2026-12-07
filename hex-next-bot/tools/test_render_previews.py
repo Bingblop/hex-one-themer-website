@@ -27,8 +27,13 @@ class RenderPreviewsTest(unittest.TestCase):
 
     def test_strictly_skips_accent_and_signature_icon_atlases(self) -> None:
         source = (TOOLS_DIR / "render_previews.py").read_text(encoding="utf-8")
-        self.assertIn("look-multicolor.webp", source)
-        self.assertIn("look-frameless.webp", source)
+        for atlas_name in (
+            "look-uniqueframeless.webp",
+            "look-uniqueframed.webp",
+            "look-regularframeless.webp",
+            "look-regularframed.webp",
+        ):
+            self.assertIn(atlas_name, source)
         self.assertNotIn("look-accent.webp", source)
         self.assertNotIn("look-signature.webp", source)
 
@@ -37,9 +42,23 @@ class RenderPreviewsTest(unittest.TestCase):
         galaxy = next(p for p in packs if p["id"] == "galaxy")
         layout = layouts[galaxy["l"]]
 
+        # Verify all 4 multicolor icon look tabs exist in exact requested order
+        look_keys = [look["k"] for look in layout["looks"]]
+        self.assertEqual(
+            look_keys,
+            ["unique-frameless", "unique-framed", "regular-frameless", "regular-framed"],
+        )
+
         # Verify source sprite sheets preserve real alpha transparency (no opaque tile squares)
         pack_dir = REPO_ROOT / "assets" / "themes" / "galaxy"
-        for asset_name in ("look-multicolor.webp", "look-frameless.webp", "parts.webp", "status-bar.webp"):
+        for asset_name in (
+            "look-uniqueframeless.webp",
+            "look-uniqueframed.webp",
+            "look-regularframeless.webp",
+            "look-regularframed.webp",
+            "parts.webp",
+            "status-bar.webp",
+        ):
             with Image.open(pack_dir / asset_name) as asset:
                 a_min, a_max = asset.convert("RGBA").getchannel("A").getextrema()
                 self.assertEqual(a_min, 0, f"{asset_name} should preserve transparent alpha")
@@ -52,12 +71,21 @@ class RenderPreviewsTest(unittest.TestCase):
             self.assertEqual(len(entry["slides"]), 19)
 
             out_dir = Path(tmp) / "galaxy"
-            stems = {Path(s["file"]).stem for s in entry["slides"]}
-            self.assertIn("11-settings-icons-framed", stems)
-            self.assertIn("12-settings-icons-frameless", stems)
-            self.assertIn("13-myfiles-icons-framed", stems)
-            self.assertIn("14-myfiles-icons-frameless", stems)
-            self.assertIn("18-statusbar-navbar-comparison", stems)
+            stems = [Path(s["file"]).stem for s in entry["slides"]]
+            self.assertEqual(
+                stems[9:13],
+                [
+                    "10-settings-unique-frameless",
+                    "11-settings-unique-framed",
+                    "12-settings-regular-frameless",
+                    "13-settings-regular-framed",
+                ],
+            )
+            self.assertIn("14-myfiles-unique-icons", stems)
+            self.assertIn("15-myfiles-regular-icons", stems)
+            self.assertIn("16-power-appinfo-4looks", stems)
+            self.assertIn("17-qs-glyphs-all", stems)
+            self.assertIn("18-statusbar-navbar-4looks", stems)
             self.assertIn("19-lockscreen-pin-pattern-fingerprint", stems)
             for slide in entry["slides"]:
                 slide_path = out_dir / slide["file"]

@@ -407,7 +407,7 @@
     var root = el('div', 'pack-body');
     var vars = {
       '--p-bg': c.bg, '--p-card': c.card, '--p-ink': inkOn(c.bg), '--p-card-ink': inkOn(c.card),
-      '--p-accent': c.accent, '--p-page': c.page, '--p-page-ink': inkOn(c.page)
+      '--p-accent': c.accent, '--p-accent-ink': inkOn(c.accent), '--p-page': c.page, '--p-page-ink': inkOn(c.page)
     };
     Object.keys(vars).forEach(function (k) { root.style.setProperty(k, vars[k]); });
     activeAccentRefresh = null;
@@ -449,7 +449,7 @@
         fig.setAttribute('aria-label', 'Expand ' + theme.name + ' ' + p[1]);
         var dims = p[2] === 'wall' ? [640, 1146]
           : p[2] === 'sbg' ? [540, 960]
-          : p[2] === 'shdr' ? [720, 240]
+          : p[2] === 'shdr' ? [720, 360]
           : p[2] === 'keys' ? [720, 504]
           : [840, 373];
         fig.appendChild(picture(theme, p[0], theme.name + ': ' + p[1].toLowerCase(), dims[0], dims[1]));
@@ -482,10 +482,10 @@
     if (looks.length && layout.parts.length) {
       var chosen = Math.max(0, looks.map(function (l) { return l.k; }).indexOf(lookKey));
       var bar = el('div', 'looks');
-      bar.appendChild(el('span', 'looks-label', 'Icon colors'));
+      bar.appendChild(el('span', 'looks-label', 'Icon style'));
       var group = el('div', 'seg');
       group.setAttribute('role', 'radiogroup');
-      group.setAttribute('aria-label', 'Icon colors');
+      group.setAttribute('aria-label', 'Icon style');
       var note = el('p', 'looks-note');
       var cards = [];
       var buttons = looks.map(function (look, i) {
@@ -504,21 +504,25 @@
         group.appendChild(b);
         return b;
       });
+      var lookNotes = {
+        'unique-frameless': 'Unique frameless multicolor icons — bespoke per-pack art enabled by default in #Hex Next.',
+        'unique-framed': 'Unique framed multicolor icons — bespoke per-pack art framed inside matching pack badges.',
+        'regular-frameless': 'Regular frameless multicolor icons — classic #Hex Next icons styled for this pack with no frame.',
+        'regular-framed': 'Regular framed multicolor icons — classic #Hex Next icons framed inside matching pack badges.'
+      };
       var pick = function (i, remember) {
         if (remember) lookKey = looks[i].k;
         buttons.forEach(function (b, n) {
           b.setAttribute('aria-checked', n === i ? 'true' : 'false');
           b.tabIndex = n === i ? 0 : -1;
         });
-        var isAccent = looks[i].k === 'accent';
-        var isFrameless = looks[i].k === 'frameless';
+        var key = looks[i].k;
+        var isAccent = key === 'accent';
         var label = looks[i].label.replace(/colour/g, 'color').replace(/Colour/g, 'Color');
-        var cardLabel = isFrameless ? 'Frameless multicolor' : label;
-        note.textContent = isAccent
+        var cardLabel = lookNotes[key] ? label + ' multicolor' : label;
+        note.textContent = lookNotes[key] || (isAccent
           ? 'Accent tint follows your own accent color in the app. Shown here in Material 3 primary accent.'
-          : isFrameless
-            ? 'Frameless multicolor icons — enabled by default in #Hex Next (switch between framed and frameless anytime in Settings).'
-            : looks.length > 1 ? 'Every pack comes in ' + looks.length + ' icon looks. Pick one to see all of its art.' : '';
+          : looks.length > 1 ? 'Every pack includes ' + looks.length + ' multicolor icon looks. Pick a tab to compare.' : '');
         cards.forEach(function (cd) { cd.card.sub.textContent = cardLabel + ' · ' + cd.count; });
         sheet(arts, theme, looks[i].file, isAccent);
         activeAccentRefresh = isAccent ? function () { sheet(arts, theme, looks[i].file, true); } : null;

@@ -732,9 +732,10 @@ section { padding: 84px 0; position: relative; }
 .looks-note { margin: 0; color: var(--md-muted); font-size: 14px; flex: 1 1 240px; }
 .seg {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 4px;
-  border-radius: var(--radius-pill);
+  border-radius: 22px;
   background: var(--md-card);
   border: 1px solid var(--md-line);
   max-width: 100%;
@@ -751,7 +752,7 @@ section { padding: 84px 0; position: relative; }
   transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
 }
 .seg button:active { transform: scale(0.95); }
-.seg button[aria-checked="true"] { background: var(--p-accent); color: #0a0e16; }
+.seg button[aria-checked="true"] { background: var(--p-accent); color: var(--p-accent-ink, #0a0e16); }
 .seg button[aria-checked="true"].is-m3-accent { background: var(--md-primary); color: var(--md-on-primary); }
 
 .arts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }

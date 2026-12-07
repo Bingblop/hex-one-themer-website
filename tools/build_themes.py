@@ -6,10 +6,10 @@ WebP files to assets/themes/<id>/:
 
     wallpaper.webp                     the pack wallpaper
     card.webp, card-night.webp         the notification card art
-    look-<key>.webp                    one sprite sheet per icon look (Multicolor, Frameless
-                                       multicolor, Accent tint): Settings, My Files, Quick panel,
-                                       power menu and navigation bar art, one square tile each,
-                                       drawn on the pack's card colour (no alpha: a third the size)
+    look-<key>.webp                    one RGBA sprite sheet per multicolor icon look in order
+                                       (Unique frameless, Unique framed, Regular frameless, Regular
+                                       framed): Settings, My Files, Quick panel, power menu,
+                                       navigation bar, App info, and lock screen art
     parts.webp                         switches (composed from track and thumb), checkboxes,
                                        radios and the dialer buttons, light and dark mode
     dialpad.webp, dialpad-night.webp   the picture behind the Phone keypad
@@ -46,9 +46,16 @@ BEGIN, END = "<!-- themes:begin -->", "<!-- themes:end -->"
 
 TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
-ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is the card colour around it
+ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9]+)\.webp")
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9-]+)\.webp")
+ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
+    ("unique-frameless", "Unique frameless", ("-unique-frameless", "-frameless", "-unique", "")),
+    ("unique-framed", "Unique framed", ("-unique", "")),
+    ("regular-frameless", "Regular frameless", ("-frameless", "")),
+    ("regular-framed", "Regular framed", ("",)),
+]
+ICON_LOOK_SUFFIXES: dict[str, tuple[str, ...]] = {k: suffixes for k, _, suffixes in ICON_LOOKS}
 SWITCH_SPAN = 2      # a switch takes two tiles
 STATUS_BAR_TILE = 72
 STATUS_BAR_COLS = 5
@@ -221,21 +228,14 @@ class Pack:
         return "#" + m.group(1).upper() if m else fallback
 
     def looks(self) -> list[tuple[str, str]]:
-        """The icon looks a person can pick, (option key, label); one plain look when none."""
-        has_frameless = any(c.endswith("-frameless") for c in self.by_category)
-        for option in self.json.get("options", []):
-            keys = option.get("keys") or []
-            if option.get("type") == "select" and keys:
-                choices = option.get("choices") or []
-                result = []
-                for i, k in enumerate(keys):
-                    if k == "signature" and has_frameless:
-                        result.append(("frameless", "Frameless"))
-                    else:
-                        label = re.sub(r"\s*\([^)]*\)\s*$", "", choices[i]).strip() if i < len(choices) else k.title()
-                        result.append((k, label))
-                return result
-        return [("standard", "Standard")]
+        """The 4 multicolor icon preview tabs in exact gallery order."""
+        has_unique_or_frameless = any(
+            c.endswith("-unique") or c.endswith("-unique-frameless") or c.endswith("-frameless")
+            for c in self.by_category
+        )
+        if has_unique_or_frameless:
+            return [(key, label) for key, label, _ in ICON_LOOKS]
+        return [("regular-framed", "Regular framed")]
 
     def stack(self, category: str, resource: str) -> list[tuple[Path, str | None]]:
         """The picture files of one drawable, bottom first, each with the slot that tints it."""
@@ -591,21 +591,26 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     for index, (key, label) in enumerate(looks):
         if not y:
             break
-        keep_alpha = key.lower() != "accent"
-        sheet = Image.new("RGBA", (ATLAS_W, y), (0, 0, 0, 0) if keep_alpha else rgb(card_colour) + (255,))
-        tile_bg = None if keep_alpha else card_colour
+        suffixes = ICON_LOOK_SUFFIXES.get(key, (f"-{key}", ""))
+        sheet = Image.new("RGBA", (ATLAS_W, y), (0, 0, 0, 0))
         for part in layout["parts"]:
-            own = part["k"] if index == 0 else f"{part['k']}-{key}"
-            if index == 0 and not pack.stack(own, part["_res"][0]) and f"{part['k']}-{key}" in pack.by_category:
-                own = f"{part['k']}-{key}"
+            base = part["k"]
             tile, cols = part["t"], ATLAS_W // part["t"]
             for i, resource in enumerate(part["_res"]):
-                picture = compose(pack, pack.stack(own, resource) or pack.stack(part["k"], resource), night_slots=True)
+                stack = []
+                for suffix in suffixes:
+                    candidate = base + suffix
+                    stack = pack.stack(candidate, resource)
+                    if stack:
+                        break
+                if not stack:
+                    stack = pack.stack(base, resource)
+                picture = compose(pack, stack, night_slots=True)
                 if picture is None:
                     continue
-                sheet.alpha_composite(on(tile_bg, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
+                sheet.alpha_composite(on(None, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
         name = f"look-{re.sub(r'[^a-z0-9]+', '', key.lower()) or index}.webp"
-        save(sheet if keep_alpha else sheet.convert("RGB"), out / name, 82)
+        save(sheet, out / name, 82)
         layout["looks"].append({"k": key, "label": label, "file": name})
     layout["atlas"] = [ATLAS_W, y]
     for part in layout["parts"]:
