@@ -22,6 +22,20 @@
       ],
       "version_code": 2488330,
       "source_commit": "9cdfd683f5465c622e6395ca350ce9616688c4e7"
+    },
+    {
+      "version": "3.1.0",
+      "received_at": "2026-12-07T18:13:00Z",
+      "changes": [
+        "⭐ Welcome to Hex Next 3.1.0! All 50 New packs now ship bespoke unique framed & frameless icon sets, 50 custom SeekBar scrubbers, 50 max-quality Settings headers & portrait backgrounds, 75% translucent unfilled bar art, and larger dialpad keys — plus Now Bar custom theming, sharper full-resolution live previews, and stability polish across One UI 7, 8, 8.5, and 9.",
+        "50 Bespoke Unique Icon Sets Across Every New Pack: every one of the 50 New theme packs now carries its own hand-crafted framed and frameless icon set across Settings, My Files, App info buttons, and Power menu (Multicolor, Signature color, and Accent tint). Toggle Unique icons per theme pack ON (default) or OFF right above Frameless icons in Settings Dashboard, press and hold any pack to compare all four looks, and generate Dark and Light framed or frameless unique icons independently in New AI Theme.",
+        "Switches and Scrubbers & 50 Bespoke SeekBar Knobs: every New pack now includes its own sculpted SeekBar scrubber thumb for Settings sliders in both Light and Dark mode. Custom switch thumb is now Switches and Scrubbers, adding an Advanced-mode Scrubber pack dropdown with One UI default, Colors only, and live press-and-hold previews for all 50 packs.",
+        "Max-Quality Settings Headers & Portrait Backgrounds Across All 50 Packs: all 50 New packs now feature dedicated high-resolution 2:1 Settings headers and full-height portrait Settings backgrounds decoded at full native resolution in Settings and Studio live previews, always visible behind Settings cards with verified label contrast in both Light and Dark mode.",
+        "Now Bar Custom Theming, Enlarged Dialpad Keys & Lock/AOD Previews: style the Lock Screen Now Bar directly under Miscellaneous (with live preview and AI theme support), enjoy larger 100 × 76 dp dialpad buttons across all 50 packs, and preview a fuller Lock Screen & AOD layout with a 1-second looping fingerprint burst.",
+        "One UI 7–9.5 Stability & Full Polish: improved One UI 8.5/9.0/9.5 popup panel styling without touching Accessibility settings (System UI dependency 3.12), aligned 75% transparent unfilled bar art across every pack and preview, fixed Settings card outline disabling, preserved custom light/dark icon variants and pack palettes on reset/restore, bounded lockscreen and wallpaper bitmap decoding, and tightened AI pack validation across all 9 languages."
+      ],
+      "version_code": 2490615,
+      "source_commit": "5b287b30c6abca11ca11927a7084c61c454980fe"
     }
   ]
 }
