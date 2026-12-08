@@ -53,9 +53,9 @@ class RenderPreviewsTest(unittest.TestCase):
             look_labels,
             [
                 "Frameless Icons (Unique)",
-                "Frameless Icons (Universal)",
+                "Frameless Icons (Generic)",
                 "Framed Icons (Unique)",
-                "Framed Icons (Universal)",
+                "Framed Icons (Generic)",
             ],
         )
 
@@ -93,7 +93,7 @@ class RenderPreviewsTest(unittest.TestCase):
                 ],
             )
             self.assertIn("Frameless (114) & Framed (114) Unique Icons", entry["slides"][9]["caption"])
-            self.assertIn("Frameless (114) & Framed (114) Universal Icons", entry["slides"][10]["caption"])
+            self.assertIn("Frameless (114) & Framed (114) Generic Icons", entry["slides"][10]["caption"])
             for slide in entry["slides"]:
                 slide_path = out_dir / slide["file"]
                 self.assertTrue(slide_path.is_file(), f"Missing {slide_path}")

@@ -8,7 +8,7 @@ Generates 14 crisp phone-frame custom artwork slides per theme pack covering eve
 - Samsung Keyboard (Dark & Light), Phone Dialer with custom keypad keys & call controls
 - Custom pack switches, One UI switches with pack art, volume/brightness bars & controls
 - 2-up close-up icon showcase slides pairing Frameless & Framed (Unique) and Frameless & Framed
-  (Universal) with 24 curated cross-One-UI icons per panel (Settings, Galaxy AI, Accessibility,
+  (Generic) with 24 curated cross-One-UI icons per panel (Settings, Galaxy AI, Accessibility,
   My Files, Power Menu & App Info) plus full per-pack icon counts in the header
 - Close-up Quick Panel glyphs, Status Bar icons, Navigation Bar, and Lock Screen PIN + Pattern previews
 """
@@ -1617,16 +1617,16 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         force_png=True,
     )
 
-    # Slide 11: 2-Up Close-Up — Frameless Icons (Universal) & Framed Icons (Universal)
+    # Slide 11: 2-Up Close-Up — Frameless Icons (Generic) & Framed Icons (Generic)
     emit(
         _render_dual_icon_closeup_slide(
             backdrop,
             pack_name,
-            f"{universal_frameless_total} Frameless Universal + {universal_framed_total} Framed Universal Icons · {pack_icon_milestone}+ Custom Icons per Pack",
-            "UNIVERSAL ICONS · FRAMELESS & FRAMED",
+            f"{universal_frameless_total} Frameless Generic + {universal_framed_total} Framed Generic Icons · {pack_icon_milestone}+ Custom Icons per Pack",
+            "GENERIC ICONS · FRAMELESS & FRAMED",
             [
-                ("Frameless Icons (Universal)", f"{universal_frameless_total} FRAMELESS UNIVERSAL ICONS", curated_universal_frameless, accent_rgb),
-                ("Framed Icons (Universal)", f"{universal_framed_total} FRAMED UNIVERSAL ICONS", curated_universal_framed, second_rgb),
+                ("Frameless Icons (Generic)", f"{universal_frameless_total} FRAMELESS GENERIC ICONS", curated_universal_frameless, accent_rgb),
+                ("Framed Icons (Generic)", f"{universal_framed_total} FRAMED GENERIC ICONS", curated_universal_framed, second_rgb),
             ],
             bg_rgb=bg_rgb,
             card_rgb=card_rgb,
@@ -1637,7 +1637,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             total_slides=total_slides,
         ),
         "11-icons-universal-frameless-framed",
-        f"{pack_name} — Frameless ({universal_frameless_total}) & Framed ({universal_framed_total}) Universal Icons Across One UI",
+        f"{pack_name} — Frameless ({universal_frameless_total}) & Framed ({universal_framed_total}) Generic Icons Across One UI",
         force_png=True,
     )
 
@@ -1725,9 +1725,9 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     # Bottom dual cards: All 4 Multicolor Icon Styles in exact order on Dark (left) & Light (right)
     four_style_samples = [
         ("FRAMELESS ICONS (UNIQUE)", curated_unique_frameless[:4]),
-        ("FRAMELESS ICONS (UNIVERSAL)", curated_universal_frameless[:4]),
+        ("FRAMELESS ICONS (GENERIC)", curated_universal_frameless[:4]),
         ("FRAMED ICONS (UNIQUE)", curated_unique_framed[:4]),
-        ("FRAMED ICONS (UNIVERSAL)", curated_universal_framed[:4]),
+        ("FRAMED ICONS (GENERIC)", curated_universal_framed[:4]),
     ]
     for is_light, x0_c, x1_c in ((False, 24, sw // 2 - 8), (True, sw // 2 + 8, sw - 24)):
         fc = page_card_rgb if is_light else card_rgb
