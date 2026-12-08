@@ -21,6 +21,10 @@
   .contact-seg input:checked + span { color: var(--md-on-primary); }
   .contact-seg label:has(input:checked) { background: var(--md-primary); }
   .contact-seg label:has(input:focus-visible) { outline: 2.5px solid var(--md-primary); outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .contact-seg { flex-direction: column; border-radius: 16px; }
+    .contact-seg label { border-radius: 12px; }
+  }
   .field { margin: 0 0 18px; }
   .field label { display: block; font-weight: 600; margin: 0 0 6px; }
   .field small { display: block; color: var(--md-muted); margin: 5px 0 0; font-size: 13.5px; }
@@ -45,10 +49,12 @@
   <div class="contact-seg" role="radiogroup" aria-label="What would you like to do?">
     <label><input type="radio" name="kind" value="issue" checked><span>Report an issue</span></label>
     <label><input type="radio" name="kind" value="contact"><span>Contact the developer</span></label>
+    <label><input type="radio" name="kind" value="delete_hub_data"><span>Delete Theme Library data</span></label>
   </div>
 
   <div class="card note" id="issue-note"><p style="margin:0">Issue reports are posted publicly on <a href="https://github.com/Bingblop/hexnext-site/issues" rel="noopener">GitHub</a> so others can follow them. Your email address is never shown there; only the developer sees it.</p></div>
   <div class="card note" id="contact-note" hidden><p style="margin:0">Your message goes privately to the developer. Nothing is posted publicly.</p></div>
+  <div class="card note" id="delete-hub-note" hidden><p style="margin:0">This request goes privately to the developer and is never posted publicly. You can also delete your Theme Library data immediately inside the #Hex Next app. Include your 6-character creator handle and your Google Play order number (<code>GPA.…</code>) or gift code so we can find and remove your hashed records.</p></div>
 
   <div class="field">
     <label for="email">Your email address</label>
@@ -78,7 +84,7 @@
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
 </div>
-<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
+<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="hub-rules.html">Theme Library rules</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
 </main>
 <script>
 (function () {
@@ -90,13 +96,15 @@
   var counter = document.getElementById('counter');
   var COPY = {
     issue: { subject: 'What went wrong, in a few words', message: 'What happened', hint: 'Which app or screen, what you expected, and what you saw instead.', button: 'Send report' },
-    contact: { subject: 'Subject', message: 'Your message', hint: '', button: 'Send message' }
+    contact: { subject: 'Subject', message: 'Your message', hint: '', button: 'Send message' },
+    delete_hub_data: { subject: 'Creator handle (optional)', message: 'Details to locate your Theme Library data', hint: 'Include your 6-character Theme Library handle and your Google Play order number (GPA.…) or gift code.', button: 'Request data deletion' }
   };
   function kind() { return form.querySelector('input[name=kind]:checked').value; }
   function apply() {
     var k = kind(), c = COPY[k];
     document.getElementById('issue-note').hidden = k !== 'issue';
     document.getElementById('contact-note').hidden = k !== 'contact';
+    document.getElementById('delete-hub-note').hidden = k !== 'delete_hub_data';
     document.getElementById('device-field').hidden = k !== 'issue';
     document.getElementById('subject-label').textContent = c.subject;
     document.getElementById('message-label').textContent = c.message;
@@ -104,7 +112,11 @@
     send.textContent = c.button;
   }
   var params = new URLSearchParams(location.search);
-  if (params.get('type') === 'contact') form.querySelector('input[value=contact]').checked = true;
+  var initialType = params.get('type');
+  if (initialType === 'contact' || initialType === 'delete_hub_data' || initialType === 'issue') {
+    var radio = form.querySelector('input[value="' + initialType + '"]');
+    if (radio) radio.checked = true;
+  }
   form.querySelectorAll('input[name=kind]').forEach(function (r) {
     r.addEventListener('change', function () {
       apply();
@@ -145,6 +157,8 @@
             status.textContent = 'Thanks, your report is in. You can follow it ';
             var a = document.createElement('a'); a.href = res.j.issueUrl; a.rel = 'noopener'; a.textContent = 'on GitHub';
             status.appendChild(a); status.appendChild(document.createTextNode('.'));
+          } else if (k === 'delete_hub_data') {
+            show('Thanks, your Theme Library data deletion request was received. We will confirm by email once complete.', 'ok');
           } else {
             show('Thanks, your message was sent. The developer will reply by email.', 'ok');
           }
