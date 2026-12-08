@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
 <title>#Hex Next Dependencies</title>
-<meta name="description" content="What #Hex Next needs on your phone: root or Shizuku for theming, and the optional companion module for System UI, Settings, One UI Home, AOD, Weather, Camera, and keyboard enhancements.">
+<meta name="description" content="What #Hex Next needs on your phone: root or Shizuku for theming, and what the optional System UI dependency adds on One UI 7 through 9.5.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,60 +17,47 @@
 <main class="doc">
 <nav class="top"><a href="index.html">← #Hex Next home</a></nav>
 <h1>Dependencies</h1>
-<p class="meta">What #Hex Next needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, the part it is waiting for is on this page.</p>
+<p class="meta">What #Hex Next needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, this page explains what that optional component does.</p>
 
 <h2 id="theming">For theming: root or Shizuku</h2>
 <ul>
-  <li><b>Root</b> with any root manager, such as KernelSU, Magisk or APatch, or <b>Shizuku running as root</b>: every part of a theme, from colors to icons, fonts, pictures, standalone home screen widgets, and pack artwork.</li>
-  <li><b>Shizuku over wireless debugging</b>, without root: the accent color only.</li>
+  <li><b>Root</b> with any root manager, such as KernelSU, Magisk or APatch, or <b>Shizuku running as root</b>: full per-app colors, icon packs, custom icons, fonts, backgrounds, and pack artwork.</li>
+  <li><b>Shizuku over wireless debugging</b>, without root: the accent color as the system palette only.</li>
 </ul>
 <p>#Hex Next asks for root or Shizuku itself the first time it needs it. It never roots a phone.</p>
 
-<h2 id="system-ui">For System UI and companion app features: the companion module</h2>
-<p>Samsung draws many parts of One UI in code rather than static theme files, so standard overlays cannot reach them on their own. The free <b>HexNext-QS-Notifications-Module</b> is an LSPosed module that lets #Hex Next enhance <b>System UI</b> plus up to <b>14 optional companion apps</b> — you only tick the apps you want enhanced:</p>
+<h2 id="system-ui">Optional System UI dependency</h2>
+<p>Samsung draws some parts of One UI directly in code rather than static theme files, so standard overlays cannot style them on their own. When the optional System UI dependency is installed separately on a rooted device, #Hex Next can style additional visual surfaces across One UI 7 through 9.5:</p>
 
-<h3>System UI (core scope)</h3>
+<h3>System UI (always unlocked)</h3>
 <ul>
   <li>Quick panel tiles in full color with the pack's artwork inside each tile icon, plus multi-color active tile circles in up to three colors</li>
-  <li>The volume popup, Quick panel volume and brightness bars (including the alternate horizontal brightness bar), in up to three colors with optional pack artwork</li>
+  <li>The volume popup and Quick panel volume &amp; brightness bars (including the alternate horizontal brightness bar), in up to three colors with optional pack artwork</li>
   <li>Status bar icon colors on the lock screen and closed status bar, including charging, power-saving, and mobile signal colors</li>
-  <li>Notification card art, multi-color outlines around each card, notification card theme modes, and Quick panel media player icons</li>
-  <li>Lock screen clock colors, gradients, glow, glass style, custom imported fonts, pattern dots &amp; trace styles, and custom PIN shapes (including hexagon and diamond)</li>
+  <li>Notification card artwork, Liquid Glass &amp; sculpted finishes, multi-color outlines around each card, and Quick panel media player icons</li>
 </ul>
 
-<h3>Optional companion apps (tick only what you want)</h3>
+<h3>Companion One UI apps (requires active subscription or lifetime unlock)</h3>
 <div class="scope-grid">
-  <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, Device Care, Samsung Account, Permission Controller, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, and custom fonts.</span></div>
-  <div class="scope-card"><b>One UI Home</b><span>Themed folder backgrounds, surface styling, and app icon presentation right on the launcher.</span></div>
-  <div class="scope-card"><b>Always On Display</b><span>Matches your lock screen clock colors, gradients, glow, and imported fonts on AOD.</span></div>
-  <div class="scope-card"><b>Samsung Weather</b><span>Custom weather artwork styling and imported custom fonts without touching system partitions.</span></div>
-  <div class="scope-card"><b>Samsung Camera</b><span>Matches camera controls and interface accents to your active theme palette.</span></div>
-  <div class="scope-card"><b>Gboard &amp; Samsung Keyboard</b><span>Apply any imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> font cleanly to your keyboard alongside pack keyboard themes.</span></div>
+  <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, Device Care, Samsung Account, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, Liquid Glass &amp; gradient surfaces, pack backgrounds, collapsing headers, and custom fonts.</span></div>
+  <div class="scope-card"><b>Lock Screen, AOD &amp; Biometrics</b><span>Lock screen clock colors, gradients &amp; custom fonts, custom lock/fingerprint art, 50 fingerprint unlock animations, styled Pattern &amp; PIN keypads, OLED-safe AOD clocks, and themed Now Bar pills.</span></div>
+  <div class="scope-card"><b>One UI Home</b><span>Unclipped custom app icon shapes with shadows &amp; rims, Day/Night adaptive palettes, themed folder backgrounds, and custom notification badges.</span></div>
+  <div class="scope-card"><b>Weather &amp; Samsung Keyboard</b><span>Theme-matched surfaces, accents, and imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> fonts without modifying system partitions.</span></div>
 </div>
 
-<p>The multi-color tile circles, Quick panel bars, notification outlines, lock screen clock styling, and companion app enhancements are built and tested on One UI 9. The module has not been tried on One UI 9.5 yet. Without the module, #Hex Next still themes everything overlays reach, and these parts keep One UI's own look or a single color.</p>
+<p>Without the optional System UI dependency, #Hex Next still themes everything standard One UI overlays reach, and the visual surfaces above keep One UI's stock look or a single color.</p>
 
-<h3>What the module needs</h3>
+<h2 id="setup">Setup overview</h2>
 <ol>
-  <li>A rooted phone with <b>Zygisk</b>, for example Zygisk Next with KernelSU, or Magisk's own Zygisk.</li>
-  <li><b>Vector</b> or <b>LSPosed</b>, the framework that runs the module inside the apps you select.</li>
-  <li>The module itself, with <b>System UI</b> (and any optional companion apps you want) ticked in its scope.</li>
+  <li>Use a rooted Samsung Galaxy phone running One UI 7 through 9.5.</li>
+  <li>Ensure the optional System UI dependency is installed and active for System UI (plus any optional companion apps you choose to enable).</li>
+  <li>Force stop #Hex Next from Android App Info (Settings › Apps › #Hex Next › <b>Force stop</b>) and reopen it. If the status card in #Hex Next Settings still reports not running, restart your device.</li>
+  <li>Open <b>Custom Theming</b> in #Hex Next, choose your surface finishes, outlines, and artwork, and tap <b>Apply theme</b>.</li>
 </ol>
+<div class="card note"><p style="margin:0">The <b>System UI features</b> card in #Hex Next Settings displays live status for each supported app, the version on your phone, and the latest published version. System UI features are always unlocked; enhancements for companion apps require an active subscription or one-time lifetime unlock.</p></div>
 
-<h2 id="setup">How to set up the module</h2>
-<ol>
-  <li>Have root with <b>Zygisk</b>: for example KernelSU with Zygisk Next, or Magisk with its own Zygisk turned on.</li>
-  <li>Install <b>Vector</b> (or LSPosed) as a module in your root manager, then restart as it asks.</li>
-  <li>Get the module from the #Hex Next website and install it.</li>
-  <li>Open Vector, go to <b>Modules</b> and tap <b>HexNext-QS-Notifications-Module</b>. Tick <b>System UI</b> in its scope first (use the filter to show system apps), plus any of the 14 optional companion apps you want themed, then switch the module on.</li>
-  <li>Force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. If the module card in #Hex Next's Settings does not say the module is running, do a soft reboot.</li>
-  <li>In #Hex Next, open <b>Custom Theming</b>. Turn on <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, and any Lock Screen, Settings, Home, Weather, Camera, or custom font options you want, then apply your theme again.</li>
-</ol>
-<p><a class="btn btn-primary" href="index.html#module">Get the module</a></p>
-<div class="card note"><p style="margin:0">The System UI card in #Hex Next's Settings (<b>System UI features</b> in the Google Play version) shows whether the module runs, the version on your phone and the newest one. When a newer version is out, install it over the old one, then restart System UI with a soft reboot before you apply a theme again: System UI and scoped apps keep running the old version until they restart.</p></div>
-
-<h2 id="safety">Before you install anything</h2>
-<div class="card warn"><p style="margin:0">Root managers, Zygisk and module frameworks are made by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Follow each project's own instructions. The module only changes how the apps you tick in its scope draw the visual parts listed above, only for themes from #Hex Next, reads nothing else and sends nothing anywhere.</p></div>
+<h2 id="safety">Before you change system software</h2>
+<div class="card warn"><p style="margin:0">Root managers are built by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Keep a backup before making system changes. The optional System UI dependency only styles visual theme surfaces from #Hex Next, reads nothing else, and sends no data anywhere.</p></div>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>

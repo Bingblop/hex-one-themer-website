@@ -47,12 +47,13 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
       ? pack.surfaces.join(', ')
       : 'Full-Bleed Wallpaper, Notification Cards, Settings Backgrounds & Headers, Samsung Keyboard, and Phone Dialer';
 
+  const slideCount = Array.isArray(pack.slides) && pack.slides.length > 0 ? pack.slides.length : 14;
   const techSpecs: string[] = [
-    `All 4 Multicolor Icon Styles Included (${iconTotal}+ hand-crafted assets): ${partBreakdown || 'Settings icons, My Files icons, Quick Panel glyphs, Power Menu, Navigation Bar, App Info buttons, and Lock Screen fingerprint art'} — available in Unique Frameless, Unique Framed, Regular Frameless, and Regular Framed multicolor looks.`,
+    `All 4 Multicolor Icon Styles Included Per Pack (${iconTotal}+ unique slots per pack): ${partBreakdown || 'Settings icons, My Files icons, Quick Panel glyphs, Power Menu, Navigation Bar, App Info buttons, and Lock Screen fingerprint art'} — available in Frameless Icons (Unique), Frameless Icons (Generic), Framed Icons (Unique), and Framed Icons (Generic).`,
     `Complete Dual-Mode Surface Coverage: ${surfacesList} engineered for both Dark and Light One UI modes.`,
     'Custom Pack Switches, SeekBar Scrubbers, One UI Pack-Art Switches & Volume/Brightness Bars: includes themed custom switches, sculpted SeekBar scrubbers, One UI pill switches with pack art, custom checkboxes/radios, and matching Dark & Light slider tracks.',
     'Native FRRO Overlay Compilation with Per-Role Material 3 Expressive Surface Separation: maps background container tokens independently from elevated card surfaces to preserve contrast across Samsung and Material apps.',
-    'Multi-Version One UI Rule-Table Architecture: compiled with verified target maps spanning Samsung One UI 7, 8, 8.5, and 9.',
+    'Multi-Version One UI Rule-Table Architecture: compiled with verified target maps spanning Samsung One UI 7, 8, 8.5, 9, and 9.5.',
   ];
 
   const paletteSummary =
@@ -62,7 +63,7 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
   return {
     title: `${pack.name} — #Hex Next Multicolor Custom Art Theme Pack`,
     headline: `${pack.name} Theme Pack Showcase`,
-    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with #Hex Next. Swipe through all 19 high-resolution phone previews below to see the wallpaper, lock screen clock/PIN/pattern, status bar icons, Quick Panel & slider bars, Dark & Light Settings, keyboard, custom dialer keys, switches & scrubbers, and all 4 multicolor icon styles (Unique Frameless, Unique Framed, Regular Frameless, and Regular Framed).`,
+    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with #Hex Next. Swipe through all ${slideCount} high-resolution close-up previews below to see the wallpaper, lock screen clock/PIN/pattern, status bar icons, Quick Panel & slider bars, Dark & Light Settings, keyboard, custom dialer keys, switches & scrubbers, and close-up Frameless & Framed showcases for both Unique and Generic multicolor icon styles.`,
     techSpecs,
     paletteSummary,
     footerHashtag: '#HexNext',
@@ -108,7 +109,7 @@ export function composeChangelogCopy(
     changes:
       changes.length > 0
         ? changes
-        : ['Fresh improvements, polish, and compatibility updates across One UI 7, 8, 8.5, and 9.'],
+        : ['Fresh improvements, polish, and compatibility updates across One UI 7, 8, 8.5, 9, and 9.5.'],
     footerHashtag: '#HexNext',
     websiteLabel: 'Hex Next Website',
     websiteUrl: config.websiteUrl,

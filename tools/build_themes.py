@@ -50,10 +50,10 @@ ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transpare
 PARTS_COLS = 8
 OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9-]+)\.webp")
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
-    ("unique-frameless", "Unique frameless", ("-unique-frameless", "-frameless", "-unique", "")),
-    ("unique-framed", "Unique framed", ("-unique", "")),
-    ("regular-frameless", "Regular frameless", ("-frameless", "")),
-    ("regular-framed", "Regular framed", ("",)),
+    ("unique-frameless", "Frameless Icons (Unique)", ("-unique-frameless", "-frameless", "-unique", "")),
+    ("regular-frameless", "Frameless Icons (Generic)", ("-frameless", "")),
+    ("unique-framed", "Framed Icons (Unique)", ("-unique", "")),
+    ("regular-framed", "Framed Icons (Generic)", ("",)),
 ]
 ICON_LOOK_SUFFIXES: dict[str, tuple[str, ...]] = {k: suffixes for k, _, suffixes in ICON_LOOKS}
 SWITCH_SPAN = 2      # a switch takes two tiles
@@ -235,7 +235,7 @@ class Pack:
         )
         if has_unique_or_frameless:
             return [(key, label) for key, label, _ in ICON_LOOKS]
-        return [("regular-framed", "Regular framed")]
+        return [("regular-framed", "Framed Icons (Generic)")]
 
     def stack(self, category: str, resource: str) -> list[tuple[Path, str | None]]:
         """The picture files of one drawable, bottom first, each with the slot that tints it."""

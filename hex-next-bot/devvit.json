@@ -55,7 +55,7 @@
         "type": "string",
         "label": "Google Play Store Link",
         "helpText": "Paste the Google Play Store URL for Hex Next. Shown with the standard Google Play badge at the bottom of every post.",
-        "defaultValue": "",
+        "defaultValue": "https://play.google.com/store/apps/details?id=com.hexnext.themer",
         "validationEndpoint": "/internal/settings/validate-url"
       },
       "websiteUrl": {

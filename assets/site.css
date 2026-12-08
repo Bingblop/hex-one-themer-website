@@ -259,6 +259,31 @@ h1, h2, h3, h4 {
   background: var(--md-card);
   background: color-mix(in oklch, var(--md-card) 82%, transparent);
 }
+
+.play-badge-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 9px;
+  transition: transform var(--dur-fast) var(--ease-spring), filter var(--dur-fast) var(--ease-standard);
+}
+.play-badge-link:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.play-badge-link:active {
+  transform: scale(0.97);
+}
+.play-badge-link img {
+  display: block;
+  height: 52px;
+  width: auto;
+  border-radius: 8px;
+}
+.play-badge-link--nav img {
+  height: 40px;
+}
 .btn-ghost:hover {
   border-color: var(--md-line-strong);
   background: var(--md-card2);

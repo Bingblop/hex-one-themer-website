@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Parallel high-resolution phone-mockup preview renderer for the #Hex Next Devvit bot.
 
-Generates 19 crisp phone-frame custom artwork slides per theme pack covering every artwork surface:
+Generates 14 crisp phone-frame custom artwork slides per theme pack covering every artwork surface:
 - Lock screen hero with clock art, wallpaper, notification card & fingerprint art
 - Dual-mode wallpaper & palette, Quick Panel with pack-art brightness/volume bars
 - Dark & Light Settings dashboards, Settings backgrounds & collapsing headers
 - Samsung Keyboard (Dark & Light), Phone Dialer with custom keypad keys & call controls
 - Custom pack switches, One UI switches with pack art, volume/brightness bars & controls
-- ALL 4 multicolor icon looks in exact order: Unique Frameless, Unique Framed, Regular Frameless,
-  and Regular Framed across Settings, My Files, Power Menu & App Info
-- ALL Quick Panel glyphs, Status Bar icons, Navigation Bar, and Lock Screen PIN + Pattern previews
+- 2-up close-up icon showcase slides pairing Frameless & Framed (Unique) and Frameless & Framed
+  (Generic) with 24 curated cross-One-UI icons per panel (Settings, Galaxy AI, Accessibility,
+  My Files, Power Menu & App Info) plus full per-pack icon counts in the header
+- Close-up Quick Panel glyphs, Status Bar icons, Navigation Bar, and Lock Screen PIN + Pattern previews
 """
 from __future__ import annotations
 
@@ -517,13 +518,22 @@ def _draw_header(
         sx -= 44
 
     d.text((56, 98), pack_name, fill=(255, 255, 255, 255), font=f_title)
+    max_sub_w = CANVAS_W - 112
+    sub_size = 22
+    f_sub = _load_font(sub_size, bold=False)
+    while sub_size > 16:
+        sb = d.textbbox((0, 0), subtitle, font=f_sub)
+        if (sb[2] - sb[0]) <= max_sub_w:
+            break
+        sub_size -= 1
+        f_sub = _load_font(sub_size, bold=False)
     d.text((56, 154), subtitle, fill=(214, 224, 242, 232), font=f_sub)
 
 
 def _draw_footer(canvas: Image.Image, idx: int, total: int, accent_rgb: tuple[int, int, int]) -> None:
     d = ImageDraw.Draw(canvas)
     f = _load_font(18, bold=True)
-    d.text((56, CANVAS_H - 48), "#Hex Next · Framed & Frameless Multicolor Art Pack", fill=(210, 220, 238, 195), font=f)
+    d.text((56, CANVAS_H - 48), "#Hex Next · Frameless & Framed Multicolor Art Pack", fill=(210, 220, 238, 195), font=f)
     lbl = f"{idx} / {total}"
     bb = d.textbbox((0, 0), lbl, font=f)
     d.text((CANVAS_W - 56 - (bb[2] - bb[0]), CANVAS_H - 48), lbl, fill=_rgba(_blend(accent_rgb, (255, 255, 255), 0.35), 240), font=f)
@@ -603,76 +613,319 @@ def _draw_pack_slider_bar(
     d.text((x0 + 18, ty), label, fill=_rgba(txt_rgb, 248), font=f)
 
 
-def _render_icon_grid_phone(
+# Curated 24-icon cross-One-UI selection (Settings, Galaxy AI, Accessibility, My Files, Power Menu, App Info)
+CURATED_ONE_UI_ICONS: list[tuple[str, tuple[str, ...], str]] = [
+    # Row 1: Settings Dashboard + Galaxy AI (8)
+    ("settings", ("connections",), "Connections"),
+    ("settings", ("display",), "Display"),
+    ("settings", ("battery",), "Battery"),
+    ("settings", ("notifications",), "Notifications"),
+    ("settings", ("themes",), "Themes"),
+    ("settings", ("wallpaper",), "Wallpaper"),
+    ("settings", ("hx ai galaxy ai", "ai features"), "Galaxy AI"),
+    ("settings", ("hx ai ai call", "hx ai ai notes"), "AI Assist"),
+    # Row 2: Accessibility + My Files (8)
+    ("settings", ("accessibility setting list ic visibility", "visibility"), "Vision"),
+    ("settings", ("accessibility setting list ic hearing", "hearing"), "Hearing"),
+    ("settings", ("a11y setting talkback", "talkback"), "TalkBack"),
+    ("myfiles", ("download",), "Downloads"),
+    ("myfiles", ("images", "image"), "Images"),
+    ("myfiles", ("video",), "Videos"),
+    ("myfiles", ("audio",), "Audio"),
+    ("myfiles", ("apk",), "APKs"),
+    # Row 3: My Files Storage + Power Menu + App Info (8)
+    ("myfiles", ("documents", "document"), "Docs"),
+    ("myfiles", ("folder", "internal storage"), "Folders"),
+    ("power", ("power off",), "Power Off"),
+    ("power", ("restart",), "Restart"),
+    ("power", ("emergency sos", "emergency mode"), "SOS"),
+    ("power", ("lockdown", "safe mode"), "Lockdown"),
+    ("appinfo", ("app info button open", "open"), "Open"),
+    ("appinfo", ("app info button force stop", "force stop"), "Force Stop"),
+]
+
+CURATED_QS_GLYPHS: list[tuple[tuple[str, ...], str]] = [
+    (("wi-fi on", "wi-fi"), "Wi-Fi"),
+    (("bluetooth",), "Bluetooth"),
+    (("flashlight on", "flashlight"), "Flashlight"),
+    (("airplane on", "airplane mode dim"), "Airplane"),
+    (("do not disturb on", "do not disturb"), "DND"),
+    (("location on", "location"), "Location"),
+    (("sound", "sound mode on"), "Sound"),
+    (("eye comfort shield on", "eye comfort shield"), "Eye Shield"),
+    (("mobile hotspot on", "mobile hotspot"), "Hotspot"),
+    (("nfc",), "NFC"),
+    (("auto rotate portrait on", "auto rotate landscape on"), "Rotate"),
+    (("display night theme",), "Dark Mode"),
+    (("power share",), "PowerShare"),
+    (("screen recording",), "Screen Rec"),
+    (("screen cast",), "Smart View"),
+    (("modes",), "Modes"),
+    (("dolby atmos",), "Dolby"),
+    (("link to pc",), "Link PC"),
+    (("qr scanner",), "QR Scan"),
+    (("battery mode",), "Power Save"),
+    (("protect battery",), "Battery"),
+    (("share nearby",), "Quick Share"),
+    (("secure wi-fi",), "Secure Wi-Fi"),
+    (("desktop mode",), "DeX"),
+    (("one-handed mode",), "One-Hand"),
+    (("camera on", "camera access"), "Camera"),
+    (("microphone on", "microphone access"), "Mic"),
+    (("always on display",), "AOD"),
+    (("smart capture",), "Capture"),
+    (("search",), "Search"),
+]
+
+
+def _pick_icon(
+    pool: list[tuple[str, Image.Image]],
+    used_indices: set[int],
+    patterns: tuple[str, ...],
+) -> tuple[int, Image.Image] | None:
+    for pat in patterns:
+        p_low = pat.lower()
+        for idx, (lbl, im) in enumerate(pool):
+            if idx not in used_indices and lbl.strip().lower() == p_low:
+                return idx, im
+        for idx, (lbl, im) in enumerate(pool):
+            if idx not in used_indices and p_low in lbl.strip().lower():
+                return idx, im
+    return None
+
+
+def _clean_icon_label(name: str, max_len: int = 12) -> str:
+    clean = re.sub(
+        r"^(?:Accessibility|Hx\s+Ai|A11y\s+Settings?|App\s+Info\s+Button|Settings?|Myfiles|Qs)\s+",
+        "",
+        name,
+        flags=re.IGNORECASE,
+    ).strip()
+    clean = re.sub(r"^(?:setting\s+list\s+|list\s+)?(?:ic\s+)?", "", clean, flags=re.IGNORECASE).strip() or name
+    clean = clean[0].upper() + clean[1:] if clean else clean
+    return clean if len(clean) <= max_len else clean[: max_len - 1] + "…"
+
+
+def _curate_one_ui_icons(
+    settings_icons: list[tuple[str, Image.Image]],
+    myfiles_icons: list[tuple[str, Image.Image]],
+    power_icons: list[tuple[str, Image.Image]],
+    appinfo_icons: list[tuple[str, Image.Image]],
+    target: int = 24,
+) -> list[tuple[str, Image.Image]]:
+    """Selects a balanced 24-icon close-up showcase spanning Settings, Galaxy AI, Accessibility, My Files, Power Menu & App Info."""
+    pools: dict[str, list[tuple[str, Image.Image]]] = {
+        "settings": settings_icons,
+        "myfiles": myfiles_icons,
+        "power": power_icons,
+        "appinfo": appinfo_icons,
+    }
+    used: dict[str, set[int]] = {k: set() for k in pools}
+    chosen: list[tuple[str, Image.Image]] = []
+
+    for bucket, patterns, display in CURATED_ONE_UI_ICONS:
+        if len(chosen) >= target:
+            break
+        hit = _pick_icon(pools[bucket], used[bucket], patterns)
+        if hit is not None:
+            idx, im = hit
+            used[bucket].add(idx)
+            chosen.append((display, im))
+
+    # Fill any remaining slots across buckets if a pack omits one of the named icons
+    for bucket in ("settings", "myfiles", "power", "appinfo"):
+        for idx, (lbl, im) in enumerate(pools[bucket]):
+            if len(chosen) >= target:
+                break
+            if idx not in used[bucket]:
+                used[bucket].add(idx)
+                chosen.append((_clean_icon_label(lbl), im))
+    return chosen[:target]
+
+
+def _curate_qs_glyphs(
+    qs_icons: list[tuple[str, Image.Image]],
+    target: int = 30,
+) -> list[tuple[str, Image.Image]]:
+    used: set[int] = set()
+    chosen: list[tuple[str, Image.Image]] = []
+    for patterns, display in CURATED_QS_GLYPHS:
+        if len(chosen) >= target:
+            break
+        hit = _pick_icon(qs_icons, used, patterns)
+        if hit is not None:
+            idx, im = hit
+            used.add(idx)
+            chosen.append((display, im))
+    for idx, (lbl, im) in enumerate(qs_icons):
+        if len(chosen) >= target:
+            break
+        if idx not in used:
+            used.add(idx)
+            chosen.append((_clean_icon_label(lbl, max_len=11), im))
+    return chosen[:target]
+
+
+def _render_dual_icon_closeup_slide(
     backdrop: Image.Image,
     pack_name: str,
     subtitle: str,
     badge: str,
-    icons: list[tuple[str, Image.Image]],
+    panels: list[tuple[str, str, list[tuple[str, Image.Image]], tuple[int, int, int]]],
     *,
-    cols: int,
-    round_tiles: bool,
-    show_labels: bool,
     bg_rgb: tuple[int, int, int],
     card_rgb: tuple[int, int, int],
     ink_rgb: tuple[int, int, int],
     accent_rgb: tuple[int, int, int],
     swatches: list[tuple[int, int, int]],
-    sb_map: dict[str, Image.Image],
     slide_idx: int,
     total_slides: int,
 ) -> Image.Image:
+    """Renders 2 large close-up icon preview cards (Frameless top, Framed bottom) with 24 curated cross-One-UI icons each."""
     canvas = backdrop.copy()
     _draw_header(canvas, pack_name, subtitle, badge, accent_rgb, swatches)
+    d = ImageDraw.Draw(canvas, "RGBA")
 
-    sw, sh = 760, 1020
-    screen = Image.new("RGBA", (sw, sh), _rgba(bg_rgb, 255))
-    sd = ImageDraw.Draw(screen)
-    _draw_status_bar(screen, sd, sw, ink_rgb, sb_map)
-    sd.text((32, 54), subtitle.split("·")[0].strip(), fill=_rgba(ink_rgb, 245), font=_load_font(26, bold=True))
+    panel_rects = [
+        (40, 206, CANVAS_W - 40, 730),
+        (40, 752, CANVAS_W - 40, 1276),
+    ]
+    f_ptitle = _load_font(25, bold=True)
+    f_pill = _load_font(15, bold=True)
+    f_psub = _load_font(14, bold=False)
+    f_lbl = _load_font(13, bold=True)
 
-    gx0, gy0, gx1, gy1 = 24, 96, sw - 24, sh - 24
-    sd.rounded_rectangle([gx0, gy0, gx1, gy1], radius=28, fill=_rgba(card_rgb, 242), outline=_rgba(accent_rgb, 130), width=2)
+    for (x0, y0, x1, y1), (p_title, p_count_pill, p_icons, rim_rgb) in zip(panel_rects, panels):
+        # Soft elevation shadow
+        shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        sd_sh = ImageDraw.Draw(shadow)
+        sd_sh.rounded_rectangle([x0 - 2, y0 + 10, x1 + 2, y1 + 14], radius=30, fill=(0, 0, 0, 125))
+        canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(radius=16)))
+        d = ImageDraw.Draw(canvas, "RGBA")
 
-    pad = 16
-    inner_w = (gx1 - gx0) - pad * 2
-    inner_h = (gy1 - gy0) - pad * 2
-    rows = max(1, (len(icons) + cols - 1) // cols)
-    cell_w = inner_w / cols
-    cell_h = inner_h / rows
-    label_h = 18 if show_labels else 0
-    icon_sz = max(32, min(int(cell_w - 12), int(cell_h - label_h - 8)))
-    f_lbl = _load_font(11, bold=False)
+        # Main showcase card
+        panel_fill = _blend(bg_rgb, card_rgb, 0.72)
+        d.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=_rgba(panel_fill, 244), outline=_rgba(rim_rgb, 185), width=3)
 
-    for i, (name, tile) in enumerate(icons):
-        c = i % cols
-        r = i // cols
-        cx = int(gx0 + pad + c * cell_w + cell_w / 2)
-        cy = int(gy0 + pad + r * cell_h + (cell_h - label_h) / 2)
-        resized = tile.resize((icon_sz, icon_sz), Image.Resampling.LANCZOS)
-        if round_tiles:
-            bg_r = icon_sz // 2 + 5
-            sd.ellipse([cx - bg_r, cy - bg_r, cx + bg_r, cy + bg_r], fill=_rgba(_blend(card_rgb, accent_rgb, 0.22), 235))
-            _alpha_paste_clipped(screen, resized, (cx - icon_sz // 2, cy - icon_sz // 2), radius=icon_sz // 2)
-        else:
-            _alpha_paste_clipped(screen, resized, (cx - icon_sz // 2, cy - icon_sz // 2))
-        if show_labels:
-            clean = re.sub(
-                r"^(?:Accessibility|Hx\s+Ai|A11y\s+Settings?|Settings?|Myfiles|Qs)\s+",
-                "",
-                name,
-                flags=re.IGNORECASE,
-            ).strip()
-            clean = re.sub(r"^(?:setting\s+list\s+|list\s+)?(?:ic\s+)?", "", clean, flags=re.IGNORECASE).strip() or name
-            clean = clean[0].upper() + clean[1:] if clean else clean
-            short = clean if len(clean) <= 12 else clean[:11] + "…"
-            bb = sd.textbbox((0, 0), short, font=f_lbl)
+        # Top header bar inside card
+        d.text((x0 + 24, y0 + 18), p_title, fill=_rgba(ink_rgb, 252), font=f_ptitle)
+        pb = d.textbbox((0, 0), p_count_pill, font=f_pill)
+        pw = (pb[2] - pb[0]) + 28
+        ph = 32
+        px0 = x1 - 24 - pw
+        py0 = y0 + 16
+        d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=16, fill=_rgba(rim_rgb, 228))
+        pill_txt = (14, 18, 28, 255) if _rel_luminance(rim_rgb) >= 0.42 else (250, 252, 255, 255)
+        d.text((px0 + 14, py0 + 6), p_count_pill, fill=pill_txt, font=f_pill)
+
+        d.text(
+            (x0 + 24, y0 + 52),
+            "24 Close-Up Highlights · Settings · Galaxy AI · Accessibility · My Files · Power Menu · App Info",
+            fill=_rgba(ink_rgb, 185),
+            font=f_psub,
+        )
+
+        # Inner recessed icon tray
+        gx0, gy0, gx1, gy1 = x0 + 18, y0 + 80, x1 - 18, y1 - 16
+        d.rounded_rectangle([gx0, gy0, gx1, gy1], radius=22, fill=_rgba(card_rgb, 238), outline=_rgba(rim_rgb, 80), width=1)
+
+        cols = 8
+        rows = 3
+        pad_x, pad_y = 14, 12
+        inner_w = (gx1 - gx0) - pad_x * 2
+        inner_h = (gy1 - gy0) - pad_y * 2
+        cell_w = inner_w / cols
+        cell_h = inner_h / rows
+        label_h = 22
+        icon_sz = max(64, min(88, int(cell_w - 24), int(cell_h - label_h - 14)))
+
+        for i, (lbl, tile) in enumerate(p_icons[: cols * rows]):
+            c = i % cols
+            r = i // cols
+            cx = int(gx0 + pad_x + c * cell_w + cell_w / 2.0)
+            cy = int(gy0 + pad_y + r * cell_h + (cell_h - label_h) / 2.0)
+            resized = tile.resize((icon_sz, icon_sz), Image.Resampling.LANCZOS)
+            _alpha_paste_clipped(canvas, resized, (cx - icon_sz // 2, cy - icon_sz // 2))
+            short = lbl if len(lbl) <= 13 else lbl[:12] + "…"
+            bb = d.textbbox((0, 0), short, font=f_lbl)
             tw = bb[2] - bb[0]
-            sd.text((cx - tw // 2, cy + icon_sz // 2 + 3), short, fill=_rgba(ink_rgb, 205), font=f_lbl)
+            d.text((cx - tw // 2, cy + icon_sz // 2 + 5), short, fill=_rgba(ink_rgb, 224), font=f_lbl)
 
-    px0 = (CANVAS_W - (sw + 30)) // 2
-    py0 = 206
-    _draw_phone(canvas, screen, (px0, py0, px0 + sw + 30, py0 + sh + 30), accent_rgb, bezel=15, outer_radius=46)
+    _draw_footer(canvas, slide_idx, total_slides, accent_rgb)
+    return canvas
+
+
+def _render_qs_closeup_slide(
+    backdrop: Image.Image,
+    pack_name: str,
+    subtitle: str,
+    badge: str,
+    glyphs: list[tuple[str, Image.Image]],
+    total_glyph_count: int,
+    *,
+    bg_rgb: tuple[int, int, int],
+    card_rgb: tuple[int, int, int],
+    ink_rgb: tuple[int, int, int],
+    accent_rgb: tuple[int, int, int],
+    second_rgb: tuple[int, int, int],
+    swatches: list[tuple[int, int, int]],
+    slide_idx: int,
+    total_slides: int,
+) -> Image.Image:
+    """Renders 30 large close-up Quick Panel tile glyphs with total glyph count header."""
+    canvas = backdrop.copy()
+    _draw_header(canvas, pack_name, subtitle, badge, accent_rgb, swatches)
+    d = ImageDraw.Draw(canvas, "RGBA")
+
+    x0, y0, x1, y1 = 40, 206, CANVAS_W - 40, 1276
+    panel_fill = _blend(bg_rgb, card_rgb, 0.72)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=30, fill=_rgba(panel_fill, 244), outline=_rgba(accent_rgb, 185), width=3)
+    d.text((x0 + 28, y0 + 22), "Quick Panel Tile Glyphs (Close-Up)", fill=_rgba(ink_rgb, 252), font=_load_font(26, bold=True))
+
+    pill_text = f"{total_glyph_count} CUSTOM GLYPHS PER PACK"
+    f_pill = _load_font(15, bold=True)
+    pb = d.textbbox((0, 0), pill_text, font=f_pill)
+    pw = (pb[2] - pb[0]) + 28
+    px0 = x1 - 28 - pw
+    d.rounded_rectangle([px0, y0 + 20, px0 + pw, y0 + 54], radius=17, fill=_rgba(accent_rgb, 232))
+    pill_txt = (14, 18, 28, 255) if _rel_luminance(accent_rgb) >= 0.42 else (250, 252, 255, 255)
+    d.text((px0 + 14, y0 + 27), pill_text, fill=pill_txt, font=f_pill)
+
+    gx0, gy0, gx1, gy1 = x0 + 20, y0 + 74, x1 - 20, y1 - 20
+    d.rounded_rectangle([gx0, gy0, gx1, gy1], radius=24, fill=_rgba(card_rgb, 238), outline=_rgba(accent_rgb, 80), width=1)
+
+    cols, rows = 5, 6
+    pad_x, pad_y = 20, 18
+    cell_w = ((gx1 - gx0) - pad_x * 2) / cols
+    cell_h = ((gy1 - gy0) - pad_y * 2) / rows
+    label_h = 24
+    tile_r = 46
+    glyph_sz = 68
+    f_lbl = _load_font(14, bold=True)
+
+    for i, (lbl, tile) in enumerate(glyphs[: cols * rows]):
+        c, r = i % cols, i // cols
+        cx = int(gx0 + pad_x + c * cell_w + cell_w / 2.0)
+        cy = int(gy0 + pad_y + r * cell_h + (cell_h - label_h) / 2.0)
+        is_on = (i % 3) != 2
+        if is_on:
+            tile_col = _blend(card_rgb, accent_rgb if (i % 2 == 0) else second_rgb, 0.34)
+            ring_col = accent_rgb if (i % 2 == 0) else second_rgb
+        else:
+            tile_col = _blend(card_rgb, ink_rgb, 0.10)
+            ring_col = _blend(card_rgb, ink_rgb, 0.25)
+        d.ellipse(
+            [cx - tile_r, cy - tile_r, cx + tile_r, cy + tile_r],
+            fill=_rgba(tile_col, 240),
+            outline=_rgba(ring_col, 170),
+            width=2,
+        )
+        resized = tile.resize((glyph_sz, glyph_sz), Image.Resampling.LANCZOS)
+        _alpha_paste_clipped(canvas, resized, (cx - glyph_sz // 2, cy - glyph_sz // 2), radius=glyph_sz // 2)
+        short = lbl if len(lbl) <= 12 else lbl[:11] + "…"
+        bb = d.textbbox((0, 0), short, font=f_lbl)
+        d.text((cx - (bb[2] - bb[0]) // 2, cy + tile_r + 6), short, fill=_rgba(ink_rgb, 224), font=f_lbl)
+
     _draw_footer(canvas, slide_idx, total_slides, accent_rgb)
     return canvas
 
@@ -876,7 +1129,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     dial_btn_day = slice_mode("day", "dial", 1)
 
     backdrop = _make_backdrop(wallpaper, bg_rgb, accent_rgb, second_rgb)
-    total_slides = 19
+    total_slides = 14
     slides_meta: list[dict[str, str]] = []
 
     def emit(canvas: Image.Image, stem: str, caption: str, force_png: bool = False) -> None:
@@ -1041,8 +1294,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         swatches,
     )
     for idx, (dark, icon_source, style_lbl, x_pos, rim) in enumerate([
-        (True, settings_unique_frameless, "Unique Frameless", 64, accent_rgb),
-        (False, settings_unique_framed, "Unique Framed", CANVAS_W - 64 - 456, second_rgb),
+        (True, settings_unique_frameless, "Frameless (Unique)", 64, accent_rgb),
+        (False, settings_unique_framed, "Framed (Unique)", CANVAS_W - 64 - 456, second_rgb),
     ]):
         sw, sh = 430, 880
         s_bg = bg_rgb if dark else page_rgb
@@ -1289,171 +1542,144 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     _draw_footer(c9, 9, total_slides, accent_rgb)
     emit(c9, "09-switches-bars-controls", f"{pack_name} — Pack Switches, One UI Art Switches, Bars, Scrubbers & Controls", force_png=True)
 
-    # Slides 10–13: ALL 4 Multicolor Settings Icon Looks in exact order:
-    # 1. Unique frameless, 2. Unique framed, 3. Regular frameless, 4. Regular framed
-    settings_look_specs = [
-        (10, "10-settings-unique-frameless", "Unique Frameless", "SETTINGS · UNIQUE FRAMELESS", settings_unique_frameless, accent_rgb),
-        (11, "11-settings-unique-framed", "Unique Framed", "SETTINGS · UNIQUE FRAMED", settings_unique_framed, second_rgb),
-        (12, "12-settings-regular-frameless", "Regular Frameless", "SETTINGS · REGULAR FRAMELESS", settings_regular_frameless, accent_rgb),
-        (13, "13-settings-regular-framed", "Regular Framed", "SETTINGS · REGULAR FRAMED", settings_regular_framed, second_rgb),
-    ]
-    for s_num, s_stem, look_title, s_badge, s_icons, s_rim in settings_look_specs:
-        emit(
-            _render_icon_grid_phone(
-                backdrop, pack_name, f"{look_title} Multicolor Settings Icons (All {len(s_icons)})",
-                s_badge, s_icons,
-                cols=6, round_tiles=False, show_labels=True,
-                bg_rgb=bg_rgb, card_rgb=card_rgb, ink_rgb=ink_rgb, accent_rgb=s_rim, swatches=swatches,
-                sb_map=sb_map, slide_idx=s_num, total_slides=total_slides,
-            ),
-            s_stem, f"{pack_name} — All {len(s_icons)} {look_title} Multicolor Settings Icons", force_png=True,
-        )
+    # Exact per-pack custom art icon counts (shown prominently at the top of Slides 10–12)
+    unique_frameless_total = (
+        len(settings_unique_frameless)
+        + len(myfiles_unique_frameless)
+        + len(power_unique_frameless)
+        + len(appinfo_unique_frameless)
+    )
+    unique_framed_total = (
+        len(settings_unique_framed)
+        + len(myfiles_unique_framed)
+        + len(power_unique_framed)
+        + len(appinfo_unique_framed)
+    )
+    universal_frameless_total = (
+        len(settings_regular_frameless)
+        + len(myfiles_regular_frameless)
+        + len(power_regular_frameless)
+        + len(appinfo_regular_frameless)
+    )
+    universal_framed_total = (
+        len(settings_regular_framed)
+        + len(myfiles_regular_framed)
+        + len(power_regular_framed)
+        + len(appinfo_regular_framed)
+    )
+    total_pack_icon_variants = (
+        unique_frameless_total
+        + unique_framed_total
+        + universal_frameless_total
+        + universal_framed_total
+        + len(qs_icons)
+        + len(navbar_icons)
+        + len(lock_icons)
+        + (300 if sb_icons else 0)
+    )
+    pack_icon_milestone = (total_pack_icon_variants // 50) * 50
 
-    # Helper for Dual-Phone My Files Grids (Slides 14–15: all 4 multicolor looks in order)
-    def build_dual_myfiles_slide(
-        slide_num: int,
-        header_sub: str,
-        badge: str,
-        left_title: str,
-        left_icons: list[tuple[str, Image.Image]],
-        right_title: str,
-        right_icons: list[tuple[str, Image.Image]],
-    ) -> Image.Image:
-        canvas = backdrop.copy()
-        _draw_header(canvas, pack_name, header_sub, badge, accent_rgb, swatches)
-        for p_idx, (p_title, p_icons, x_pos, rim) in enumerate([
-            (left_title, left_icons, 64, accent_rgb),
-            (right_title, right_icons, CANVAS_W - 64 - 456, second_rgb),
-        ]):
-            sw, sh = 430, 880
-            scr = Image.new("RGBA", (sw, sh), _rgba(bg_rgb, 255))
-            md = ImageDraw.Draw(scr)
-            _draw_status_bar(scr, md, sw, ink_rgb, sb_map)
-            md.text((22, 54), f"{p_title} ({len(p_icons)})", fill=_rgba(rim, 248), font=_load_font(19, bold=True))
-            gx0, gy0, gx1, gy1 = 14, 92, sw - 14, sh - 16
-            md.rounded_rectangle([gx0, gy0, gx1, gy1], radius=22, fill=_rgba(card_rgb, 242), outline=_rgba(rim, 145), width=2)
-            cols_m = 6
-            rows_m = max(1, (len(p_icons) + cols_m - 1) // cols_m)
-            pad_m = 10
-            cw_m = (gx1 - gx0 - pad_m * 2) / cols_m
-            ch_m = (gy1 - gy0 - pad_m * 2) / rows_m
-            isz = max(28, min(int(cw_m - 8), int(ch_m - 10)))
-            for mi, (_, mim) in enumerate(p_icons):
-                mc, mr = mi % cols_m, mi // cols_m
-                mx = int(gx0 + pad_m + mc * cw_m + (cw_m - isz) / 2)
-                my = int(gy0 + pad_m + mr * ch_m + (ch_m - isz) / 2)
-                _alpha_paste_clipped(scr, mim.resize((isz, isz), Image.Resampling.LANCZOS), (mx, my))
-            _draw_phone(canvas, scr, (x_pos, 238 + p_idx * 36, x_pos + 456, 238 + p_idx * 36 + 906), rim, bezel=13, outer_radius=44)
-        _draw_footer(canvas, slide_num, total_slides, accent_rgb)
-        return canvas
+    # Curated 24-icon close-up showcases across One UI (Settings, Galaxy AI, Accessibility, My Files, Power Menu & App Info)
+    curated_unique_frameless = _curate_one_ui_icons(
+        settings_unique_frameless, myfiles_unique_frameless, power_unique_frameless, appinfo_unique_frameless, target=24
+    )
+    curated_unique_framed = _curate_one_ui_icons(
+        settings_unique_framed, myfiles_unique_framed, power_unique_framed, appinfo_unique_framed, target=24
+    )
+    curated_universal_frameless = _curate_one_ui_icons(
+        settings_regular_frameless, myfiles_regular_frameless, power_regular_frameless, appinfo_regular_frameless, target=24
+    )
+    curated_universal_framed = _curate_one_ui_icons(
+        settings_regular_framed, myfiles_regular_framed, power_regular_framed, appinfo_regular_framed, target=24
+    )
 
-    # Slide 14: My Files Icons — Unique Frameless & Unique Framed
+    # Slide 10: 2-Up Close-Up — Frameless Icons (Unique) & Framed Icons (Unique)
     emit(
-        build_dual_myfiles_slide(
-            14,
-            f"My Files Icons (All {len(myfiles_unique_frameless)}) · Unique Frameless & Unique Framed",
-            "MY FILES · UNIQUE ICONS",
-            "Unique Frameless", myfiles_unique_frameless,
-            "Unique Framed", myfiles_unique_framed,
-        ),
-        "14-myfiles-unique-icons",
-        f"{pack_name} — All {len(myfiles_unique_frameless)} Unique Frameless & Unique Framed My Files Icons",
-        force_png=True,
-    )
-
-    # Slide 15: My Files Icons — Regular Frameless & Regular Framed
-    emit(
-        build_dual_myfiles_slide(
-            15,
-            f"My Files Icons (All {len(myfiles_regular_frameless)}) · Regular Frameless & Regular Framed",
-            "MY FILES · REGULAR ICONS",
-            "Regular Frameless", myfiles_regular_frameless,
-            "Regular Framed", myfiles_regular_framed,
-        ),
-        "15-myfiles-regular-icons",
-        f"{pack_name} — All {len(myfiles_regular_frameless)} Regular Frameless & Regular Framed My Files Icons",
-        force_png=True,
-    )
-
-    # Slide 16: Power Menu & App Info Buttons — All 4 Multicolor Icon Styles
-    c16 = backdrop.copy()
-    _draw_header(
-        c16,
-        pack_name,
-        "Power Menu & App Info · Unique & Regular (Frameless + Framed)",
-        "POWER & APP INFO · 4 LOOKS",
-        accent_rgb,
-        swatches,
-    )
-    for p_idx, (p_sections, x_pos, rim) in enumerate([
-        (
+        _render_dual_icon_closeup_slide(
+            backdrop,
+            pack_name,
+            f"{unique_frameless_total} Frameless Unique + {unique_framed_total} Framed Unique Icons · {pack_icon_milestone}+ Custom Icons per Pack",
+            "UNIQUE ICONS · FRAMELESS & FRAMED",
             [
-                ("Power · Unique Frameless", power_unique_frameless, 62, 238, 4, 58, accent_rgb),
-                ("Power · Unique Framed", power_unique_framed, 250, 426, 4, 58, second_rgb),
-                ("App Info · Unique Frameless", appinfo_unique_frameless, 444, 646, 5, 56, accent_rgb),
-                ("App Info · Unique Framed", appinfo_unique_framed, 658, 860, 5, 56, second_rgb),
+                ("Frameless Icons (Unique)", f"{unique_frameless_total} FRAMELESS UNIQUE ICONS", curated_unique_frameless, accent_rgb),
+                ("Framed Icons (Unique)", f"{unique_framed_total} FRAMED UNIQUE ICONS", curated_unique_framed, second_rgb),
             ],
-            64,
-            accent_rgb,
+            bg_rgb=bg_rgb,
+            card_rgb=card_rgb,
+            ink_rgb=ink_rgb,
+            accent_rgb=accent_rgb,
+            swatches=swatches,
+            slide_idx=10,
+            total_slides=total_slides,
         ),
-        (
-            [
-                ("Power · Regular Frameless", power_regular_frameless, 62, 238, 4, 58, accent_rgb),
-                ("Power · Regular Framed", power_regular_framed, 250, 426, 4, 58, second_rgb),
-                ("App Info · Regular Frameless", appinfo_regular_frameless, 444, 646, 5, 56, accent_rgb),
-                ("App Info · Regular Framed", appinfo_regular_framed, 658, 860, 5, 56, second_rgb),
-            ],
-            CANVAS_W - 64 - 456,
-            second_rgb,
-        ),
-    ]):
-        sw, sh = 430, 880
-        s16 = Image.new("RGBA", (sw, sh), _rgba(bg_rgb, 255))
-        d16 = ImageDraw.Draw(s16)
-        _draw_status_bar(s16, d16, sw, ink_rgb, sb_map)
-        for title_s, items_s, y0, y1, n_cols, sz, rim_c in p_sections:
-            d16.rounded_rectangle([14, y0, sw - 14, y1], radius=18, fill=_rgba(card_rgb, 240), outline=_rgba(rim_c, 155), width=2)
-            d16.text((26, y0 + 10), f"{title_s} ({len(items_s)})", fill=_rgba(rim_c, 248), font=_load_font(15, bold=True))
-            cw = (sw - 48) / max(1, n_cols)
-            for ii, (_, im) in enumerate(items_s[: n_cols * 2]):
-                cc, cr = ii % n_cols, ii // n_cols
-                ix = int(24 + cc * cw + (cw - sz) / 2)
-                iy = y0 + 38 + cr * (sz + 10)
-                if iy + sz <= y1 - 6:
-                    _alpha_paste_clipped(s16, im.resize((sz, sz), Image.Resampling.LANCZOS), (ix, iy))
-        _draw_phone(c16, s16, (x_pos, 238 + p_idx * 36, x_pos + 456, 238 + p_idx * 36 + 906), rim, bezel=13, outer_radius=44)
-    _draw_footer(c16, 16, total_slides, accent_rgb)
-    emit(c16, "16-power-appinfo-4looks", f"{pack_name} — Power Menu & App Info in All 4 Multicolor Icon Styles", force_png=True)
-
-    # Slide 17: ALL 129 Multicolor Quick Panel Glyphs (11 cols x 12 rows on one crisp grid)
-    emit(
-        _render_icon_grid_phone(
-            backdrop, pack_name, f"All {len(qs_icons)} Multicolor Quick Panel Glyphs",
-            "QUICK PANEL GLYPHS", qs_icons,
-            cols=11, round_tiles=True, show_labels=False,
-            bg_rgb=bg_rgb, card_rgb=card_rgb, ink_rgb=ink_rgb, accent_rgb=accent_rgb, swatches=swatches,
-            sb_map=sb_map, slide_idx=17, total_slides=total_slides,
-        ),
-        "17-qs-glyphs-all",
-        f"{pack_name} — All {len(qs_icons)} Multicolor Quick Panel Glyphs",
+        "10-icons-unique-frameless-framed",
+        f"{pack_name} — Frameless ({unique_frameless_total}) & Framed ({unique_framed_total}) Unique Icons Across One UI",
         force_png=True,
     )
 
-    # Slide 18: Custom Status Bar Icons + Navigation Bar + All 4 Multicolor Icon Styles Comparison (Dark & Light)
-    c18 = backdrop.copy()
-    _draw_header(c18, pack_name, "Status Bar Icons · Nav Bar · All 4 Multicolor Icon Styles", "STATUS BAR & 4 ICON STYLES", accent_rgb, swatches)
+    # Slide 11: 2-Up Close-Up — Frameless Icons (Generic) & Framed Icons (Generic)
+    emit(
+        _render_dual_icon_closeup_slide(
+            backdrop,
+            pack_name,
+            f"{universal_frameless_total} Frameless Generic + {universal_framed_total} Framed Generic Icons · {pack_icon_milestone}+ Custom Icons per Pack",
+            "GENERIC ICONS · FRAMELESS & FRAMED",
+            [
+                ("Frameless Icons (Generic)", f"{universal_frameless_total} FRAMELESS GENERIC ICONS", curated_universal_frameless, accent_rgb),
+                ("Framed Icons (Generic)", f"{universal_framed_total} FRAMED GENERIC ICONS", curated_universal_framed, second_rgb),
+            ],
+            bg_rgb=bg_rgb,
+            card_rgb=card_rgb,
+            ink_rgb=ink_rgb,
+            accent_rgb=second_rgb,
+            swatches=swatches,
+            slide_idx=11,
+            total_slides=total_slides,
+        ),
+        "11-icons-generic-frameless-framed",
+        f"{pack_name} — Frameless ({universal_frameless_total}) & Framed ({universal_framed_total}) Generic Icons Across One UI",
+        force_png=True,
+    )
+
+    # Slide 12: Close-Up Quick Panel Tile Glyphs (30 curated highlights out of all 129)
+    curated_qs = _curate_qs_glyphs(qs_icons, target=30)
+    emit(
+        _render_qs_closeup_slide(
+            backdrop,
+            pack_name,
+            f"{len(qs_icons)} Custom Quick Panel Glyphs Included per Pack · 30 Close-Up Highlights",
+            "QUICK PANEL GLYPHS · CLOSE-UP",
+            curated_qs,
+            len(qs_icons),
+            bg_rgb=bg_rgb,
+            card_rgb=card_rgb,
+            ink_rgb=ink_rgb,
+            accent_rgb=accent_rgb,
+            second_rgb=second_rgb,
+            swatches=swatches,
+            slide_idx=12,
+            total_slides=total_slides,
+        ),
+        "12-qs-glyphs-closeup",
+        f"{pack_name} — {len(qs_icons)} Custom Quick Panel Glyphs (Close-Up Highlights)",
+        force_png=True,
+    )
+
+    # Slide 13: Custom Status Bar Icons + Navigation Bar + All 4 Multicolor Icon Styles Comparison (Dark & Light)
+    c13 = backdrop.copy()
+    _draw_header(c13, pack_name, "Status Bar Icons (300+ per Pack) · Nav Bar · All 4 Icon Styles", "STATUS BAR & 4 ICON STYLES", accent_rgb, swatches)
     sw, sh = 760, 1020
-    s18 = Image.new("RGBA", (sw, sh), _rgba(bg_rgb, 255))
-    d18 = ImageDraw.Draw(s18)
-    _draw_status_bar(s18, d18, sw, ink_rgb, sb_map)
+    s13 = Image.new("RGBA", (sw, sh), _rgba(bg_rgb, 255))
+    d13 = ImageDraw.Draw(s13)
+    _draw_status_bar(s13, d13, sw, ink_rgb, sb_map)
 
     # Top card: 20 Custom Status Bar Icons (2 rows x 10 cols, crisp labeled preview!)
-    d18.rounded_rectangle([24, 64, sw - 24, 330], radius=24, fill=_rgba(card_rgb, 244), outline=_rgba(accent_rgb, 165), width=2)
-    d18.text((44, 78), f"Custom Status Bar Icons ({len(sb_icons)} Shown · 300+ Included)", fill=_rgba(accent_rgb, 248), font=_load_font(20, bold=True))
-    d18.rounded_rectangle([44, 110, sw // 2 - 8, 144], radius=12, fill=_rgba(bg_rgb, 255), outline=_rgba(accent_rgb, 110), width=1)
-    d18.text((56, 117), "12:45", fill=_rgba(ink_rgb, 240), font=_load_font(16, bold=True))
-    d18.rounded_rectangle([sw // 2 + 8, 110, sw - 44, 144], radius=12, fill=_rgba(page_rgb, 255), outline=_rgba(page_accent_rgb, 130), width=1)
-    d18.text((sw // 2 + 20, 117), "12:45", fill=_rgba(page_ink_rgb, 240), font=_load_font(16, bold=True))
+    d13.rounded_rectangle([24, 64, sw - 24, 330], radius=24, fill=_rgba(card_rgb, 244), outline=_rgba(accent_rgb, 165), width=2)
+    d13.text((44, 78), f"Status Bar Icons ({len(sb_icons)} Shown · 300+ per Pack)", fill=_rgba(accent_rgb, 248), font=_load_font(20, bold=True))
+    d13.rounded_rectangle([44, 110, sw // 2 - 8, 144], radius=12, fill=_rgba(bg_rgb, 255), outline=_rgba(accent_rgb, 110), width=1)
+    d13.text((56, 117), "12:45", fill=_rgba(ink_rgb, 240), font=_load_font(16, bold=True))
+    d13.rounded_rectangle([sw // 2 + 8, 110, sw - 44, 144], radius=12, fill=_rgba(page_rgb, 255), outline=_rgba(page_accent_rgb, 130), width=1)
+    d13.text((sw // 2 + 20, 117), "12:45", fill=_rgba(page_ink_rgb, 240), font=_load_font(16, bold=True))
     strip_keys = ["Alarm", "Bluetooth", "Wi-Fi", "5G", "Signal", "Charging"]
     strip_ims = [sb_map[k] for k in strip_keys if k in sb_map]
     for bar_right in (sw // 2 - 18, sw - 54):
@@ -1462,7 +1688,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             ic = _crop_to_visible(im, pad=1)
             ic.thumbnail((22, 20), Image.Resampling.LANCZOS)
             rx -= ic.width
-            _alpha_paste_clipped(s18, ic, (rx, 127 - ic.height // 2))
+            _alpha_paste_clipped(s13, ic, (rx, 127 - ic.height // 2))
             rx -= 7
     sb_cols = 10
     sb_cw = (sw - 88) / sb_cols
@@ -1480,51 +1706,51 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         cy = 176 + cr * 76
         ic = _crop_to_visible(im, pad=1)
         ic.thumbnail((40, 40), Image.Resampling.LANCZOS)
-        _alpha_paste_clipped(s18, ic, (cx - ic.width // 2, cy - ic.height // 2))
+        _alpha_paste_clipped(s13, ic, (cx - ic.width // 2, cy - ic.height // 2))
         short = sb_short_names.get(lbl, lbl[:9])
-        bb = d18.textbbox((0, 0), short, font=f_sb)
-        d18.text((cx - (bb[2] - bb[0]) // 2, cy + 24), short, fill=_rgba(ink_rgb, 210), font=f_sb)
+        bb = d13.textbbox((0, 0), short, font=f_sb)
+        d13.text((cx - (bb[2] - bb[0]) // 2, cy + 24), short, fill=_rgba(ink_rgb, 210), font=f_sb)
 
     # Middle card: Navigation Bar Icons
-    d18.rounded_rectangle([24, 344, sw - 24, 502], radius=24, fill=_rgba(card_rgb, 242), outline=_rgba(second_rgb, 150), width=2)
-    d18.text((44, 358), f"Navigation Bar & Gesture Hints ({len(navbar_icons)})", fill=_rgba(second_rgb, 248), font=_load_font(19, bold=True))
+    d13.rounded_rectangle([24, 344, sw - 24, 502], radius=24, fill=_rgba(card_rgb, 242), outline=_rgba(second_rgb, 150), width=2)
+    d13.text((44, 358), f"Navigation Bar & Gesture Hints ({len(navbar_icons)})", fill=_rgba(second_rgb, 248), font=_load_font(19, bold=True))
     nav_cols = 6
     nav_cw = (sw - 88) / nav_cols
     for ii, (_, im) in enumerate(navbar_icons[:12]):
         cc, cr = ii % nav_cols, ii // nav_cols
         ix = int(44 + cc * nav_cw + (nav_cw - 48) / 2)
         iy = 392 + cr * 52
-        _alpha_paste_clipped(s18, im.resize((48, 48), Image.Resampling.LANCZOS), (ix, iy))
+        _alpha_paste_clipped(s13, im.resize((48, 48), Image.Resampling.LANCZOS), (ix, iy))
 
     # Bottom dual cards: All 4 Multicolor Icon Styles in exact order on Dark (left) & Light (right)
     four_style_samples = [
-        ("UNIQUE FRAMELESS", settings_unique_frameless[:4]),
-        ("UNIQUE FRAMED", settings_unique_framed[:4]),
-        ("REGULAR FRAMELESS", settings_regular_frameless[:4]),
-        ("REGULAR FRAMED", settings_regular_framed[:4]),
+        ("FRAMELESS ICONS (UNIQUE)", curated_unique_frameless[:4]),
+        ("FRAMELESS ICONS (GENERIC)", curated_universal_frameless[:4]),
+        ("FRAMED ICONS (UNIQUE)", curated_unique_framed[:4]),
+        ("FRAMED ICONS (GENERIC)", curated_universal_framed[:4]),
     ]
     for is_light, x0_c, x1_c in ((False, 24, sw // 2 - 8), (True, sw // 2 + 8, sw - 24)):
         fc = page_card_rgb if is_light else card_rgb
         fi = page_ink_rgb if is_light else ink_rgb
         fa = page_accent_rgb if is_light else accent_rgb
-        d18.rounded_rectangle([x0_c, 518, x1_c, 1002], radius=24, fill=_rgba(fc, 250), outline=_rgba(fa, 175), width=2)
-        d18.text((x0_c + 18, 534), "Light · 4 Icon Styles" if is_light else "Dark · 4 Icon Styles", fill=_rgba(fi, 248), font=_load_font(18, bold=True))
+        d13.rounded_rectangle([x0_c, 518, x1_c, 1002], radius=24, fill=_rgba(fc, 250), outline=_rgba(fa, 175), width=2)
+        d13.text((x0_c + 18, 534), "Light · 4 Icon Styles" if is_light else "Dark · 4 Icon Styles", fill=_rgba(fi, 248), font=_load_font(18, bold=True))
         cw_cmp = (x1_c - x0_c - 28) / 4.0
         for row_idx, (row_lbl, row_items) in enumerate(four_style_samples):
             ry_lbl = 568 + row_idx * 106
-            d18.text((x0_c + 18, ry_lbl), row_lbl, fill=_rgba(fa, 235), font=_load_font(12, bold=True))
+            d13.text((x0_c + 18, ry_lbl), row_lbl, fill=_rgba(fa, 235), font=_load_font(12, bold=True))
             for ci, (_, im) in enumerate(row_items):
                 ix = int(x0_c + 14 + ci * cw_cmp + (cw_cmp - 64) / 2)
                 iy = ry_lbl + 20
-                _alpha_paste_clipped(s18, im.resize((64, 64), Image.Resampling.LANCZOS), (ix, iy))
+                _alpha_paste_clipped(s13, im.resize((64, 64), Image.Resampling.LANCZOS), (ix, iy))
 
-    _draw_phone(c18, s18, ((CANVAS_W - 790) // 2, 206, (CANVAS_W + 790) // 2, 206 + 1050), accent_rgb, bezel=15, outer_radius=46)
-    _draw_footer(c18, 18, total_slides, accent_rgb)
-    emit(c18, "18-statusbar-navbar-4looks", f"{pack_name} — Status Bar, Nav Bar & All 4 Multicolor Icon Styles", force_png=True)
+    _draw_phone(c13, s13, ((CANVAS_W - 790) // 2, 206, (CANVAS_W + 790) // 2, 206 + 1050), accent_rgb, bezel=15, outer_radius=46)
+    _draw_footer(c13, 13, total_slides, accent_rgb)
+    emit(c13, "13-statusbar-navbar-4looks", f"{pack_name} — Status Bar (300+), Nav Bar & All 4 Multicolor Icon Styles", force_png=True)
 
-    # Slide 19: Lock Screen PIN Keypad, Pattern Unlock & Fingerprint Art on Dual Phones
-    c19 = backdrop.copy()
-    _draw_header(c19, pack_name, "Lock Screen PIN Keypad · Pattern Dots · Fingerprint Custom Art", "LOCK SCREEN SECURITY ART", accent_rgb, swatches)
+    # Slide 14: Lock Screen PIN Keypad, Pattern Unlock & Fingerprint Art on Dual Phones
+    c14 = backdrop.copy()
+    _draw_header(c14, pack_name, "Lock Screen PIN Keypad · Pattern Dots · Fingerprint Custom Art", "LOCK SCREEN SECURITY ART", accent_rgb, swatches)
 
     def make_lock_bg() -> Image.Image:
         base = Image.new("RGBA", (430, 880), _rgba(bg_rgb, 255))
@@ -1591,7 +1817,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     if lock_icons:
         fp_l = lock_icons[0][1].resize((76, 76), Image.Resampling.LANCZOS)
         _alpha_paste_clipped(pin_scr, fp_l, ((430 - 76) // 2, 760), radius=38)
-    _draw_phone(c19, pin_scr, (64, 238, 64 + 456, 238 + 906), accent_rgb, bezel=13, outer_radius=44)
+    _draw_phone(c14, pin_scr, (64, 238, 64 + 456, 238 + 906), accent_rgb, bezel=13, outer_radius=44)
 
     # Right phone: Lock Screen Pattern (`lock-pattern.webp`) + Fingerprint Icons
     pat_scr = make_lock_bg()
@@ -1652,9 +1878,9 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             ptd.text((lx + (96 - (bb[2] - bb[0])) // 2, 742), short_l, fill=_rgba(ink_rgb, 235), font=_load_font(13, bold=True))
     ptd.text((40, 786), "PIN · Pattern · Clock · Status Bar", fill=_rgba(ink_rgb, 215), font=_load_font(14, bold=False))
     ptd.text((40, 810), "All 4 Multicolor Icon Styles", fill=_rgba(accent_rgb, 235), font=_load_font(14, bold=True))
-    _draw_phone(c19, pat_scr, (CANVAS_W - 64 - 456, 274, CANVAS_W - 64, 274 + 906), second_rgb, bezel=13, outer_radius=44)
-    _draw_footer(c19, 19, total_slides, accent_rgb)
-    emit(c19, "19-lockscreen-pin-pattern-fingerprint", f"{pack_name} — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art", force_png=True)
+    _draw_phone(c14, pat_scr, (CANVAS_W - 64 - 456, 274, CANVAS_W - 64, 274 + 906), second_rgb, bezel=13, outer_radius=44)
+    _draw_footer(c14, 14, total_slides, accent_rgb)
+    emit(c14, "14-lockscreen-pin-pattern-fingerprint", f"{pack_name} — Lock Screen PIN Keypad, Pattern Dots & Fingerprint Art", force_png=True)
 
     surfaces = ["Full-Bleed Wallpaper"]
     if lock_clock or lock_pin or lock_pattern:

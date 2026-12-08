@@ -100,7 +100,9 @@
 
   function isProtectedTarget(node) {
     var el = node && node.nodeType === 1 ? node : node && node.parentElement;
-    return !!(el && el.closest && el.closest(PROTECTED_SELECTOR));
+    if (!el || !el.closest) return false;
+    if (el.closest('.play-badge-link')) return false;
+    return !!el.closest(PROTECTED_SELECTOR);
   }
 
   function installImageProtection() {

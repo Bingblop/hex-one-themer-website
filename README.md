@@ -16,7 +16,7 @@ The privacy policy source of record is `docs/site/privacy-policy.html` in the He
 ## downloads/
 
 `HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (Hex-Next `android/qstiles`) covering System UI plus 14 optional companion Samsung apps (including Biometrics, Settings, One UI Home, AOD, Weather, Camera, and Samsung Keyboard).
-Owner and beta builds of the app read `downloads/module.json` (`versionCode`, `versionName`,
+Owner builds of the app read `downloads/module.json` (`versionCode`, `versionName`,
 `sha256`, `apk`) and install the APK only when its SHA-256 matches. Update both together.
 
 ## Theme gallery

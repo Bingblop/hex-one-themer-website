@@ -37,7 +37,7 @@ class RenderPreviewsTest(unittest.TestCase):
         self.assertNotIn("look-accent.webp", source)
         self.assertNotIn("look-signature.webp", source)
 
-    def test_renders_19_high_res_slides_for_single_pack(self) -> None:
+    def test_renders_14_high_res_slides_for_single_pack(self) -> None:
         packs, layouts = render_previews.load_site_manifest(REPO_ROOT)
         galaxy = next(p for p in packs if p["id"] == "galaxy")
         layout = layouts[galaxy["l"]]
@@ -46,7 +46,17 @@ class RenderPreviewsTest(unittest.TestCase):
         look_keys = [look["k"] for look in layout["looks"]]
         self.assertEqual(
             look_keys,
-            ["unique-frameless", "unique-framed", "regular-frameless", "regular-framed"],
+            ["unique-frameless", "regular-frameless", "unique-framed", "regular-framed"],
+        )
+        look_labels = [look["label"] for look in layout["looks"]]
+        self.assertEqual(
+            look_labels,
+            [
+                "Frameless Icons (Unique)",
+                "Frameless Icons (Generic)",
+                "Framed Icons (Unique)",
+                "Framed Icons (Generic)",
+            ],
         )
 
         # Verify source sprite sheets preserve real alpha transparency (no opaque tile squares)
@@ -68,25 +78,22 @@ class RenderPreviewsTest(unittest.TestCase):
             entry = render_previews.render_single_pack((galaxy, layout, str(REPO_ROOT), tmp))
             self.assertEqual(entry["id"], "galaxy")
             self.assertEqual(entry["name"], "Galaxy")
-            self.assertEqual(len(entry["slides"]), 19)
+            self.assertEqual(len(entry["slides"]), 14)
 
             out_dir = Path(tmp) / "galaxy"
             stems = [Path(s["file"]).stem for s in entry["slides"]]
             self.assertEqual(
-                stems[9:13],
+                stems[9:14],
                 [
-                    "10-settings-unique-frameless",
-                    "11-settings-unique-framed",
-                    "12-settings-regular-frameless",
-                    "13-settings-regular-framed",
+                    "10-icons-unique-frameless-framed",
+                    "11-icons-generic-frameless-framed",
+                    "12-qs-glyphs-closeup",
+                    "13-statusbar-navbar-4looks",
+                    "14-lockscreen-pin-pattern-fingerprint",
                 ],
             )
-            self.assertIn("14-myfiles-unique-icons", stems)
-            self.assertIn("15-myfiles-regular-icons", stems)
-            self.assertIn("16-power-appinfo-4looks", stems)
-            self.assertIn("17-qs-glyphs-all", stems)
-            self.assertIn("18-statusbar-navbar-4looks", stems)
-            self.assertIn("19-lockscreen-pin-pattern-fingerprint", stems)
+            self.assertIn("Frameless (114) & Framed (114) Unique Icons", entry["slides"][9]["caption"])
+            self.assertIn("Frameless (114) & Framed (114) Generic Icons", entry["slides"][10]["caption"])
             for slide in entry["slides"]:
                 slide_path = out_dir / slide["file"]
                 self.assertTrue(slide_path.is_file(), f"Missing {slide_path}")

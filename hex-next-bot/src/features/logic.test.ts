@@ -204,7 +204,7 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
   it('composes factual theme & changelog copy with required footer fields', () => {
     const pack = makePacks(1)[0]!;
     const config = normalizeConfig({
-      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.example.hexnext',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.hexnext.themer',
     });
 
     const themeCopy = composeThemeCopy(pack, config);
@@ -215,7 +215,7 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(themeCopy.websiteUrl, 'https://bingblop.github.io/hexnext-site/');
     assert.equal(
       themeCopy.playStoreUrl,
-      'https://play.google.com/store/apps/details?id=com.example.hexnext'
+      'https://play.google.com/store/apps/details?id=com.hexnext.themer'
     );
     assert.ok(themeCopy.techSpecs.some((s) => s.includes('225+')));
     assert.ok(themeCopy.techSpecs.some((s) => s.includes('FRRO')));
@@ -311,11 +311,18 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(devvitConfig.settings.subreddit.changelogDelayHours?.defaultValue, 24);
     assert.equal(devvitConfig.settings.subreddit.themeShareFlair?.defaultValue, 'Theme Share');
     assert.equal(devvitConfig.settings.subreddit.announcementFlair?.defaultValue, 'Announcement');
-    assert.equal(devvitConfig.settings.subreddit.playStoreUrl?.defaultValue, '');
+    assert.equal(
+      devvitConfig.settings.subreddit.playStoreUrl?.defaultValue,
+      'https://play.google.com/store/apps/details?id=com.hexnext.themer'
+    );
 
     const bundledSnapshot = JSON.parse(
       readFileSync(new URL('../data/catalog.snapshot.json', import.meta.url), 'utf8')
-    ) as { packs: unknown[] };
+    ) as { packs: Array<{ slides: Array<{ file: string; caption: string }> }> };
     assert.equal(bundledSnapshot.packs.length, 50);
+    assert.equal(bundledSnapshot.packs[0]!.slides.length, 14);
+    assert.equal(bundledSnapshot.packs[0]!.slides[9]!.file, '10-icons-unique-frameless-framed.png');
+    assert.equal(bundledSnapshot.packs[0]!.slides[10]!.file, '11-icons-generic-frameless-framed.png');
+    assert.match(bundledSnapshot.packs[0]!.slides[10]!.caption, /Generic Icons Across One UI/);
   });
 });
