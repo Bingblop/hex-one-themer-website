@@ -36,6 +36,20 @@
       ],
       "version_code": 2490615,
       "source_commit": "5b287b30c6abca11ca11927a7084c61c454980fe"
+    },
+    {
+      "version": "3.1.1",
+      "received_at": "2026-12-08T03:31:26Z",
+      "changes": [
+        "⭐ Welcome to Hex Next 3.1.1! Adds the new top-bar ⭐ Unlock showcase with rotating One UI art previews and full tier breakdowns, clear Settings lock indicators for companion enhancements, Samsung Clock theming fixes across One UI 7–9.5, updated pack art icon headers & ordering, and hardened One UI 8.5, 9.0, and 9.5 popup panel styling without touching Accessibility settings (System UI dependency 3.13).",
+        "Samsung Clock Theming Fixes (One UI 7–9.5): fixed dark/light text contrast on alarm, timer, and stopwatch screens, preserved semantic Stop/Pause/Cancel/Reset button roles, fixed Timer preset chips, Picture-in-Picture timer progress, Master SwitchBar translucent states, and Hide Surfaces protection for Clock dials and sub-appbars.",
+        "Pack Art Popup Icon Order & Labels: press-and-hold pack art previews now consistently order every icon section (Settings, Accessibility, Galaxy AI, My Files, App Info, and Power Menu) as Frameless Icons (Unique), Frameless Icons (Generic), Framed Icons (Unique), and Framed Icons (Generic) with explicit Unique and Generic headers.",
+        "One UI 8.5–9.5 Popup & Studio Reliability: improved popup dialog styling across One UI 8.5, 9.0, and 9.5 without touching Android Accessibility settings, fixed Now Bar color picker previews and draft cleanup, and aligned live Studio preview active pack resolution.",
+        "One UI 7–9.5 Full App Audit & 9.5 Safety Fallback: fixed theming across all One UI apps (Contacts, Reminder, Weather, Bluetooth, Permission Controller, My Files, Clock, and more), added automatic One UI 9.5 runtime System UI artwork screening with fail-closed fallback, improved drawable overlay bisection recovery, and tightened dark/light token resolution.",
+        "Saved Pack Settings Art & Icon Look Fixes: user-imported Settings headers and backgrounds now save as direct pack entries and keep both header and background choices on restore, discarded imported images no longer resurrect when switched back to Color only or None, and variant icon look slots resolve cleanly."
+      ],
+      "version_code": 2491189,
+      "source_commit": "e23e26f053ec6fde9dd6deb4319bcc1a259c876b"
     }
   ]
 }
