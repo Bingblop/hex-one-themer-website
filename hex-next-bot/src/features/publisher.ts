@@ -252,16 +252,21 @@ async function uploadImagesBatched(
 }
 
 const PLAY_BADGE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const DEFAULT_PLAY_BADGE_PATH = 'hex-next-bot/assets/google-play-badge.png';
 
 async function uploadPlayBadgeIfConfigured(
   config: BotConfig,
-  playBadgePath = 'hex-next-bot/assets/google-play-badge.png',
+  playBadgePath: string | null | undefined = DEFAULT_PLAY_BADGE_PATH,
   cacheTag = 'v2'
 ): Promise<UploadedImage | undefined> {
   if (!config.playStoreUrl) {
     return undefined;
   }
-  const normalizedPath = playBadgePath.replace(/^\/+/, '');
+  const pathString =
+    typeof playBadgePath === 'string' && playBadgePath.trim()
+      ? playBadgePath.trim()
+      : DEFAULT_PLAY_BADGE_PATH;
+  const normalizedPath = pathString.replace(/^\/+/, '');
   const badgeUrl = `${config.siteBaseUrl}/${normalizedPath}`;
   const cacheKey = `hex_next_bot:cached_badge:${cacheTag}:${badgeUrl}`;
   const caption = `Get #Hex Next on Google Play — ${config.playStoreUrl}`;
