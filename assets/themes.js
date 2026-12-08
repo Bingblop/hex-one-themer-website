@@ -506,9 +506,9 @@
       });
       var lookNotes = {
         'unique-frameless': 'Frameless Icons (Unique) — bespoke per-pack multicolor art enabled by default in #Hex Next.',
-        'regular-frameless': 'Frameless Icons (Universal) — classic #Hex Next multicolor icons styled for this pack with no frame.',
+        'regular-frameless': 'Frameless Icons (Generic) — classic #Hex Next multicolor icons styled for this pack with no frame.',
         'unique-framed': 'Framed Icons (Unique) — bespoke per-pack multicolor art framed inside matching pack badges.',
-        'regular-framed': 'Framed Icons (Universal) — classic #Hex Next multicolor icons framed inside matching pack badges.'
+        'regular-framed': 'Framed Icons (Generic) — classic #Hex Next multicolor icons framed inside matching pack badges.'
       };
       var pick = function (i, remember) {
         if (remember) lookKey = looks[i].k;

@@ -53,7 +53,7 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
     `Complete Dual-Mode Surface Coverage: ${surfacesList} engineered for both Dark and Light One UI modes.`,
     'Custom Pack Switches, SeekBar Scrubbers, One UI Pack-Art Switches & Volume/Brightness Bars: includes themed custom switches, sculpted SeekBar scrubbers, One UI pill switches with pack art, custom checkboxes/radios, and matching Dark & Light slider tracks.',
     'Native FRRO Overlay Compilation with Per-Role Material 3 Expressive Surface Separation: maps background container tokens independently from elevated card surfaces to preserve contrast across Samsung and Material apps.',
-    'Multi-Version One UI Rule-Table Architecture: compiled with verified target maps spanning Samsung One UI 7, 8, 8.5, and 9.',
+    'Multi-Version One UI Rule-Table Architecture: compiled with verified target maps spanning Samsung One UI 7, 8, 8.5, 9, and 9.5.',
   ];
 
   const paletteSummary =
@@ -109,7 +109,7 @@ export function composeChangelogCopy(
     changes:
       changes.length > 0
         ? changes
-        : ['Fresh improvements, polish, and compatibility updates across One UI 7, 8, 8.5, and 9.'],
+        : ['Fresh improvements, polish, and compatibility updates across One UI 7, 8, 8.5, 9, and 9.5.'],
     footerHashtag: '#HexNext',
     websiteLabel: 'Hex Next Website',
     websiteUrl: config.websiteUrl,

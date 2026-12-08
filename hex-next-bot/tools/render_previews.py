@@ -1636,7 +1636,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             slide_idx=11,
             total_slides=total_slides,
         ),
-        "11-icons-universal-frameless-framed",
+        "11-icons-generic-frameless-framed",
         f"{pack_name} — Frameless ({universal_frameless_total}) & Framed ({universal_framed_total}) Generic Icons Across One UI",
         force_png=True,
     )

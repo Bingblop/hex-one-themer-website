@@ -47,22 +47,18 @@
   <li><b>Stay on Wi-Fi</b> until the test is finished.</li>
 </ol>
 
-<h2 id="part2">Part 2: Install #Hex Next Beta and apply the test theme</h2>
-<p>Open this page on the phone you are testing, then tap the button.</p>
-<p><a class="btn btn-primary" href="https://hexnext-license-server.hexnext.workers.dev/v1/beta/download" rel="nofollow" download>Download #Hex Next Beta</a></p>
+<h2 id="part2">Part 2: Install #Hex Next and apply the test theme</h2>
+<p>Open this page on the phone you are testing, then install #Hex Next from Google Play.</p>
+<p><a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.hexnext.themer" rel="noopener"><img src="assets/google-play-badge.svg" width="174" height="52" alt="Get #Hex Next on Google Play"></a></p>
 <ol>
-  <li>If the browser asks, tap <b>Download</b> (or <b>Download anyway</b>).</li>
-  <li>When the download is finished, tap <b>Open</b>. No <b>Open</b> button? Open the <b>My Files</b> app, tap <b>Downloads</b> and tap the file whose name starts with <code>HexNext-Beta</code>.</li>
-  <li>If the phone says it is not allowed to install unknown apps, tap <b>Settings</b>, turn on <b>Allow from this source</b> and tap the back arrow.</li>
-  <li>Tap <b>Install</b>. If a Google Play Protect box appears, tap <b>More details</b> and then <b>Install anyway</b>.</li>
-  <li>Tap <b>Open</b>. The app is called <b>#Hex Next Beta</b>.</li>
+  <li>Install <b>#Hex Next</b> from Google Play and tap <b>Open</b>.</li>
   <li>The app opens a guide called <b>Set up Hex Next</b>. Go through its pages like this:
     <ul>
       <li><b>Welcome</b>, <b>AI themes</b> and <b>Your phone</b>: tap <b>Next</b> on each.</li>
       <li><b>Root or Shizuku</b>: tap <b>Request root access</b>.
         <ul>
           <li><b>Magisk:</b> a box appears. Tap <b>Grant</b>.</li>
-          <li><b>KernelSU or APatch:</b> no box appears. Open your root app, tap <b>Superuser</b>, find <b>#Hex Next Beta</b> in the list and turn its switch on. Go back to #Hex Next Beta and tap <b>Request root access</b> again.</li>
+          <li><b>KernelSU or APatch:</b> no box appears. Open your root app, tap <b>Superuser</b>, find <b>#Hex Next</b> in the list and turn its switch on. Go back to #Hex Next and tap <b>Request root access</b> again.</li>
         </ul>
         When the page says <b>Connected</b>, tap <b>Next</b>.</li>
       <li><b>Notifications and edge lighting</b>: tap <b>Allow notifications</b>, then <b>Allow</b>. Tap <b>Next</b>.</li>
@@ -73,14 +69,14 @@
       <li><b>All set</b>: tap <b>Done</b>.</li>
     </ul>
   </li>
-  <li>You now see the main screen. Near the bottom there is a ticked box that says <b>Test Mode: Overlays reset on reboot</b>. It is locked on. That is correct.</li>
+  <li>You now see the main screen. Near the bottom there is a ticked box that says <b>Test mode: Reboot clears custom theme</b>. It is locked on. That is correct.</li>
   <li>Tap <b>Apply theme</b> at the bottom right. Wait. It takes one to three minutes and shows a progress bar, and the screen may flicker once or twice. It is finished when you see <b>Theme applied</b>. Do not tap anything else in the app.</li>
 </ol>
 <div class="card note"><p style="margin:0">Some colors on the phone now look different. That is the test theme, and Part 5 removes it. If the app says <b>Couldn't apply the theme</b> instead, that is useful to know as well: carry on with Part 3, and the test records what went wrong.</p></div>
 
 <h2 id="part3">Part 3: Run the test</h2>
 <ol>
-  <li><b>Install Termux</b>, a free terminal app. Open the <b>Play Store</b>, search for <b>Termux</b>, tap <b>Install</b> and then <b>Open</b>. Not in your Play Store? Get it from <a href="https://f-droid.org/packages/com.termux/" rel="noopener">F-Droid's Termux page</a>: tap <b>Download APK</b> there and install it the same way you installed #Hex Next Beta.</li>
+  <li><b>Install Termux</b>, a free terminal app. Open the <b>Play Store</b>, search for <b>Termux</b>, tap <b>Install</b> and then <b>Open</b>. Not in your Play Store? Get it from <a href="https://f-droid.org/packages/com.termux/" rel="noopener">F-Droid's Termux page</a> and install the APK.</li>
   <li>In Termux, wait until you see a line that ends with <code>$</code> and a blinking block. The first start can take a minute.</li>
   <li><b>Give Termux root.</b>
     <ul>
@@ -107,9 +103,9 @@
 
 <h2 id="part5">Part 5: Put your phone back</h2>
 <ol>
-  <li>Open <b>#Hex Next Beta</b>. Tap <b>Remove</b> at the bottom left, then tap <b>Remove</b> again in the box that asks. Wait until it says <b>Theme removed</b>.</li>
+  <li>Open <b>#Hex Next</b>. Tap <b>Remove</b> at the bottom left, then tap <b>Remove</b> again in the box that asks. Wait until it says <b>Theme removed</b>.</li>
   <li>If you turned the color palette on only for this test, turn it off again: Settings › Wallpaper and style › Color palette.</li>
-  <li>You can now uninstall #Hex Next Beta and Termux if you do not want to keep them: touch and hold the app's icon and tap <b>Uninstall</b>. After you have sent the result file, you can delete it from Downloads.</li>
+  <li>You can now uninstall #Hex Next and Termux if you do not want to keep them: touch and hold the app's icon and tap <b>Uninstall</b>. After you have sent the result file, you can delete it from Downloads.</li>
 </ol>
 
 <h2 id="help">If something goes wrong</h2>
@@ -118,9 +114,7 @@
   <li><b>Termux says "curl: not found" or "command not found".</b> Type <code>pkg install -y curl</code>, tap Enter and wait until the <code>$</code> line is back. Then paste the command again.</li>
   <li><b>Termux says "ALMOST DONE. One thing is missing:".</b> Do what the line under it says, then paste the command again. If you cannot do it, send the file anyway.</li>
   <li><b>The screen went dark or the phone locked during the test.</b> Unlock it and open Termux again. The test carries on by itself. Wait for DONE.</li>
-  <li><b>The phone will not install the app and names Auto Blocker.</b> Open Settings › Security and privacy › Auto Blocker and turn it off. Install the app, then turn Auto Blocker on again after Part 5.</li>
-  <li><b>#Hex Next Beta says the beta has ended.</b> Tell the person who gave you this page. They will send you a newer build.</li>
-  <li><b>You restarted the phone in the middle.</b> With temporary root, root the phone again. Then open #Hex Next Beta, tap <b>Apply theme</b>, wait for <b>Theme applied</b> and do Part 3 from step 5.</li>
+  <li><b>You restarted the phone in the middle.</b> With temporary root, root the phone again. Then open #Hex Next, tap <b>Apply theme</b>, wait for <b>Theme applied</b> and do Part 3 from step 5.</li>
 </ul>
 <p>Still stuck? Take a screenshot of what you see and send it to the person who gave you this page.</p>
 

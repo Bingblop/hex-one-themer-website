@@ -86,7 +86,7 @@ class RenderPreviewsTest(unittest.TestCase):
                 stems[9:14],
                 [
                     "10-icons-unique-frameless-framed",
-                    "11-icons-universal-frameless-framed",
+                    "11-icons-generic-frameless-framed",
                     "12-qs-glyphs-closeup",
                     "13-statusbar-navbar-4looks",
                     "14-lockscreen-pin-pattern-fingerprint",

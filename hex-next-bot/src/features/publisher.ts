@@ -251,24 +251,29 @@ async function uploadImagesBatched(
   return { uploaded, firstError };
 }
 
+const PLAY_BADGE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 async function uploadPlayBadgeIfConfigured(
   config: BotConfig,
-  playBadgePath = 'hex-next-bot/assets/google-play-badge.png'
+  playBadgePath = 'hex-next-bot/assets/google-play-badge.png',
+  cacheTag = 'v2'
 ): Promise<UploadedImage | undefined> {
   if (!config.playStoreUrl) {
     return undefined;
   }
   const normalizedPath = playBadgePath.replace(/^\/+/, '');
   const badgeUrl = `${config.siteBaseUrl}/${normalizedPath}`;
-  const cacheKey = `hex_next_bot:cached_badge:v1:${badgeUrl}`;
+  const cacheKey = `hex_next_bot:cached_badge:${cacheTag}:${badgeUrl}`;
   const caption = `Get #Hex Next on Google Play — ${config.playStoreUrl}`;
   try {
     const cachedMediaUrl = await redis.get(cacheKey);
     if (cachedMediaUrl) {
       return { mediaUrl: cachedMediaUrl, caption };
     }
-    const uploaded = await media.upload({ url: badgeUrl, type: 'image' });
-    await redis.set(cacheKey, uploaded.mediaUrl);
+    const uploaded = await media.upload({ url: `${badgeUrl}?v=${encodeURIComponent(cacheTag)}`, type: 'image' });
+    await redis.set(cacheKey, uploaded.mediaUrl, {
+      expiration: new Date(Date.now() + PLAY_BADGE_CACHE_TTL_MS),
+    });
     return { mediaUrl: uploaded.mediaUrl, caption };
   } catch (err) {
     console.error('Failed to upload Google Play badge:', err);
