@@ -21,6 +21,10 @@
   .contact-seg input:checked + span { color: var(--md-on-primary); }
   .contact-seg label:has(input:checked) { background: var(--md-primary); }
   .contact-seg label:has(input:focus-visible) { outline: 2.5px solid var(--md-primary); outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .contact-seg { flex-direction: column; border-radius: 16px; }
+    .contact-seg label { border-radius: 12px; }
+  }
   .field { margin: 0 0 18px; }
   .field label { display: block; font-weight: 600; margin: 0 0 6px; }
   .field small { display: block; color: var(--md-muted); margin: 5px 0 0; font-size: 13.5px; }
@@ -109,7 +113,7 @@
   }
   var params = new URLSearchParams(location.search);
   var initialType = params.get('type');
-  if (initialType === 'contact' || initialType === 'delete_hub_data') {
+  if (initialType === 'contact' || initialType === 'delete_hub_data' || initialType === 'issue') {
     var radio = form.querySelector('input[value="' + initialType + '"]');
     if (radio) radio.checked = true;
   }
