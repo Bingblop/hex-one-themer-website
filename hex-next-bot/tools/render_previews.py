@@ -533,7 +533,7 @@ def _draw_header(
 def _draw_footer(canvas: Image.Image, idx: int, total: int, accent_rgb: tuple[int, int, int]) -> None:
     d = ImageDraw.Draw(canvas)
     f = _load_font(18, bold=True)
-    d.text((56, CANVAS_H - 48), "#Hex Next · Frameless & Framed Multicolor Art Pack", fill=(210, 220, 238, 195), font=f)
+    d.text((56, CANVAS_H - 48), "Hex One Themer · Frameless & Framed Multicolor Art Pack", fill=(210, 220, 238, 195), font=f)
     lbl = f"{idx} / {total}"
     bb = d.textbbox((0, 0), lbl, font=f)
     d.text((CANVAS_W - 56 - (bb[2] - bb[0]), CANVAS_H - 48), lbl, fill=_rgba(_blend(accent_rgb, (255, 255, 255), 0.35), 240), font=f)
@@ -1178,8 +1178,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         date_y = 232
 
     f_dt = _load_font(22, bold=True)
-    db = sd.textbbox((0, 0), "Sat, Dec 5  ·  #Hex Next", font=f_dt)
-    sd.text(((sw - (db[2] - db[0])) // 2, date_y), "Sat, Dec 5  ·  #Hex Next", fill=(248, 250, 255, 238), font=f_dt)
+    db = sd.textbbox((0, 0), "Sat, Dec 5  ·  Hex One Themer", font=f_dt)
+    sd.text(((sw - (db[2] - db[0])) // 2, date_y), "Sat, Dec 5  ·  Hex One Themer", fill=(248, 250, 255, 238), font=f_dt)
     notif = card_night or card_day
     if notif is not None:
         _paste_rounded(scr, notif, (26, sh - 350, sw - 26, sh - 160), 26)

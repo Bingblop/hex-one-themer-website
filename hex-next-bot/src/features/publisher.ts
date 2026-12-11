@@ -33,7 +33,7 @@ import type {
 const STATE_KEY = 'hex_next_bot:state:v1';
 const LOCK_KEY = 'hex_next_bot:lock:v1';
 const LOCK_TTL_SECONDS = 300;
-const RAW_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/Bingblop/hexnext-site/main';
+const RAW_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/Bingblop/hex-one-themer-website/main';
 
 export async function loadConfig(): Promise<BotConfig> {
   const all = (await settings.getAll()) as Record<string, unknown>;
@@ -269,7 +269,7 @@ async function uploadPlayBadgeIfConfigured(
   const normalizedPath = pathString.replace(/^\/+/, '');
   const badgeUrl = `${config.siteBaseUrl}/${normalizedPath}`;
   const cacheKey = `hex_next_bot:cached_badge:${cacheTag}:${badgeUrl}`;
-  const caption = `Get #Hex Next on Google Play — ${config.playStoreUrl}`;
+  const caption = `Get Hex One Themer on Google Play — ${config.playStoreUrl}`;
   try {
     const cachedMediaUrl = await redis.get(cacheKey);
     if (cachedMediaUrl) {

@@ -1,4 +1,4 @@
-/* #Hex Next — Material 3 Expressive UX, System Color Sync, Haptics & Low-Memory/Data Fallback */
+/* Hex One Themer — Material 3 Expressive UX, System Color Sync, Haptics & Low-Memory/Data Fallback */
 (function () {
   'use strict';
 

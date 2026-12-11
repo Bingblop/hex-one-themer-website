@@ -20,7 +20,7 @@
 #   LSPosed, Zygisk and Hex Next's own (version 4, 2.6.3 bug check).
 #
 # How a tester runs it (Termux, one line):
-#   curl -fsSL https://bingblop.github.io/hexnext-site/oneui-test.sh -o t.sh && su -c "sh $PWD/t.sh"
+#   curl -fsSL https://hex-one-themer.com/oneui-test.sh -o t.sh && su -c "sh $PWD/t.sh"
 #
 # Switches for developers (environment):
 #   HEXNEXT_NOSHOTS=1   no screenshots and no dark mode switch

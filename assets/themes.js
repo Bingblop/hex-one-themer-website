@@ -1,4 +1,4 @@
-/* #Hex Next website: the theme pack gallery.
+/* Hex One Themer website: the theme pack gallery.
  * An endless rolling tab carousel of every pack and, for the chosen one, all of its art laid out
  * the way the app's press-and-hold sheet shows it. The tabs and the manifest (#themes-data) are
  * written into index.html by tools/build_themes.py; a panel and its pictures are only built when
@@ -505,10 +505,10 @@
         return b;
       });
       var lookNotes = {
-        'unique-frameless': 'Frameless Icons (Unique) — bespoke per-pack multicolor art enabled by default in #Hex Next.',
-        'regular-frameless': 'Frameless Icons (Generic) — classic #Hex Next multicolor icons styled for this pack with no frame.',
+        'unique-frameless': 'Frameless Icons (Unique) — bespoke per-pack multicolor art enabled by default in Hex One Themer.',
+        'regular-frameless': 'Frameless Icons (Generic) — classic Hex One Themer multicolor icons styled for this pack with no frame.',
         'unique-framed': 'Framed Icons (Unique) — bespoke per-pack multicolor art framed inside matching pack badges.',
-        'regular-framed': 'Framed Icons (Generic) — classic #Hex Next multicolor icons framed inside matching pack badges.'
+        'regular-framed': 'Framed Icons (Generic) — classic Hex One Themer multicolor icons framed inside matching pack badges.'
       };
       var pick = function (i, remember) {
         if (remember) lookKey = looks[i].k;
