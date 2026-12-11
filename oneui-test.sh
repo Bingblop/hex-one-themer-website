@@ -3,7 +3,7 @@
 #
 # What it does
 #   Reads technical facts about this phone's Samsung system apps (resource tables, Samsung's own
-#   colour palette overlays, System UI class names), copies Hex Next's own scan and apply logs when
+#   color palette overlays, System UI class names), copies Hex Next's own scan and apply logs when
 #   the app is installed, takes a few screenshots of system screens in light and dark mode, and
 #   packs everything into ONE file in the Downloads folder.
 #
@@ -14,17 +14,17 @@
 # What it never reads
 #   Photos, messages, contacts, accounts, passwords, notifications, or the list of installed apps.
 #   Anything that would name another app is left out or replaced with "(app)": overlays of apps
-#   outside Android, Samsung and Google, #Hex Next's App icons overlays (HexNextIcons_<app>) and
+#   outside Android, Samsung and Google, Hex Next's App icons overlays (HexNextIcons_<app>) and
 #   the log lines about them (version 3, round-4 review); other apps' overlays on system apps,
 #   their overlay files, the words on screen in the layout dumps, and root module names other than
-#   LSPosed, Zygisk and #Hex Next's own (version 4, 2.6.3 bug check).
+#   LSPosed, Zygisk and Hex Next's own (version 4, 2.6.3 bug check).
 #
 # How a tester runs it (Termux, one line):
 #   curl -fsSL https://bingblop.github.io/hexnext-site/oneui-test.sh -o t.sh && su -c "sh $PWD/t.sh"
 #
 # Switches for developers (environment):
 #   HEXNEXT_NOSHOTS=1   no screenshots and no dark mode switch
-#   HEXNEXT_NOXML=1     no colour and drawable XML files (a much smaller result)
+#   HEXNEXT_NOXML=1     no color and drawable XML files (a much smaller result)
 #   HEXNEXT_OUT=/dir    where the result file goes (default: the Downloads folder)
 #
 # Written for /system/bin/sh (mksh) and the tools every Android 15+ phone has. Keep it that way:
@@ -44,7 +44,7 @@ rule() { say "=================================================="; }
 if [ "$(id -u 2>/dev/null)" != "0" ]; then
   case "$0" in /*) self=$0 ;; *) self=$PWD/$0 ;; esac
   if [ -f "$self" ] && command -v su >/dev/null 2>&1; then
-    exec su -c "sh '$self'"
+    exec su -c "sh -s" < "$self"
   fi
   rule
   say " This test needs root, and it did not get root."
@@ -179,10 +179,10 @@ rule
 KEEP_PID=$!
 sleep 6
 
-# Which Hex Next build is installed (beta first: it is the one testers have).
+# Which Hex One Themer build is installed (Play first, then Owner).
 HN=
 HN_ALL=
-for p in com.hexnext.themer.beta com.hexnext.themer com.hexnext.themer.owner; do
+for p in com.hexnext.themer com.hexnext.themer.owner; do
   if pm path "$p" 2>/dev/null | grep -q '^package:'; then
     HN_ALL="$HN_ALL $p"
     [ -n "$HN" ] || HN=$p
@@ -234,7 +234,7 @@ step "Reading the phone's version"
   for k in theme_customization_overlay_packages ui_night_mode navigation_mode; do
     printf 'secure %s=%s\n' "$k" "$(t 10 settings get secure "$k" 2>&1)"
   done
-  sec "system settings with theme, palette or colour in the name"
+  sec "system settings with theme, palette or color in the name"
   t 15 settings list system 2>/dev/null | grep -i -E 'wallpapertheme|colortheme|color_theme|palette|themepackage'
   sec "Quick panel tiles (Samsung and Android ones only)"
   # A tile another app added would say which apps are installed, so those are left out.
@@ -618,7 +618,7 @@ elif [ -z "$APPLY_SEEN" ] || [ "$HN_OVERLAYS_ON" -eq 0 ] 2>/dev/null; then
   note "No Hex Next theme is on right now. Open Hex Next, tap \"Apply theme\", wait for \"Theme applied\", then paste the command again."
 fi
 if [ "$SEMWT_ON" -eq 0 ] 2>/dev/null; then
-  note "The Samsung colour palette is off. Do step 1 of PART 1 of the instructions (Settings > Wallpaper and style > Color palette), wait one minute, then paste the command again."
+  note "The Samsung color palette is off. Do step 1 of PART 1 of the instructions (Settings > Wallpaper and style > Color palette), wait one minute, then paste the command again."
 fi
 {
   say "Hex Next One UI test, script version $SCRIPT_VERSION"
