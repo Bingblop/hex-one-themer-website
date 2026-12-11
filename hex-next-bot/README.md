@@ -1,13 +1,13 @@
-# Hex Next Reddit Bot (`hex-next-bot`)
+# Hex One Themer Reddit Bot (`hex-next-bot`)
 
-Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
+Official Reddit Devvit Web bot for the **Hex One Themer** subreddit (`r/HexNext`).
 
 ## Features
 
 - **Automated Multicolor Theme Pack Showcases (`Theme Share` flair)**:
   - Publishes one theme pack per post on your configured schedule.
   - Embeds up to **15 high-resolution images per post** (14 crisp 1080×1350 phone-mockup & close-up previews covering wallpaper, lock screen clock/PIN keypad/pattern dots/fingerprint art, custom Status Bar icons, Quick Panel with pack-art brightness & volume bars, notification cards, dark/light Settings, Settings backgrounds & headers, Samsung Keyboard, Phone Dialer with custom keypad keys, pack & One UI pack-art switches/scrubbers/controls, **2-up close-up icon showcase slides pairing Frameless & Framed (Unique) and Frameless & Framed (Generic)** with full per-pack icon counts in the headers, and close-up Quick Panel glyphs — plus the standard Google Play Store badge when configured).
-  - Highlights the theme pack name along with factual `#Hex Next` architecture details and exact color palette tokens.
+  - Highlights the theme pack name along with factual Hex One Themer architecture details and exact color palette tokens.
 - **50-Pack Non-Repeating Randomizer Gate + Ordered Queue**:
   - Queue upcoming theme packs in exact order from **Mod Tools → Installed Apps → hex-next-bot** or via the moderator menu action **Hex Next Bot: Queue Theme Packs**.
   - When the queue is empty, packs are chosen randomly without repeating any pack until all 50 new theme packs have been shared (queued or random), then the gate automatically resets.
@@ -21,14 +21,14 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
   - Separate **ON/OFF** switch for automatic changelog posting.
   - Configurable theme post frequency (hours) and changelog delay (hours).
   - Ordered theme pack queue input box.
-  - **Google Play Store Link** input box (adds the clickable Play Store link and standard Google Play Store badge image at the bottom of every post alongside `#HexNext` and `Hex Next Website`).
+  - **Google Play Store Link** input box (adds the clickable Play Store link and standard Google Play Store badge image at the bottom of every post alongside `#HexOneThemer` and `Hex One Themer Website`).
 - **Bundled Data Fallback**:
   - Builds bundle the 50-pack catalog snapshot (`src/data/catalog.snapshot.json`), `changelog_queue.json`, and `downloads/module.json` (`tools/sync_bundled_data.mjs`) so all moderator menu actions continue working cleanly even before Reddit approves external HTTP fetch domains.
 
 ## Fetch Domains
 
-- `bingblop.github.io` — Hosts the official `#Hex Next` static preview catalog (`hex-next-bot/previews/catalog.json`), pre-rendered 1080×1350 theme preview images, Google Play badge asset, and Vector Module manifest (`downloads/module.json`) on GitHub Pages. No user data or Reddit data is ever transmitted to this domain; requests are strictly read-only HTTPS GET fetches of static JSON and image assets.
-- `raw.githubusercontent.com` — Read-only HTTPS GET fallback for `Bingblop/hexnext-site` static release metadata (`hex-next-bot/changelog_queue.json` and `downloads/module.json`) so changelog posts reflect new Play Store builds immediately. No user data or Reddit data is ever sent to this domain.
+- `hex-one-themer.com` (and `www.hex-one-themer.com`) — Hosts the official **Hex One Themer** static preview catalog (`hex-next-bot/previews/catalog.json`), pre-rendered 1080×1350 theme preview images, Google Play badge asset, and Vector Module manifest (`downloads/module.json`) on GitHub Pages. No user data or Reddit data is ever transmitted to this domain; requests are strictly read-only HTTPS GET fetches of static JSON and image assets.
+- `raw.githubusercontent.com` — Read-only HTTPS GET fallback for `Bingblop/hex-one-themer-website` static release metadata (`hex-next-bot/changelog_queue.json` and `downloads/module.json`) so changelog posts reflect new Play Store builds immediately. No user data or Reddit data is ever sent to this domain.
 
 ## One-Time Setup & Deployment
 
@@ -37,7 +37,7 @@ Official Reddit Devvit Web bot for the **#Hex Next** subreddit.
    npx devvit login --copy-paste
    cat ~/.devvit/token
    ```
-2. Add the entire output of `~/.devvit/token` to **`Bingblop/hexnext-site` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback).
+2. Add the entire output of `~/.devvit/token` to **`Bingblop/hex-one-themer-website` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback).
 3. Run **Actions → Deploy Devvit Bot → Run workflow** (with `install_subreddit` set to `HexNext`), which builds, uploads the bot to Reddit Devvit (`npx devvit upload --just-do-it`), and installs/upgrades it on `r/HexNext` (`npx devvit install r/HexNext`). Future pushes to `hex-next-bot/**` or `downloads/module.json` on `main` automatically build, upload, and upgrade `r/HexNext`.
 4. Or upload and upgrade manually from a terminal:
    ```bash

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Hex One Themer — Information &amp; FAQ</title>
+<meta name="description" content="Frequently asked questions and documentation for Hex One Themer on Samsung Galaxy One UI 7 through 9.5: supported phones, requirements, safety, Theme Library, AI themes, and privacy.">
+<link rel="canonical" href="https://hex-one-themer.com/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hex-one-themer.com/faq.html">
+<meta property="og:title" content="Hex One Themer — Information &amp; FAQ">
+<meta property="og:description" content="Answers to common questions about Hex One Themer on Samsung Galaxy One UI 7 through 9.5.">
+<meta property="og:image" content="https://hex-one-themer.com/assets/og-image.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/m3-ux.js"></script>
+</head>
+<body>
+<main class="doc">
+<nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
+<h1>Information &amp; FAQ</h1>
+<p class="meta">Everything you need to know about <b>Hex One Themer</b> on Samsung Galaxy phones running One UI 7 through 9.5 (Android 15 to 17).</p>
+
+<h2 id="compatibility">Compatibility &amp; requirements</h2>
+<details open>
+  <summary>Which phones are supported?</summary>
+  <p>Hex One Themer is built specifically for Samsung Galaxy phones running <b>One UI 7, 8, 8.5, 9, or 9.5</b> (Android 15 to 17). Older One UI versions and non-Samsung Android devices are not supported because they do not use the same Samsung One UI overlay architecture.</p>
+</details>
+<details>
+  <summary>Does Hex One Themer require root or Shizuku?</summary>
+  <p>Full per-app theming (system colors, icon packs, custom icons, fonts, backgrounds, and pack artwork) requires <b>root access</b> (through a root manager such as KernelSU, Magisk, or APatch) or <b>Shizuku running as root</b>. Without root, <b>Shizuku over wireless debugging</b> can still apply your chosen accent color as the system palette.</p>
+  <p>Hex One Themer never roots a phone, never installs rooting tools, and only asks for root or Shizuku permission when you choose to connect. See <a href="dependencies.html">Dependencies</a> for a full breakdown of what each mode and the optional System UI dependency supports.</p>
+</details>
+<details>
+  <summary>What does the optional System UI dependency add?</summary>
+  <p>Samsung draws some One UI elements directly in code rather than static theme resources. On rooted devices where the optional System UI dependency is installed separately, Hex One Themer can also style full-color Quick panel tiles, custom notification card art and outlines, Lock Screen &amp; AOD clocks, fingerprint unlock animations, Settings card surfaces and pack backgrounds, One UI Home folder surfaces, and universal custom fonts across supported companion apps. Read the full breakdown on the <a href="dependencies.html">Dependencies</a> page.</p>
+</details>
+
+<h2 id="safety">Safety &amp; recovery</h2>
+<details>
+  <summary>Is it safe? Can I undo a theme?</summary>
+  <p>Yes. Hex One Themer uses systemless overlays and never modifies system partitions or your personal files:</p>
+  <ul>
+    <li><b>Test mode:</b> Applies your theme temporarily so a normal reboot restores stock One UI automatically. On Google Play installs, your first apply after installing or updating uses Test mode first so you can verify everything looks right on your firmware before applying persistently.</li>
+    <li><b>One-tap Remove:</b> Strips every Hex One Themer overlay and restores Samsung's default look cleanly.</li>
+    <li><b>Safe-mode recovery:</b> Includes a built-in watchdog (and on rooted devices with unlocked bootloaders, a local boot-time recovery check) that disables the theme automatically if System UI fails to start cleanly after a reboot.</li>
+  </ul>
+</details>
+<details>
+  <summary>Does applying a theme affect my other apps or personal files?</summary>
+  <p>By default, Hex One Themer styles Samsung and Android system apps and the device Material palette (which you can toggle off anytime). Optional <b>App Icons</b> is off until you turn it on; when enabled on a rooted device, it reads your installed app list locally on your phone to theme Home screen icons and never sends that list anywhere.</p>
+</details>
+
+<h2 id="packs-pricing">Theme packs, AI Studio &amp; Theme Library</h2>
+<details>
+  <summary>What is included for free, and how do purchases work?</summary>
+  <p>The app, the 200+ color studio, live on-device preview, multi-color Edge Lighting, <b>14 free Legacy packs</b>, and browsing/importing community packs from the Theme Library are free. Paid options on Google Play include single refreshed New packs (<b>$0.99</b> each), the All Preset Packs bundle (<b>$9.99</b> once for all 50 refreshed packs and future preset additions), the Everything monthly subscription (<b>$4.99/month</b>), and Lifetime access (<b>$29.99</b> once).</p>
+  <p>All Google Play purchases are tied to your Google account and can be restored anytime under <b>Settings › Restore purchases</b>.</p>
+</details>
+<details>
+  <summary>Do I need my own API key for AI themes?</summary>
+  <p>No. Two free experimental agents (OpenCode Zen for theme design and Pollinations for artwork) work without an account once you accept the per-provider consent notice. For higher quality and full control, you can add your own API key for OpenAI, Google Gemini (free tier available at <a href="https://aistudio.google.com/app/apikey" rel="noopener">aistudio.google.com</a>), Anthropic Claude, xAI Grok, Stability AI, Perplexity, Muse (Meta), or a custom HTTPS endpoint under <b>Settings › AI providers</b>. API keys stay encrypted in your phone's hardware-backed keystore and go only to the provider you select.</p>
+</details>
+<details>
+  <summary>How does the Theme Library work?</summary>
+  <p>The Theme Library lets you browse, favorite, rate, import, and share original AI theme packs without creating an account. Shared packs are screened automatically for policy compliance, originality, and quality before appearing publicly, and every pack includes in-app <b>Report</b> and <b>Block creator</b> actions. See the <a href="hub-rules.html">Theme Library rules</a> for full guidelines.</p>
+</details>
+
+<h2 id="privacy-support">Privacy, data deletion &amp; support</h2>
+<details>
+  <summary>What happens to my data, and how can I delete it?</summary>
+  <p>Your themes, imported images, custom fonts, and AI keys stay on your phone. We do not run analytics, advertising, or crash-reporting trackers. Read the full <a href="privacy-policy.html">Privacy policy</a> for exact details on purchases, issue reports, Google Fonts, AI providers, and the Theme Library. You can erase your Theme Library data immediately inside the app or submit a request via the <a href="contact.html?type=delete_hub_data">contact form</a>.</p>
+</details>
+<details>
+  <summary>How do I report a bug or get help?</summary>
+  <p>Inside the app, open <b>Settings › Report Issue / Request Feature</b> (any installed third-party app names are automatically redacted before anything leaves your phone, and attached files stay private). You can also reach out through the <a href="contact.html">contact form</a> or join the community on <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a>.</p>
+</details>
+
+<div class="footer-status" style="margin-top:44px">
+  <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
+</div>
+<p class="meta" style="margin-top:16px"><a href="index.html">Hex One Themer</a> · <a href="dependencies.html">Dependencies</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="hub-rules.html">Theme Library rules</a> · <a href="contact.html">Contact</a></p>
+</main>
+</body>
+</html>

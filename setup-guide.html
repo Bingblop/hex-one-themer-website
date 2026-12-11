@@ -4,22 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-<title>#Hex Next Setup Guide</title>
-<meta name="description" content="Get temporary root on a Samsung Galaxy phone and set up the HexNext-QS-Notifications-Module (Zygisk + Vector) for #Hex Next across System UI and 14 companion Samsung and keyboard apps.">
+<title>Hex One Themer — Setup Guide</title>
+<meta name="description" content="Get root or temporary root on a Samsung Galaxy phone and set up the HexNext-QS-Notifications-Module (Zygisk + Vector) for Hex One Themer across System UI and 16 optional companion system apps.">
+<link rel="canonical" href="https://hex-one-themer.com/setup-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hex-one-themer.com/setup-guide.html">
+<meta property="og:title" content="Hex One Themer — Setup Guide">
+<meta property="og:description" content="Root help guide and optional HexNext-QS-Notifications-Module setup for Hex One Themer on Samsung Galaxy One UI 7 through 9.5.">
+<meta property="og:image" content="https://hex-one-themer.com/assets/og-image.jpg">
 <link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/m3-ux.js"></script>
 </head>
 <body>
 <main class="doc">
-<nav class="top"><a href="index.html">← #Hex Next home</a></nav>
-<h1>Setup guide</h1>
-<p class="meta">Temporary root on a Samsung Galaxy phone, then Zygisk, Vector (LSPosed) and the HexNext-QS-Notifications-Module, so #Hex Next can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, lock screen &amp; AOD styling, Settings backgrounds and headers, One UI Home folders, custom fonts across system apps and keyboards, and more. The module is tested on One UI 9 and has not been tried on One UI 7, 8 or 9.5 yet.</p>
+<nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
+<h1>Root &amp; Module Setup Guide</h1>
+<p class="meta">This root help guide lives exclusively on <b>hex-one-themer.com</b> (not inside the Android app). Follow the steps below to obtain root or temporary root on a Samsung Galaxy phone, then install Zygisk, Vector (LSPosed), and the optional HexNext-QS-Notifications-Module so Hex One Themer can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, Lock Screen &amp; AOD styling, Settings backgrounds and headers, One UI Home folders, custom fonts across system apps and keyboards, and more.</p>
 
-<div class="card warn"><p style="margin:0">Rooting can void your warranty, trip Samsung Knox and, in rare cases, stop a phone from starting normally. These tools are made by independent developers, not by #Hex Next. Follow each project's own instructions, keep a backup, and only use them on a phone you own.</p></div>
+<div class="card warn"><p style="margin:0">Rooting can void your warranty, trip Samsung Knox, and in rare cases stop a phone from starting normally. These tools are made by independent developers, not by Hex One Themer. Follow each project's own instructions, keep a backup, and only use them on a phone you own.</p></div>
 
 <h2 id="before">Before you start: locked bootloaders</h2>
 <ol>
@@ -32,10 +39,10 @@
 <h2 id="root">1. Get root</h2>
 <p>Pick the method that matches your phone and its security update (Settings › About phone › Software information).</p>
 <div class="card note">
-  <p style="margin:0 0 8px"><b>Check the community guide first: <a href="https://github.com/fynks/awesome-temporary-root" rel="noopener">Awesome Temporary Root</a>.</b> Which method works depends on your exact model, firmware build and kernel, and it changes with every security update. That guide keeps the current list, so the owner build of #Hex Next links to it as well: on the welcome screens, in the in-app guide and under Settings › Root help. The Google Play version links to no root guide.</p>
+  <p style="margin:0 0 8px"><b>Check the community guide first: <a href="https://github.com/fynks/awesome-temporary-root" rel="noopener">Awesome Temporary Root</a>.</b> Which method works depends on your exact model, firmware build, and kernel, and it changes with every security update. Because rooting steps live exclusively on this website and are not built into Hex One Themer, bookmark this page for reference.</p>
   <p style="margin:0">In the guide: <a href="https://github.com/fynks/awesome-temporary-root#samsung-galaxy" rel="noopener">Samsung Galaxy phones</a> · <a href="https://github.com/fynks/awesome-temporary-root#quick-start" rel="noopener">Quick start</a> · <a href="https://github.com/fynks/awesome-temporary-root#modules" rel="noopener">Modules</a> · <a href="https://github.com/fynks/awesome-temporary-root#troubleshooting-and-faq" rel="noopener">Troubleshooting</a></p>
 </div>
-<p>The methods below are the ones #Hex Next users have confirmed on Galaxy phones. If the community guide lists something newer for your phone, follow the guide.</p>
+<p>The methods below are the ones Hex One Themer users have confirmed on Galaxy phones. If the community guide lists something newer for your phone, follow the guide.</p>
 
 <h3><a href="https://github.com/BuSung-dev/Root-My-Galaxy" rel="noopener">Root My Galaxy</a></h3>
 <p>Works for older devices on older security updates.</p>
@@ -63,7 +70,7 @@
 
 <h2 id="modules">2. Install Zygisk and Vector</h2>
 <ol>
-  <li>Download any one Zygisk variant: <a href="https://github.com/Dr-TSNG/ZygiskNext" rel="noopener">Zygisk Next</a>, <a href="https://github.com/JingMatrix/NeoZygisk" rel="noopener">NeoZygisk</a> or <a href="https://github.com/PerformanC/ReZygisk" rel="noopener">ReZygisk</a>. Whichever you like. Install it in KernelSU › Modules, then reboot.</li>
+  <li>Download any one Zygisk variant: <a href="https://github.com/Dr-TSNG/ZygiskNext" rel="noopener">Zygisk Next</a>, <a href="https://github.com/JingMatrix/NeoZygisk" rel="noopener">NeoZygisk</a>, or <a href="https://github.com/PerformanC/ReZygisk" rel="noopener">ReZygisk</a>. Whichever you like. Install it in KernelSU › Modules, then reboot.</li>
   <li>Download <a href="https://github.com/JingMatrix/Vector" rel="noopener">Vector</a> (the current LSPosed), install it in KernelSU › Modules, then reboot again.</li>
 </ol>
 <div class="card note"><p style="margin:0"><b>Soft reboot every time you grant root.</b> With temporary root, root comes back only after you run your root method again following a restart. Each time you do, perform a soft reboot so Zygisk loads. Every other module, Vector included, depends on it.</p></div>
@@ -75,25 +82,25 @@
   <li>Install the APK.</li>
   <li>Open Vector from its notification, or from KernelSU › Modules › Vector.</li>
   <li>With Vector open, go to the Modules tab and tap <b>HexNext-QS-Notifications-Module</b>. <b>Don't enable it yet.</b></li>
-  <li>Tick <b>System UI</b> in its scope first (you may need to use the filter to show system apps). Then tick any additional companion apps you want #Hex Next to enhance — all 14 are optional and stay untouched unless ticked:
+  <li>Check <b>System UI</b> in its scope first (you may need to use the filter to show system apps). Then check any additional companion apps you want Hex One Themer to enhance — all 16 companion packages are optional and stay untouched unless enabled:
     <ul>
-      <li><b>Settings &amp; companion screens:</b> Settings, Device Care, Samsung Account, Permission Controller, Accessibility, Digital Wellbeing, Settings Search, Modes &amp; Routines (card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, custom fonts).</li>
+      <li><b>Settings &amp; companion screens:</b> Settings, Device Care, Samsung Account, Permission Controller, Package Installer (Google &amp; Android), Accessibility, Digital Wellbeing, Settings Search, Modes &amp; Routines (card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, custom fonts).</li>
       <li><b>Home, Lock, AOD &amp; Biometrics:</b> One UI Home (folder backgrounds &amp; icon surfaces), Always On Display (matching lock-screen clock colors, gradients, glow &amp; custom fonts), Biometrics (50 custom pack fingerprint unlock animations &amp; sensor artwork).</li>
       <li><b>Samsung apps &amp; keyboard:</b> Samsung Weather (custom artwork &amp; fonts), Samsung Camera (themed controls &amp; chrome), and Samsung Keyboard (custom <code>.ttf</code>/<code>.otf</code>/<code>.ttc</code> fonts).</li>
     </ul>
   </li>
-  <li>Once your chosen apps are ticked, switch the module on with the toggle in the top right corner. Then force stop #Hex Next from its app settings page (Settings › Apps › #Hex Next › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads hooks when each scoped app starts, so on some phones a force stop is not enough. If the Companion module card in #Hex Next's Settings stays yellow (<b>Module Hook Installed but Not Running</b>), do a soft reboot.</li>
+  <li>Once your chosen apps are checked, switch the module on with the toggle in the top right corner. Then force stop Hex One Themer from its app settings page (Settings › Apps › Hex One Themer › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads hooks when each scoped app starts, so on some phones a force stop is not enough. If the module card in Hex One Themer's Settings stays yellow (<b>Module Hook Installed but Not Running</b>), do a soft reboot.</li>
 </ol>
-<div class="card note"><p style="margin:0"><b>Updating the module?</b> When a newer version is out, the module card in #Hex Next's Settings says so, and the main screen of owner builds shows <b>Module update available</b>: tap <b>Update module</b> and Android asks before it installs the new version. You can also install the new APK over the old one yourself. Either way, do a soft reboot before you apply a theme again, because System UI and scoped companion apps keep running the old version until they restart.</p></div>
+<div class="card note"><p style="margin:0"><b>Updating the module?</b> When a newer version is out, the module card in Hex One Themer's Settings says so, and the main screen of owner builds shows <b>Module update available</b>: tap <b>Update module</b> and Android asks before it installs the new version. You can also install the new APK over the old one yourself. Either way, do a soft reboot before you apply a theme again, because System UI and scoped companion apps keep running the old version until they restart.</p></div>
 
 <h2 id="done">You're set</h2>
-<p>#Hex Next can now theme your phone to its fullest, with no further setup. The hooks load by themselves every time you grant root after a restart. Just don't forget the soft reboot each time, or Zygisk won't load and the modules that depend on it won't run.</p>
-<p>In #Hex Next, Settings › System UI hook shows a green <b>Module Hook Running</b> badge once active, with the module version on your phone and the newest release. From there, open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen &amp; AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, One UI Home folder surfaces, and custom fonts per app.</p>
+<p>Hex One Themer can now theme your phone to its fullest, with no further setup. The hooks load by themselves every time you grant root after a restart. Just don't forget the soft reboot each time, or Zygisk won't load and the modules that depend on it won't run.</p>
+<p>In Hex One Themer, Settings › Module Hook Enhancements (or System UI &amp; Theme Enhancements on Google Play) shows a green running badge once active, with the module version on your phone and the newest release. From there, open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen &amp; AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, One UI Home folder surfaces, and custom fonts per app.</p>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
 </div>
-<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="dependencies.html">Dependencies</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
+<p class="meta" style="margin-top:16px"><a href="index.html">Hex One Themer</a> · <a href="faq.html">FAQ</a> · <a href="dependencies.html">Dependencies</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
 </main>
 </body>
 </html>

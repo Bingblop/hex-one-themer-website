@@ -1,4 +1,4 @@
-/* #Hex Next — Material 3 Expressive Design System
+/* Hex One Themer — Material 3 Expressive Design System
  * - Follows device system Material 3 AccentColor + Light/Dark color scheme in OKLCH
  * - Material 3 Expressive spring motion, shape morphing, specular borders & high-clarity typography
  * - Automatic Low-Memory / Data-Saver / Reduced-Motion / Reduced-Transparency fallback (html[data-lite="true"])
@@ -55,8 +55,8 @@
   --max: 1180px;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-expressive: cubic-bezier(0.22, 1.12, 0.32, 1);
-  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 180ms;
   --dur-med: 340ms;
   --dur-slow: 540ms;
@@ -148,7 +148,7 @@ body {
   margin: 0;
   background: var(--md-bg);
   color: var(--md-fg);
-  font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.65 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -172,7 +172,7 @@ select:focus-visible {
 }
 
 h1, h2, h3, h4 {
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-family: "Outfit", "DM Sans", system-ui, sans-serif;
   line-height: 1.12;
   letter-spacing: -0.02em;
   margin: 0;
@@ -185,17 +185,14 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 700 12.5px/1 "Inter", system-ui, sans-serif;
+  font: 700 12.5px/1 "DM Sans", system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--md-primary);
 }
 
 .grad {
-  background: linear-gradient(100deg, var(--md-primary) 0%, var(--md-secondary) 52%, var(--md-tertiary) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--md-primary);
 }
 
 /* Material 3 Expressive Buttons (spring elevation + tactile shape morph on press) */
@@ -208,7 +205,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 15.5px;
-  line-height: 1.2;
+  line-height: 1.35;
   border: 1px solid transparent;
   cursor: pointer;
   user-select: none;
@@ -233,12 +230,10 @@ h1, h2, h3, h4 {
   background: var(--md-primary);
   background: linear-gradient(110deg, var(--md-primary), color-mix(in oklch, var(--md-primary) 72%, var(--md-secondary) 28%));
   color: var(--md-on-primary);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
-  box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--md-primary) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: var(--md-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .btn-primary:hover {
-  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.55);
-  box-shadow: 0 18px 38px -12px color-mix(in oklch, var(--md-primary) 82%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: var(--md-shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-tonal {
@@ -290,12 +285,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-reddit {
-  background: linear-gradient(120deg, #ff4500, #ff6229);
+  background: linear-gradient(120deg, #c93400, #a82800);
   color: #ffffff;
-  box-shadow: 0 12px 30px -12px rgba(255, 69, 0, 0.65);
+  box-shadow: var(--md-shadow-sm);
 }
 .btn-reddit:hover {
-  box-shadow: 0 18px 36px -12px rgba(255, 69, 0, 0.82);
+  box-shadow: var(--md-shadow-md);
 }
 
 .pill {
@@ -314,13 +309,7 @@ h1, h2, h3, h4 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--md-tertiary);
-  box-shadow: 0 0 0 0 color-mix(in oklch, var(--md-tertiary) 75%, transparent);
-  animation: m3-pulse 2.2s var(--ease-standard) infinite;
-}
-@keyframes m3-pulse {
-  70% { box-shadow: 0 0 0 10px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
+  background: var(--md-primary);
 }
 
 /* Sticky top navigation */
@@ -345,7 +334,7 @@ header.nav {
   align-items: center;
   gap: 10px;
   color: var(--md-fg);
-  font: 700 19px/1 "Space Grotesk", sans-serif;
+  font: 700 19px/1 "Outfit", sans-serif;
   letter-spacing: -0.02em;
 }
 .brand:hover { text-decoration: none; opacity: 0.92; }
@@ -384,7 +373,7 @@ header.nav {
   height: auto;
   border-radius: 28px;
   border: 1px solid color-mix(in oklch, var(--md-line-strong) 45%, transparent);
-  box-shadow: 0 36px 88px -36px color-mix(in oklch, var(--md-primary) 50%, #000), 0 0 0 1px var(--md-specular) inset;
+  box-shadow: var(--md-shadow-lg), 0 0 0 1px var(--md-specular) inset;
 }
 @media (max-width: 600px) {
   .banner-top { padding-top: 12px; }
@@ -501,7 +490,7 @@ header.nav {
   transform: translateY(-3px);
   border-color: var(--md-line-strong);
 }
-.stat b { display: block; font: 700 34px/1.05 "Space Grotesk", sans-serif; margin-bottom: 4px; }
+.stat b { display: block; font: 700 34px/1.05 "Outfit", sans-serif; margin-bottom: 4px; }
 .stat span { color: var(--md-muted); font-size: 14px; }
 @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 
@@ -556,7 +545,7 @@ section { padding: 84px 0; position: relative; }
   color: var(--md-fg);
   padding: 10px 18px;
   border-radius: var(--radius-pill);
-  font: 600 14.5px "Inter", sans-serif;
+  font: 600 14.5px "DM Sans", sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -663,7 +652,7 @@ section { padding: 84px 0; position: relative; }
   border: 1px solid var(--md-line);
   background: var(--md-card);
   color: var(--md-fg);
-  font: 600 14px "Inter", sans-serif;
+  font: 600 14px "DM Sans", sans-serif;
   padding: 0 12px;
   transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast), background-color var(--dur-fast);
 }
@@ -753,7 +742,7 @@ section { padding: 84px 0; position: relative; }
 }
 
 .looks { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 16px; }
-.looks-label { font: 700 12.5px/1 "Inter", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-muted); }
+.looks-label { font: 700 12.5px/1 "DM Sans", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-muted); }
 .looks-note { margin: 0; color: var(--md-muted); font-size: 14px; flex: 1 1 240px; }
 .seg {
   display: inline-flex;
@@ -770,7 +759,7 @@ section { padding: 84px 0; position: relative; }
   border: 0;
   background: transparent;
   color: var(--md-muted);
-  font: 600 14px "Inter", sans-serif;
+  font: 600 14px "DM Sans", sans-serif;
   padding: 8px 15px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -794,7 +783,7 @@ section { padding: 84px 0; position: relative; }
   box-shadow: var(--md-shadow-sm);
 }
 .art.wide { grid-column: 1 / -1; }
-.art h4 { font: 700 17px/1.2 "Space Grotesk", "Inter", sans-serif; margin: 0; }
+.art h4 { font: 700 17px/1.2 "Outfit", "DM Sans", sans-serif; margin: 0; }
 .art-sub { margin: 2px 0 0; font-size: 13px; opacity: 0.72; min-height: 1.5em; }
 .sp { display: block; width: 100%; aspect-ratio: 1; background-color: var(--p-card); background-image: var(--sheet, none); background-repeat: no-repeat; }
 .rows { list-style: none; margin: 0; padding: 6px 12px; border-radius: 18px; background: var(--p-card); color: var(--p-card-ink); }
@@ -842,12 +831,12 @@ section { padding: 84px 0; position: relative; }
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.62);
 }
 .keypad-num {
-  font: 600 clamp(16px, 2.2vw, 22px)/1 "Space Grotesk", "Inter", sans-serif;
+  font: 600 clamp(16px, 2.2vw, 22px)/1 "Outfit", "DM Sans", sans-serif;
   letter-spacing: -0.01em;
 }
 .keypad-sub {
   margin-top: 2px;
-  font: 700 clamp(6.5px, 0.8vw, 8.5px)/1 "Inter", sans-serif;
+  font: 700 clamp(6.5px, 0.8vw, 8.5px)/1 "DM Sans", sans-serif;
   letter-spacing: 0.12em;
   opacity: 0.84;
   min-height: 1em;
@@ -990,7 +979,7 @@ section { padding: 84px 0; position: relative; }
 .model h3 { font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .model p { margin: 0; color: var(--md-muted); font-size: 14.5px; }
 .tag {
-  font: 700 11px/1 "Inter", sans-serif;
+  font: 700 11px/1 "DM Sans", sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 5px 9px;
@@ -1029,14 +1018,14 @@ section { padding: 84px 0; position: relative; }
   left: 22px;
   background: var(--md-primary);
   color: var(--md-on-primary);
-  font: 700 11.5px/1 "Inter", sans-serif;
+  font: 700 11.5px/1 "DM Sans", sans-serif;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   letter-spacing: 0.05em;
 }
 .price h3 { font-size: 19px; }
-.price .amt { font: 700 38px/1 "Space Grotesk", sans-serif; }
-.price .amt small { font: 500 15px "Inter", sans-serif; color: var(--md-muted); }
+.price .amt { font: 700 38px/1 "Outfit", sans-serif; }
+.price .amt small { font: 500 15px "DM Sans", sans-serif; color: var(--md-muted); }
 .price ul { margin: 6px 0 0; padding-left: 18px; color: var(--md-muted); font-size: 14.5px; }
 .note { color: var(--md-muted); font-size: 14px; margin-top: 18px; }
 @media (max-width: 980px) { .prices { grid-template-columns: 1fr 1fr; } }
@@ -1173,8 +1162,14 @@ main.doc nav.top a:hover { text-decoration: none; border-color: var(--md-primary
   margin: 16px 0;
   box-shadow: var(--md-shadow-sm);
 }
-.card.note { border-left: 4px solid var(--md-primary); }
-.card.warn { border-left: 4px solid var(--md-tertiary); }
+.card.note {
+  border-color: color-mix(in oklch, var(--md-primary) 42%, var(--md-line));
+  background: color-mix(in oklch, var(--md-primary) 7%, var(--md-card));
+}
+.card.warn {
+  border-color: color-mix(in oklch, var(--md-tertiary) 45%, var(--md-line));
+  background: color-mix(in oklch, var(--md-tertiary) 8%, var(--md-card));
+}
 code {
   background: var(--md-card2);
   border: 1px solid var(--md-line);
@@ -1212,7 +1207,7 @@ footer a { color: var(--md-fg); }
   border: 1px solid var(--md-line);
   background: var(--md-card);
   color: var(--md-muted);
-  font: 600 12.5px "Inter", sans-serif;
+  font: 600 12.5px "DM Sans", sans-serif;
   transition: border-color var(--dur-fast), color var(--dur-fast), background-color var(--dur-fast);
 }
 .lite-toggle:hover { border-color: var(--md-primary); color: var(--md-fg); }
@@ -1308,7 +1303,7 @@ img, picture, .sp, .pics figure, .keypad, .phone, .cell, .banner-top, .art-light
 }
 .art-lightbox-title {
   margin: 0;
-  font: 700 16px/1.2 "Space Grotesk", "Inter", sans-serif;
+  font: 700 16px/1.2 "Outfit", "DM Sans", sans-serif;
   color: var(--md-fg);
   overflow: hidden;
   text-overflow: ellipsis;

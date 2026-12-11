@@ -11,7 +11,8 @@
     "http": {
       "enable": true,
       "domains": [
-        "bingblop.github.io",
+        "hex-one-themer.com",
+        "www.hex-one-themer.com",
         "raw.githubusercontent.com"
       ]
     },
@@ -22,7 +23,7 @@
       "themeAutoPostEnabled": {
         "type": "boolean",
         "label": "Enable Automatic Theme Pack Posting",
-        "helpText": "Turn ON to automatically share #Hex Next custom theme pack showcases on schedule, or OFF to pause automatic theme posts.",
+        "helpText": "Turn ON to automatically share Hex One Themer custom theme pack showcases on schedule, or OFF to pause automatic theme posts.",
         "defaultValue": true
       },
       "changelogAutoPostEnabled": {
@@ -54,15 +55,15 @@
       "playStoreUrl": {
         "type": "string",
         "label": "Google Play Store Link",
-        "helpText": "Paste the Google Play Store URL for Hex Next. Shown with the standard Google Play badge at the bottom of every post.",
+        "helpText": "Paste the Google Play Store URL for Hex One Themer. Shown with the standard Google Play badge at the bottom of every post.",
         "defaultValue": "https://play.google.com/store/apps/details?id=com.hexnext.themer",
         "validationEndpoint": "/internal/settings/validate-url"
       },
       "websiteUrl": {
         "type": "string",
-        "label": "Hex Next Website URL",
-        "helpText": "URL opened when readers tap 'Hex Next Website' in the post footer.",
-        "defaultValue": "https://bingblop.github.io/hexnext-site/",
+        "label": "Hex One Themer Website URL",
+        "helpText": "URL opened when readers tap 'Hex One Themer Website' in the post footer.",
+        "defaultValue": "https://hex-one-themer.com/",
         "validationEndpoint": "/internal/settings/validate-url"
       },
       "themeShareFlair": {
@@ -81,7 +82,7 @@
         "type": "string",
         "label": "Hosted Preview Catalog Base URL",
         "helpText": "Base HTTPS URL hosting hex-next-bot/previews/catalog.json and assets (must be in allowed HTTP domains).",
-        "defaultValue": "https://bingblop.github.io/hexnext-site",
+        "defaultValue": "https://hex-one-themer.com",
         "validationEndpoint": "/internal/settings/validate-site-url"
       }
     }

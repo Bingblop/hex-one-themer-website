@@ -8,8 +8,8 @@ import type {
 } from './types.ts';
 
 export const MAX_REDDIT_IMAGES = 20;
-export const DEFAULT_WEBSITE_URL = 'https://bingblop.github.io/hexnext-site/';
-export const DEFAULT_SITE_BASE_URL = 'https://bingblop.github.io/hexnext-site';
+export const DEFAULT_WEBSITE_URL = 'https://hex-one-themer.com/';
+export const DEFAULT_SITE_BASE_URL = 'https://hex-one-themer.com';
 export const DEFAULT_THEME_FLAIR = 'Theme Share';
 export const DEFAULT_ANNOUNCEMENT_FLAIR = 'Announcement';
 export const DEFAULT_POST_INTERVAL_HOURS = 24;
@@ -310,7 +310,7 @@ export function validateHoursRange(
   return undefined;
 }
 
-export const ALLOWED_SITE_HOSTS = ['bingblop.github.io'] as const;
+export const ALLOWED_SITE_HOSTS = ['hex-one-themer.com', 'www.hex-one-themer.com'] as const;
 
 export function validateHttpsUrl(value: unknown, allowEmpty: boolean): string | undefined {
   const text = String(value ?? '').trim();

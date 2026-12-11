@@ -61,13 +61,13 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
     `Light Palette: Page ${pack.colors.page} · Card ${pack.colors.pageCard} · Accent ${pack.colors.pageAccent}`;
 
   return {
-    title: `${pack.name} — #Hex Next Multicolor Custom Art Theme Pack`,
+    title: `${pack.name} — Hex One Themer Multicolor Custom Art Theme Pack`,
     headline: `${pack.name} Theme Pack Showcase`,
-    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with #Hex Next. Swipe through all ${slideCount} high-resolution close-up previews below to see the wallpaper, lock screen clock/PIN/pattern, status bar icons, Quick Panel & slider bars, Dark & Light Settings, keyboard, custom dialer keys, switches & scrubbers, and close-up Frameless & Framed showcases for both Unique and Generic multicolor icon styles.`,
+    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with Hex One Themer. Swipe through all ${slideCount} high-resolution close-up previews below to see the wallpaper, lock screen clock/PIN/pattern, status bar icons, Quick Panel & slider bars, Dark & Light Settings, keyboard, custom dialer keys, switches & scrubbers, and close-up Frameless & Framed showcases for both Unique and Generic multicolor icon styles.`,
     techSpecs,
     paletteSummary,
-    footerHashtag: '#HexNext',
-    websiteLabel: 'Hex Next Website',
+    footerHashtag: '#HexOneThemer',
+    websiteLabel: 'Hex One Themer Website',
     websiteUrl: config.websiteUrl,
     playStoreUrl: config.playStoreUrl,
   };
@@ -85,7 +85,7 @@ export function composeChangelogCopy(
     .filter(Boolean);
   const intro =
     entry.summary?.trim() ||
-    `#Hex Next v${version} is rolling out on Google Play! Here is everything new in this release:`;
+    `Hex One Themer v${version} is rolling out on Google Play! Here is everything new in this release:`;
   const normalizedModuleVersion =
     normalizeModuleVersion(entry.vector_module_version) ??
     normalizeModuleVersion(latestVectorModuleVersion);
@@ -102,16 +102,16 @@ export function composeChangelogCopy(
     : undefined;
 
   return {
-    title: `#Hex Next v${version} Update — What's New!`,
-    headline: `#Hex Next v${version} Release Notes`,
+    title: `Hex One Themer v${version} Update — What's New!`,
+    headline: `Hex One Themer v${version} Release Notes`,
     intro,
     ...(vectorModuleLine ? { vectorModuleLine } : {}),
     changes:
       changes.length > 0
         ? changes
         : ['Fresh improvements, polish, and compatibility updates across One UI 7, 8, 8.5, 9, and 9.5.'],
-    footerHashtag: '#HexNext',
-    websiteLabel: 'Hex Next Website',
+    footerHashtag: '#HexOneThemer',
+    websiteLabel: 'Hex One Themer Website',
     websiteUrl: config.websiteUrl,
     playStoreUrl: config.playStoreUrl,
   };
@@ -127,8 +127,8 @@ function appendFooter(
 ): void {
   rt.horizontalRule();
 
-  // Separate blank-line paragraph at the bottom containing #HexNext, clickable
-  // "Hex Next Website" link, and clickable Google Play Store link.
+  // Separate blank-line paragraph at the bottom containing #HexOneThemer, clickable
+  // "Hex One Themer Website" link, and clickable Google Play Store link.
   rt.paragraph((p) => {
     p.text({ text: `${footerHashtag} · ` });
     p.link({ text: websiteLabel, url: websiteUrl });
@@ -141,7 +141,7 @@ function appendFooter(
   if (playStoreUrl && playBadgeImage) {
     rt.image({
       mediaUrl: playBadgeImage.mediaUrl,
-      caption: `Get #Hex Next on Google Play — ${playStoreUrl}`,
+      caption: `Get Hex One Themer on Google Play — ${playStoreUrl}`,
     });
   }
 }

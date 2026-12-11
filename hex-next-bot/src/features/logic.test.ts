@@ -210,9 +210,9 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     const themeCopy = composeThemeCopy(pack, config);
     assert.match(themeCopy.title, /Pack 1/);
     assert.match(themeCopy.intro, /Pack 1/);
-    assert.equal(themeCopy.footerHashtag, '#HexNext');
-    assert.equal(themeCopy.websiteLabel, 'Hex Next Website');
-    assert.equal(themeCopy.websiteUrl, 'https://bingblop.github.io/hexnext-site/');
+    assert.equal(themeCopy.footerHashtag, '#HexOneThemer');
+    assert.equal(themeCopy.websiteLabel, 'Hex One Themer Website');
+    assert.equal(themeCopy.websiteUrl, 'https://hex-one-themer.com/');
     assert.equal(
       themeCopy.playStoreUrl,
       'https://play.google.com/store/apps/details?id=com.hexnext.themer'
@@ -233,8 +233,8 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     );
     assert.match(changelogCopy.title, /3\.0\.2/);
     assert.equal(changelogCopy.vectorModuleLine, 'Latest Vector Module Version: v3.8 (Updated)');
-    assert.equal(changelogCopy.footerHashtag, '#HexNext');
-    assert.equal(changelogCopy.websiteLabel, 'Hex Next Website');
+    assert.equal(changelogCopy.footerHashtag, '#HexOneThemer');
+    assert.equal(changelogCopy.websiteLabel, 'Hex One Themer Website');
     assert.deepEqual(changelogCopy.changes, ['Crisp new multicolor icons']);
 
     const changelogUnchanged = composeChangelogCopy(
@@ -276,8 +276,9 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(validateHttpsUrl('', true), undefined);
     assert.equal(validateHttpsUrl('https://play.google.com/store', true), undefined);
     assert.ok(validateHttpsUrl('http://insecure.example.com', true));
-    assert.equal(validateSiteBaseUrl('https://bingblop.github.io/hexnext-site'), undefined);
-    assert.ok(validateSiteBaseUrl('https://example.com/hexnext-site'));
+    assert.equal(validateSiteBaseUrl('https://hex-one-themer.com'), undefined);
+    assert.equal(validateSiteBaseUrl('https://www.hex-one-themer.com'), undefined);
+    assert.ok(validateSiteBaseUrl('https://example.com/hex-one-themer'));
     assert.ok(validateSiteBaseUrl(''));
 
     const devvitConfig = JSON.parse(
@@ -294,7 +295,7 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
     assert.equal(devvitConfig.dev.subreddit, 'hex_next_bot_dev');
     assert.equal(devvitConfig.permissions.redis, true);
     assert.equal(devvitConfig.permissions.media, true);
-    assert.ok(devvitConfig.permissions.http.domains.includes('bingblop.github.io'));
+    assert.ok(devvitConfig.permissions.http.domains.includes('hex-one-themer.com'));
     assert.ok(devvitConfig.permissions.http.domains.includes('raw.githubusercontent.com'));
     assert.deepEqual(
       devvitConfig.menu.items.map((item) => item.endpoint),

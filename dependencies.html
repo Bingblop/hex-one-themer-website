@@ -4,30 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-<title>#Hex Next Dependencies</title>
-<meta name="description" content="What #Hex Next needs on your phone: root or Shizuku for theming, and what the optional System UI dependency adds on One UI 7 through 9.5.">
+<title>Hex One Themer — Dependencies</title>
+<meta name="description" content="What Hex One Themer needs on your phone: root or Shizuku for theming, and what the optional System UI dependency adds on One UI 7 through 9.5.">
+<link rel="canonical" href="https://hex-one-themer.com/dependencies.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hex-one-themer.com/dependencies.html">
+<meta property="og:title" content="Hex One Themer — Dependencies">
+<meta property="og:description" content="What Hex One Themer needs on your phone and what the optional System UI dependency adds on One UI 7 through 9.5.">
+<meta property="og:image" content="https://hex-one-themer.com/assets/og-image.jpg">
 <link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/m3-ux.js"></script>
 </head>
 <body>
 <main class="doc">
-<nav class="top"><a href="index.html">← #Hex Next home</a></nav>
+<nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
 <h1>Dependencies</h1>
-<p class="meta">What #Hex Next needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, this page explains what that optional component does.</p>
+<p class="meta">What Hex One Themer needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, this page explains what that optional component does.</p>
 
 <h2 id="theming">For theming: root or Shizuku</h2>
 <ul>
-  <li><b>Root</b> with any root manager, such as KernelSU, Magisk or APatch, or <b>Shizuku running as root</b>: full per-app colors, icon packs, custom icons, fonts, backgrounds, and pack artwork.</li>
+  <li><b>Root</b> with any root manager, such as KernelSU, Magisk, or APatch, or <b>Shizuku running as root</b>: full per-app colors, icon packs, custom icons, fonts, backgrounds, and pack artwork.</li>
   <li><b>Shizuku over wireless debugging</b>, without root: the accent color as the system palette only.</li>
 </ul>
-<p>#Hex Next asks for root or Shizuku itself the first time it needs it. It never roots a phone.</p>
+<p>Hex One Themer asks for root or Shizuku itself the first time it needs it. It never roots a phone.</p>
 
 <h2 id="system-ui">Optional System UI dependency</h2>
-<p>Samsung draws some parts of One UI directly in code rather than static theme files, so standard overlays cannot style them on their own. When the optional System UI dependency is installed separately on a rooted device, #Hex Next can style additional visual surfaces across One UI 7 through 9.5:</p>
+<p>Samsung draws some parts of One UI directly in code rather than static theme files, so standard overlays cannot style them on their own. When the optional System UI dependency is installed separately on a rooted device, Hex One Themer can style additional visual surfaces across One UI 7 through 9.5:</p>
 
 <h3>System UI (always unlocked)</h3>
 <ul>
@@ -37,32 +44,32 @@
   <li>Notification card artwork, Liquid Glass &amp; sculpted finishes, multi-color outlines around each card, and Quick panel media player icons</li>
 </ul>
 
-<h3>Companion One UI apps (requires active subscription or lifetime unlock)</h3>
+<h3>Companion One UI &amp; system apps (requires active subscription or lifetime unlock)</h3>
 <div class="scope-grid">
-  <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, Device Care, Samsung Account, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, Liquid Glass &amp; gradient surfaces, pack backgrounds, collapsing headers, and custom fonts.</span></div>
+  <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, Device Care, Samsung Account, Permission Controller, Package Installer, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, Liquid Glass &amp; gradient surfaces, pack backgrounds, collapsing headers, and custom fonts.</span></div>
   <div class="scope-card"><b>Lock Screen, AOD &amp; Biometrics</b><span>Lock screen clock colors, gradients &amp; custom fonts, custom lock/fingerprint art, 50 fingerprint unlock animations, styled Pattern &amp; PIN keypads, OLED-safe AOD clocks, and themed Now Bar pills.</span></div>
   <div class="scope-card"><b>One UI Home</b><span>Unclipped custom app icon shapes with shadows &amp; rims, Day/Night adaptive palettes, themed folder backgrounds, and custom notification badges.</span></div>
-  <div class="scope-card"><b>Weather &amp; Samsung Keyboard</b><span>Theme-matched surfaces, accents, and imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> fonts without modifying system partitions.</span></div>
+  <div class="scope-card"><b>Weather, Camera &amp; Samsung Keyboard</b><span>Theme-matched surfaces, accents, and imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> fonts without modifying system partitions.</span></div>
 </div>
 
-<p>Without the optional System UI dependency, #Hex Next still themes everything standard One UI overlays reach, and the visual surfaces above keep One UI's stock look or a single color.</p>
+<p>Without the optional System UI dependency, Hex One Themer still themes everything standard One UI overlays reach, and the visual surfaces above keep One UI's stock look or a single color.</p>
 
 <h2 id="setup">Setup overview</h2>
 <ol>
   <li>Use a rooted Samsung Galaxy phone running One UI 7 through 9.5.</li>
   <li>Ensure the optional System UI dependency is installed and active for System UI (plus any optional companion apps you choose to enable).</li>
-  <li>Force stop #Hex Next from Android App Info (Settings › Apps › #Hex Next › <b>Force stop</b>) and reopen it. If the status card in #Hex Next Settings still reports not running, restart your device.</li>
-  <li>Open <b>Custom Theming</b> in #Hex Next, choose your surface finishes, outlines, and artwork, and tap <b>Apply theme</b>.</li>
+  <li>Force stop Hex One Themer from Android App Info (Settings › Apps › Hex One Themer › <b>Force stop</b>) and reopen it. If the status card in Hex One Themer Settings still reports not running, restart your device.</li>
+  <li>Open <b>Custom Theming</b> in Hex One Themer, choose your surface finishes, outlines, and artwork, and tap <b>Apply theme</b>.</li>
 </ol>
-<div class="card note"><p style="margin:0">The <b>System UI features</b> card in #Hex Next Settings displays live status for each supported app, the version on your phone, and the latest published version. System UI features are always unlocked; enhancements for companion apps require an active subscription or one-time lifetime unlock.</p></div>
+<div class="card note"><p style="margin:0">The <b>System UI &amp; Theme Enhancements</b> card in Hex One Themer Settings displays live status for each supported app, the version on your phone, and the latest published version. System UI features are always unlocked; enhancements for companion apps require an active subscription or one-time lifetime unlock.</p></div>
 
 <h2 id="safety">Before you change system software</h2>
-<div class="card warn"><p style="margin:0">Root managers are built by independent developers, not by #Hex Next. Rooting can void your warranty or trip Samsung Knox. Keep a backup before making system changes. The optional System UI dependency only styles visual theme surfaces from #Hex Next, reads nothing else, and sends no data anywhere.</p></div>
+<div class="card warn"><p style="margin:0">Root managers are built by independent developers, not by Hex One Themer. Rooting can void your warranty or trip Samsung Knox. Keep a backup before making system changes. The optional System UI dependency only styles visual theme surfaces from Hex One Themer, reads nothing else, and sends no data anywhere.</p></div>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
 </div>
-<p class="meta" style="margin-top:16px"><a href="index.html">#Hex Next</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="contact.html">Contact</a></p>
+<p class="meta" style="margin-top:16px"><a href="index.html">Hex One Themer</a> · <a href="faq.html">FAQ</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="hub-rules.html">Theme Library rules</a> · <a href="contact.html">Contact</a></p>
 </main>
 </body>
 </html>
