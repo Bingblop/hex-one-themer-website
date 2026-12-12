@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { composeChangelogCopy, composeThemeCopy } from './copywriter.ts';
 import {
+  buildSlideUploadItem,
   createInitialState,
   getDueChangelogs,
   isThemePostDue,
@@ -10,6 +11,7 @@ import {
   MAX_REDDIT_IMAGES,
   normalizeConfig,
   parseQueueInput,
+  resolveSlideVersionToken,
   selectNextThemePack,
   selectSlidesForPost,
   syncSettingsQueue,
@@ -319,11 +321,53 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
 
     const bundledSnapshot = JSON.parse(
       readFileSync(new URL('../data/catalog.snapshot.json', import.meta.url), 'utf8')
-    ) as { packs: Array<{ slides: Array<{ file: string; caption: string }> }> };
+    ) as {
+      packs: Array<{
+        id: string;
+        artVersion?: string;
+        slides: Array<{ file: string; caption: string; hash?: string }>;
+      }>;
+    };
     assert.equal(bundledSnapshot.packs.length, 50);
-    assert.equal(bundledSnapshot.packs[0]!.slides.length, 14);
-    assert.equal(bundledSnapshot.packs[0]!.slides[9]!.file, '10-icons-unique-frameless-framed.png');
-    assert.equal(bundledSnapshot.packs[0]!.slides[10]!.file, '11-icons-generic-frameless-framed.png');
-    assert.match(bundledSnapshot.packs[0]!.slides[10]!.caption, /Generic Icons Across One UI/);
+    const firstPack = bundledSnapshot.packs[0]!;
+    assert.ok(firstPack.artVersion && firstPack.artVersion.length >= 6);
+    assert.equal(firstPack.slides.length, 14);
+    assert.equal(firstPack.slides[0]!.file, '01-wallpaper.jpg');
+    assert.equal(firstPack.slides[1]!.file, '02-icons-frameless-unique.png');
+    assert.equal(firstPack.slides[2]!.file, '03-icons-frameless-universal.png');
+    assert.equal(firstPack.slides[3]!.file, '04-icons-framed-unique.png');
+    assert.equal(firstPack.slides[4]!.file, '05-icons-framed-universal.png');
+    assert.equal(firstPack.slides[7]!.file, '08-settings-background-split.jpg');
+    assert.equal(firstPack.slides[13]!.file, '14-more-custom-art.png');
+    assert.match(firstPack.slides[0]!.hash ?? '', /^[0-9a-f]{8}$/);
+  });
+
+  it('cache-busts slide URLs and Redis keys when pack art version or slide hash changes', () => {
+    const base = 'https://hex-one-themer.com';
+    const v1 = buildSlideUploadItem(
+      base,
+      'galaxy',
+      { file: '01-wallpaper.jpg', caption: 'Galaxy — Pack Wallpaper (Cover)', hash: 'aaa11111' },
+      'v1pack00',
+      '2026-12-12T00:00:00Z'
+    );
+    const v2 = buildSlideUploadItem(
+      base,
+      'galaxy',
+      { file: '01-wallpaper.jpg', caption: 'Galaxy — Pack Wallpaper (Cover)', hash: 'bbb22222' },
+      'v2pack00',
+      '2026-12-12T00:00:00Z'
+    );
+    assert.equal(
+      v1.url,
+      'https://hex-one-themer.com/hex-next-bot/previews/galaxy/01-wallpaper.jpg?v=v1pack00-aaa11111'
+    );
+    assert.notEqual(v1.url, v2.url);
+    assert.notEqual(v1.cacheKeyToken, v2.cacheKeyToken);
+    assert.ok(v1.cacheKeyToken.startsWith('hex_next_bot:slide_media:v2:'));
+    assert.equal(
+      resolveSlideVersionToken({}, undefined, '2026-12-12T00:00:00Z'),
+      '2026-12-12T00:00:00Z'
+    );
   });
 });

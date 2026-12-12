@@ -273,6 +273,37 @@ export function selectSlidesForPost(
   return slides.slice(0, maxSlides);
 }
 
+export function resolveSlideVersionToken(
+  slide: Pick<SlideEntry, 'hash'>,
+  packArtVersion?: string,
+  catalogGeneratedAt?: string
+): string {
+  const parts = [
+    typeof packArtVersion === 'string' ? packArtVersion.trim() : '',
+    typeof slide.hash === 'string' ? slide.hash.trim() : '',
+  ].filter(Boolean);
+  if (parts.length > 0) {
+    return parts.join('-');
+  }
+  return (catalogGeneratedAt || '').trim() || 'latest';
+}
+
+export function buildSlideUploadItem(
+  siteBaseUrl: string,
+  packId: string,
+  slide: SlideEntry,
+  packArtVersion?: string,
+  catalogGeneratedAt?: string
+): { url: string; caption: string; cacheKeyToken: string } {
+  const versionToken = resolveSlideVersionToken(slide, packArtVersion, catalogGeneratedAt);
+  const baseUrl = `${siteBaseUrl}/hex-next-bot/previews/${encodeURIComponent(packId)}/${encodeURIComponent(slide.file)}`;
+  return {
+    url: `${baseUrl}?v=${encodeURIComponent(versionToken)}`,
+    caption: slide.caption,
+    cacheKeyToken: `hex_next_bot:slide_media:v2:${versionToken}:${baseUrl}`,
+  };
+}
+
 export function matchFlairId(
   templates: readonly FlairTemplateLike[],
   desiredName: string

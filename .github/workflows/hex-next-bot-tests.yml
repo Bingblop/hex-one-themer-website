@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "hex-next-bot/**"
+      - "tools/build_themes.py"
       - "downloads/module.json"
       - ".github/workflows/hex-next-bot-tests.yml"
       - ".github/workflows/deploy-devvit-bot.yml"
@@ -15,6 +16,7 @@ on:
       - main
     paths:
       - "hex-next-bot/**"
+      - "tools/build_themes.py"
       - "downloads/module.json"
       - ".github/workflows/hex-next-bot-tests.yml"
       - ".github/workflows/deploy-devvit-bot.yml"

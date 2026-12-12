@@ -49,9 +49,9 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
 
   const slideCount = Array.isArray(pack.slides) && pack.slides.length > 0 ? pack.slides.length : 14;
   const techSpecs: string[] = [
-    `All 4 Multicolor Icon Styles Included Per Pack (${iconTotal}+ unique slots per pack): ${partBreakdown || 'Settings icons, My Files icons, Quick Panel glyphs, Power Menu, Navigation Bar, App Info buttons, and Lock Screen fingerprint art'} — available in Frameless Icons (Unique), Frameless Icons (Generic), Framed Icons (Unique), and Framed Icons (Generic).`,
+    `All 4 Multicolor Icon Styles Included Per Pack (${iconTotal}+ unique slots per pack): ${partBreakdown || 'Settings icons, My Files icons, Quick Panel glyphs, Power Menu, Navigation Bar, App Info buttons, and Lock Screen fingerprint art'} — shown in Frameless Icons (Unique), Frameless Icons (Universal / Generic), Framed Icons (Unique), and Framed Icons (Universal / Generic), including all 31 Settings dashboard icons plus cross-app samples.`,
     `Complete Dual-Mode Surface Coverage: ${surfacesList} engineered for both Dark and Light One UI modes.`,
-    'Custom Pack Switches, SeekBar Scrubbers, One UI Pack-Art Switches & Volume/Brightness Bars: includes themed custom switches, sculpted SeekBar scrubbers, One UI pill switches with pack art, custom checkboxes/radios, and matching Dark & Light slider tracks.',
+    'Custom Pack Switches, SeekBar Scrubbers, One UI Pack-Art Switches, Checkboxes, Radios & Volume/Brightness Bars: includes Dark & Light custom switches, sculpted SeekBar scrubbers, One UI pill switches with pack art, custom checkboxes/radios, dialog box frames, and matching slider tracks.',
     'Native FRRO Overlay Compilation with Per-Role Material 3 Expressive Surface Separation: maps background container tokens independently from elevated card surfaces to preserve contrast across Samsung and Material apps.',
     'Multi-Version One UI Rule-Table Architecture: compiled with verified target maps spanning Samsung One UI 7, 8, 8.5, 9, and 9.5.',
   ];
@@ -63,7 +63,7 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
   return {
     title: `${pack.name} — Hex One Themer Multicolor Custom Art Theme Pack`,
     headline: `${pack.name} Theme Pack Showcase`,
-    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with Hex One Themer. Swipe through all ${slideCount} high-resolution close-up previews below to see the wallpaper, lock screen clock/PIN/pattern, status bar icons, Quick Panel & slider bars, Dark & Light Settings, keyboard, custom dialer keys, switches & scrubbers, and close-up Frameless & Framed showcases for both Unique and Generic multicolor icon styles.`,
+    intro: `Spotlight on ${pack.name}, a complete multicolor custom artwork theme pack crafted for Samsung One UI with Hex One Themer. Browse all ${slideCount} clean, full-resolution artwork cards below — starting with the pack wallpaper cover, followed by all 4 multicolor icon styles (Frameless & Framed, Unique & Universal), Dark & Light stacked Settings Header + Notification + Samsung Keyboard art, Dark | Light split Settings backgrounds, 3D Quick Panel tiles, Lock Screen clock/icons/fingerprint animation, PIN & Pattern art, Dark & Light switches/checkboxes/scrubbers, multicolor Status Bar icons, and Phone Dialer + Volume/Brightness bars + Nav Bar + Popup Dialog boxes.`,
     techSpecs,
     paletteSummary,
     footerHashtag: '#HexOneThemer',

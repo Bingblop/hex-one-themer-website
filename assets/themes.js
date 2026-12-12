@@ -652,6 +652,70 @@
       sheet(parts, theme, ps[0], false);
       arts.appendChild(parts);
     }
+
+    /* Multicolor status bar icons */
+    if (layout.statusBar && layout.statusBar.length >= 4) {
+      var sb = layout.statusBar;
+      var sbCols = sb[1], sbRows = sb[2], sbNames = sb[3] || [];
+      var sbW = sbCols * 72, sbH = sbRows * 72;
+      var sbCard = card('Multicolor status bar icons', sbNames.length + ' featured · 300+ per pack');
+      var sbGrid = el('div', 'grid g-statusbar');
+      sbGrid.setAttribute('role', 'img');
+      sbGrid.setAttribute('aria-label', 'Multicolor status bar icons: ' + sbNames.join(', '));
+      sbNames.forEach(function (lbl, idx) {
+        var cell = el('span', 'cell');
+        cell.title = lbl;
+        cell.appendChild(sprite((idx % sbCols) * 72, Math.floor(idx / sbCols) * 72, 72, sbW, sbH));
+        sbGrid.appendChild(cell);
+      });
+      sheet(sbGrid, theme, sb[0], false);
+      sbCard.appendChild(sbGrid);
+      arts.appendChild(sbCard);
+    }
+
+    /* Lock screen clock, PIN & pattern art (+ fingerprint unlock animation label) */
+    if (layout.lockArt && layout.lockArt.length) {
+      var fpLabel = theme.fpAnim && theme.fpAnim.name ? ' · Fingerprint FX: ' + theme.fpAnim.name : '';
+      var laCard = card('Lock screen clock, PIN & pattern art', 'Custom lock screen artwork' + fpLabel);
+      var laGrid = el('div', 'custom-strip lock-strip');
+      layout.lockArt.forEach(function (item) {
+        var fig = el('figure', 'mini-art mini-' + item[2]);
+        var dims = item[2] === 'clock' ? [360, 144] : item[2] === 'pin' ? [192, 192] : [96, 96];
+        fig.appendChild(picture(theme, item[0], theme.name + ': ' + item[1].toLowerCase(), dims[0], dims[1]));
+        fig.appendChild(el('figcaption', null, item[1]));
+        laGrid.appendChild(fig);
+      });
+      laCard.appendChild(laGrid);
+      arts.appendChild(laCard);
+    }
+
+    /* Volume & brightness pack-art bars */
+    if (layout.bars && layout.bars.length) {
+      var barCard = card('Volume & brightness bars', 'Light & dark mode slider tracks');
+      var barStack = el('div', 'bar-stack');
+      layout.bars.forEach(function (item) {
+        var fig = el('figure', 'mini-bar ' + item[2]);
+        fig.appendChild(picture(theme, item[0], theme.name + ': volume & brightness bar, ' + item[1].toLowerCase(), 640, 80));
+        fig.appendChild(el('figcaption', null, item[1]));
+        barStack.appendChild(fig);
+      });
+      barCard.appendChild(barStack);
+      arts.appendChild(barCard);
+    }
+
+    /* Popup dialog / alert box art */
+    if (layout.dialogBox && layout.dialogBox.length) {
+      var dlgCard = card('Popup dialog boxes', 'Light & dark mode alert frames');
+      var dlgGrid = el('div', 'custom-strip dlg-strip');
+      layout.dialogBox.forEach(function (item) {
+        var fig = el('figure', 'mini-dlg ' + item[2]);
+        fig.appendChild(picture(theme, item[0], theme.name + ': popup dialog box, ' + item[1].toLowerCase(), 460, 170));
+        fig.appendChild(el('figcaption', null, item[1]));
+        dlgGrid.appendChild(fig);
+      });
+      dlgCard.appendChild(dlgGrid);
+      arts.appendChild(dlgCard);
+    }
     root.appendChild(arts);
 
     var foot = el('footer', 'pack-foot');

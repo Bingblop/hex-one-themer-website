@@ -13,6 +13,7 @@ export interface PackColors {
 export interface SlideEntry {
   file: string;
   caption: string;
+  hash?: string;
 }
 
 export interface PartCount {
@@ -24,6 +25,7 @@ export interface PartCount {
 export interface CatalogPack {
   id: string;
   name: string;
+  artVersion?: string;
   colors: PackColors;
   slides: SlideEntry[];
   surfaces: string[];

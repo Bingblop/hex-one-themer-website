@@ -11,6 +11,7 @@ import {
   composeThemeCopy,
 } from './copywriter.ts';
 import {
+  buildSlideUploadItem,
   createInitialState,
   getDueChangelogs,
   isThemePostDue,
@@ -129,21 +130,34 @@ async function fetchWithTimeout(
 }
 
 export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
-  const url = `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json`;
-  try {
-    const resp = await fetchWithTimeout(
-      url,
-      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-      6000
-    );
-    if (resp.ok) {
-      const data = (await resp.json()) as PreviewCatalog | null;
-      if (data && Array.isArray(data.packs) && data.packs.length > 0) {
-        return data;
+  const bust = Date.now();
+  const candidates = [
+    `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json?t=${bust}`,
+    `${RAW_GITHUB_BASE_URL}/hex-next-bot/src/data/catalog.snapshot.json?t=${bust}`,
+  ];
+  for (const url of candidates) {
+    try {
+      const resp = await fetchWithTimeout(
+        url,
+        {
+          cache: 'no-store',
+          headers: {
+            Accept: 'application/json',
+            'Cache-Control': 'no-cache',
+            'User-Agent': 'hex-next-bot/1.0',
+          },
+        },
+        6000
+      );
+      if (resp.ok) {
+        const data = (await resp.json()) as PreviewCatalog | null;
+        if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+          return data;
+        }
       }
+    } catch (err) {
+      console.warn(`Live catalog fetch unavailable (${url}):`, err);
     }
-  } catch (err) {
-    console.warn(`Live catalog fetch unavailable (${url}); using bundled 50-pack catalog:`, err);
   }
   if (BUNDLED_CATALOG && Array.isArray(BUNDLED_CATALOG.packs) && BUNDLED_CATALOG.packs.length > 0) {
     return BUNDLED_CATALOG;
@@ -155,11 +169,19 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
   // Fetch from raw.githubusercontent.com first (no GitHub REST API rate limit and
   // reflects main immediately even after [skip ci] commits), falling back to Pages,
   // and finally to the bundled changelog_queue.json when HTTP domains are pending approval.
-  const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json`;
+  const bust = Date.now();
+  const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json?t=${bust}`;
   try {
     const rawResp = await fetchWithTimeout(
       rawUrl,
-      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+      {
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/json',
+          'Cache-Control': 'no-cache',
+          'User-Agent': 'hex-next-bot/1.0',
+        },
+      },
       4000
     );
     if (rawResp.ok) {
@@ -172,11 +194,18 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
     console.warn('Raw GitHub changelog fetch unavailable, trying Pages fallback:', err);
   }
 
-  const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`;
+  const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json?t=${bust}`;
   try {
     const resp = await fetchWithTimeout(
       pagesUrl,
-      { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
+      {
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/json',
+          'Cache-Control': 'no-cache',
+          'User-Agent': 'hex-next-bot/1.0',
+        },
+      },
       4000
     );
     if (resp.ok) {
@@ -209,7 +238,7 @@ async function resolveFlairId(subredditName: string, desiredFlair: string): Prom
 const SLIDE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 async function uploadImagesBatched(
-  items: readonly { url: string; caption: string }[],
+  items: readonly { url: string; caption: string; cacheKeyToken?: string }[],
   cacheVersion = '',
   batchSize = 10
 ): Promise<{ uploaded: UploadedImage[]; firstError?: string }> {
@@ -219,9 +248,11 @@ async function uploadImagesBatched(
     const slice = items.slice(i, i + batchSize);
     const settled = await Promise.all(
       slice.map(async (item) => {
-        const cacheKey = cacheVersion
-          ? `hex_next_bot:slide_media:v1:${cacheVersion}:${item.url}`
-          : '';
+        const cacheKey = item.cacheKeyToken
+          ? item.cacheKeyToken
+          : cacheVersion
+            ? `hex_next_bot:slide_media:v2:${cacheVersion}:${item.url}`
+            : '';
         try {
           if (cacheKey) {
             const cached = await redis.get(cacheKey);
@@ -311,14 +342,13 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
 
     const includePlayBadge = Boolean(config.playStoreUrl);
     const chosenSlides = selectSlidesForPost(pack.slides, includePlayBadge);
-    const slideInputs = chosenSlides.map((slide) => ({
-      url: `${config.siteBaseUrl}/hex-next-bot/previews/${encodeURIComponent(pack.id)}/${encodeURIComponent(slide.file)}`,
-      caption: slide.caption,
-    }));
+    const slideInputs = chosenSlides.map((slide) =>
+      buildSlideUploadItem(config.siteBaseUrl, pack.id, slide, pack.artVersion, catalog.generatedAt)
+    );
 
     const { uploaded: uploadedSlides, firstError } = await uploadImagesBatched(
       slideInputs,
-      catalog.generatedAt
+      pack.artVersion || catalog.generatedAt
     );
     if (slideInputs.length > 0 && uploadedSlides.length !== slideInputs.length) {
       return {
