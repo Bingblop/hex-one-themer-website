@@ -30,6 +30,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import sys
 import zipfile
@@ -48,7 +49,8 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9-]+)\.webp")
+BUILD_SCHEMA_VERSION = 4
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9-]+)\.webp")
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
     ("unique-frameless", "Frameless Icons (Unique)", ("-unique-frameless", "-frameless", "-unique", "")),
     ("regular-frameless", "Frameless Icons (Generic)", ("-frameless", "")),
@@ -176,7 +178,7 @@ def extract(zip_path: Path, work: Path) -> Path:
             name = info.filename
             if info.is_dir() or info.file_size > MAX_ENTRY:
                 continue
-            if name != "pack.json" and not IMAGE.match(name):
+            if name not in ("pack.json", "lockscreen/fp_anim.json") and not IMAGE.match(name):
                 continue
             dest = (target / name).resolve()
             if root not in dest.parents:
@@ -442,13 +444,33 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
     row_h = (height - top - gap * (len(KEYBOARD_ROWS) + 1)) // len(KEYBOARD_ROWS)
     unit = (width - gap * 11) / 10
     size = int(row_h * 0.36)
-    try:
-        font = ImageFont.truetype("DejaVuSans.ttf", size)
-    except OSError:
+    prefix = os.environ.get("PREFIX", "").strip()
+    font_candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        f"{prefix}/share/fonts/TTF/DejaVuSans.ttf" if prefix else "",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/system/fonts/Roboto-Regular.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
+        r"C:\Windows\Fonts\segoeui.ttf",
+        "DejaVuSans.ttf",
+    ]
+    font = None
+    for candidate in font_candidates:
+        if not candidate:
+            continue
+        try:
+            font = ImageFont.truetype(candidate, size)
+            break
+        except OSError:
+            continue
+    if font is None:
         try:
             font = ImageFont.load_default(size=size)
         except TypeError:   # Pillow before 10.1
             font = ImageFont.load_default()
+    is_freetype = isinstance(font, ImageFont.FreeTypeFont)
     labels = {"^": "\u21e7", "<": "\u232b", "!": "!#1", ">": "\u21b5", "_": "", ",": ","}
     for r, row in enumerate(KEYBOARD_ROWS):
         spans = [4.6 if c == "_" else 1.5 if c in "^<!>" else 1.0 for c in row]
@@ -468,7 +490,17 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
             text = labels.get(c, c)
             if text:
                 ink = (20, 20, 24, 255) if level > 150 else (255, 255, 255, 255)
-                ImageDraw.Draw(out).text((x + w / 2, y + row_h / 2), text, fill=ink, font=font, anchor="mm")
+                draw = ImageDraw.Draw(out)
+                if is_freetype:
+                    draw.text((x + w / 2, y + row_h / 2), text, fill=ink, font=font, anchor="mm")
+                else:
+                    bb = draw.textbbox((0, 0), text, font=font)
+                    draw.text(
+                        (x + (w - (bb[2] - bb[0])) / 2 - bb[0], y + (row_h - (bb[3] - bb[1])) / 2 - bb[1]),
+                        text,
+                        fill=ink,
+                        font=font,
+                    )
             x += w + gap
     return out
 
@@ -531,16 +563,44 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         if src_img is not None:
             photo(src_img, out / out_name, max_w, 84)
             layout["pics"].append([out_name, label, kind])
-    for stem, out_name, max_w in (
-        ("bar/track", "bar.webp", 640),
-        ("bar/track_night", "bar-night.webp", 640),
-        ("lockscreen/clock_art", "lock-clock.webp", 360),
-        ("lockscreen/pin_btn", "lock-pin.webp", 192),
-        ("lockscreen/pattern_dot", "lock-pattern.webp", 96),
+    bars_out: list[list[str]] = []
+    for stem, out_name, label, mode_k in (
+        ("bar/track", "bar.webp", "Light mode", "day"),
+        ("bar/track_night", "bar-night.webp", "Dark mode", "night"),
+    ):
+        src_img = pack.files.get(stem)
+        if src_img is not None:
+            photo(src_img, out / out_name, 640, 88)
+            bars_out.append([out_name, label, mode_k])
+    if bars_out:
+        layout["bars"] = bars_out
+
+    lock_art_out: list[list[str]] = []
+    for stem, out_name, label, kind_k, max_w in (
+        ("lockscreen/clock_art", "lock-clock.webp", "Clock art", "clock", 360),
+        ("lockscreen/pin_btn", "lock-pin.webp", "PIN button art", "pin", 192),
+        ("lockscreen/pattern_dot", "lock-pattern.webp", "Pattern dot art", "pattern", 96),
     ):
         src_img = pack.files.get(stem)
         if src_img is not None:
             photo(src_img, out / out_name, max_w, 88)
+            lock_art_out.append([out_name, label, kind_k])
+    if lock_art_out:
+        layout["lockArt"] = lock_art_out
+
+    # Popup dialog / alert box nine-patch art (Light & Dark).
+    dialog_out: list[list[str]] = []
+    for cat, out_name, label, mode_k in (
+        ("box", "dialog-box.webp", "Light mode", "day"),
+        ("box_night", "dialog-box-night.webp", "Dark mode", "night"),
+    ):
+        if cat in pack.by_category:
+            box_patch = patch(pack, [cat], ["dialog_"])
+            if box_patch is not None:
+                save(box_patch.draw(460, 170), out / out_name, 88)
+                dialog_out.append([out_name, label, mode_k])
+    if dialog_out:
+        layout["dialogBox"] = dialog_out
 
     # Curated 20-icon RGBA Status Bar sprite sheet (5 x 4, 72x72 tiles).
     sb_entries: list[tuple[str, Path]] = []
@@ -713,21 +773,45 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         layout["sheet"] = ["parts.webp", PARTS_COLS, row + 1]
     layout["modes"] = modes
 
+    fp_anim = None
+    fp_anim_path = pack.folder / "lockscreen" / "fp_anim.json"
+    if fp_anim_path.is_file():
+        try:
+            raw_fp = json.loads(fp_anim_path.read_text("utf-8"))
+            if isinstance(raw_fp, dict):
+                fp_anim = {
+                    k: raw_fp[k]
+                    for k in (
+                        "style", "name", "primaryColor", "secondaryColor",
+                        "glowColor", "particleCount", "ringCount", "rotationDeg", "shape",
+                    )
+                    if k in raw_fp
+                }
+        except Exception:
+            fp_anim = None
+
+    palette_c = {
+        "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
+        "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
+        "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
+        "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
+    }
     digest = hashlib.sha256()
     for path in sorted(out.glob("*.webp")):
         if OWNED.fullmatch(path.name):
             digest.update(path.name.encode() + path.read_bytes())
+    digest.update(pack.name.encode("utf-8"))
+    digest.update(json.dumps(palette_c, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+    if fp_anim:
+        digest.update(json.dumps(fp_anim, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     entry = {
         "id": pack.id,
         "name": pack.name,
         "v": digest.hexdigest()[:8],
-        "c": {
-            "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
-            "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
-            "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
-            "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
-        },
+        "c": palette_c,
     }
+    if fp_anim:
+        entry["fpAnim"] = fp_anim
     return entry, layout
 
 
@@ -761,8 +845,40 @@ def page_block(manifest: dict) -> str:
     )
 
 
-def _build_one(task: tuple[str, str, str]) -> tuple[str, dict, dict, int]:
-    pack_id, source_str, work_str = task
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _pack_outputs_exist(pack_id: str, layout: dict) -> bool:
+    pack_dir = OUT / pack_id
+    if not pack_dir.is_dir():
+        return False
+    needed: list[str] = []
+    for pic in layout.get("pics") or []:
+        needed.append(pic[0])
+    for look in layout.get("looks") or []:
+        needed.append(look["file"])
+    for key in ("bars", "lockArt", "dialogBox"):
+        for item in layout.get(key) or []:
+            needed.append(item[0])
+    sb = layout.get("statusBar")
+    if sb:
+        needed.append(sb[0])
+    sheet_meta = layout.get("sheet")
+    if sheet_meta:
+        needed.append(sheet_meta[0])
+    for mode in layout.get("modes") or []:
+        if isinstance(mode, dict) and mode.get("panel"):
+            needed.append(mode["panel"])
+    return all((pack_dir / name).is_file() for name in needed)
+
+
+def _build_one(task: tuple[str, str, str, str]) -> tuple[str, dict, dict, int, str]:
+    pack_id, source_str, work_str, zip_sha = task
     import shutil
     pack_work = Path(work_str) / pack_id
     try:
@@ -770,7 +886,7 @@ def _build_one(task: tuple[str, str, str]) -> tuple[str, dict, dict, int]:
         entry, layout = build(pack, OUT / pack_id)
         entry["id"] = pack_id
         size = sum(p.stat().st_size for p in (OUT / pack_id).glob("*.webp") if OWNED.fullmatch(p.name))
-        return pack_id, entry, layout, size
+        return pack_id, entry, layout, size, zip_sha
     finally:
         shutil.rmtree(pack_work, ignore_errors=True)
 
@@ -782,6 +898,7 @@ def main() -> int:
     parser.add_argument("--packs", required=True, type=Path, help="folder with the pack files, <id>.zip")
     parser.add_argument("--work", required=True, type=Path, help="scratch folder the pictures are unpacked into")
     parser.add_argument("--only", default="", help="comma-separated ids to redraw; the others keep their pictures")
+    parser.add_argument("--changed-only", action="store_true", help="skip packs whose zip SHA-256 and schema match tools/themes.lock.json")
     parser.add_argument("--no-page", action="store_true", help="leave index.html alone")
     parser.add_argument("--workers", type=int, default=max(1, min(8, os.cpu_count() or 2)), help="parallel pack workers")
     args = parser.parse_args()
@@ -791,9 +908,9 @@ def main() -> int:
     only = {x for x in args.only.split(",") if x}
     cache_path = SITE / "tools" / "themes.lock.json"
     cache = json.loads(cache_path.read_text("utf-8")) if cache_path.is_file() else {}
-    missing, themes, layouts = [], [], []
+    missing, skipped, themes, layouts = [], 0, [], []
 
-    to_build: list[tuple[str, str, str]] = []
+    to_build: list[tuple[str, str, str, str]] = []
     for pack_id in order:
         if not re.fullmatch(r"[a-z0-9_-]+", pack_id):
             raise SystemExit(f"bad pack id {pack_id!r}")
@@ -803,7 +920,20 @@ def main() -> int:
         if not source.is_file():
             missing.append(pack_id)
             continue
-        to_build.append((pack_id, str(source), str(args.work)))
+        zip_sha = _file_sha256(source)
+        cached = cache.get(pack_id)
+        if (
+            args.changed_only
+            and not only
+            and isinstance(cached, dict)
+            and cached.get("schemaVersion") == BUILD_SCHEMA_VERSION
+            and cached.get("zipSha256") == zip_sha
+            and isinstance(cached.get("layout"), dict)
+            and _pack_outputs_exist(pack_id, cached["layout"])
+        ):
+            skipped += 1
+            continue
+        to_build.append((pack_id, str(source), str(args.work), zip_sha))
 
     if to_build:
         if args.workers <= 1 or len(to_build) <= 1:
@@ -811,8 +941,13 @@ def main() -> int:
         else:
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
                 built_results = list(pool.map(_build_one, to_build))
-        for pack_id, entry, layout, size in built_results:
-            cache[pack_id] = {"entry": entry, "layout": layout}
+        for pack_id, entry, layout, size, zip_sha in built_results:
+            cache[pack_id] = {
+                "schemaVersion": BUILD_SCHEMA_VERSION,
+                "zipSha256": zip_sha,
+                "entry": entry,
+                "layout": layout,
+            }
             print(f"{pack_id:16} {entry['name']:18} {size / 1024:7.0f} KB", flush=True)
 
     for pack_id in order:
@@ -831,7 +966,7 @@ def main() -> int:
             raise SystemExit("index.html has no themes:begin / themes:end block")
         INDEX.write_text(text[:a] + page_block(manifest) + text[b + len(END):], "utf-8")
     total = sum(p.stat().st_size for t in themes for p in (OUT / t["id"]).glob("*.webp") if OWNED.fullmatch(p.name))
-    print(f"{len(themes)} themes, {total / 1e6:.1f} MB of pictures, {len(layouts)} layout(s)")
+    print(f"{len(themes)} themes ({len(to_build)} rebuilt, {skipped} unchanged), {total / 1e6:.1f} MB of pictures, {len(layouts)} layout(s)")
     if missing:
         print("no pack file for: " + ", ".join(missing), file=sys.stderr)
     return 0

@@ -273,6 +273,37 @@ export function selectSlidesForPost(
   return slides.slice(0, maxSlides);
 }
 
+export function resolveSlideVersionToken(
+  slide: Pick<SlideEntry, 'hash'>,
+  packArtVersion?: string,
+  catalogGeneratedAt?: string
+): string {
+  const parts = [
+    typeof packArtVersion === 'string' ? packArtVersion.trim() : '',
+    typeof slide.hash === 'string' ? slide.hash.trim() : '',
+  ].filter(Boolean);
+  if (parts.length > 0) {
+    return parts.join('-');
+  }
+  return (catalogGeneratedAt || '').trim() || 'latest';
+}
+
+export function buildSlideUploadItem(
+  siteBaseUrl: string,
+  packId: string,
+  slide: SlideEntry,
+  packArtVersion?: string,
+  catalogGeneratedAt?: string
+): { url: string; caption: string; cacheKeyToken: string } {
+  const versionToken = resolveSlideVersionToken(slide, packArtVersion, catalogGeneratedAt);
+  const baseUrl = `${siteBaseUrl}/hex-next-bot/previews/${encodeURIComponent(packId)}/${encodeURIComponent(slide.file)}`;
+  return {
+    url: `${baseUrl}?v=${encodeURIComponent(versionToken)}`,
+    caption: slide.caption,
+    cacheKeyToken: `hex_next_bot:slide_media:v2:${versionToken}:${baseUrl}`,
+  };
+}
+
 export function matchFlairId(
   templates: readonly FlairTemplateLike[],
   desiredName: string
@@ -339,4 +370,30 @@ export function validateSiteBaseUrl(value: unknown): string | undefined {
     return `Host must be one of the allowed domains (${ALLOWED_SITE_HOSTS.join(', ')}).`;
   }
   return undefined;
+}
+
+export interface FreshJsonRequest {
+  url: string;
+  init: {
+    headers: Record<string, string>;
+  };
+}
+
+/**
+ * Builds a cache-busted JSON GET request using a `?t=<ms>` query parameter and
+ * `Cache-Control: no-cache` header without `RequestInit.cache` (avoiding edge-proxy
+ * `TypeError: Unsupported cache mode` in restricted fetch shims).
+ */
+export function buildFreshJsonRequest(baseUrl: string, nowMs: number = Date.now()): FreshJsonRequest {
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  return {
+    url: `${baseUrl}${sep}t=${Math.floor(nowMs)}`,
+    init: {
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+        'User-Agent': 'hex-next-bot/1.0',
+      },
+    },
+  };
 }
