@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T03:36:22Z",
+  "generatedAt": "2026-12-12T04:08:45Z",
   "totalPacks": 50,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
     {
       "id": "galaxy",
       "name": "Galaxy",
-      "artVersion": "38abbb73",
+      "artVersion": "651cc896",
       "colors": {
         "bg": "#05070D",
         "card": "#141A24",
@@ -27,22 +27,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Galaxy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f6db16b0"
+          "hash": "4895d127"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Galaxy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f94a9167"
+          "hash": "12965858"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Galaxy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fa99a722"
+          "hash": "bbccb03f"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Galaxy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "428508bc"
+          "hash": "cd2c01d1"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -87,7 +87,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "fb05e61c"
+          "hash": "1bd9cdc5"
         }
       ],
       "surfaces": [
@@ -142,7 +142,7 @@
     {
       "id": "heroes",
       "name": "Heroes",
-      "artVersion": "5e658fc1",
+      "artVersion": "e39a8965",
       "colors": {
         "bg": "#140A0B",
         "card": "#2A1416",
@@ -163,22 +163,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Heroes — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "013865fb"
+          "hash": "f342b60a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Heroes — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5de5389d"
+          "hash": "80899c21"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Heroes — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c416565e"
+          "hash": "319eba91"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Heroes — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "61704cc8"
+          "hash": "481cd839"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -278,7 +278,7 @@
     {
       "id": "kameha",
       "name": "Kameha",
-      "artVersion": "c5ddffb1",
+      "artVersion": "20b7bce9",
       "colors": {
         "bg": "#0B1530",
         "card": "#16264A",
@@ -299,22 +299,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Kameha — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fbc09e09"
+          "hash": "b4c7cf2c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Kameha — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3a703b2f"
+          "hash": "6ebcbe76"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Kameha — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "307ae2af"
+          "hash": "136e62b3"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Kameha — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0bed22af"
+          "hash": "173d54f4"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -349,17 +349,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Kameha — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "3e2b3708"
+          "hash": "6623f0a4"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Kameha — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "8d20b31d"
+          "hash": "a2e4554e"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Kameha — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "cf120841"
+          "hash": "fb5d301e"
         }
       ],
       "surfaces": [
@@ -414,7 +414,7 @@
     {
       "id": "anime",
       "name": "Anime",
-      "artVersion": "dc64b8b3",
+      "artVersion": "c07af075",
       "colors": {
         "bg": "#140A24",
         "card": "#24143D",
@@ -435,22 +435,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Anime — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "829b16a5"
+          "hash": "9b491bb8"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Anime — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "682667d3"
+          "hash": "eb1d0010"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Anime — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "eccdce83"
+          "hash": "eeb145c9"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Anime — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "86a2efb0"
+          "hash": "418eedd1"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -495,7 +495,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Anime — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "db40b195"
+          "hash": "c97892e4"
         }
       ],
       "surfaces": [
@@ -550,7 +550,7 @@
     {
       "id": "athletics",
       "name": "Athletics",
-      "artVersion": "53b06eba",
+      "artVersion": "01de07c1",
       "colors": {
         "bg": "#08121F",
         "card": "#13233A",
@@ -571,22 +571,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Athletics — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ae099830"
+          "hash": "0d4740ad"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Athletics — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a9900d4b"
+          "hash": "3c22a32c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Athletics — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fb938a9c"
+          "hash": "91cc9239"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Athletics — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b3c6d814"
+          "hash": "e362d0b1"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -621,17 +621,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Athletics — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "dd4d33fc"
+          "hash": "a14a3242"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Athletics — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "f3ce3f22"
+          "hash": "03f0a18e"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Athletics — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "df1bb369"
+          "hash": "2891b8e9"
         }
       ],
       "surfaces": [
@@ -686,7 +686,7 @@
     {
       "id": "beachday",
       "name": "Beach Day",
-      "artVersion": "fad5aa92",
+      "artVersion": "b575c90d",
       "colors": {
         "bg": "#05222E",
         "card": "#0D3644",
@@ -707,22 +707,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Beach Day — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f3252c3a"
+          "hash": "335df277"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Beach Day — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "319479cf"
+          "hash": "ee35014c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Beach Day — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "949d1261"
+          "hash": "d04b4806"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Beach Day — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d83c7fa6"
+          "hash": "3fb36e89"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -757,17 +757,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Beach Day — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "376e1f3d"
+          "hash": "a08745f2"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Beach Day — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "ae93ed94"
+          "hash": "ee4e37ee"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Beach Day — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c8b859cd"
+          "hash": "6d4e39c2"
         }
       ],
       "surfaces": [
@@ -822,7 +822,7 @@
     {
       "id": "medieval",
       "name": "Medieval",
-      "artVersion": "02580ac7",
+      "artVersion": "9d0c1414",
       "colors": {
         "bg": "#17110B",
         "card": "#2A2016",
@@ -843,22 +843,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Medieval — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "857e89ad"
+          "hash": "b667869c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Medieval — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "356af01b"
+          "hash": "af060b6a"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Medieval — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fbc3a88f"
+          "hash": "416ce658"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Medieval — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "992f575e"
+          "hash": "e2c013cd"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -888,7 +888,7 @@
         {
           "file": "11-lockscreen-pin-pattern.png",
           "caption": "Medieval — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "86104e51"
+          "hash": "42ded0f1"
         },
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
@@ -958,7 +958,7 @@
     {
       "id": "aquatica",
       "name": "Aquatica",
-      "artVersion": "732a2e27",
+      "artVersion": "d2c9b016",
       "colors": {
         "bg": "#021A2B",
         "card": "#082D45",
@@ -979,22 +979,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Aquatica — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "34ae7e49"
+          "hash": "7b81994f"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Aquatica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "69164554"
+          "hash": "99ea2db6"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Aquatica — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "21f29352"
+          "hash": "bb6e8b59"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Aquatica — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "79be3b52"
+          "hash": "c32f1c7a"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1094,7 +1094,7 @@
     {
       "id": "rainforest",
       "name": "Rainforest",
-      "artVersion": "806a0df2",
+      "artVersion": "1464346a",
       "colors": {
         "bg": "#08190F",
         "card": "#12301C",
@@ -1115,22 +1115,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Rainforest — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0ba8656c"
+          "hash": "19d4ca63"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Rainforest — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6d83e00c"
+          "hash": "69eb3c6e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Rainforest — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f8fb4a92"
+          "hash": "32856f3b"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Rainforest — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0da9dd6e"
+          "hash": "783ab777"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1175,7 +1175,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Rainforest — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "fa8be3a4"
+          "hash": "56f9cba4"
         }
       ],
       "surfaces": [
@@ -1230,7 +1230,7 @@
     {
       "id": "arcticfreeze",
       "name": "Arctic Freeze",
-      "artVersion": "b06a63a9",
+      "artVersion": "8c6ebe6c",
       "colors": {
         "bg": "#061226",
         "card": "#10223F",
@@ -1251,22 +1251,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Arctic Freeze — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8250a196"
+          "hash": "6246c921"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Arctic Freeze — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "da166517"
+          "hash": "735042e7"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Arctic Freeze — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b1ad8a00"
+          "hash": "8abe59a7"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Arctic Freeze — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6fd86b3f"
+          "hash": "8bebab84"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1366,7 +1366,7 @@
     {
       "id": "fluffkins",
       "name": "Fluffkins",
-      "artVersion": "9b129b7b",
+      "artVersion": "bccf1b42",
       "colors": {
         "bg": "#231A2A",
         "card": "#352841",
@@ -1387,22 +1387,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fluffkins — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "375b0aef"
+          "hash": "72c1bc56"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fluffkins — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d99601c6"
+          "hash": "0ffe5cbd"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fluffkins — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6d7455d6"
+          "hash": "7f675822"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fluffkins — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0894ee8e"
+          "hash": "75d63c28"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1437,17 +1437,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Fluffkins — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "d6bca18c"
+          "hash": "671d1693"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Fluffkins — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "eed1066b"
+          "hash": "a2954df6"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Fluffkins — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0c3af55f"
+          "hash": "b2cf0df7"
         }
       ],
       "surfaces": [
@@ -1502,7 +1502,7 @@
     {
       "id": "galactica",
       "name": "Galactica",
-      "artVersion": "60198d57",
+      "artVersion": "f2b90d4a",
       "colors": {
         "bg": "#0A0520",
         "card": "#1A1038",
@@ -1523,22 +1523,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Galactica — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4a6c9c03"
+          "hash": "7e75601d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Galactica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "050cee45"
+          "hash": "959b0815"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Galactica — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c8569b00"
+          "hash": "e11759c3"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Galactica — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e88d83a2"
+          "hash": "08e956dc"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1638,7 +1638,7 @@
     {
       "id": "magical",
       "name": "Magical",
-      "artVersion": "51f476e8",
+      "artVersion": "cfd021f1",
       "colors": {
         "bg": "#110A2C",
         "card": "#221748",
@@ -1659,22 +1659,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Magical — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2987eaa1"
+          "hash": "f3e15a3c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Magical — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6ef98281"
+          "hash": "97f75b96"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Magical — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "787a9157"
+          "hash": "24dd0069"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Magical — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d2567fb0"
+          "hash": "98fa18cf"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1774,7 +1774,7 @@
     {
       "id": "america",
       "name": "America",
-      "artVersion": "9690fb19",
+      "artVersion": "c416b6db",
       "colors": {
         "bg": "#0A1630",
         "card": "#14254A",
@@ -1795,22 +1795,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "America — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cfb4b7aa"
+          "hash": "4a32d122"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "America — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5c492c0b"
+          "hash": "c53c1e0d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "America — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "94b24c13"
+          "hash": "5b97129a"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "America — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f0bbb127"
+          "hash": "42483463"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1910,7 +1910,7 @@
     {
       "id": "earth",
       "name": "Earth",
-      "artVersion": "061b2fbd",
+      "artVersion": "6e9bcd91",
       "colors": {
         "bg": "#04121E",
         "card": "#0C2434",
@@ -1931,22 +1931,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Earth — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5be8aaa4"
+          "hash": "004f5d22"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Earth — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5ebe9971"
+          "hash": "45a7fc16"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Earth — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "67364524"
+          "hash": "97b17769"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Earth — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9d880863"
+          "hash": "847d1edd"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1991,7 +1991,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Earth — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "88bb9f7f"
+          "hash": "791451a6"
         }
       ],
       "surfaces": [
@@ -2046,7 +2046,7 @@
     {
       "id": "bluedudes",
       "name": "Blue Dudes",
-      "artVersion": "a9169347",
+      "artVersion": "57ab14ad",
       "colors": {
         "bg": "#071A33",
         "card": "#0F2B52",
@@ -2067,22 +2067,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Blue Dudes — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "507dc72d"
+          "hash": "b5cb053a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Blue Dudes — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "95ac07da"
+          "hash": "a332d839"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Blue Dudes — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "36126bf0"
+          "hash": "1d1e9787"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Blue Dudes — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c7f8a353"
+          "hash": "ec4f4084"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2182,7 +2182,7 @@
     {
       "id": "nostalgia",
       "name": "Nostalgia",
-      "artVersion": "8f4be3c3",
+      "artVersion": "7c0b04d4",
       "colors": {
         "bg": "#1A0F2E",
         "card": "#2A1A4A",
@@ -2203,22 +2203,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Nostalgia — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d5bcaf58"
+          "hash": "fd23584c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Nostalgia — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3209398a"
+          "hash": "e0b1bb99"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Nostalgia — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "12532fd3"
+          "hash": "70a27317"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Nostalgia — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "18cbc62b"
+          "hash": "4b3173cc"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2253,17 +2253,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Nostalgia — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "aafb8d72"
+          "hash": "352296fd"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Nostalgia — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "59d78ae4"
+          "hash": "06ba652f"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Nostalgia — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "5d67cc20"
+          "hash": "3b98f3b5"
         }
       ],
       "surfaces": [
@@ -2318,7 +2318,7 @@
     {
       "id": "videogames1",
       "name": "Video Games 1",
-      "artVersion": "6dc42780",
+      "artVersion": "ab1478d0",
       "colors": {
         "bg": "#0E1B3D",
         "card": "#18295C",
@@ -2339,22 +2339,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Video Games 1 — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "42d78f9e"
+          "hash": "16377613"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 1 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "da9a3247"
+          "hash": "7076ce6a"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Video Games 1 — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f9f5da59"
+          "hash": "58f33cdd"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Video Games 1 — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ee8a4156"
+          "hash": "3623617e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2454,7 +2454,7 @@
     {
       "id": "videogames2",
       "name": "Video Games 2",
-      "artVersion": "a8121826",
+      "artVersion": "ed1634dd",
       "colors": {
         "bg": "#05070F",
         "card": "#0E1630",
@@ -2475,22 +2475,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Video Games 2 — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "df30b4c5"
+          "hash": "841792e3"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 2 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "53f03453"
+          "hash": "8c4430a0"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Video Games 2 — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "28c9a8f2"
+          "hash": "5026a28e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Video Games 2 — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "89a8d2ef"
+          "hash": "98e05ada"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2590,7 +2590,7 @@
     {
       "id": "pocketmonsters",
       "name": "Poke",
-      "artVersion": "d53d3fae",
+      "artVersion": "cdfb6862",
       "colors": {
         "bg": "#101426",
         "card": "#1C2340",
@@ -2611,22 +2611,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Poke — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "83707f7d"
+          "hash": "cec0892e"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Poke — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2c16de8e"
+          "hash": "6a28fa2a"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Poke — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "12578626"
+          "hash": "cfdc70b4"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Poke — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c6ab3cef"
+          "hash": "69fc00e4"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2656,22 +2656,22 @@
         {
           "file": "11-lockscreen-pin-pattern.png",
           "caption": "Poke — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "b8ca0870"
+          "hash": "e556db2c"
         },
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Poke — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "c2ba5e96"
+          "hash": "ceeac2bc"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Poke — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "131309b1"
+          "hash": "2b9ab1e6"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Poke — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f5d299d6"
+          "hash": "12411536"
         }
       ],
       "surfaces": [
@@ -2726,7 +2726,7 @@
     {
       "id": "weather",
       "name": "Weather",
-      "artVersion": "ee31844e",
+      "artVersion": "37feb929",
       "colors": {
         "bg": "#0B1626",
         "card": "#14263F",
@@ -2747,22 +2747,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Weather — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "34cd08d8"
+          "hash": "dd6a517b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Weather — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ff04ea9b"
+          "hash": "70c6c4a9"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Weather — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "117667b9"
+          "hash": "67b543ba"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Weather — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "22071390"
+          "hash": "3c86b003"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2797,17 +2797,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Weather — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "d950d337"
+          "hash": "cfb656f6"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Weather — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "518a9b00"
+          "hash": "29ad8083"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Weather — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "cae9192e"
+          "hash": "bb34a79f"
         }
       ],
       "surfaces": [
@@ -2862,7 +2862,7 @@
     {
       "id": "autumn",
       "name": "Autumn",
-      "artVersion": "9f17fca6",
+      "artVersion": "fadebaf3",
       "colors": {
         "bg": "#1C0F08",
         "card": "#2E1A0F",
@@ -2883,22 +2883,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Autumn — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2c46e231"
+          "hash": "cdbd4bee"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Autumn — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "56ccd4d3"
+          "hash": "9144a9e5"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Autumn — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "93d54f16"
+          "hash": "a09caabd"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Autumn — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ea0589bd"
+          "hash": "ea2cf7c6"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2928,22 +2928,22 @@
         {
           "file": "11-lockscreen-pin-pattern.png",
           "caption": "Autumn — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "50b672ee"
+          "hash": "024f080b"
         },
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Autumn — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "a55cd2de"
+          "hash": "379250c2"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Autumn — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "7feb4901"
+          "hash": "221585d6"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Autumn — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "5d5ae2e4"
+          "hash": "a63c4791"
         }
       ],
       "surfaces": [
@@ -2998,7 +2998,7 @@
     {
       "id": "junkfood",
       "name": "Junkfood",
-      "artVersion": "d7052501",
+      "artVersion": "6a250a94",
       "colors": {
         "bg": "#24101E",
         "card": "#3A1A30",
@@ -3019,22 +3019,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Junkfood — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "325beabd"
+          "hash": "76e07c7c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Junkfood — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3680cb43"
+          "hash": "b9c5f24d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Junkfood — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3c2b3435"
+          "hash": "2b909400"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Junkfood — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5e71da3d"
+          "hash": "9a872519"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3069,17 +3069,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Junkfood — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "47bfe4b8"
+          "hash": "b88833b8"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Junkfood — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "dfcd996f"
+          "hash": "2dab7da2"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Junkfood — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "dd491091"
+          "hash": "03efc73c"
         }
       ],
       "surfaces": [
@@ -3134,7 +3134,7 @@
     {
       "id": "luxurycars",
       "name": "Luxury Cars",
-      "artVersion": "a5845473",
+      "artVersion": "2b4c1609",
       "colors": {
         "bg": "#08080A",
         "card": "#16161A",
@@ -3155,22 +3155,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Luxury Cars — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5ed2a390"
+          "hash": "e0f7b29b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Luxury Cars — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2cdedbb5"
+          "hash": "68ac4cf2"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Luxury Cars — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "723d8926"
+          "hash": "1b2b24a5"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Luxury Cars — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "21adfa3a"
+          "hash": "4b541cb4"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3200,7 +3200,7 @@
         {
           "file": "11-lockscreen-pin-pattern.png",
           "caption": "Luxury Cars — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "a46e134d"
+          "hash": "b3b5df18"
         },
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
@@ -3215,7 +3215,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Luxury Cars — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f8cc88cf"
+          "hash": "81128064"
         }
       ],
       "surfaces": [
@@ -3270,7 +3270,7 @@
     {
       "id": "heartattack",
       "name": "Heart Attack",
-      "artVersion": "76005a3c",
+      "artVersion": "9f8ee9b9",
       "colors": {
         "bg": "#1F0A08",
         "card": "#35130F",
@@ -3291,22 +3291,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Heart Attack — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fa49122b"
+          "hash": "d5befe7c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Heart Attack — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b89a18b6"
+          "hash": "296383ad"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Heart Attack — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "62d79bd7"
+          "hash": "037a9d8d"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Heart Attack — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6330ad25"
+          "hash": "c69397e3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3406,7 +3406,7 @@
     {
       "id": "sky",
       "name": "Sky",
-      "artVersion": "ad2e66a9",
+      "artVersion": "3a856583",
       "colors": {
         "bg": "#071A33",
         "card": "#102B4F",
@@ -3427,22 +3427,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Sky — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "126ff063"
+          "hash": "0d1ba7b4"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Sky — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "21f55646"
+          "hash": "f94a191f"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Sky — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "24471dc0"
+          "hash": "24b44ef1"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Sky — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8d7d0090"
+          "hash": "da196c6e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3487,7 +3487,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Sky — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7e99e3df"
+          "hash": "2f1d825c"
         }
       ],
       "surfaces": [
@@ -3542,7 +3542,7 @@
     {
       "id": "upsetbirds",
       "name": "Upset Birds",
-      "artVersion": "929c2244",
+      "artVersion": "928fc866",
       "colors": {
         "bg": "#101A2E",
         "card": "#1C2B48",
@@ -3563,22 +3563,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Upset Birds — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "76bd4d23"
+          "hash": "df39b171"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Upset Birds — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2676b251"
+          "hash": "e7e8d679"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Upset Birds — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a0a25055"
+          "hash": "a6dcde0e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Upset Birds — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0bebc246"
+          "hash": "494178b0"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3623,7 +3623,7 @@
         {
           "file": "14-more-custom-art.png",
           "caption": "Upset Birds — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "28074ed3"
+          "hash": "25d0c85b"
         }
       ],
       "surfaces": [
@@ -3678,7 +3678,7 @@
     {
       "id": "zombieplanters",
       "name": "Zombie Planters",
-      "artVersion": "bdb5569e",
+      "artVersion": "6d85c444",
       "colors": {
         "bg": "#12201A",
         "card": "#1E3328",
@@ -3699,22 +3699,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Zombie Planters — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b49afbd7"
+          "hash": "71604256"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Zombie Planters — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3f4b2a4e"
+          "hash": "2add2fe3"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Zombie Planters — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cc022bf1"
+          "hash": "82c2a1fa"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Zombie Planters — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9a33a980"
+          "hash": "fda3e39a"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3749,17 +3749,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Zombie Planters — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "f32153ce"
+          "hash": "f39c7342"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Zombie Planters — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "e5655264"
+          "hash": "a99c553c"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Zombie Planters — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1c3e37e3"
+          "hash": "ce6ea622"
         }
       ],
       "surfaces": [
@@ -3814,7 +3814,7 @@
     {
       "id": "fantasy",
       "name": "Fantasy",
-      "artVersion": "357f636a",
+      "artVersion": "2309a7be",
       "colors": {
         "bg": "#0F1A14",
         "card": "#1B2C22",
@@ -3835,22 +3835,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fantasy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "925f8a80"
+          "hash": "f60a2a18"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fantasy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "84374f0a"
+          "hash": "bed45f01"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fantasy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "85773c46"
+          "hash": "e8426e72"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fantasy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "86af21d1"
+          "hash": "039d0e4b"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3950,7 +3950,7 @@
     {
       "id": "mmo",
       "name": "MMO",
-      "artVersion": "64a575f7",
+      "artVersion": "516c26f3",
       "colors": {
         "bg": "#0E1424",
         "card": "#1A2440",
@@ -3971,22 +3971,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "MMO — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a8c09337"
+          "hash": "21306b9d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "MMO — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f7710ab5"
+          "hash": "ca4ba195"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "MMO — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "10d7ed6e"
+          "hash": "8b23b6f8"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "MMO — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cd73bad1"
+          "hash": "2b70e2a3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4016,7 +4016,7 @@
         {
           "file": "11-lockscreen-pin-pattern.png",
           "caption": "MMO — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "4ab93290"
+          "hash": "b88a8a28"
         },
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
@@ -4086,7 +4086,7 @@
     {
       "id": "ff",
       "name": "FF",
-      "artVersion": "573e0c57",
+      "artVersion": "16070392",
       "colors": {
         "bg": "#0A1030",
         "card": "#141E4A",
@@ -4107,22 +4107,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "FF — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "618d31a8"
+          "hash": "6b2fefe7"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "FF — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f3ec6991"
+          "hash": "34b8c28c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "FF — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "69582a14"
+          "hash": "b2b20be9"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "FF — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "48f98581"
+          "hash": "a45327f4"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4222,7 +4222,7 @@
     {
       "id": "pixelized",
       "name": "Pixelized",
-      "artVersion": "dc357ccf",
+      "artVersion": "c40d4459",
       "colors": {
         "bg": "#131314",
         "card": "#1E1F20",
@@ -4243,22 +4243,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Pixelized — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "40782210"
+          "hash": "8abfacc7"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Pixelized — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3cf7955f"
+          "hash": "bbf27ea8"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Pixelized — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1f2e9fe3"
+          "hash": "bf06f646"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Pixelized — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "98392802"
+          "hash": "c24d1ed8"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4358,7 +4358,7 @@
     {
       "id": "miui",
       "name": "Moo Moo",
-      "artVersion": "5bdcfb13",
+      "artVersion": "057e9006",
       "colors": {
         "bg": "#262A2E",
         "card": "#30353A",
@@ -4379,22 +4379,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Moo Moo — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c03a910a"
+          "hash": "a31a27ca"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Moo Moo — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "85659502"
+          "hash": "48bdbe9a"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Moo Moo — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3674fd8e"
+          "hash": "b1549c3e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Moo Moo — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2bee8db8"
+          "hash": "f29614dc"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4429,17 +4429,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Moo Moo — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "1662029d"
+          "hash": "dea4f375"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Moo Moo — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "0b01cb24"
+          "hash": "552045ae"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Moo Moo — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7477757e"
+          "hash": "b9fd4af4"
         }
       ],
       "surfaces": [
@@ -4494,7 +4494,7 @@
     {
       "id": "apples",
       "name": "Apples",
-      "artVersion": "f528ee5a",
+      "artVersion": "56993cec",
       "colors": {
         "bg": "#000000",
         "card": "#1C1C1E",
@@ -4515,22 +4515,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Apples — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e1487a04"
+          "hash": "d3d4ee1b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Apples — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fce75d19"
+          "hash": "42fb9a75"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Apples — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f1c83827"
+          "hash": "f3cea4a3"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Apples — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "98c25971"
+          "hash": "e9fc9494"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4565,17 +4565,17 @@
         {
           "file": "12-controls-switches-checkboxes-scrubbers.png",
           "caption": "Apples — Switches (Dark & Light), Checkboxes, Radios & SeekBar Scrubbers",
-          "hash": "8cb33b9f"
+          "hash": "68cc0fe6"
         },
         {
           "file": "13-status-bar-multicolor.png",
           "caption": "Apples — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "0c445731"
+          "hash": "a427efd5"
         },
         {
           "file": "14-more-custom-art.png",
           "caption": "Apples — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "2e79cfb8"
+          "hash": "0fc0a43f"
         }
       ],
       "surfaces": [
@@ -4630,7 +4630,7 @@
     {
       "id": "color",
       "name": "Color",
-      "artVersion": "5fdcd5cf",
+      "artVersion": "8c119551",
       "colors": {
         "bg": "#0F1110",
         "card": "#1B1E1C",
@@ -4651,22 +4651,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Color — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1a8a1f5c"
+          "hash": "361b10dc"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Color — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ae6d1ac7"
+          "hash": "736b169b"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Color — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4a38c302"
+          "hash": "70d02ac2"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Color — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f9422445"
+          "hash": "6499da6f"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4766,7 +4766,7 @@
     {
       "id": "hyper",
       "name": "Hyper",
-      "artVersion": "6bc1371c",
+      "artVersion": "2c0d8295",
       "colors": {
         "bg": "#000000",
         "card": "#1A1A1C",
@@ -4787,22 +4787,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Hyper — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "beb68cf4"
+          "hash": "9ee6ad36"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Hyper — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "98862900"
+          "hash": "4c862492"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Hyper — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8409337d"
+          "hash": "957e2b66"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Hyper — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a59e3bbf"
+          "hash": "0a437252"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4902,7 +4902,7 @@
     {
       "id": "computer",
       "name": "Computer",
-      "artVersion": "4bd5b967",
+      "artVersion": "c916e8ab",
       "colors": {
         "bg": "#202020",
         "card": "#2B2B2B",
@@ -4923,22 +4923,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Computer — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e18b5ebe"
+          "hash": "1be29afc"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Computer — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ea626a3f"
+          "hash": "2284e0cb"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Computer — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f5c913fb"
+          "hash": "c8dc6271"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Computer — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "345a3259"
+          "hash": "617cb1f1"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5038,7 +5038,7 @@
     {
       "id": "mac",
       "name": "Mactop",
-      "artVersion": "3d964245",
+      "artVersion": "a8d06c32",
       "colors": {
         "bg": "#1E1E1E",
         "card": "#2A2A2C",
@@ -5059,22 +5059,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Mactop — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fa854a0e"
+          "hash": "cd9b220e"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Mactop — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4f605d18"
+          "hash": "543d9eb4"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Mactop — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3dab499a"
+          "hash": "afb5f91c"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Mactop — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "bfa65d28"
+          "hash": "1825a69d"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5174,7 +5174,7 @@
     {
       "id": "fruity",
       "name": "Fruity Tooty",
-      "artVersion": "337d5e13",
+      "artVersion": "0d18cf6e",
       "colors": {
         "bg": "#1B1026",
         "card": "#291A37",
@@ -5195,22 +5195,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fruity Tooty — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5dd81faf"
+          "hash": "aaf0e55f"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fruity Tooty — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "699be505"
+          "hash": "36d0cced"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fruity Tooty — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e37e49a1"
+          "hash": "c04901be"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fruity Tooty — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c92ef979"
+          "hash": "22ee80f2"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5310,7 +5310,7 @@
     {
       "id": "beanie",
       "name": "Beanie",
-      "artVersion": "5e81b430",
+      "artVersion": "6bb9c24b",
       "colors": {
         "bg": "#1F1626",
         "card": "#2C2036",
@@ -5331,22 +5331,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Beanie — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2a34f9d2"
+          "hash": "8f0d533b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Beanie — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "86130377"
+          "hash": "1f8f6637"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Beanie — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f8152592"
+          "hash": "0fe9a37c"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Beanie — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "982cf21a"
+          "hash": "a42ab51c"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5446,7 +5446,7 @@
     {
       "id": "stoneage",
       "name": "Stone Age",
-      "artVersion": "11e4c947",
+      "artVersion": "c2264496",
       "colors": {
         "bg": "#231D17",
         "card": "#322A21",
@@ -5467,22 +5467,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Stone Age — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "44975043"
+          "hash": "a7e16da2"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Stone Age — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "47f2d63c"
+          "hash": "b8ad41d7"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Stone Age — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a78af45c"
+          "hash": "7104006d"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Stone Age — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4598aa52"
+          "hash": "7d930f9e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5582,7 +5582,7 @@
     {
       "id": "future",
       "name": "Future",
-      "artVersion": "01ae6ee5",
+      "artVersion": "88be85c3",
       "colors": {
         "bg": "#101A2E",
         "card": "#1A2740",
@@ -5603,22 +5603,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Future — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "78e699a2"
+          "hash": "a4d1a948"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Future — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0497c7e7"
+          "hash": "3f5d7035"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Future — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "17efb17c"
+          "hash": "57e4467a"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Future — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "800c7246"
+          "hash": "1264241a"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5718,7 +5718,7 @@
     {
       "id": "oz",
       "name": "Oz",
-      "artVersion": "9711c1be",
+      "artVersion": "1cd9ac42",
       "colors": {
         "bg": "#0B1F16",
         "card": "#143024",
@@ -5739,22 +5739,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Oz — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cbe036a4"
+          "hash": "17f28b9f"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Oz — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d4c48dba"
+          "hash": "8d6dfae6"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Oz — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "afada508"
+          "hash": "ad48bb3d"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Oz — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e8badc31"
+          "hash": "5e317277"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5854,7 +5854,7 @@
     {
       "id": "steroids",
       "name": "Steroids",
-      "artVersion": "ac01d55c",
+      "artVersion": "a3768fde",
       "colors": {
         "bg": "#0B0E14",
         "card": "#171C26",
@@ -5875,22 +5875,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Steroids — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2b8974d2"
+          "hash": "38306a7f"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Steroids — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "865c1ac1"
+          "hash": "d1e447bf"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Steroids — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "111e9bca"
+          "hash": "e8899fb5"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Steroids — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0a89e417"
+          "hash": "ac481cba"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5990,7 +5990,7 @@
     {
       "id": "oceanlife",
       "name": "Ocean Life",
-      "artVersion": "b63437f5",
+      "artVersion": "51a4a7a4",
       "colors": {
         "bg": "#061A2E",
         "card": "#0E2A45",
@@ -6011,22 +6011,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Ocean Life — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "73c6a43d"
+          "hash": "7a572875"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Ocean Life — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "065dcd6e"
+          "hash": "9479ca0c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Ocean Life — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9079c049"
+          "hash": "b31484c9"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Ocean Life — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a60083f8"
+          "hash": "161aa46d"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6126,7 +6126,7 @@
     {
       "id": "safari",
       "name": "Safari",
-      "artVersion": "8e14185a",
+      "artVersion": "e788cd50",
       "colors": {
         "bg": "#1F150D",
         "card": "#2E2116",
@@ -6147,22 +6147,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Safari — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "dc62992f"
+          "hash": "48dd8db1"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Safari — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7c36e69a"
+          "hash": "f341d77c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Safari — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c59bd2f2"
+          "hash": "de424c5e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Safari — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "44c390c3"
+          "hash": "830d1d73"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6262,7 +6262,7 @@
     {
       "id": "overdrive",
       "name": "Overdrive",
-      "artVersion": "4e720389",
+      "artVersion": "166c83a3",
       "colors": {
         "bg": "#090B12",
         "card": "#151A26",
@@ -6283,22 +6283,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Overdrive — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1791f39e"
+          "hash": "31b38579"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Overdrive — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a69b51c2"
+          "hash": "29e1a6ae"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Overdrive — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "40a3d7be"
+          "hash": "20c0b3f5"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Overdrive — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f7005b41"
+          "hash": "642e1cd3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6398,7 +6398,7 @@
     {
       "id": "afterglow",
       "name": "Afterglow",
-      "artVersion": "92eb0c77",
+      "artVersion": "8c7124ae",
       "colors": {
         "bg": "#1B1D22",
         "card": "#24272D",
@@ -6419,22 +6419,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Afterglow — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "95724d42"
+          "hash": "957797a5"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Afterglow — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "dce69161"
+          "hash": "c005f095"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Afterglow — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2710c346"
+          "hash": "75632868"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Afterglow — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c530de2e"
+          "hash": "1e721634"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6534,7 +6534,7 @@
     {
       "id": "rockpaperscissors",
       "name": "Rock Paper Scissors",
-      "artVersion": "14ac8e82",
+      "artVersion": "584190ee",
       "colors": {
         "bg": "#050506",
         "card": "#16171F",
@@ -6555,22 +6555,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Rock Paper Scissors — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4a9c5c11"
+          "hash": "ab6ab80c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Rock Paper Scissors — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b92e5d72"
+          "hash": "096df8ca"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Rock Paper Scissors — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d6edf573"
+          "hash": "3bac56e8"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Rock Paper Scissors — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "21ee3e76"
+          "hash": "1bcdd700"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6670,7 +6670,7 @@
     {
       "id": "titanium",
       "name": "Titanium",
-      "artVersion": "d4c8d866",
+      "artVersion": "20de3e8a",
       "colors": {
         "bg": "#000000",
         "card": "#141412",
@@ -6691,22 +6691,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Titanium — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "054675f7"
+          "hash": "c35e3676"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Titanium — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8c92dfe7"
+          "hash": "101e3716"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Titanium — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ff3f7c86"
+          "hash": "89a300bc"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Titanium — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a1d3fce7"
+          "hash": "93ff2035"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",

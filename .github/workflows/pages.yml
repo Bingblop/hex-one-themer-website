@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install DejaVu fonts for deterministic preview rendering
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
       - name: Render high-res multicolor previews for hex-next-bot
         run: |
           python3 -m pip install --no-cache-dir pillow

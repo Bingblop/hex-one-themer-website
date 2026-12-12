@@ -125,6 +125,43 @@ class RenderPreviewsTest(unittest.TestCase):
             self.assertGreaterEqual(badge.width, 640)
             self.assertGreater(badge.width, badge.height)
 
+    def test_loaded_font_renders_unicode_symbols_without_tofu(self) -> None:
+        from PIL import ImageDraw
+
+        font = render_previews._load_font(22, bold=True)
+        canvas = Image.new("RGBA", (200, 80), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas)
+        notdef = draw.textbbox((0, 0), "\ufffd", font=font)
+        arrow = draw.textbbox((0, 0), "\u2192", font=font)
+        times = draw.textbbox((0, 0), "\u00d7", font=font)
+        self.assertNotEqual(arrow, notdef, "Right arrow glyph should not collapse to .notdef tofu")
+        self.assertNotEqual(times, notdef, "Multiplication sign should not collapse to .notdef tofu")
+
+    def test_readable_accent_maintains_legible_contrast_across_all_50_packs(self) -> None:
+        packs, _layouts = render_previews.load_site_manifest(REPO_ROOT)
+        for pack in packs:
+            c = pack["colors"]
+            page = render_previews._hex_to_rgb(c["page"])
+            page_card = render_previews._hex_to_rgb(c["pageCard"])
+            page_ink = render_previews._hex_to_rgb(c["pageInk"])
+            page_acc = render_previews._hex_to_rgb(c["pageAccent"])
+            card = render_previews._hex_to_rgb(c["card"])
+            ink = render_previews._hex_to_rgb(c["ink"])
+            second = render_previews._hex_to_rgb(c["second"])
+
+            for label, fg, bg, fb in (
+                ("pageAccent on page", page_acc, page, page_ink),
+                ("pageAccent on pageCard", page_acc, page_card, page_ink),
+                ("second on card", second, card, ink),
+            ):
+                safe = render_previews._readable_accent(fg, bg, fb, min_ratio=3.6)
+                ratio = render_previews._contrast_ratio(safe, bg)
+                self.assertGreaterEqual(
+                    ratio,
+                    3.6,
+                    f"{pack['id']} {label} contrast {ratio:.2f} < 3.6",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

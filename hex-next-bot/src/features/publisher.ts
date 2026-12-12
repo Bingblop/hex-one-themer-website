@@ -11,6 +11,7 @@ import {
   composeThemeCopy,
 } from './copywriter.ts';
 import {
+  buildFreshJsonRequest,
   buildSlideUploadItem,
   createInitialState,
   getDueChangelogs,
@@ -130,25 +131,15 @@ async function fetchWithTimeout(
 }
 
 export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
-  const bust = Date.now();
+  const now = Date.now();
   const candidates = [
-    `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json?t=${bust}`,
-    `${RAW_GITHUB_BASE_URL}/hex-next-bot/src/data/catalog.snapshot.json?t=${bust}`,
+    `${config.siteBaseUrl}/hex-next-bot/previews/catalog.json`,
+    `${RAW_GITHUB_BASE_URL}/hex-next-bot/src/data/catalog.snapshot.json`,
   ];
-  for (const url of candidates) {
+  for (const baseUrl of candidates) {
+    const req = buildFreshJsonRequest(baseUrl, now);
     try {
-      const resp = await fetchWithTimeout(
-        url,
-        {
-          cache: 'no-store',
-          headers: {
-            Accept: 'application/json',
-            'Cache-Control': 'no-cache',
-            'User-Agent': 'hex-next-bot/1.0',
-          },
-        },
-        6000
-      );
+      const resp = await fetchWithTimeout(req.url, req.init, 6000);
       if (resp.ok) {
         const data = (await resp.json()) as PreviewCatalog | null;
         if (data && Array.isArray(data.packs) && data.packs.length > 0) {
@@ -156,7 +147,7 @@ export async function fetchCatalog(config: BotConfig): Promise<PreviewCatalog> {
         }
       }
     } catch (err) {
-      console.warn(`Live catalog fetch unavailable (${url}):`, err);
+      console.warn(`Live catalog fetch unavailable (${req.url}):`, err);
     }
   }
   if (BUNDLED_CATALOG && Array.isArray(BUNDLED_CATALOG.packs) && BUNDLED_CATALOG.packs.length > 0) {
@@ -169,21 +160,10 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
   // Fetch from raw.githubusercontent.com first (no GitHub REST API rate limit and
   // reflects main immediately even after [skip ci] commits), falling back to Pages,
   // and finally to the bundled changelog_queue.json when HTTP domains are pending approval.
-  const bust = Date.now();
-  const rawUrl = `${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json?t=${bust}`;
+  const now = Date.now();
+  const rawReq = buildFreshJsonRequest(`${RAW_GITHUB_BASE_URL}/hex-next-bot/changelog_queue.json`, now);
   try {
-    const rawResp = await fetchWithTimeout(
-      rawUrl,
-      {
-        cache: 'no-store',
-        headers: {
-          Accept: 'application/json',
-          'Cache-Control': 'no-cache',
-          'User-Agent': 'hex-next-bot/1.0',
-        },
-      },
-      4000
-    );
+    const rawResp = await fetchWithTimeout(rawReq.url, rawReq.init, 4000);
     if (rawResp.ok) {
       const parsed = (await rawResp.json()) as ChangelogQueueDocument | null;
       if (parsed && Array.isArray(parsed.pending)) {
@@ -194,20 +174,9 @@ export async function fetchChangelogQueue(config: BotConfig): Promise<ChangelogQ
     console.warn('Raw GitHub changelog fetch unavailable, trying Pages fallback:', err);
   }
 
-  const pagesUrl = `${config.siteBaseUrl}/hex-next-bot/changelog_queue.json?t=${bust}`;
+  const pagesReq = buildFreshJsonRequest(`${config.siteBaseUrl}/hex-next-bot/changelog_queue.json`, now);
   try {
-    const resp = await fetchWithTimeout(
-      pagesUrl,
-      {
-        cache: 'no-store',
-        headers: {
-          Accept: 'application/json',
-          'Cache-Control': 'no-cache',
-          'User-Agent': 'hex-next-bot/1.0',
-        },
-      },
-      4000
-    );
+    const resp = await fetchWithTimeout(pagesReq.url, pagesReq.init, 4000);
     if (resp.ok) {
       const data = (await resp.json()) as ChangelogQueueDocument | null;
       if (data && Array.isArray(data.pending)) {
@@ -396,17 +365,15 @@ export async function publishNextThemePack(options: { force?: boolean } = {}): P
 export async function fetchLatestVectorModuleVersion(
   config: BotConfig
 ): Promise<string | undefined> {
+  const now = Date.now();
   const candidates = [
     `${RAW_GITHUB_BASE_URL}/downloads/module.json`,
     `${config.siteBaseUrl}/downloads/module.json`,
   ];
-  for (const url of candidates) {
+  for (const baseUrl of candidates) {
+    const req = buildFreshJsonRequest(baseUrl, now);
     try {
-      const resp = await fetchWithTimeout(
-        url,
-        { headers: { Accept: 'application/json', 'User-Agent': 'hex-next-bot/1.0' } },
-        4000
-      );
+      const resp = await fetchWithTimeout(req.url, req.init, 4000);
       if (resp.ok) {
         const manifest = (await resp.json()) as { versionName?: unknown } | null;
         const normalized = normalizeModuleVersion(manifest?.versionName);
@@ -415,7 +382,7 @@ export async function fetchLatestVectorModuleVersion(
         }
       }
     } catch (err) {
-      console.warn(`Module manifest fetch unavailable for ${url}:`, err);
+      console.warn(`Module manifest fetch unavailable for ${req.url}:`, err);
     }
   }
   return normalizeModuleVersion(BUNDLED_MODULE_VERSION);

@@ -30,6 +30,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import sys
 import zipfile
@@ -48,7 +49,7 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 3
+BUILD_SCHEMA_VERSION = 4
 OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|parts|look-[a-z0-9-]+)\.webp")
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
     ("unique-frameless", "Frameless Icons (Unique)", ("-unique-frameless", "-frameless", "-unique", "")),
@@ -443,12 +444,16 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
     row_h = (height - top - gap * (len(KEYBOARD_ROWS) + 1)) // len(KEYBOARD_ROWS)
     unit = (width - gap * 11) / 10
     size = int(row_h * 0.36)
-    import os
     prefix = os.environ.get("PREFIX", "").strip()
     font_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         f"{prefix}/share/fonts/TTF/DejaVuSans.ttf" if prefix else "",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/system/fonts/Roboto-Regular.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
+        r"C:\Windows\Fonts\segoeui.ttf",
         "DejaVuSans.ttf",
     ]
     font = None
@@ -465,6 +470,7 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
             font = ImageFont.load_default(size=size)
         except TypeError:   # Pillow before 10.1
             font = ImageFont.load_default()
+    is_freetype = isinstance(font, ImageFont.FreeTypeFont)
     labels = {"^": "\u21e7", "<": "\u232b", "!": "!#1", ">": "\u21b5", "_": "", ",": ","}
     for r, row in enumerate(KEYBOARD_ROWS):
         spans = [4.6 if c == "_" else 1.5 if c in "^<!>" else 1.0 for c in row]
@@ -484,7 +490,17 @@ def keyboard(pack: Pack, category: str) -> Image.Image | None:
             text = labels.get(c, c)
             if text:
                 ink = (20, 20, 24, 255) if level > 150 else (255, 255, 255, 255)
-                ImageDraw.Draw(out).text((x + w / 2, y + row_h / 2), text, fill=ink, font=font, anchor="mm")
+                draw = ImageDraw.Draw(out)
+                if is_freetype:
+                    draw.text((x + w / 2, y + row_h / 2), text, fill=ink, font=font, anchor="mm")
+                else:
+                    bb = draw.textbbox((0, 0), text, font=font)
+                    draw.text(
+                        (x + (w - (bb[2] - bb[0])) / 2 - bb[0], y + (row_h - (bb[3] - bb[1])) / 2 - bb[1]),
+                        text,
+                        fill=ink,
+                        font=font,
+                    )
             x += w + gap
     return out
 
@@ -774,22 +790,25 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         except Exception:
             fp_anim = None
 
+    palette_c = {
+        "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
+        "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
+        "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
+        "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
+    }
     digest = hashlib.sha256()
     for path in sorted(out.glob("*.webp")):
         if OWNED.fullmatch(path.name):
             digest.update(path.name.encode() + path.read_bytes())
+    digest.update(pack.name.encode("utf-8"))
+    digest.update(json.dumps(palette_c, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     if fp_anim:
         digest.update(json.dumps(fp_anim, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     entry = {
         "id": pack.id,
         "name": pack.name,
         "v": digest.hexdigest()[:8],
-        "c": {
-            "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
-            "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
-            "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
-            "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
-        },
+        "c": palette_c,
     }
     if fp_anim:
         entry["fpAnim"] = fp_anim

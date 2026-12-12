@@ -1260,6 +1260,9 @@ img, picture, .sp, .pics figure, .keypad, .phone, .cell, .banner-top, .art-light
 .keypad img,
 .phone img,
 .banner-top img,
+.mini-art img,
+.mini-bar img,
+.mini-dlg img,
 .art-lightbox-stage img {
   pointer-events: none;
 }

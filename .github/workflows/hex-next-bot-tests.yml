@@ -7,6 +7,8 @@ on:
     paths:
       - "hex-next-bot/**"
       - "tools/build_themes.py"
+      - "index.html"
+      - "assets/themes/**"
       - "downloads/module.json"
       - ".github/workflows/hex-next-bot-tests.yml"
       - ".github/workflows/deploy-devvit-bot.yml"
@@ -17,6 +19,8 @@ on:
     paths:
       - "hex-next-bot/**"
       - "tools/build_themes.py"
+      - "index.html"
+      - "assets/themes/**"
       - "downloads/module.json"
       - ".github/workflows/hex-next-bot-tests.yml"
       - ".github/workflows/deploy-devvit-bot.yml"
@@ -56,6 +60,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install DejaVu fonts for deterministic preview rendering
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
 
       - name: Install Pillow & run preview renderer unit tests
         run: |

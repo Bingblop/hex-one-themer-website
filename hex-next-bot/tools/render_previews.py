@@ -29,6 +29,7 @@ import json
 import math
 import os
 import re
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -109,7 +110,7 @@ OTHER_APP_ICON_SAMPLES: list[tuple[str, tuple[str, ...], str]] = [
     ("myfiles", ("download", "downloads"), "Downloads"),
     ("myfiles", ("apk",), "APKs"),
     ("myfiles", ("folder", "internal storage"), "Folders"),
-    ("myfiles", ("trash", "cloud drive", "recent"), "Storage"),
+    ("myfiles", ("internal storage", "cloud drive", "recent"), "Storage"),
     # Row 3: Power Menu (4) + App Info (4)
     ("power", ("power off",), "Power Off"),
     ("power", ("restart",), "Restart"),
@@ -118,7 +119,7 @@ OTHER_APP_ICON_SAMPLES: list[tuple[str, tuple[str, ...], str]] = [
     ("appinfo", ("app info button open", "open"), "Open"),
     ("appinfo", ("app info button force stop", "force stop"), "Force Stop"),
     ("appinfo", ("app info button clear storage", "clear storage", "clear"), "Storage"),
-    ("appinfo", ("app info button uninstall", "app info button archive", "archive"), "Archive"),
+    ("appinfo", ("app info button uninstall", "uninstall"), "Uninstall"),
 ]
 
 ICON_SLIDE_SPECS: list[tuple[str, str, str, str, str]] = [
@@ -199,13 +200,35 @@ def _ink_on(rgb: tuple[int, int, int]) -> tuple[int, int, int]:
     return (16, 20, 28) if _rel_luminance(rgb) > 0.4 else (255, 255, 255)
 
 
-_FONT_CACHE: dict[tuple[int, bool], ImageFont.FreeTypeFont | ImageFont.ImageFont] = {}
+def _readable_accent(
+    accent: tuple[int, int, int],
+    bg: tuple[int, int, int],
+    fallback: tuple[int, int, int],
+    min_ratio: float = 3.6,
+) -> tuple[int, int, int]:
+    """Returns [accent] if it meets [min_ratio] against [bg], else blends smoothly toward [fallback]."""
+    if _contrast_ratio(accent, bg) >= min_ratio:
+        return accent
+    for step in range(1, 11):
+        cand = _blend(accent, fallback, step / 10.0)
+        if _contrast_ratio(cand, bg) >= min_ratio:
+            return cand
+    return fallback if _contrast_ratio(fallback, bg) >= _contrast_ratio(_ink_on(bg), bg) else _ink_on(bg)
+
+
+_FONT_LOCAL = threading.local()
 
 
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    cache: dict[tuple[int, bool], ImageFont.FreeTypeFont | ImageFont.ImageFont] | None = getattr(
+        _FONT_LOCAL, "cache", None
+    )
+    if cache is None:
+        cache = {}
+        _FONT_LOCAL.cache = cache
     key = (size, bold)
-    if key in _FONT_CACHE:
-        return _FONT_CACHE[key]
+    if key in cache:
+        return cache[key]
     prefix = os.environ.get("PREFIX", "").strip()
     bold_candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -242,7 +265,7 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
             font = ImageFont.load_default(size=size)
         except TypeError:
             font = ImageFont.load_default()
-    _FONT_CACHE[key] = font
+    cache[key] = font
     return font
 
 
@@ -666,13 +689,14 @@ def _draw_art_card(
     f_s = _load_font(14, bold=True)
     d.text((x0 + 20, y0 + 14), title, fill=_rgba(title_rgb, 250), font=f_t)
     if sub:
+        safe_sub = _readable_accent(sub_rgb, fill_rgb, title_rgb, min_ratio=3.6)
         sb = d.textbbox((0, 0), sub, font=f_s)
         sw = sb[2] - sb[0]
         tb = d.textbbox((0, 0), title, font=f_t)
         if x0 + 20 + (tb[2] - tb[0]) + 18 + sw < x1 - 20:
-            d.text((x1 - 20 - sw, y0 + 18), sub, fill=_rgba(sub_rgb, 215), font=f_s)
+            d.text((x1 - 20 - sw, y0 + 18), sub, fill=_rgba(safe_sub, 235), font=f_s)
             return y0 + 48
-        d.text((x0 + 20, y0 + 40), sub, fill=_rgba(sub_rgb, 210), font=f_s)
+        d.text((x0 + 20, y0 + 40), sub, fill=_rgba(safe_sub, 230), font=f_s)
         return y0 + 62
     return y0 + 46
 
@@ -1792,7 +1816,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     # Right close-up of Pattern dot art
     pat_detail = (686, pat_top + 10, CANVAS_W - 56, 1276)
     d11.rounded_rectangle(pat_detail, radius=20, fill=_rgba(card_rgb, 255), outline=(255, 255, 255, 34), width=1)
-    d11.text((pat_detail[0] + 22, pat_detail[1] + 20), "CLOSE-UP ART", fill=_rgba(second_rgb, 240), font=_load_font(13, bold=True))
+    safe_second = _readable_accent(second_rgb, card_rgb, ink_rgb, min_ratio=3.6)
+    d11.text((pat_detail[0] + 22, pat_detail[1] + 20), "CLOSE-UP ART", fill=_rgba(safe_second, 240), font=_load_font(13, bold=True))
     d11.text((pat_detail[0] + 22, pat_detail[1] + 42), "Pattern Node Art", fill=_rgba(ink_rgb, 250), font=_load_font(22, bold=True))
     if pat_dot_art is not None:
         pd_big = pat_dot_art.resize((180, 180), Image.Resampling.LANCZOS)
@@ -1802,7 +1827,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             ((pat_detail[0] + pat_detail[2] - 180) // 2, pat_detail[1] + 124),
         )
     d11.text((pat_detail[0] + 22, pat_detail[3] - 64), "Scales smoothly as you trace", fill=_rgba(ink_rgb, 195), font=_load_font(14, bold=False))
-    d11.text((pat_detail[0] + 22, pat_detail[3] - 40), "Matched to pack accent glow", fill=_rgba(second_rgb, 235), font=_load_font(14, bold=True))
+    d11.text((pat_detail[0] + 22, pat_detail[3] - 40), "Matched to pack accent glow", fill=_rgba(safe_second, 235), font=_load_font(14, bold=True))
 
     _draw_site_footer(c11, 11, total_slides, ink_rgb, accent_rgb)
     emit(c11, "11-lockscreen-pin-pattern", f"{pack_name} — Lock Screen PIN Number & Pattern Custom Art", force_png=True)
@@ -1845,6 +1870,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         tile_bg = page_card_rgb if is_light else card_rgb
         col_ink = page_ink_rgb if is_light else ink_rgb
         col_acc = page_accent_rgb if is_light else accent_rgb
+        col_acc_txt = _readable_accent(col_acc, col_bg, col_ink, min_ratio=3.6)
         bdr = (0, 0, 0, 32) if is_light else (255, 255, 255, 36)
         top = _draw_art_card(
             c12,
@@ -1864,7 +1890,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         y = top + 10
 
         # Section 1: Custom Pack Switches (ON / OFF / Disabled)
-        dc.text((inner_x0, y), "CUSTOM PACK SWITCHES", fill=_rgba(col_acc, 235), font=f_sec)
+        dc.text((inner_x0, y), "CUSTOM PACK SWITCHES", fill=_rgba(col_acc_txt, 240), font=f_sec)
         y += 22
         sw_box_h = 192
         dc.rounded_rectangle([inner_x0, y, inner_x1, y + sw_box_h], radius=18, fill=_rgba(tile_bg, 255), outline=bdr, width=1)
@@ -1879,7 +1905,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         y += sw_box_h + 18
 
         # Section 2: One UI Pack-Art Switches (ON / OFF / Disabled)
-        dc.text((inner_x0, y), "ONE UI PACK-ART SWITCHES", fill=_rgba(col_acc, 235), font=f_sec)
+        dc.text((inner_x0, y), "ONE UI PACK-ART SWITCHES", fill=_rgba(col_acc_txt, 240), font=f_sec)
         y += 22
         dc.rounded_rectangle([inner_x0, y, inner_x1, y + sw_box_h], radius=18, fill=_rgba(tile_bg, 255), outline=bdr, width=1)
         for si, (slbl, sim) in enumerate((oneui_sw or switches)[:3]):
@@ -1894,7 +1920,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
 
         # Section 3: Checkboxes & Radio Buttons
         cbs, rads, scrubs = partition_controls(controls)
-        dc.text((inner_x0, y), "CHECKBOXES & RADIO BUTTONS", fill=_rgba(col_acc, 235), font=f_sec)
+        dc.text((inner_x0, y), "CHECKBOXES & RADIO BUTTONS", fill=_rgba(col_acc_txt, 240), font=f_sec)
         y += 22
         cb_box_h = 190
         dc.rounded_rectangle([inner_x0, y, inner_x1, y + cb_box_h], radius=18, fill=_rgba(tile_bg, 255), outline=bdr, width=1)
@@ -1912,7 +1938,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         y += cb_box_h + 18
 
         # Section 4: SeekBar Scrubbers (Live Tracks + Art Tiles)
-        dc.text((inner_x0, y), "SEEKBAR SCRUBBERS", fill=_rgba(col_acc, 235), font=f_sec)
+        dc.text((inner_x0, y), "SEEKBAR SCRUBBERS", fill=_rgba(col_acc_txt, 240), font=f_sec)
         y += 22
         sc_box_h = max(180, y1 - 18 - y)
         dc.rounded_rectangle([inner_x0, y, inner_x1, y + sc_box_h], radius=18, fill=_rgba(tile_bg, 255), outline=bdr, width=1)
@@ -1993,9 +2019,10 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         ("DARK", bg_rgb, ink_rgb, accent_rgb, sb_strip_top + 10),
         ("LIGHT", page_rgb, page_ink_rgb, page_accent_rgb, sb_strip_top + 74),
     )):
-        d13.rounded_rectangle([56, sy, CANVAS_W - 56, sy + 52], radius=16, fill=_rgba(bar_bg, 255), outline=_rgba(bar_acc, 130), width=2)
+        safe_bar_acc = _readable_accent(bar_acc, bar_bg, bar_ink, min_ratio=3.6)
+        d13.rounded_rectangle([56, sy, CANVAS_W - 56, sy + 52], radius=16, fill=_rgba(bar_bg, 255), outline=_rgba(safe_bar_acc, 140), width=2)
         d13.text((78, sy + 13), "12:45", fill=_rgba(bar_ink, 245), font=_load_font(22, bold=True))
-        d13.text((168, sy + 18), s_title, fill=_rgba(bar_acc, 235), font=_load_font(14, bold=True))
+        d13.text((168, sy + 18), s_title, fill=_rgba(safe_bar_acc, 240), font=_load_font(14, bold=True))
         rx = CANVAS_W - 76
         for im in reversed(strip_ims):
             ic = _crop_to_visible(im, pad=1)
@@ -2169,10 +2196,11 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             sample = _sample_center_rgb(stretched, dl_bg)
             txt_ink = _ink_on(sample)
         else:
+            sample = dl_bg
             txt_ink = dl_ink
         d14.text((frame_box[0] + 44, frame_box[1] + 28), dl_lbl, fill=_rgba(txt_ink, 248), font=_load_font(17, bold=True))
         d14.text((frame_box[0] + 44, frame_box[1] + 54), "Themed popup & alert dialog", fill=_rgba(txt_ink, 200), font=_load_font(13, bold=False))
-        btn_col = dl_acc if _contrast_ratio(dl_acc, dl_bg) >= 3.0 else txt_ink
+        btn_col = _readable_accent(dl_acc, sample, txt_ink, min_ratio=3.6)
         d14.text((frame_box[2] - 156, frame_box[3] - 42), "Cancel    OK", fill=_rgba(btn_col, 245), font=_load_font(13, bold=True))
 
     _draw_site_footer(c14, 14, total_slides, ink_rgb, accent_rgb)

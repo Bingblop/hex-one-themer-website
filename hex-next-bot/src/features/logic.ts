@@ -371,3 +371,29 @@ export function validateSiteBaseUrl(value: unknown): string | undefined {
   }
   return undefined;
 }
+
+export interface FreshJsonRequest {
+  url: string;
+  init: {
+    headers: Record<string, string>;
+  };
+}
+
+/**
+ * Builds a cache-busted JSON GET request using a `?t=<ms>` query parameter and
+ * `Cache-Control: no-cache` header without `RequestInit.cache` (avoiding edge-proxy
+ * `TypeError: Unsupported cache mode` in restricted fetch shims).
+ */
+export function buildFreshJsonRequest(baseUrl: string, nowMs: number = Date.now()): FreshJsonRequest {
+  const sep = baseUrl.includes('?') ? '&' : '?';
+  return {
+    url: `${baseUrl}${sep}t=${Math.floor(nowMs)}`,
+    init: {
+      headers: {
+        Accept: 'application/json',
+        'Cache-Control': 'no-cache',
+        'User-Agent': 'hex-next-bot/1.0',
+      },
+    },
+  };
+}

@@ -674,18 +674,22 @@
     }
 
     /* Lock screen clock, PIN & pattern art (+ fingerprint unlock animation label) */
-    if (layout.lockArt && layout.lockArt.length) {
-      var fpLabel = theme.fpAnim && theme.fpAnim.name ? ' · Fingerprint FX: ' + theme.fpAnim.name : '';
-      var laCard = card('Lock screen clock, PIN & pattern art', 'Custom lock screen artwork' + fpLabel);
-      var laGrid = el('div', 'custom-strip lock-strip');
-      layout.lockArt.forEach(function (item) {
-        var fig = el('figure', 'mini-art mini-' + item[2]);
-        var dims = item[2] === 'clock' ? [360, 144] : item[2] === 'pin' ? [192, 192] : [96, 96];
-        fig.appendChild(picture(theme, item[0], theme.name + ': ' + item[1].toLowerCase(), dims[0], dims[1]));
-        fig.appendChild(el('figcaption', null, item[1]));
-        laGrid.appendChild(fig);
-      });
-      laCard.appendChild(laGrid);
+    var hasLockArt = !!(layout.lockArt && layout.lockArt.length);
+    var fpName = theme.fpAnim && theme.fpAnim.name ? theme.fpAnim.name : '';
+    if (hasLockArt || fpName) {
+      var fpLabel = fpName ? (hasLockArt ? ' · Fingerprint FX: ' : 'Fingerprint FX: ') + fpName : '';
+      var laCard = card('Lock screen clock, PIN & pattern art', (hasLockArt ? 'Custom lock screen artwork' : '') + fpLabel);
+      if (hasLockArt) {
+        var laGrid = el('div', 'custom-strip lock-strip');
+        layout.lockArt.forEach(function (item) {
+          var fig = el('figure', 'mini-art mini-' + item[2]);
+          var dims = item[2] === 'clock' ? [360, 144] : item[2] === 'pin' ? [192, 192] : [96, 96];
+          fig.appendChild(picture(theme, item[0], theme.name + ': ' + item[1].toLowerCase(), dims[0], dims[1]));
+          fig.appendChild(el('figcaption', null, item[1]));
+          laGrid.appendChild(fig);
+        });
+        laCard.appendChild(laGrid);
+      }
       arts.appendChild(laCard);
     }
 

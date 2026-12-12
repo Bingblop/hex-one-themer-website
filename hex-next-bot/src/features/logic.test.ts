@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { composeChangelogCopy, composeThemeCopy } from './copywriter.ts';
 import {
+  buildFreshJsonRequest,
   buildSlideUploadItem,
   createInitialState,
   getDueChangelogs,
@@ -369,5 +370,21 @@ describe('hex-next-bot scheduling & 50-pack randomizer gate', () => {
       resolveSlideVersionToken({}, undefined, '2026-12-12T00:00:00Z'),
       '2026-12-12T00:00:00Z'
     );
+  });
+
+  it('builds cache-busted JSON requests without RequestInit.cache across all publisher fetchers', () => {
+    const plain = buildFreshJsonRequest('https://hex-one-themer.com/downloads/module.json', 1734000000123.9);
+    assert.equal(plain.url, 'https://hex-one-themer.com/downloads/module.json?t=1734000000123');
+    assert.equal(plain.init.headers['Cache-Control'], 'no-cache');
+    assert.equal(plain.init.headers.Accept, 'application/json');
+    assert.equal('cache' in plain.init, false);
+
+    const withQuery = buildFreshJsonRequest('https://hex-one-themer.com/catalog.json?foo=1', 42);
+    assert.equal(withQuery.url, 'https://hex-one-themer.com/catalog.json?foo=1&t=42');
+
+    const publisherSrc = readFileSync(new URL('./publisher.ts', import.meta.url), 'utf8');
+    assert.equal(publisherSrc.includes("cache: 'no-store'"), false);
+    const uses = publisherSrc.match(/buildFreshJsonRequest\(/g) ?? [];
+    assert.ok(uses.length >= 4, `Expected >=4 buildFreshJsonRequest calls in publisher.ts, got ${uses.length}`);
   });
 });
