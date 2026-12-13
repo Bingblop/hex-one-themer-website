@@ -155,6 +155,66 @@ class GalleryRenderingTest(unittest.TestCase):
         with patch.object(gallery, "OUT", self.out.parent):
             self.assertTrue(gallery._pack_outputs_exist("demo", layout))
 
+    def test_changed_only_rebuilds_when_app_icons_bytes_change(self):
+        import io
+        import json
+        import zipfile
+        from contextlib import redirect_stdout
+
+        self.add("qsglyph", "wifi", "green")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            site_dir = tmp_path / "site"
+            tools_dir = site_dir / "tools"
+            out_dir = site_dir / "assets" / "themes"
+            packs_dir = tmp_path / "packs"
+            work_dir = tmp_path / "work"
+            tools_dir.mkdir(parents=True)
+            out_dir.mkdir(parents=True)
+            packs_dir.mkdir(parents=True)
+
+            (tools_dir / "themes.json").write_text(json.dumps({"order": ["demo"]}), "utf-8")
+            (self.folder / "pack.json").write_text(json.dumps(self.manifest), "utf-8")
+            zip_path = packs_dir / "demo.zip"
+            with zipfile.ZipFile(zip_path, "w") as zf:
+                for p in sorted(self.folder.rglob("*")):
+                    if p.is_file():
+                        zf.write(p, p.relative_to(self.folder))
+
+            poster_path = out_dir / "demo" / gallery.APP_ICONS_FILE
+            poster_path.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGB", (1080, 1350), "#10141C").save(poster_path, "WEBP", quality=85)
+
+            import sys
+            argv = ["--packs", str(packs_dir), "--work", str(work_dir), "--changed-only", "--no-page", "--workers", "1"]
+            with (
+                patch.object(gallery, "SITE", site_dir),
+                patch.object(gallery, "CONFIG", tools_dir / "themes.json"),
+                patch.object(gallery, "OUT", out_dir),
+                patch.object(sys, "argv", ["build_themes.py", *argv]),
+            ):
+                buf1 = io.StringIO()
+                with redirect_stdout(buf1):
+                    gallery.main()
+                self.assertIn("1 rebuilt, 0 unchanged", buf1.getvalue())
+                lock1 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+
+                # Second run with identical zip and identical app-icons.webp must skip.
+                buf2 = io.StringIO()
+                with redirect_stdout(buf2):
+                    gallery.main()
+                self.assertIn("0 rebuilt, 1 unchanged", buf2.getvalue())
+
+                # Mutating app-icons.webp bytes alone must invalidate --changed-only and update v + appIconsSha256.
+                Image.new("RGB", (1080, 1350), "#336699").save(poster_path, "WEBP", quality=85)
+                buf3 = io.StringIO()
+                with redirect_stdout(buf3):
+                    gallery.main()
+                self.assertIn("1 rebuilt, 0 unchanged", buf3.getvalue())
+                lock3 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+                self.assertNotEqual(lock1["appIconsSha256"], lock3["appIconsSha256"])
+                self.assertNotEqual(lock1["entry"]["v"], lock3["entry"]["v"])
+
 
 class RenderAppIconsTest(unittest.TestCase):
     def test_wrap_max_two_lines_modes_and_ellipsis_fallback(self):
@@ -213,6 +273,13 @@ class RenderAppIconsTest(unittest.TestCase):
             Image.new("RGBA", (64, 64), (80, 180, 240, 255)).save(raw_small, "PNG")
             with self.assertRaises(ValueError):
                 rai.compose_pack_poster(pack, apps, raw_small, tmp_path / "bad.webp")
+
+            too_many_samsung = [
+                {"pkg": f"com.samsung.a{i}", "group": "samsung", "label": f"App {i}", "glyph": "camera", "family": 0}
+                for i in range(51)
+            ]
+            with self.assertRaises(ValueError):
+                rai.compose_pack_poster(pack, too_many_samsung, raw_ok, tmp_path / "overflow.webp")
 
 
 if __name__ == "__main__":

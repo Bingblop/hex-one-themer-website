@@ -30,7 +30,7 @@ export interface ChangelogCopyPlan {
  * looks like, its visual polish, and crisp icon quality across Dark & Light screens.
  */
 export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCopyPlan {
-  const slideCount = Array.isArray(pack.slides) && pack.slides.length > 0 ? pack.slides.length : 16;
+  const slideCount = Array.isArray(pack.slides) ? pack.slides.length : 0;
   const packLook =
     typeof pack.description === 'string' && pack.description.trim()
       ? pack.description.trim()
@@ -43,10 +43,15 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
     'Full Dark & Light coverage — matching wallpaper, keyboards, notification cards, Settings backgrounds and headers, multicolor status bar icons, switches, sliders, phone dialer, and lock screen art.',
   ];
 
+  const intro =
+    slideCount > 0
+      ? `${packLook} Browse all ${slideCount} full-resolution previews below.`
+      : packLook;
+
   return {
     title: `${pack.name} — Hex One Themer Theme Pack`,
     headline: `${pack.name} Theme Pack`,
-    intro: `${packLook} Browse all ${slideCount} full-resolution previews below.`,
+    intro,
     highlights,
     footerHashtag: '#HexOneThemer',
     websiteLabel: 'Hex One Themer Website',

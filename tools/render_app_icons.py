@@ -203,6 +203,12 @@ def _draw_section_grid(
     line_gap = 3
 
     total_rows = (len(apps_indexed) + GRID_COLS - 1) // GRID_COLS
+    max_rows = max(0, (y1 - 2 - grid_top) // row_h)
+    if total_rows > max_rows:
+        raise ValueError(
+            f"{title!r} has {len(apps_indexed)} icons ({total_rows} rows) which exceeds "
+            f"panel capacity of {max_rows} rows ({max_rows * GRID_COLS} icons)"
+        )
     for r in range(total_rows):
         row_items = apps_indexed[r * GRID_COLS : (r + 1) * GRID_COLS]
         count_in_row = len(row_items)

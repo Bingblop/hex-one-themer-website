@@ -279,6 +279,8 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     );
     assert.ok(themeCopy.highlights.some((h) => h.includes('Flat Quick Panel icons')));
     assert.ok(themeCopy.highlights.some((h) => h.includes('103 custom application icons')));
+    const noSlidesCopy = composeThemeCopy({ ...pack, slides: [] }, config);
+    assert.doesNotMatch(noSlidesCopy.intro, /full-resolution previews/);
 
     const combinedText = [themeCopy.title, themeCopy.headline, themeCopy.intro, ...themeCopy.highlights]
       .join(' ')
