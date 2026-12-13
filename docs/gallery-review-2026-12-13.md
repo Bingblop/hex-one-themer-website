@@ -25,3 +25,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Medium
 
 `tools/build_themes.py:715–741`, `assets/themes.js:573–587`, `hex-next-bot/tools/render_previews.py:2272–2300`. Five wide gesture strips are squeezed into square tiles. Several dark navigation glyphs blend into the dark card. Check contrasting backgrounds on the six buttons and the authored proportions of all five strips.
+
+## W005 · Display dialer key artwork behind the labels
+
+**Open** · Medium
+
+`tools/build_themes.py:808–823`, `assets/themes.js:640–671`, `assets/site.css:808–844`, `hex-next-bot/tools/render_previews.py:1208–1264,2227–2246`. A single marked key is shown as an action button and none of the twelve digits receives its intended key surface. Four day palettes have insufficient contrast over these keys. The action button backgrounds in the light slide also differ from the website.
