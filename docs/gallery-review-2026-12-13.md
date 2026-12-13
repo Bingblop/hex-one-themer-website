@@ -57,3 +57,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 `index.html:56,259–290,303`, `setup-guide.html:8,85–89`, `README.md:23`. The site omits the file manager and reports 16 optional packages. Module 3.17 declares 17 optional packages alongside System UI in `android/qstiles/src/main/res/values/arrays.xml`. Check the published list against the actual scope.
 
 **Result**  The landing page, metadata and setup instructions describe System UI and 17 optional packages. A direct comparison found the same 18 package IDs in the website module section and the Android scope array.
+
+## W008 · Keep the bot palette type in sync with the panel colors
+
+**Open** · Medium
+
+`hex-next-bot/src/features/types.ts:1–12` and `hex-next-bot/tools/render_previews.py:2400` share pack colors through the generated snapshot. A TypeScript fixture using the revised Picasso palette failed with TS2353 because the four panel colors were missing from the interface. Preserve compatibility with earlier galleries that supplied no panel colors.
