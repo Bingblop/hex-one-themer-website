@@ -7,3 +7,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Medium
 
 `tools/build_themes.py:555–566,653–672` chooses a smaller lossy WebP for every status sheet. Across all 53 revised packs, the dark-background comparison of the first three Wi-Fi cells found 119,410 channel changes greater than 10 out of 255. Check every featured status icon on light and dark backgrounds with the same tile geometry.
+
+## W002 · Use the correct Quick panel artwork and surfaces
+
+**Open** · Medium
+
+`tools/build_themes.py:703–741`, `assets/themes.js:558–587`, `assets/site.css:796–798`, `hex-next-bot/tools/render_previews.py:1329,1563–1573`. The gallery omits the second set of icons in 22 packs, puts the light glyphs on a dark surface and uses a generic card behind all tiles. The dark preview slide repeats that mismatch. Keep both existing icon sizes and the Flat mask tint.
