@@ -432,13 +432,14 @@
     head.appendChild(stepper(index, false));
     root.appendChild(head);
 
+    var lbList = [];
     /* wallpaper, notification cards, Settings backgrounds/headers, and Samsung Keyboard */
     if (layout.pics && layout.pics.length) {
       var pics = el('div', 'pics');
       pics.tabIndex = 0;
       pics.setAttribute('role', 'group');
       pics.setAttribute('aria-label', theme.name + ' wallpaper, notification cards, Settings artwork and keyboard');
-      var lbList = layout.pics.map(function (p) {
+      lbList = layout.pics.map(function (p) {
         return {
           url: src(theme, p[0]),
           label: p[1],
@@ -476,6 +477,13 @@
         pics.appendChild(fig);
       });
       root.appendChild(pics);
+    }
+    if (layout.appIcons && layout.appIcons.length >= 3) {
+      lbList.push({
+        url: src(theme, layout.appIcons[0]),
+        label: 'Application icons (all 103)',
+        alt: theme.name + ': all 103 custom application icons'
+      });
     }
 
     var arts = el('div', 'arts');
@@ -773,6 +781,37 @@
       });
       dlgCard.appendChild(dlgGrid);
       arts.appendChild(dlgCard);
+    }
+
+    /* Application icons custom art (all 103 Samsung & Google app icons — last picture) */
+    if (layout.appIcons && layout.appIcons.length >= 3) {
+      var ai = layout.appIcons;
+      var aiCard = card('Application icons', 'All 103 custom app icons · Samsung & Google · tap to expand', true);
+      aiCard.classList.add('art-appicons');
+      var aiFig = el('figure', 'app-icons-pic');
+      aiFig.tabIndex = 0;
+      aiFig.setAttribute('role', 'button');
+      aiFig.setAttribute('aria-label', 'Expand ' + theme.name + ' application icons');
+      aiFig.appendChild(picture(theme, ai[0], theme.name + ': all 103 custom application icons', ai[1], ai[2]));
+      var aiShield = el('span', 'img-shield');
+      aiShield.setAttribute('aria-hidden', 'true');
+      aiFig.appendChild(aiShield);
+      var aiZoom = el('span', 'pic-zoom');
+      aiZoom.setAttribute('aria-hidden', 'true');
+      aiZoom.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+      aiFig.appendChild(aiZoom);
+      var aiIdx = lbList.length - 1;
+      aiFig.addEventListener('click', function () {
+        if (aiIdx >= 0) openLightbox(theme, lbList, aiIdx, aiFig);
+      });
+      aiFig.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && aiIdx >= 0) {
+          e.preventDefault();
+          openLightbox(theme, lbList, aiIdx, aiFig);
+        }
+      });
+      aiCard.appendChild(aiFig);
+      arts.appendChild(aiCard);
     }
     root.appendChild(arts);
 

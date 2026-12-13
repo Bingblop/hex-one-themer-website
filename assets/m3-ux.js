@@ -163,7 +163,7 @@
 
     /* Delegate haptics to interactive elements */
     document.addEventListener('click', function (e) {
-      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for], .pics figure') : null;
+      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for], .pics figure, .app-icons-pic') : null;
       if (!target || target.disabled) return;
       if (target.classList.contains('btn-primary') || target.hasAttribute('download')) {
         haptic('confirm');

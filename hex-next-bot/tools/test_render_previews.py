@@ -34,6 +34,7 @@ EXPECTED_SLIDE_STEMS = [
     "13-controls-switches-checkboxes-scrubbers",
     "14-status-bar-multicolor",
     "15-more-custom-art",
+    "16-app-icons",
 ]
 
 
@@ -98,12 +99,13 @@ class RenderPreviewsTest(unittest.TestCase):
         self.assertNotIn("look-signature.webp", source)
         self.assertNotIn("def _draw_phone", source)
 
-    def test_renders_15_website_style_slides_including_flat_qs(self) -> None:
+    def test_renders_16_website_style_slides_including_flat_qs_and_app_icons(self) -> None:
         packs, layouts = render_previews.load_site_manifest(REPO_ROOT)
         for pack_id in ("galaxy", "parasite", "aosp", "picasso"):
             pack = next(p for p in packs if p["id"] == pack_id)
             layout = layouts[pack["l"]]
             self.assertIn("flatQs", layout, f"{pack_id} layout missing flatQs")
+            self.assertIn("appIcons", layout, f"{pack_id} layout missing appIcons")
             self.assertTrue(pack["colors"].get("qsTile"), f"{pack_id} missing qsTile color")
 
             # Verify all 4 multicolor icon look tabs exist in exact website order
@@ -115,6 +117,7 @@ class RenderPreviewsTest(unittest.TestCase):
 
             # Verify source sprite sheets preserve real alpha transparency (no opaque tile squares)
             pack_dir = REPO_ROOT / "assets" / "themes" / pack_id
+            self.assertTrue((pack_dir / "app-icons.webp").is_file(), f"Missing {pack_id}/app-icons.webp")
             for asset_name in (
                 "look-uniqueframeless.webp",
                 "look-uniqueframed.webp",
@@ -137,13 +140,14 @@ class RenderPreviewsTest(unittest.TestCase):
             self.assertEqual(entry["name"], "Galaxy")
             self.assertTrue(entry.get("description"), "Expected pack visual description")
             self.assertTrue(entry.get("artVersion"), "Expected non-empty pack artVersion")
-            self.assertEqual(len(entry["slides"]), 15)
+            self.assertEqual(len(entry["slides"]), 16)
 
             out_dir = Path(tmp) / "galaxy"
             stems = [Path(s["file"]).stem for s in entry["slides"]]
             self.assertEqual(stems, EXPECTED_SLIDE_STEMS)
 
-            # Slide 1 is the Wallpaper cover; Slides 2-5 cover all 4 multicolor icon types; Slide 10 is Flat QS
+            # Slide 1 is the Wallpaper cover; Slides 2-5 cover all 4 multicolor icon types;
+            # Slide 10 is Flat QS; Slide 16 (last) is all 103 Application Icons.
             self.assertIn("Wallpaper (Cover)", entry["slides"][0]["caption"])
             self.assertIn("Frameless Icons (Unique)", entry["slides"][1]["caption"])
             self.assertIn("All 31 Settings Dashboard Icons", entry["slides"][1]["caption"])
@@ -151,6 +155,7 @@ class RenderPreviewsTest(unittest.TestCase):
             self.assertIn("Framed Icons (Unique)", entry["slides"][3]["caption"])
             self.assertIn("Framed Icons (Universal / Generic)", entry["slides"][4]["caption"])
             self.assertIn("Flat Quick Panel Icons", entry["slides"][9]["caption"])
+            self.assertIn("All 103 Custom Application Icons", entry["slides"][15]["caption"])
 
             for slide in entry["slides"]:
                 self.assertRegex(slide.get("hash", ""), r"^[0-9a-f]{8}$")
@@ -160,7 +165,7 @@ class RenderPreviewsTest(unittest.TestCase):
                     self.assertEqual(im.size, (render_previews.CANVAS_W, render_previews.CANVAS_H))
 
             part_keys = {p["key"] for p in entry["partCounts"]}
-            self.assertTrue({"settingsicon", "myfilesicon", "qsglyph", "flatqs"}.issubset(part_keys))
+            self.assertTrue({"settingsicon", "myfilesicon", "qsglyph", "flatqs", "appicons"}.issubset(part_keys))
 
     def test_play_badge_and_app_icon_assets_valid(self) -> None:
         assets_dir = TOOLS_DIR.parent / "assets"
@@ -212,6 +217,42 @@ class RenderPreviewsTest(unittest.TestCase):
                     3.6,
                     f"{pack['id']} {label} contrast {ratio:.2f} < 3.6",
                 )
+
+    def test_missing_app_icons_emits_15_slides_cleanly(self) -> None:
+        import shutil
+
+        packs, layouts = render_previews.load_site_manifest(REPO_ROOT)
+        galaxy = next(p for p in packs if p["id"] == "galaxy")
+        layout = layouts[galaxy["l"]]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            fake_root = tmp_path / "site"
+            pack_dst = fake_root / "assets" / "themes" / "galaxy"
+            shutil.copytree(REPO_ROOT / "assets" / "themes" / "galaxy", pack_dst)
+            (pack_dst / "app-icons.webp").unlink()
+            out_dir = tmp_path / "out"
+
+            entry = render_previews.render_single_pack((galaxy, layout, str(fake_root), str(out_dir)))
+            self.assertEqual(len(entry["slides"]), 15)
+            stems = [Path(s["file"]).stem for s in entry["slides"]]
+            self.assertNotIn("16-app-icons", stems)
+            self.assertEqual(stems[-1], "15-more-custom-art")
+            part_keys = {p["key"] for p in entry["partCounts"]}
+            self.assertNotIn("appicons", part_keys)
+
+    def test_slide_16_is_deterministic(self) -> None:
+        packs, layouts = render_previews.load_site_manifest(REPO_ROOT)
+        galaxy = next(p for p in packs if p["id"] == "galaxy")
+        layout = layouts[galaxy["l"]]
+        with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
+            e1 = render_previews.render_single_pack((galaxy, layout, str(REPO_ROOT), tmp1))
+            e2 = render_previews.render_single_pack((galaxy, layout, str(REPO_ROOT), tmp2))
+            self.assertEqual(e1["slides"][15]["hash"], e2["slides"][15]["hash"])
+            self.assertEqual(
+                (Path(tmp1) / "galaxy" / "16-app-icons.png").read_bytes(),
+                (Path(tmp2) / "galaxy" / "16-app-icons.png").read_bytes(),
+            )
 
 
 if __name__ == "__main__":

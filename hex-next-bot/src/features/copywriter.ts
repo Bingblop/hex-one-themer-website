@@ -30,7 +30,7 @@ export interface ChangelogCopyPlan {
  * looks like, its visual polish, and crisp icon quality across Dark & Light screens.
  */
 export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCopyPlan {
-  const slideCount = Array.isArray(pack.slides) && pack.slides.length > 0 ? pack.slides.length : 15;
+  const slideCount = Array.isArray(pack.slides) ? pack.slides.length : 0;
   const packLook =
     typeof pack.description === 'string' && pack.description.trim()
       ? pack.description.trim()
@@ -39,13 +39,19 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
   const highlights: string[] = [
     '4 multicolor icon styles — Frameless and Framed in both Unique and Universal looks, with sharp, vibrant icons across Settings, My Files, Power Menu, and more.',
     '3D & Flat Quick Panel icons — includes full sets of both vivid 3D tile icons and clean Flat Quick Panel icons.',
+    '103 custom application icons — matching Samsung and Google app icons in this pack’s colors and style.',
     'Full Dark & Light coverage — matching wallpaper, keyboards, notification cards, Settings backgrounds and headers, multicolor status bar icons, switches, sliders, phone dialer, and lock screen art.',
   ];
+
+  const intro =
+    slideCount > 0
+      ? `${packLook} Browse all ${slideCount} full-resolution previews below.`
+      : packLook;
 
   return {
     title: `${pack.name} — Hex One Themer Theme Pack`,
     headline: `${pack.name} Theme Pack`,
-    intro: `${packLook} Browse all ${slideCount} full-resolution previews below.`,
+    intro,
     highlights,
     footerHashtag: '#HexOneThemer',
     websiteLabel: 'Hex One Themer Website',
