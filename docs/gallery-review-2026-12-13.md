@@ -44,9 +44,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W006 · Keep the product identity independent in gallery and companion copy
 
-**Open** · Medium
+**Corrected** · Medium
 
 `index.html:51,56,186,265`, `dependencies.html:51`, `faq.html:41`, `setup-guide.html:27,88,98`, `README.md:23` and `hex-next-bot/changelog_queue.json:15,18` name a separate launcher throughout the product description. Use feature names instead. Preserve technical identifiers and the non-affiliation statement. Legal files have synchronized sources in the app repository.
+
+**Result**  The heading and product copy lead with Hex One Themer and its customization features. The footer explicitly disclaims affiliation with the device maker and its home screen app. The technical package ID stays intact. The legal mirror still matches the app repository. All 33 related setup, privacy and documentation checks passed.
 
 ## W007 · Match the companion list to the published module
 
