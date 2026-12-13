@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T18:12:08Z",
+  "generatedAt": "2026-12-13T02:43:46Z",
   "totalPacks": 53,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -7,7 +7,7 @@
       "id": "galaxy",
       "name": "Galaxy",
       "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
-      "artVersion": "ed79dc29",
+      "artVersion": "d2119f2b",
       "colors": {
         "bg": "#05070D",
         "card": "#141A24",
@@ -84,7 +84,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Galaxy — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "4f44db4c"
+          "hash": "d19a5d80"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -94,7 +94,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "ef87e973"
+          "hash": "5cd9d0b0"
         }
       ],
       "surfaces": [
