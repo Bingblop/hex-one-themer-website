@@ -60,6 +60,8 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W008 · Keep the bot palette type in sync with the panel colors
 
-**Open** · Medium
+**Corrected** · Medium
 
 `hex-next-bot/src/features/types.ts:1–12` and `hex-next-bot/tools/render_previews.py:2400` share pack colors through the generated snapshot. A TypeScript fixture using the revised Picasso palette failed with TS2353 because the four panel colors were missing from the interface. Preserve compatibility with earlier galleries that supplied no panel colors.
+
+**Result**  Declared the four optional colors in the bot type. A TypeScript fixture compiled the 53 new palettes and the 53 previous palettes together.
