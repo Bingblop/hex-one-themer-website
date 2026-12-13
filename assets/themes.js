@@ -582,14 +582,21 @@
           grid.setAttribute('role', 'img');
           grid.setAttribute('aria-label', part.label + ': ' + part.names.slice(listed).join(', '));
           for (var j = listed; j < part.names.length; j++) {
-            var cell = el('span', 'cell');
+            var alternate = part.alt && part.alt.indexOf(j) !== -1;
+            var cell = el('span', alternate ? 'cell alt' : 'cell');
             cell.title = part.names[j];
             cell.appendChild(tile(j));
             grid.appendChild(cell);
           }
           cd.appendChild(grid);
         }
-        cards.push({ card: cd, count: part.names.length });
+        if (part.hints) {
+          var hints = picture(theme, part.hints[0], theme.name + ': gesture hints on dark and light screens', part.hints[1], part.hints[2]);
+          hints.className = 'gesture-hints';
+          cd.appendChild(hints);
+        }
+        var count = part.names.length + (part.hints ? ' icons · gesture hints' : '');
+        cards.push({ card: cd, count: count });
         arts.appendChild(cd);
         var next = layout.parts[index + 1];
         if (part.kind === 'round' && (!next || next.kind !== 'round')) appendFlatQsCard();

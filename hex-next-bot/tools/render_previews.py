@@ -2275,14 +2275,26 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     nav_top = _draw_art_card(
         c14,
         (36, 912, 532, 1296),
-        f"Navigation Bar & Gestures ({len(navbar_icons)})",
+        "Navigation Bar & Gestures",
         "Buttons & gesture hints",
         fill_rgb=panel_bg,
         border_rgba=(255, 255, 255, 36),
         title_rgb=ink_rgb,
         sub_rgb=accent_rgb,
     )
-    if navbar_icons:
+    hints = _open_img(pack_dir / "gesture-hints.webp")
+    alternate = parts_by_key.get("navbar", {}).get("alt", [])
+    if hints is not None and len(navbar_icons) <= 6:
+        # The website separates the five panoramic strips from the six square buttons.
+        for ni, (_, nim) in enumerate(navbar_icons):
+            tile_fill = page_rgb if ni in alternate else card_rgb
+            bx, by = 58 + ni * 77, nav_top + 10
+            d14.rounded_rectangle([bx, by, bx + 66, by + 66], radius=12, fill=_rgba(tile_fill), outline=(255, 255, 255, 34), width=1)
+            button = ImageOps.contain(nim, (56, 56), method=Image.Resampling.LANCZOS)
+            _alpha_paste_clipped(c14, button, (bx + (66 - button.width) // 2, by + (66 - button.height) // 2))
+        hints.thumbnail((460, 1296 - nav_top - 102), Image.Resampling.LANCZOS)
+        _alpha_paste_clipped(c14, hints, ((568 - hints.width) // 2, nav_top + 88))
+    elif navbar_icons:
         nav_cols = 4
         nav_w = (532 - 36 - 36) / float(nav_cols)
         for ni, (nlbl, nim) in enumerate(navbar_icons[:12]):

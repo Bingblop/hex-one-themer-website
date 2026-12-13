@@ -83,6 +83,28 @@ class GalleryRenderingTest(unittest.TestCase):
         self.assertNotIn("qs-dark-on", entry["c"])
         self.assertNotIn("qs-dark-off", entry["c"])
         self.assertEqual([part["panel"] for part in layout["parts"]], ["dark"])
+    def test_navigation_strips_are_separate_and_keep_their_aspect(self):
+        self.add("navbar", "ic_samsung_sysbar_home", "white")
+        self.add("navbar", "ic_samsung_sysbar_home_dark", "#222222")
+        for suffix, color in (("", "white"), ("_dark", "black")):
+            self.add("navbar", "ic_samsung_sysbar_gesture_handle_hint" + suffix, color, (403, 15))
+            self.add("navbar", "ic_samsung_sysbar_gesture_hint" + suffix, color, (255, 15))
+        self.add("navbar", "ic_samsung_sysbar_gesture_hint_vi", "red", (255, 15))
+        _, layout = self.render()
+        part, = layout["parts"]
+        self.assertEqual(len(part["names"]), 2)
+        self.assertEqual(part["alt"], [1])
+        file, width, height = part["hints"]
+        with Image.open(self.out / file) as sheet:
+            self.assertEqual(sheet.size, (width, height))
+            ink = sheet.convert("L").point(lambda v: 255 if v >= 128 else 0)
+            x0, y0, x1, y1 = ink.crop((0, 0, width, 50)).getbbox()
+            self.assertEqual((x1 - x0, y1 - y0), (403, 15))
+            self.assertLess(ink.getpixel((width // 2, 138)), 128)
+        with patch.object(gallery, "OUT", self.out.parent):
+            self.assertTrue(gallery._pack_outputs_exist("demo", layout))
+            (self.out / file).unlink()
+            self.assertFalse(gallery._pack_outputs_exist("demo", layout))
 
 
 if __name__ == "__main__":

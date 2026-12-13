@@ -26,9 +26,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W004 · Preserve gesture strips and navigation contrast
 
-**Open** · Medium
+**Corrected** · Medium
 
 `tools/build_themes.py:715–741`, `assets/themes.js:573–587`, `hex-next-bot/tools/render_previews.py:2272–2300`. Five wide gesture strips are squeezed into square tiles. Several dark navigation glyphs blend into the dark card. Check contrasting backgrounds on the six buttons and the authored proportions of all five strips.
+
+**Result**  The renderer places the five gesture strips outside the square grid. Browser and slide use the same background selection for navigation buttons. A contrast comparison on solid pixels chooses the lighter alternate only when the dark card needs it. The geometry and missing-file tests passed.
 
 ## W005 · Display dialer key artwork behind the labels
 
