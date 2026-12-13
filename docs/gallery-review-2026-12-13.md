@@ -37,3 +37,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Medium
 
 `index.html:51,56,186,265`, `dependencies.html:51`, `faq.html:41`, `setup-guide.html:27,88,98`, `README.md:23` and `hex-next-bot/changelog_queue.json:15,18` name a separate launcher throughout the product description. Use feature names instead. Preserve technical identifiers and the non-affiliation statement. Legal files have synchronized sources in the app repository.
+
+## W007 · Match the companion list to the published module
+
+**Open** · Low
+
+`index.html:56,259–290,303`, `setup-guide.html:8,85–89`, `README.md:23`. The site omits the file manager and reports 16 optional packages. Module 3.17 declares 17 optional packages alongside System UI in `android/qstiles/src/main/res/values/arrays.xml`. Check the published list against the actual scope.
