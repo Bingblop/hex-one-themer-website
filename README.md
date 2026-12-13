@@ -29,6 +29,8 @@ The theme section of `index.html` (the tab strip and its manifest, between `them
 
     python3 tools/build_themes.py --packs <folder with <id>.zip> --work <scratch folder> --changed-only
 
+The four style tabs apply to sections with alternate artwork. Controls, status icons and Flat Quick panel icons keep their own sheets while the next style loads.
+
 Where a pack supplies both sets of Quick panel icons, the gallery shows the light and dark artwork over the corresponding tile colors. The dark slide uses the night artwork. The display sequence repeats two active tiles and one inactive tile. Flat icons retain the active tile color.
 
 The gallery and slide 15 show navigation buttons on contrasting surfaces. Gesture handles occupy horizontal strips beneath the buttons.

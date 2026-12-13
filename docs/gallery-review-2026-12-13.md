@@ -20,9 +20,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W003 · Isolate loading artwork from the active icon style
 
-**Open** · Low
+**Corrected** · Low
 
 `assets/themes.js:197–214,527,555,638,686` and `assets/site.css:788`. A child sprite can inherit its parent sheet before its own sheet loads. Switching icon styles also changes the labels of unrelated sections. Check lazy loading, rapid tab changes and controls that use only the alternate switch.
+
+**Result**  Each independent sprite sheet starts empty and keeps its own loading token. Style labels appear only on sections that supply alternate artwork. The controls count now includes the second switch family. The generated two-mode fixture and JavaScript syntax check passed.
 
 ## W004 · Preserve gesture strips and navigation contrast
 

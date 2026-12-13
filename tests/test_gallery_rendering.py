@@ -67,6 +67,8 @@ class GalleryRenderingTest(unittest.TestCase):
         self.assertEqual(entry["c"]["qsTile"], "#DDEEFF")
         self.assertEqual([look["k"] for look in layout["looks"]], [key for key, _, _ in gallery.ICON_LOOKS])
         settings, light, dark = layout["parts"]
+        self.assertTrue(settings["hasLooks"])
+        self.assertNotIn("hasLooks", light)
         self.assertEqual([light["panel"], dark["panel"]], ["light", "dark"])
         for look in layout["looks"]:
             with Image.open(self.out / look["file"]) as sheet:

@@ -822,6 +822,8 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
             part["panel"] = "light" if base == "qsglyph" and night_qs else "dark"
         if hints:
             part["hints"] = hints
+        if any(base + suffix in pack.by_category for suffix in ("-unique", "-frameless", "-unique-frameless")):
+            part["hasLooks"] = True
         layout["parts"].append(part)
         y += math.ceil(len(names) / (ATLAS_W // tile)) * tile
     looks = pack.looks()

@@ -195,6 +195,8 @@
   }
   /** Sets a sprite sheet on [node] as --sheet once it has loaded, optionally recoloring to M3 primary. */
   function sheet(node, theme, file, tintToM3Primary) {
+    // Never inherit the look atlas into a nested flat, controls, or status sheet while it loads.
+    if (!node.dataset.sheet) node.style.setProperty('--sheet', 'none');
     whenNear(function () {
       var url = src(theme, file);
       var primaryRgb = tintToM3Primary ? resolveM3PrimaryRgb() : null;
@@ -524,7 +526,9 @@
         note.textContent = lookNotes[key] || (isAccent
           ? 'Accent tint follows your own accent color in the app. Shown here in Material 3 primary accent.'
           : looks.length > 1 ? 'Every pack includes ' + looks.length + ' multicolor icon looks. Pick a tab to compare.' : '');
-        cards.forEach(function (cd) { cd.card.sub.textContent = cardLabel + ' · ' + cd.count; });
+        cards.forEach(function (cd) {
+          cd.card.sub.textContent = (cd.hasLooks ? cardLabel + ' · ' : '') + cd.count;
+        });
         sheet(arts, theme, looks[i].file, isAccent);
         activeAccentRefresh = isAccent ? function () { sheet(arts, theme, looks[i].file, true); } : null;
       };
@@ -596,7 +600,7 @@
           cd.appendChild(hints);
         }
         var count = part.names.length + (part.hints ? ' icons · gesture hints' : '');
-        cards.push({ card: cd, count: count });
+        cards.push({ card: cd, count: count, hasLooks: part.hasLooks });
         arts.appendChild(cd);
         var next = layout.parts[index + 1];
         if (part.kind === 'round' && (!next || next.kind !== 'round')) appendFlatQsCard();
@@ -614,8 +618,9 @@
       var parts = el('div', 'arts-parts');
       parts.style.display = 'contents';
       modes.forEach(function (mode) {
-        if (!ps || (!mode.switches.length && !mode.controls.length)) return;
-        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + (mode.switches.length + mode.controls.length));
+        var count = mode.switches.length + (mode.oneuiSwitches || []).length + mode.controls.length;
+        if (!ps || !count) return;
+        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + count);
         var surface = el('div', 'surface ' + mode.k);
         if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
           var rows = el('ul', 'rows switches');
