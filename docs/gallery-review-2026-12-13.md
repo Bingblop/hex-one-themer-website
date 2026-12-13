@@ -13,3 +13,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Medium
 
 `tools/build_themes.py:703–741`, `assets/themes.js:558–587`, `assets/site.css:796–798`, `hex-next-bot/tools/render_previews.py:1329,1563–1573`. The gallery omits the second set of icons in 22 packs, puts the light glyphs on a dark surface and uses a generic card behind all tiles. The dark preview slide repeats that mismatch. Keep both existing icon sizes and the Flat mask tint.
+
+## W003 · Isolate loading artwork from the active icon style
+
+**Open** · Low
+
+`assets/themes.js:197–214,527,555,638,686` and `assets/site.css:788`. A child sprite can inherit its parent sheet before its own sheet loads. Switching icon styles also changes the labels of unrelated sections. Check lazy loading, rapid tab changes and controls that use only the alternate switch.
