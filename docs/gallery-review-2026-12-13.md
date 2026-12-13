@@ -52,6 +52,8 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W007 · Match the companion list to the published module
 
-**Open** · Low
+**Corrected** · Low
 
 `index.html:56,259–290,303`, `setup-guide.html:8,85–89`, `README.md:23`. The site omits the file manager and reports 16 optional packages. Module 3.17 declares 17 optional packages alongside System UI in `android/qstiles/src/main/res/values/arrays.xml`. Check the published list against the actual scope.
+
+**Result**  The landing page, metadata and setup instructions describe System UI and 17 optional packages. A direct comparison found the same 18 package IDs in the website module section and the Android scope array.
