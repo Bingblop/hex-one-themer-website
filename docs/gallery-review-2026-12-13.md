@@ -65,3 +65,28 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 `hex-next-bot/src/features/types.ts:1–12` and `hex-next-bot/tools/render_previews.py:2400` share pack colors through the generated snapshot. A TypeScript fixture using the revised Picasso palette failed with TS2353 because the four panel colors were missing from the interface. Preserve compatibility with earlier galleries that supplied no panel colors.
 
 **Result**  Declared the four optional colors in the bot type. A TypeScript fixture compiled the 53 new palettes and the 53 previous palettes together.
+
+## Termux verification
+
+The gallery uses the 53 Android archives released at `f59f51494`. The archive digests match the website lock. The generator rebuilt all 53 and the second pass recognized all 53 as unchanged. To avoid incidental codec differences, 235 unrelated photos and gallery pictures retain the bytes already published by the automatic sync. The only generated images changed by this PR are status sheets, icon and control sheets, gesture strips and dial keys.
+
+- Decoded 1,485 gallery WebPs. Checked all 64,776 icon sheet cells, 5,830 Flat masks and the 106 dialer keys. The 1,060 featured status icons match the source layout when composited over dark gray and white.
+- Checked all 53 packs and four style choices in offline Chromium at widths of 320, 390, 768 and 1,440 pixels. Checked 9,675 Quick panel cells per width, the selected backgrounds, label ink, visible keys, original tile padding and horizontal overflow.
+- All 1,272 navigation cells and 742 dial actions reached mean contrast of at least 3∶1 on solid pixels with alpha of at least 196. All 8,904 dialer label band checks passed 4.5∶1 on the sampled areas. These measure the image and intended ink. They do not measure rasterization by every browser or every phone.
+- Rebuilt the bot snapshot from 795 preview slides. All file hashes and frame dimensions matched. No posts were made.
+
+### Commands
+
+From the site checkout with the pack source and scratch directories under the isolated Termux workspace, the checks included
+
+```sh
+python3 tools/build_themes.py --packs "$PWD/../area01/packs/new" --work "$PWD/../pk-web-build" --workers 3 --changed-only
+python3 hex-next-bot/tools/render_previews.py --out ../pk-gallery-slides --workers 3
+node hex-next-bot/tools/sync_bundled_data.mjs
+python3 -m unittest discover -s tests
+python3 -m unittest discover -s hex-next-bot/tools -p 'test_*.py'
+node --check assets/themes.js
+git diff --check
+```
+
+All six gallery tests, eight bot renderer tests and 77 app-side contract checks passed. In Debian under Termux the bot used Node 22, `npm ci --ignore-scripts --no-audit --no-fund --fetch-retries=2` and `npm run test`. The type check, all 13 Node tests and the production build passed. No live device theme was changed.
