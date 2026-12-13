@@ -13,6 +13,8 @@ WebP files to assets/themes/<id>/:
     parts.webp                         switches (composed from track and thumb), checkboxes,
                                        radios and the dialer buttons, light and dark mode
     dialpad.webp, dialpad-night.webp   the picture behind the Phone keypad
+    dial-key.webp, dial-key-night.webp key face behind each digit without nine-patch guides
+    gesture-hints.webp                 navigation handles and swipe strips on dark and light screens
 
 It then rewrites the block between "<!-- themes:begin -->" and "<!-- themes:end -->" in
 index.html: the tab strip and the JSON manifest that assets/themes.js draws the panels from.
@@ -49,8 +51,8 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 5
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
+BUILD_SCHEMA_VERSION = 6
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
@@ -96,6 +98,7 @@ ICON_PARTS = [
     ("settingsicon", "Settings icons", "list", 72),
     ("myfilesicon", "My Files icons", "list", 72),
     ("qsglyph", "Quick panel glyphs", "round", 60),
+    ("qsglyph_night", "Quick panel glyphs · Dark mode", "round", 60),
     ("powermenu", "Power menu", "grid", 90),
     ("navbar", "Navigation bar", "grid", 60),
     ("appinfo", "App info buttons", "grid", 72),
@@ -298,6 +301,24 @@ def _qs_tile_bg(pack: Pack) -> str:
     return "#3DE0F5"
 
 
+def _qs_panels(pack: Pack) -> dict[str, str]:
+    """Same fallback as quickPanelTiles in PackArtSheet: keep the card unless both colors exist."""
+    cols = pack.json.get("colours")
+    groups = cols.get("groups") if isinstance(cols, dict) else None
+    if not isinstance(groups, dict):
+        return {}
+    active, inactive = groups.get("qs_tile_active"), groups.get("qs_tile_inactive")
+    if not isinstance(active, dict) or not isinstance(inactive, dict):
+        return {}
+    panels = {}
+    for mode in ("light", "dark"):
+        on, off = _normalize_hex(active.get(mode)), _normalize_hex(inactive.get(mode))
+        if on and off:
+            panels[f"qs-{mode}-on"] = on
+            panels[f"qs-{mode}-off"] = off
+    return panels
+
+
 def _readable_on(hex_colour: str) -> tuple[int, int, int]:
     """Black or white ink with highest WCAG contrast on [hex_colour], matching StudioComponents.readableOn."""
     r, g, b = (v / 255.0 for v in rgb(hex_colour))
@@ -312,7 +333,7 @@ def _tint_mask(picture: Image.Image, ink: tuple[int, int, int]) -> Image.Image:
     arr[..., 0] = ink[0]
     arr[..., 1] = ink[1]
     arr[..., 2] = ink[2]
-    return Image.fromarray(arr, "RGBA")
+    return Image.fromarray(arr)
 
 
 def compose(pack: Pack, stack: list[tuple[Path, str | None]], night_slots: bool = False) -> Image.Image | None:
@@ -326,7 +347,7 @@ def compose(pack: Pack, stack: list[tuple[Path, str | None]], night_slots: bool 
             if night_slots and slot.startswith("l"):
                 slot = slot[1:]
             tint = np.array(rgb(pack.colour(slot, "#FFFFFF")) + (255,), dtype=np.float32) / 255.0
-            layer = Image.fromarray((np.asarray(layer, dtype=np.float32) * tint).round().astype(np.uint8), "RGBA")
+            layer = Image.fromarray((np.asarray(layer, dtype=np.float32) * tint).round().astype(np.uint8))
         out = layer if out is None else Image.alpha_composite(out, layer)
     return out
 
@@ -351,14 +372,44 @@ def on(colour: str | None, picture: Image.Image, width: int, height: int, share:
     return tile
 
 
+def _luminance(rgb_values):
+    values = np.asarray(rgb_values, dtype=np.float32) / 255
+    linear = np.where(values <= .04045, values / 12.92, ((values + .055) / 1.055) ** 2.4)
+    return linear @ np.array([.2126, .7152, .0722], dtype=np.float32)
+
+
+def _contrast(first, second):
+    return (np.maximum(first, second) + .05) / (np.minimum(first, second) + .05)
+
+
 def backdrop(picture: Image.Image, dark: str, light: str) -> str:
-    """The tile colour a picture reads on: [light] under dark art (a dark call icon), else [dark]."""
-    a = np.asarray(picture.convert("RGBA"), dtype=np.float32)
-    weight = a[..., 3]
-    if weight.sum() <= 0:
+    """Keep the card unless the face needs a lighter surface. Leave room for WebP rounding."""
+    pixels = np.asarray(picture.convert("RGBA"))
+    solid = pixels[pixels[..., 3] >= 196, :3]
+    if not solid.size:
         return dark
-    lum = (a[..., :3] @ np.array([0.299, 0.587, 0.114], dtype=np.float32) * weight).sum() / weight.sum()
-    return light if lum < 80 else dark
+    face = _luminance(solid)
+    on_card = _contrast(face, _luminance(rgb(dark))).mean()
+    if on_card < 3.25 and _contrast(face, _luminance(rgb(light))).mean() > on_card:
+        return light
+    return dark
+
+
+def dial_ink(picture: Image.Image, preferred: str) -> str:
+    """Measure the label area, excluding the frame and the transparent corners."""
+    w, h = picture.size
+    center = np.asarray(picture.convert("RGBA"))[int(h * .27):round(h * .73), int(w * .32):round(w * .68)]
+    solid = center[center[..., 3] >= 196, :3]
+    if not solid.size:
+        return preferred
+    face = _luminance(solid)
+
+    def score(ink):
+        return np.percentile(_contrast(face, _luminance(rgb(ink))), 5)
+
+    if score(preferred) >= 4.5:
+        return preferred
+    return max(("#FFFFFF", "#000000"), key=score)
 
 
 class Patch:
@@ -576,6 +627,46 @@ def photo(source: Path, path: Path, width: int, quality: int) -> None:
     save(picture, path, quality)
 
 
+def gesture_hints(pack: Pack, names: list[str], out: Path) -> tuple[list[str], list]:
+    """Lay out the five long navigation strips as in GestureHintCard, outside the square grid."""
+    handle, line = "ic_samsung_sysbar_gesture_handle_hint", "ic_samsung_sysbar_gesture_hint"
+    strips = {}
+    for name in (handle, line, handle + "_dark", line + "_dark", line + "_vi"):
+        if name in names:
+            picture = compose(pack, pack.stack("navbar", name))
+            if picture is not None:
+                strips[name] = picture
+    if not strips:
+        return names, []
+    width = ATLAS_W
+    rows = []
+    for suffix, page in (("", "#000000"), ("_dark", "#FFFFFF")):
+        if handle + suffix not in strips and line + suffix not in strips:
+            continue
+        row = Image.new("RGBA", (width, 108), page)
+        if handle + suffix in strips:
+            row.alpha_composite(fit(strips[handle + suffix], 404, 32), ((width - 404) // 2, 14))
+        if line + suffix in strips:
+            strip = fit(strips[line + suffix], 208, 32)
+            for x in (24, 256, 488):
+                row.alpha_composite(strip, (x, 62))
+        rows.append(row)
+    if line + "_vi" in strips:
+        row = Image.new("RGBA", (width, 66), "#000000")
+        row.paste("#F2F2F2", (width // 2, 0, width, row.height))
+        for x in (0, width // 2):
+            row.alpha_composite(fit(strips[line + "_vi"], width // 2, row.height), (x, 0))
+        rows.append(row)
+    sheet = Image.new("RGBA", (width, sum(row.height for row in rows)))
+    top = 0
+    for row in rows:
+        sheet.alpha_composite(row, (0, top))
+        top += row.height
+    name = "gesture-hints.webp"
+    save(sheet, out / name, 92)
+    return [n for n in names if n not in strips], [name, width, sheet.height]
+
+
 # --- one theme --------------------------------------------------------------------------------
 
 def build(pack: Pack, out: Path) -> tuple[dict, dict]:
@@ -668,7 +759,9 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
             cy = (idx_sb // STATUS_BAR_COLS) * STATUS_BAR_TILE + (STATUS_BAR_TILE - im_sb.height) // 2
             sb_sheet.alpha_composite(im_sb, (cx, cy))
             sb_labels.append(sb_label)
-        save(sb_sheet, out / "status-bar.webp", 90)
+        # Tiny colored edges lose contrast under chroma subsampling, even at quality 90.
+        out.mkdir(parents=True, exist_ok=True)
+        sb_sheet.save(out / "status-bar.webp", "WEBP", lossless=True, quality=80, method=4)
         layout["statusBar"] = ["status-bar.webp", STATUS_BAR_COLS, sb_rows, sb_labels]
 
     # Flat Quick panel icons (qsglyph-qsflat): pure alpha masks tinted with readable ink on active tile color.
@@ -703,6 +796,10 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     # Icon looks: one sprite sheet per look, every part in the same tile order.
     categories = {raw: Category(raw) for raw in pack.by_category}
     bases = [c.base for c in categories.values() if not c.night and not c.options]
+    # Dual-mode packs use distinct, contrast-matched multicolor glyphs in the two panels.
+    night_qs = any(pack.stack("qsglyph_night", n) for n in pack.resources("qsglyph_night"))
+    if night_qs:
+        bases.append("qsglyph_night")
     known = [p for p in ICON_PARTS if p[0] in bases]
     labels = pack.json.get("categories") or {}
     for base in bases:
@@ -713,9 +810,21 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     y = 0
     for base, label, kind, tile in known:
         names = [r for r in pack.resources(base) if pack.stack(base, r) and not pack.stack(base, r)[0][0].name.endswith(".9.png")]
-        if not names:
+        hints = []
+        if base == "navbar":
+            names, hints = gesture_hints(pack, names, out)
+        if not names and not hints:
             continue
-        layout["parts"].append({"k": base, "label": label, "kind": kind, "t": tile, "y": y, "names": [caption(n) for n in names], "_res": names})
+        if base == "qsglyph" and night_qs:
+            label += " · Light mode"
+        part = {"k": base, "label": label, "kind": kind, "t": tile, "y": y, "names": [caption(n) for n in names], "_res": names}
+        if kind == "round":
+            part["panel"] = "light" if base == "qsglyph" and night_qs else "dark"
+        if hints:
+            part["hints"] = hints
+        if any(base + suffix in pack.by_category for suffix in ("-unique", "-frameless", "-unique-frameless")):
+            part["hasLooks"] = True
+        layout["parts"].append(part)
         y += math.ceil(len(names) / (ATLAS_W // tile)) * tile
     looks = pack.looks()
     for index, (key, label) in enumerate(looks):
@@ -735,9 +844,11 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                         break
                 if not stack:
                     stack = pack.stack(base, resource)
-                picture = compose(pack, stack, night_slots=True)
+                picture = compose(pack, stack, night_slots=part.get("panel") != "light")
                 if picture is None:
                     continue
+                if base == "navbar" and index == 0 and backdrop(picture, card_colour, page_colour) == page_colour:
+                    part.setdefault("alt", []).append(i)
                 sheet.alpha_composite(on(None, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
         name = f"look-{re.sub(r'[^a-z0-9]+', '', key.lower()) or index}.webp"
         save(sheet, out / name, 82)
@@ -806,7 +917,16 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 mode["controls"].append([caption(resource), len(cells)])
                 cells.append((on(None, compose(pack, stack), TILE, TILE, 0.8), 1))
         if dial and (not night or dial.endswith("_night")):
+            key = patch(pack, [dial], ["keypad_button_bg"])
+            if key is not None:
+                name = "dial-key-night.webp" if night else "dial-key.webp"
+                save(key.image, out / name, 90)
+                mode["key"] = name
+                preferred = pack.colour("xx3", "#FFFFFF") if night else pack.colour("lxx3", "#10141C")
+                mode["keyInk"] = dial_ink(key.image, preferred)
             for resource in pack.resources(dial):
+                if resource == "keypad_button_bg" and key is not None:
+                    continue
                 stack = pack.stack(dial, resource)
                 if not stack:
                     continue
@@ -819,7 +939,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 use_alt = backdrop(picture, card_colour, page_colour) == page_colour
                 mode["dial"].append([caption(resource), len(cells), "alt" if use_alt else ""])
                 cells.append((on(None, picture, TILE, TILE, ICON_SHARE), 1))
-        if mode["switches"] or mode["oneuiSwitches"] or mode["controls"] or mode["dial"] or "panel" in mode:
+        if mode["switches"] or mode["oneuiSwitches"] or mode["controls"] or mode["dial"] or "panel" in mode or "key" in mode:
             modes.append(mode)
     if cells:
         # Lay the tiles out row by row; a switch never wraps.
@@ -864,6 +984,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
         "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
         "qsTile": qs_tile_bg,
+        **_qs_panels(pack),
         "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
         "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
     }
@@ -933,6 +1054,9 @@ def _pack_outputs_exist(pack_id: str, layout: dict) -> bool:
         needed.append(pic[0])
     for look in layout.get("looks") or []:
         needed.append(look["file"])
+    for part in layout.get("parts") or []:
+        if part.get("hints"):
+            needed.append(part["hints"][0])
     for key in ("bars", "lockArt", "dialogBox"):
         for item in layout.get(key) or []:
             needed.append(item[0])
@@ -946,8 +1070,10 @@ def _pack_outputs_exist(pack_id: str, layout: dict) -> bool:
     if sheet_meta:
         needed.append(sheet_meta[0])
     for mode in layout.get("modes") or []:
-        if isinstance(mode, dict) and mode.get("panel"):
-            needed.append(mode["panel"])
+        if isinstance(mode, dict):
+            for key in ("panel", "key"):
+                if mode.get(key):
+                    needed.append(mode[key])
     return all((pack_dir / name).is_file() for name in needed)
 
 

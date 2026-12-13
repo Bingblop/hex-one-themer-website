@@ -20,7 +20,7 @@ The sources of record for `privacy-policy.html`, `terms-of-service.html`, `hub-r
 
 ## downloads/
 
-`HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) covering System UI plus 16 optional companion Samsung and Android system packages (including Settings, One UI Home, AOD, Biometrics, Weather, Camera, Samsung Keyboard, Permission Controller, and Package Installer).
+`HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) covering System UI plus 17 optional companion Samsung and Android system packages (including Settings, home screen, AOD, Biometrics, Weather, Camera, Samsung Keyboard, Permission Controller, and Package Installer).
 Owner builds of the app read `downloads/module.json` (`versionCode`, `versionName`, `sha256`, `apk`) and install the APK only when its SHA-256 matches. Update both together.
 
 ## Theme gallery
@@ -28,6 +28,16 @@ Owner builds of the app read `downloads/module.json` (`versionCode`, `versionNam
 The theme section of `index.html` (the tab strip and its manifest, between `themes:begin` and `themes:end`) and the pictures in `assets/themes/<id>/` are written by `tools/build_themes.py` from the pack files; `assets/themes.js` draws the chosen pack (including wallpaper, notification cards, Settings backgrounds & collapsing headers, keyboard, dialer, 3D & Flat Quick panel tiles, all 4 multicolor icon styles, switches & scrubbers, multicolor status bar icons, lock screen clock/PIN/pattern & fingerprint animation, volume/brightness bars, and popup dialog boxes). `tools/themes.json` lists the packs in tab order. To refresh after packs change:
 
     python3 tools/build_themes.py --packs <folder with <id>.zip> --work <scratch folder> --changed-only
+
+The four style tabs apply to sections with alternate artwork. Controls, status icons and Flat Quick panel icons keep their own sheets while the next style loads.
+
+Where a pack supplies both sets of Quick panel icons, the gallery shows the light and dark artwork over the corresponding tile colors. The dark slide uses the night artwork. The display sequence repeats two active tiles and one inactive tile. Flat icons retain the active tile color.
+
+The gallery and slide 15 show navigation buttons on contrasting surfaces. Gesture handles occupy horizontal strips beneath the buttons.
+
+The dialer uses the key art behind the digits. If the usual label color is hard to read, the gallery picks a contrasting light or dark label. This only affects previews.
+
+The gallery saves status icons as lossless WebP to preserve the edges of the small multicolor marks. Run `python3 -m unittest discover -s tests` with Pillow and NumPy installed to check the renderer.
 
 Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full rebuild. `tools/themes.lock.json` tracks per-pack zip SHA-256 digests so automated syncs from `Bingblop/Hex-Next` rebuild only changed packs. Only pictures and display names are copied to the site. `assets/themes/galaxy/preview-002.webp` is the middle phone of the hero and is kept by hand.
 

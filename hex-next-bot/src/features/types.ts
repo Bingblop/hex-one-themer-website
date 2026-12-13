@@ -5,6 +5,10 @@ export interface PackColors {
   accent: string;
   second: string;
   qsTile?: string;
+  "qs-light-on"?: string;
+  "qs-light-off"?: string;
+  "qs-dark-on"?: string;
+  "qs-dark-off"?: string;
   page: string;
   pageCard: string;
   pageInk: string;

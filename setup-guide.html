@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
 <title>Hex One Themer — Setup Guide</title>
-<meta name="description" content="Get root or temporary root on a Samsung Galaxy phone and set up the HexNext-QS-Notifications-Module (Zygisk + Vector) for Hex One Themer across System UI and 16 optional companion system apps.">
+<meta name="description" content="Get root or temporary root on a Samsung Galaxy phone and set up the HexNext-QS-Notifications-Module (Zygisk + Vector) for Hex One Themer across System UI and 17 optional companion system apps.">
 <link rel="canonical" href="https://hex-one-themer.com/setup-guide.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hex-one-themer.com/setup-guide.html">
@@ -24,7 +24,7 @@
 <main class="doc">
 <nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
 <h1>Root &amp; Module Setup Guide</h1>
-<p class="meta">This root help guide lives exclusively on <b>hex-one-themer.com</b> (not inside the Android app). Follow the steps below to obtain root or temporary root on a Samsung Galaxy phone, then install Zygisk, Vector (LSPosed), and the optional HexNext-QS-Notifications-Module so Hex One Themer can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, Lock Screen &amp; AOD styling, Settings backgrounds and headers, One UI Home folders, custom fonts across system apps and keyboards, and more.</p>
+<p class="meta">This root help guide lives exclusively on <b>hex-one-themer.com</b> (not inside the Android app). Follow the steps below to obtain root or temporary root on a Samsung Galaxy phone, then install Zygisk, Vector (LSPosed), and the optional HexNext-QS-Notifications-Module so Hex One Themer can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, Lock Screen &amp; AOD styling, Settings backgrounds and headers, home screen folders, custom fonts across system apps and keyboards, and more.</p>
 
 <div class="card warn"><p style="margin:0">Rooting can void your warranty, trip Samsung Knox, and in rare cases stop a phone from starting normally. These tools are made by independent developers, not by Hex One Themer. Follow each project's own instructions, keep a backup, and only use them on a phone you own.</p></div>
 
@@ -82,11 +82,11 @@
   <li>Install the APK.</li>
   <li>Open Vector from its notification, or from KernelSU › Modules › Vector.</li>
   <li>With Vector open, go to the Modules tab and tap <b>HexNext-QS-Notifications-Module</b>. <b>Don't enable it yet.</b></li>
-  <li>Check <b>System UI</b> in its scope first (you may need to use the filter to show system apps). Then check any additional companion apps you want Hex One Themer to enhance — all 16 companion packages are optional and stay untouched unless enabled:
+  <li>Check <b>System UI</b> in its scope first (you may need to use the filter to show system apps). Then check any additional companion apps you want Hex One Themer to enhance — all 17 companion packages are optional and stay untouched unless enabled:
     <ul>
       <li><b>Settings &amp; companion screens:</b> Settings, Device Care, Samsung Account, Permission Controller, Package Installer (Google &amp; Android), Accessibility, Digital Wellbeing, Settings Search, Modes &amp; Routines (card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, custom fonts).</li>
-      <li><b>Home, Lock, AOD &amp; Biometrics:</b> One UI Home (folder backgrounds &amp; icon surfaces), Always On Display (matching lock-screen clock colors, gradients, glow &amp; custom fonts), Biometrics (53 custom pack fingerprint unlock animations &amp; sensor artwork).</li>
-      <li><b>Samsung apps &amp; keyboard:</b> Samsung Weather (custom artwork &amp; fonts), Samsung Camera (themed controls &amp; chrome), and Samsung Keyboard (custom <code>.ttf</code>/<code>.otf</code>/<code>.ttc</code> fonts).</li>
+      <li><b>Home, Lock, AOD &amp; Biometrics:</b> Home screen (folder backgrounds &amp; icon surfaces), Always On Display (matching lock-screen clock colors, gradients, glow &amp; custom fonts), Biometrics (53 custom pack fingerprint unlock animations &amp; sensor artwork).</li>
+      <li><b>Samsung apps &amp; keyboard:</b> My Files (colors and surfaces), Samsung Weather (custom artwork &amp; fonts), Samsung Camera (themed controls &amp; chrome), and Samsung Keyboard (custom <code>.ttf</code>/<code>.otf</code>/<code>.ttc</code> fonts).</li>
     </ul>
   </li>
   <li>Once your chosen apps are checked, switch the module on with the toggle in the top right corner. Then force stop Hex One Themer from its app settings page (Settings › Apps › Hex One Themer › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads hooks when each scoped app starts, so on some phones a force stop is not enough. If the module card in Hex One Themer's Settings stays yellow (<b>Module Hook Installed but Not Running</b>), do a soft reboot.</li>
@@ -95,7 +95,7 @@
 
 <h2 id="done">You're set</h2>
 <p>Hex One Themer can now theme your phone to its fullest, with no further setup. The hooks load by themselves every time you grant root after a restart. Just don't forget the soft reboot each time, or Zygisk won't load and the modules that depend on it won't run.</p>
-<p>In Hex One Themer, Settings › Module Hook Enhancements (or System UI &amp; Theme Enhancements on Google Play) shows a green running badge once active, with the module version on your phone and the newest release. From there, open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen &amp; AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, One UI Home folder surfaces, and custom fonts per app.</p>
+<p>In Hex One Themer, Settings › Module Hook Enhancements (or System UI &amp; Theme Enhancements on Google Play) shows a green running badge once active, with the module version on your phone and the newest release. From there, open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen &amp; AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, home screen folder surfaces, and custom fonts per app.</p>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>

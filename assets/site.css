@@ -793,9 +793,12 @@ section { padding: 84px 0; position: relative; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
 .cell { display: block; border-radius: 13px; overflow: hidden; background: var(--p-card); transition: transform var(--dur-fast) var(--ease-spring); }
 .cell:hover { transform: scale(1.07); }
-.grid.round .cell { border-radius: 50%; padding: 17%; }
-.grid.round.g-flatqs .cell { background: var(--p-qs-tile, var(--p-accent)); }
-.grid.round.g-flatqs .cell .sp { background-color: transparent; }
+.grid.round .cell { border-radius: 50%; padding: 17%; background-color: var(--qs-on, var(--p-card)); }
+.grid.round .cell:nth-child(3n) { background-color: var(--qs-off, var(--qs-on, var(--p-card))); }
+.grid.round.g-flatqs { --qs-on: var(--p-qs-tile, var(--p-accent)); }
+.grid.round .cell .sp { background-color: transparent; }
+.grid.round.panel-light { background: var(--p-page); border-radius: 12px; box-shadow: 0 0 0 6px var(--p-page); }
+.gesture-hints { display: block; width: 100%; max-width: 720px; height: auto; margin: 12px auto 0; border-radius: 12px; }
 .grid.g-powermenu { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
 .grid.g-lockscreen { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
 .surface { display: flex; flex-direction: column; gap: 12px; }
@@ -803,7 +806,7 @@ section { padding: 84px 0; position: relative; }
 .surface.day .cell, .surface.day .rows { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07) inset; }
 .rows.switches li > span { flex: 1; }
 .rows .sp.switch { flex: 0 0 88px; width: 88px; aspect-ratio: 2; }
-.grid.g-dial .cell.alt, .grid.g-dial .cell.alt .sp { background-color: var(--p-page); }
+.grid .cell.alt, .grid .cell.alt .sp { background-color: var(--p-page); }
 .dial { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .keypad { position: relative; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 480 / 604; background: var(--p-card); }
 .keypad.day { background: var(--p-page); }
@@ -819,27 +822,30 @@ section { padding: 84px 0; position: relative; }
   pointer-events: none;
 }
 .keypad-key {
+  width: 94%;
+  height: 94%;
+  background: var(--key-art, none) center / contain no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   line-height: 1;
   text-align: center;
-  color: #ffffff;
+  color: var(--key-ink, #ffffff);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78), 0 0 10px rgba(0, 0, 0, 0.45);
 }
-.keypad.day .keypad-key {
-  color: #101522;
+.keypad.day:not(.light-ink) .keypad-key {
+  color: var(--key-ink, #101522);
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.62);
 }
 .keypad-num {
-  font: 600 clamp(16px, 2.2vw, 22px)/1 "Outfit", "DM Sans", sans-serif;
+  font: 600 clamp(16px, 2.2vw, 20px)/1 "Outfit", "DM Sans", sans-serif;
   letter-spacing: -0.01em;
 }
 .keypad-sub {
-  margin-top: 2px;
-  font: 700 clamp(6.5px, 0.8vw, 8.5px)/1 "DM Sans", sans-serif;
-  letter-spacing: 0.12em;
+  margin-top: 0;
+  font: 700 clamp(6.5px, 0.8vw, 8px)/1 "DM Sans", sans-serif;
+  letter-spacing: 0.06em;
   opacity: 0.84;
   min-height: 1em;
 }
@@ -1406,6 +1412,7 @@ img, picture, .sp, .pics figure, .keypad, .phone, .cell, .banner-top, .art-light
   .art-lightbox-card { padding: 10px; border-radius: 22px; }
   .art-lightbox-stage { border-radius: 14px; }
   .art-lightbox-nav { width: 36px; height: 36px; }
+  .keypad-key { width: 100%; }
   .keypad-num { font-size: 14px; }
   .keypad-sub { font-size: 6px; letter-spacing: 0.06em; }
 }
