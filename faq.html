@@ -24,7 +24,7 @@
 <main class="doc">
 <nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
 <h1>Information &amp; FAQ</h1>
-<p class="meta">Everything you need to know about <b>Hex One Themer</b> on Samsung Galaxy phones running One UI 7 through 9.5 (Android 15 to 17).</p>
+<p class="meta"><b>Hex One Themer</b> is an independent customization app for compatible Galaxy phones. It has no affiliation with Samsung, its home screen app or Google.</p>
 
 <h2 id="compatibility">Compatibility &amp; requirements</h2>
 <details open>
@@ -44,11 +44,11 @@
 <h2 id="safety">Safety &amp; recovery</h2>
 <details>
   <summary>Is it safe? Can I undo a theme?</summary>
-  <p>Yes. Hex One Themer uses systemless overlays and never modifies system partitions or your personal files:</p>
+  <p>Hex One Themer applies overlays without rewriting system partitions. A theme can still cause System UI to crash. Here’s how to test and remove it.</p>
   <ul>
-    <li><b>Test mode:</b> Applies your theme temporarily so a normal reboot restores stock One UI automatically. On Google Play installs, your first apply after installing or updating uses Test mode first so you can verify everything looks right on your firmware before applying persistently.</li>
-    <li><b>One-tap Remove:</b> Strips every Hex One Themer overlay and restores Samsung's default look cleanly.</li>
-    <li><b>Safe-mode recovery:</b> Includes a built-in watchdog (and on rooted devices with unlocked bootloaders, a local boot-time recovery check) that disables the theme automatically if System UI fails to start cleanly after a reboot.</li>
+    <li><b>Test mode</b> uses temporary overlays that clear on restart. With root access, a fresh Google Play installation offers a one-time compatibility stress test before your first theme. It opens and closes the Quick panel and Settings, then removes the test theme. You can skip the test after reviewing the risks. A pass does not guarantee that every theme will work. If System UI crashes during the test, stop using the app and restart your phone.</li>
+    <li><b>Remove</b> turns off your applied theme. Keep the relevant root or Shizuku connection available until removal finishes.</li>
+    <li><b>Safe mode</b> can disable a theme when System UI fails to start correctly. Rooted phones with unlocked bootloaders also support a local boot-time recovery check.</li>
   </ul>
 </details>
 <details>
@@ -63,22 +63,29 @@
   <p>All Google Play purchases are tied to your Google account and can be restored anytime under <b>Settings › Restore purchases</b>.</p>
 </details>
 <details>
+  <summary>How do I redeem a promo code for Lifetime access?</summary>
+  <p>If the developer sent you a 20-digit number, keep it private. Open <b>Settings › Redeem Promo Code</b> in the Google Play version of Hex One Themer. Enter the number and tap <b>Continue to Google Play</b>. Check the selected Google account and confirm redemption in Google Play. Lifetime access starts once your purchase is verified.</p>
+  <p>If delivery is interrupted, retry on the same installation within 24 hours. If you closed Google Play before confirming, return to the same screen to continue. Keep the app installed and its data intact until redemption finishes. See <a href="privacy-policy.html#play-promotions">how the app handles promo codes</a>.</p>
+</details>
+<details>
   <summary>Do I need my own API key for AI themes?</summary>
-  <p>No. Two free experimental agents (OpenCode Zen for theme design and Pollinations for artwork) work without an account once you accept the per-provider consent notice. For higher quality and full control, you can add your own API key for OpenAI, Google Gemini (free tier available at <a href="https://aistudio.google.com/app/apikey" rel="noopener">aistudio.google.com</a>), Anthropic Claude, xAI Grok, Stability AI, Perplexity, Muse (Meta), or a custom HTTPS endpoint under <b>Settings › AI providers</b>. API keys stay encrypted in your phone's hardware-backed keystore and go only to the provider you select.</p>
+  <p>AI creation requires an active Everything subscription or Lifetime access. You can use it without your own API key. Two built-in experimental agents (OpenCode Zen for theme design and Pollinations for artwork) work without an account once you accept the per-provider consent notice. For higher quality and full control, you can add your own API key for OpenAI, Google Gemini (free tier available at <a href="https://aistudio.google.com/app/apikey" rel="noopener">aistudio.google.com</a>), Anthropic Claude, xAI Grok, Stability AI, Perplexity, Muse (Meta), or a custom HTTPS endpoint under <b>Settings › AI providers</b>. The app encrypts saved API keys with Android Keystore. Each provider receives only the key you configured for it.</p>
 </details>
 <details>
   <summary>How does the Theme Library work?</summary>
-  <p>The Theme Library lets you browse, favorite, rate, import, and share original AI theme packs without creating an account. Shared packs are screened automatically for policy compliance, originality, and quality before appearing publicly, and every pack includes in-app <b>Report</b> and <b>Block creator</b> actions. See the <a href="hub-rules.html">Theme Library rules</a> for full guidelines.</p>
+  <p>Open <b>Sharing Hub</b> from the top bar or app settings to browse the Theme Library. Check the available light and dark previews before importing a theme. If a theme uses paid artwork, you need your own unlock for that pack.</p>
+  <p>To share a theme with an active Everything subscription or Lifetime access, apply it first, then select <b>Export current theme</b>. Review your previews for personal details before sharing. Anyone can see the previews, portable settings and selected eligible artwork in a published theme. Choose a unique name and distinct icons. You can publish once every 12 hours. AI checks the wording and corrects spelling and grammar in descriptions.</p>
+  <p>Choose <b>Report theme</b> or <b>Report creator</b> to flag a problem. Select <b>Block creator</b> to hide their themes. See the <a href="hub-rules.html">Theme Library rules</a>.</p>
 </details>
 
 <h2 id="privacy-support">Privacy, data deletion &amp; support</h2>
 <details>
   <summary>What happens to my data, and how can I delete it?</summary>
-  <p>Your themes, imported images, custom fonts, and AI keys stay on your phone. We do not run analytics, advertising, or crash-reporting trackers. Read the full <a href="privacy-policy.html">Privacy policy</a> for exact details on purchases, issue reports, Google Fonts, AI providers, and the Theme Library. You can erase your Theme Library data immediately inside the app or submit a request via the <a href="contact.html?type=delete_hub_data">contact form</a>.</p>
+  <p>Your local themes stay on your phone unless you choose to share them. You can control private crash reports for compatibility checks and normal theme application separately in Diagnostics. The app does not use advertising or behavioral trackers. Read the full <a href="privacy-policy.html">Privacy policy</a> for exact details on purchases, promo codes, issue reports, Google Fonts, AI providers, and the Theme Library. You can erase your Theme Library data immediately inside the app or submit a request via the <a href="contact.html?type=delete_hub_data">contact form</a>.</p>
 </details>
 <details>
   <summary>How do I report a bug or get help?</summary>
-  <p>Inside the app, open <b>Settings › Report Issue / Request Feature</b> (any installed third-party app names are automatically redacted before anything leaves your phone, and attached files stay private). You can also reach out through the <a href="contact.html">contact form</a> or join the community on <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a>.</p>
+  <p>Open <b>Settings › About › Report Issue / Request Feature</b>. Your title, description and selected diagnostic details become a public GitHub issue. The developer receives attachments privately, exactly as you send them. Review your text and files for personal details first. You can also reach out through the <a href="contact.html">contact form</a> or join the community on <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a>.</p>
 </details>
 
 <div class="footer-status" style="margin-top:44px">
