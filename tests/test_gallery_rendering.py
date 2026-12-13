@@ -55,6 +55,34 @@ class GalleryRenderingTest(unittest.TestCase):
                 base = Image.new("RGBA", image.size, color)
                 self.assertEqual(Image.alpha_composite(base, tile).tobytes(),
                                  Image.alpha_composite(base, image).tobytes())
+    def test_distinct_panels_and_original_insets(self):
+        self.add("qsglyph", "wifi", "red")
+        self.add("qsglyph_night", "wifi", "blue")
+        self.add("qsglyph-qsflat", "wifi", "white")
+        self.add("settingsicon", "network", "green")
+        self.add("settingsicon-unique", "network", "yellow")
+        entry, layout = self.render()
+        self.assertEqual([entry["c"]["qs-light-on"], entry["c"]["qs-light-off"]], ["#112233", "#445566"])
+        self.assertEqual([entry["c"]["qs-dark-on"], entry["c"]["qs-dark-off"]], ["#DDEEFF", "#AABBCC"])
+        self.assertEqual(entry["c"]["qsTile"], "#DDEEFF")
+        self.assertEqual([look["k"] for look in layout["looks"]], [key for key, _, _ in gallery.ICON_LOOKS])
+        settings, light, dark = layout["parts"]
+        self.assertEqual([light["panel"], dark["panel"]], ["light", "dark"])
+        for look in layout["looks"]:
+            with Image.open(self.out / look["file"]) as sheet:
+                self.assertGreater(sheet.getpixel((30, light["y"] + 30))[0], 240)
+                self.assertGreater(sheet.getpixel((30, dark["y"] + 30))[2], 240)
+                self.assertEqual(sheet.getpixel((0, dark["y"] + 30))[3], 0)
+        with Image.open(self.out / layout["flatQs"][0]) as flat:
+            self.assertEqual(flat.getbbox(), (3, 3, 57, 57))
+
+    def test_single_panel_and_incomplete_colors(self):
+        self.add("qsglyph", "wifi", "green")
+        self.manifest["colours"]["groups"]["qs_tile_inactive"]["dark"] = "broken"
+        entry, layout = self.render()
+        self.assertNotIn("qs-dark-on", entry["c"])
+        self.assertNotIn("qs-dark-off", entry["c"])
+        self.assertEqual([part["panel"] for part in layout["parts"]], ["dark"])
 
 
 if __name__ == "__main__":

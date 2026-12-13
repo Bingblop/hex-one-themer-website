@@ -554,7 +554,7 @@
         arts.appendChild(fqCard);
       };
       var W = layout.atlas[0], H = layout.atlas[1];
-      layout.parts.forEach(function (part) {
+      layout.parts.forEach(function (part, index) {
         var cd = card(part.label, '', part.kind === 'round');
         var cols = Math.floor(W / part.t);
         var tile = function (i) { return sprite((i % cols) * part.t, part.y + Math.floor(i / cols) * part.t, part.t, W, H); };
@@ -571,6 +571,14 @@
         }
         if (part.names.length > listed) {
           var grid = el('div', 'grid ' + part.kind + ' g-' + part.k);
+          if (part.panel) {
+            if (part.panel === 'light') grid.classList.add('panel-light');
+            var panel = 'qs-' + part.panel;
+            if (c[panel + '-on'] && c[panel + '-off']) {
+              grid.style.setProperty('--qs-on', c[panel + '-on']);
+              grid.style.setProperty('--qs-off', c[panel + '-off']);
+            }
+          }
           grid.setAttribute('role', 'img');
           grid.setAttribute('aria-label', part.label + ': ' + part.names.slice(listed).join(', '));
           for (var j = listed; j < part.names.length; j++) {
@@ -583,7 +591,8 @@
         }
         cards.push({ card: cd, count: part.names.length });
         arts.appendChild(cd);
-        if (part.k === 'qsglyph') appendFlatQsCard();
+        var next = layout.parts[index + 1];
+        if (part.kind === 'round' && (!next || next.kind !== 'round')) appendFlatQsCard();
       });
       appendFlatQsCard();
       pick(chosen, false);

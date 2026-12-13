@@ -1326,7 +1326,10 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             return []
         return _slice_atlas_all(atlas, parts_by_key[key], atlas_dims, card_rgb)
 
-    qs_icons = extract_part(primary_atlas, "qsglyph")
+    # Slide 9 uses the dark screen, so a paired pack must use its matching dark panel art.
+    qs_icons = extract_part(primary_atlas, "qsglyph_night") or extract_part(primary_atlas, "qsglyph")
+    qs_on = _hex_to_rgb(c.get("qs-dark-on", ""), card_rgb)
+    qs_off = _hex_to_rgb(c.get("qs-dark-off", ""), card_rgb)
     navbar_icons = extract_part(primary_atlas, "navbar")
     lock_icons = extract_part(primary_atlas, "lockscreen")
 
@@ -1563,7 +1566,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             cy = int(round(start_y + qr * pitch_y + (pitch_y - circle_d) / 2.0))
             d9.ellipse(
                 [cx, cy, cx + circle_d, cy + circle_d],
-                fill=_rgba(card_rgb, 255),
+                fill=_rgba(qs_off if qi % 3 == 2 else qs_on),
                 outline=_rgba(accent_rgb, 68),
                 width=1,
             )

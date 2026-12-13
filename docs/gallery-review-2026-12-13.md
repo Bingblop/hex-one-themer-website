@@ -12,9 +12,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W002 · Use the correct Quick panel artwork and surfaces
 
-**Open** · Medium
+**Corrected** · Medium
 
 `tools/build_themes.py:703–741`, `assets/themes.js:558–587`, `assets/site.css:796–798`, `hex-next-bot/tools/render_previews.py:1329,1563–1573`. The gallery omits the second set of icons in 22 packs, puts the light glyphs on a dark surface and uses a generic card behind all tiles. The dark preview slide repeats that mismatch. Keep both existing icon sizes and the Flat mask tint.
+
+**Result**  The site renders a second panel for the 22 paired packs and uses pack colors behind the active and inactive icons. Slide 9 reads the night artwork when available. CSS padding remains 17%, the icon share stays at 90% and the bot retains both thumbnail sizes. Three gallery and seven bot tests passed.
 
 ## W003 · Isolate loading artwork from the active icon style
 

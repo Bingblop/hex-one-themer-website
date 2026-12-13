@@ -96,6 +96,7 @@ ICON_PARTS = [
     ("settingsicon", "Settings icons", "list", 72),
     ("myfilesicon", "My Files icons", "list", 72),
     ("qsglyph", "Quick panel glyphs", "round", 60),
+    ("qsglyph_night", "Quick panel glyphs · Dark mode", "round", 60),
     ("powermenu", "Power menu", "grid", 90),
     ("navbar", "Navigation bar", "grid", 60),
     ("appinfo", "App info buttons", "grid", 72),
@@ -298,6 +299,24 @@ def _qs_tile_bg(pack: Pack) -> str:
     return "#3DE0F5"
 
 
+def _qs_panels(pack: Pack) -> dict[str, str]:
+    """Same fallback as quickPanelTiles in PackArtSheet: keep the card unless both colors exist."""
+    cols = pack.json.get("colours")
+    groups = cols.get("groups") if isinstance(cols, dict) else None
+    if not isinstance(groups, dict):
+        return {}
+    active, inactive = groups.get("qs_tile_active"), groups.get("qs_tile_inactive")
+    if not isinstance(active, dict) or not isinstance(inactive, dict):
+        return {}
+    panels = {}
+    for mode in ("light", "dark"):
+        on, off = _normalize_hex(active.get(mode)), _normalize_hex(inactive.get(mode))
+        if on and off:
+            panels[f"qs-{mode}-on"] = on
+            panels[f"qs-{mode}-off"] = off
+    return panels
+
+
 def _readable_on(hex_colour: str) -> tuple[int, int, int]:
     """Black or white ink with highest WCAG contrast on [hex_colour], matching StudioComponents.readableOn."""
     r, g, b = (v / 255.0 for v in rgb(hex_colour))
@@ -312,7 +331,7 @@ def _tint_mask(picture: Image.Image, ink: tuple[int, int, int]) -> Image.Image:
     arr[..., 0] = ink[0]
     arr[..., 1] = ink[1]
     arr[..., 2] = ink[2]
-    return Image.fromarray(arr, "RGBA")
+    return Image.fromarray(arr)
 
 
 def compose(pack: Pack, stack: list[tuple[Path, str | None]], night_slots: bool = False) -> Image.Image | None:
@@ -326,7 +345,7 @@ def compose(pack: Pack, stack: list[tuple[Path, str | None]], night_slots: bool 
             if night_slots and slot.startswith("l"):
                 slot = slot[1:]
             tint = np.array(rgb(pack.colour(slot, "#FFFFFF")) + (255,), dtype=np.float32) / 255.0
-            layer = Image.fromarray((np.asarray(layer, dtype=np.float32) * tint).round().astype(np.uint8), "RGBA")
+            layer = Image.fromarray((np.asarray(layer, dtype=np.float32) * tint).round().astype(np.uint8))
         out = layer if out is None else Image.alpha_composite(out, layer)
     return out
 
@@ -705,6 +724,10 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     # Icon looks: one sprite sheet per look, every part in the same tile order.
     categories = {raw: Category(raw) for raw in pack.by_category}
     bases = [c.base for c in categories.values() if not c.night and not c.options]
+    # Dual-mode packs use distinct, contrast-matched multicolor glyphs in the two panels.
+    night_qs = any(pack.stack("qsglyph_night", n) for n in pack.resources("qsglyph_night"))
+    if night_qs:
+        bases.append("qsglyph_night")
     known = [p for p in ICON_PARTS if p[0] in bases]
     labels = pack.json.get("categories") or {}
     for base in bases:
@@ -717,7 +740,12 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         names = [r for r in pack.resources(base) if pack.stack(base, r) and not pack.stack(base, r)[0][0].name.endswith(".9.png")]
         if not names:
             continue
-        layout["parts"].append({"k": base, "label": label, "kind": kind, "t": tile, "y": y, "names": [caption(n) for n in names], "_res": names})
+        if base == "qsglyph" and night_qs:
+            label += " · Light mode"
+        part = {"k": base, "label": label, "kind": kind, "t": tile, "y": y, "names": [caption(n) for n in names], "_res": names}
+        if kind == "round":
+            part["panel"] = "light" if base == "qsglyph" and night_qs else "dark"
+        layout["parts"].append(part)
         y += math.ceil(len(names) / (ATLAS_W // tile)) * tile
     looks = pack.looks()
     for index, (key, label) in enumerate(looks):
@@ -737,7 +765,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                         break
                 if not stack:
                     stack = pack.stack(base, resource)
-                picture = compose(pack, stack, night_slots=True)
+                picture = compose(pack, stack, night_slots=part.get("panel") != "light")
                 if picture is None:
                     continue
                 sheet.alpha_composite(on(None, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
@@ -866,6 +894,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
         "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
         "qsTile": qs_tile_bg,
+        **_qs_panels(pack),
         "page": pack.colour("lxx0", "#F2F4F8"), "pageCard": pack.colour("lxx5", "#E3E7EE"),
         "pageInk": pack.colour("lxx3", "#10141C"), "pageAccent": pack.colour("lxx1", "#1E6FD9"),
     }
