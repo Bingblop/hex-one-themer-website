@@ -33,6 +33,8 @@ Where a pack supplies both sets of Quick panel icons, the gallery shows the ligh
 
 The gallery and slide 15 show navigation buttons on contrasting surfaces. Gesture handles occupy horizontal strips beneath the buttons.
 
+The dialer uses the key art behind the digits. If the usual label color is hard to read, the gallery picks a contrasting light or dark label. This only affects previews.
+
 The gallery saves status icons as lossless WebP to preserve the edges of the small multicolor marks. Run `python3 -m unittest discover -s tests` with Pillow and NumPy installed to check the renderer.
 
 Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full rebuild. `tools/themes.lock.json` tracks per-pack zip SHA-256 digests so automated syncs from `Bingblop/Hex-Next` rebuild only changed packs. Only pictures and display names are copied to the site. `assets/themes/galaxy/preview-002.webp` is the middle phone of the hero and is kept by hand.

@@ -1212,6 +1212,8 @@ def _draw_keypad_with_digits(
     *,
     light: bool,
     fallback_bg: tuple[int, int, int],
+    key_art: Image.Image | None = None,
+    key_ink: tuple[int, int, int] | None = None,
 ) -> None:
     """Renders website `.keypad` with overlaid `1–9 * 0 #` digits matching `assets/themes.js`."""
     x0, y0, x1, y1 = box
@@ -1221,18 +1223,25 @@ def _draw_keypad_with_digits(
     if dial_img is not None:
         _paste_rounded(canvas, dial_img, box, 16)
     num_fg = (16, 21, 34, 248) if light else (255, 255, 255, 250)
-    num_sh = (255, 255, 255, 185) if light else (0, 0, 0, 195)
+    if key_art is not None and key_ink is not None:
+        num_fg = _rgba(key_ink)
+    num_sh = (255, 255, 255, 185) if _rel_luminance(num_fg[:3]) < 0.4 else (0, 0, 0, 195)
     f_num = _load_font(22, bold=True)
     f_sub = _load_font(9, bold=True)
-    pad_x = int(w * 0.08)
-    pad_top = int(h * 0.08)
+    pad_x = int(w * 0.06)
+    pad_top = int(h * 0.07)
     pad_bot = int(h * 0.08)
     cw = (w - 2 * pad_x) / 3.0
     ch = (h - pad_top - pad_bot) / 4.0
+    key = None
+    if key_art is not None:
+        key = ImageOps.contain(key_art, (round(cw * 0.94), round(ch * 0.94)), method=Image.Resampling.LANCZOS)
     for idx, (dig, sub) in enumerate(DIAL_KEYS):
         col, row = idx % 3, idx // 3
         cx = int(x0 + pad_x + col * cw + cw / 2.0)
         cy = int(y0 + pad_top + row * ch + ch / 2.0)
+        if key is not None:
+            _alpha_paste_clipped(canvas, key, (cx - key.width // 2, cy - key.height // 2))
         nb = d.textbbox((0, 0), dig, font=f_num)
         nw, nh = nb[2] - nb[0], nb[3] - nb[1]
         ny = cy - nh // 2 - (4 if sub else 0) - nb[1]
@@ -1241,7 +1250,7 @@ def _draw_keypad_with_digits(
         if sub:
             sb = d.textbbox((0, 0), sub, font=f_sub)
             sw = sb[2] - sb[0]
-            sy = ny + nb[3] + 2 - sb[1]
+            sy = ny + nb[3] - sb[1]
             d.text((cx - sw // 2 + 1, sy + 1), sub, fill=num_sh, font=f_sub)
             d.text((cx - sw // 2, sy), sub, fill=_rgba(num_fg[:3], 210), font=f_sub)
 
@@ -1351,15 +1360,14 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
                     res.append((str(entry[0]), im))
         return res
 
-    def get_dial_items(mode_dict: dict[str, Any], is_day: bool = False) -> list[tuple[str, Image.Image, bool]]:
+    def get_dial_items(mode_dict: dict[str, Any]) -> list[tuple[str, Image.Image, bool]]:
         if parts_img is None:
             return []
-        expected = page_rgb if is_day else card_rgb
         res: list[tuple[str, Image.Image, bool]] = []
         for entry in mode_dict.get("dial") or []:
             if len(entry) >= 3:
                 is_alt = len(entry) >= 4 and str(entry[3]) == "alt"
-                im = _slice_parts(parts_img, sheet_meta, int(entry[1]), int(entry[2]), page_rgb if is_alt else expected, span_cols=1)
+                im = _slice_parts(parts_img, sheet_meta, int(entry[1]), int(entry[2]), page_rgb if is_alt else card_rgb, span_cols=1)
                 if im is not None:
                     res.append((str(entry[0]), im, is_alt))
         return res
@@ -1370,8 +1378,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     night_oneui_sw = get_parts_items(night_mode, "oneuiSwitches", span=2, is_day=False) or day_oneui_sw
     day_controls = get_parts_items(day_mode, "controls", span=1, is_day=True)
     night_controls = get_parts_items(night_mode, "controls", span=1, is_day=False) or day_controls
-    day_dial_btns = get_dial_items(day_mode, is_day=True)
-    night_dial_btns = get_dial_items(night_mode, is_day=False) or day_dial_btns
+    day_dial_btns = get_dial_items(day_mode)
+    night_dial_btns = get_dial_items(night_mode) or day_dial_btns
 
     total_slides = 15
     slides_meta: list[dict[str, str]] = []
@@ -2230,7 +2238,12 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         )
         # Left inside card: keypad with digits (aspect ~480/604 -> 266 x 334)
         kp_box = (x0_d + 18, dt + 14, x0_d + 18 + 266, dt + 14 + 334)
-        _draw_keypad_with_digits(c14, d_img, kp_box, light=is_light, fallback_bg=tile_bg)
+        dial_mode = day_mode if is_light else night_mode
+        _draw_keypad_with_digits(
+            c14, d_img, kp_box, light=is_light, fallback_bg=tile_bg,
+            key_art=_open_img(pack_dir / dial_mode["key"]) if dial_mode.get("key") else None,
+            key_ink=_hex_to_rgb(dial_mode.get("keyInk", ""), col_ink),
+        )
         # Right inside card: dialer action buttons in a 2-column `.grid` honoring `.cell.alt`
         btn_x0 = kp_box[2] + 14
         btn_w = (x1_d - 18 - btn_x0 - 10) // 2
@@ -2239,7 +2252,7 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
             bc, br = bi % 2, bi // 2
             bx = btn_x0 + bc * (btn_sz + 10)
             by = dt + 14 + br * (btn_sz + 8)
-            btn_fill = page_rgb if is_alt else tile_bg
+            btn_fill = page_rgb if is_alt else card_rgb
             d14.rounded_rectangle([bx, by, bx + btn_sz, by + btn_sz], radius=16, fill=_rgba(btn_fill, 255), outline=bdr, width=1)
             ic = _crop_to_visible(bim, pad=1)
             ic.thumbnail((btn_sz - 16, btn_sz - 16), Image.Resampling.LANCZOS)

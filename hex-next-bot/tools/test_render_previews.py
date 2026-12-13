@@ -38,6 +38,16 @@ EXPECTED_SLIDE_STEMS = [
 
 
 class RenderPreviewsTest(unittest.TestCase):
+    def test_dialer_uses_key_art_behind_each_digit(self) -> None:
+        canvas = Image.new("RGBA", (300, 400), "white")
+        render_previews._draw_keypad_with_digits(
+            canvas, None, (0, 0, 300, 400), light=True, fallback_bg=(255, 255, 255),
+            key_art=Image.new("RGBA", (100, 100), "red"),
+        )
+        for y in range(4):
+            for x in range(3):
+                self.assertEqual(canvas.getpixel((39 + x * 88, 48 + y * 85)), (255, 0, 0, 255))
+
     def test_extracts_all_53_theme_packs(self) -> None:
         packs, _layouts = render_previews.load_site_manifest(REPO_ROOT)
         self.assertEqual(len(packs), 53)

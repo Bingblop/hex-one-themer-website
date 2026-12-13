@@ -13,6 +13,7 @@ WebP files to assets/themes/<id>/:
     parts.webp                         switches (composed from track and thumb), checkboxes,
                                        radios and the dialer buttons, light and dark mode
     dialpad.webp, dialpad-night.webp   the picture behind the Phone keypad
+    dial-key.webp, dial-key-night.webp key face behind each digit without nine-patch guides
     gesture-hints.webp                 navigation handles and swipe strips on dark and light screens
 
 It then rewrites the block between "<!-- themes:begin -->" and "<!-- themes:end -->" in
@@ -51,7 +52,7 @@ ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
 BUILD_SCHEMA_VERSION = 6
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
+OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
@@ -392,6 +393,23 @@ def backdrop(picture: Image.Image, dark: str, light: str) -> str:
     if on_card < 3.25 and _contrast(face, _luminance(rgb(light))).mean() > on_card:
         return light
     return dark
+
+
+def dial_ink(picture: Image.Image, preferred: str) -> str:
+    """Measure the label area, excluding the frame and the transparent corners."""
+    w, h = picture.size
+    center = np.asarray(picture.convert("RGBA"))[int(h * .27):round(h * .73), int(w * .32):round(w * .68)]
+    solid = center[center[..., 3] >= 196, :3]
+    if not solid.size:
+        return preferred
+    face = _luminance(solid)
+
+    def score(ink):
+        return np.percentile(_contrast(face, _luminance(rgb(ink))), 5)
+
+    if score(preferred) >= 4.5:
+        return preferred
+    return max(("#FFFFFF", "#000000"), key=score)
 
 
 class Patch:
@@ -897,7 +915,16 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 mode["controls"].append([caption(resource), len(cells)])
                 cells.append((on(None, compose(pack, stack), TILE, TILE, 0.8), 1))
         if dial and (not night or dial.endswith("_night")):
+            key = patch(pack, [dial], ["keypad_button_bg"])
+            if key is not None:
+                name = "dial-key-night.webp" if night else "dial-key.webp"
+                save(key.image, out / name, 90)
+                mode["key"] = name
+                preferred = pack.colour("xx3", "#FFFFFF") if night else pack.colour("lxx3", "#10141C")
+                mode["keyInk"] = dial_ink(key.image, preferred)
             for resource in pack.resources(dial):
+                if resource == "keypad_button_bg" and key is not None:
+                    continue
                 stack = pack.stack(dial, resource)
                 if not stack:
                     continue
@@ -910,7 +937,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 use_alt = backdrop(picture, card_colour, page_colour) == page_colour
                 mode["dial"].append([caption(resource), len(cells), "alt" if use_alt else ""])
                 cells.append((on(None, picture, TILE, TILE, ICON_SHARE), 1))
-        if mode["switches"] or mode["oneuiSwitches"] or mode["controls"] or mode["dial"] or "panel" in mode:
+        if mode["switches"] or mode["oneuiSwitches"] or mode["controls"] or mode["dial"] or "panel" in mode or "key" in mode:
             modes.append(mode)
     if cells:
         # Lay the tiles out row by row; a switch never wraps.
@@ -1041,8 +1068,10 @@ def _pack_outputs_exist(pack_id: str, layout: dict) -> bool:
     if sheet_meta:
         needed.append(sheet_meta[0])
     for mode in layout.get("modes") or []:
-        if isinstance(mode, dict) and mode.get("panel"):
-            needed.append(mode["panel"])
+        if isinstance(mode, dict):
+            for key in ("panel", "key"):
+                if mode.get(key):
+                    needed.append(mode[key])
     return all((pack_dir / name).is_file() for name in needed)
 
 

@@ -822,27 +822,30 @@ section { padding: 84px 0; position: relative; }
   pointer-events: none;
 }
 .keypad-key {
+  width: 94%;
+  height: 94%;
+  background: var(--key-art, none) center / contain no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   line-height: 1;
   text-align: center;
-  color: #ffffff;
+  color: var(--key-ink, #ffffff);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78), 0 0 10px rgba(0, 0, 0, 0.45);
 }
-.keypad.day .keypad-key {
-  color: #101522;
+.keypad.day:not(.light-ink) .keypad-key {
+  color: var(--key-ink, #101522);
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.62);
 }
 .keypad-num {
-  font: 600 clamp(16px, 2.2vw, 22px)/1 "Outfit", "DM Sans", sans-serif;
+  font: 600 clamp(16px, 2.2vw, 20px)/1 "Outfit", "DM Sans", sans-serif;
   letter-spacing: -0.01em;
 }
 .keypad-sub {
-  margin-top: 2px;
-  font: 700 clamp(6.5px, 0.8vw, 8.5px)/1 "DM Sans", sans-serif;
-  letter-spacing: 0.12em;
+  margin-top: 0;
+  font: 700 clamp(6.5px, 0.8vw, 8px)/1 "DM Sans", sans-serif;
+  letter-spacing: 0.06em;
   opacity: 0.84;
   min-height: 1em;
 }
@@ -1409,6 +1412,7 @@ img, picture, .sp, .pics figure, .keypad, .phone, .cell, .banner-top, .art-light
   .art-lightbox-card { padding: 10px; border-radius: 22px; }
   .art-lightbox-stage { border-radius: 14px; }
   .art-lightbox-nav { width: 36px; height: 36px; }
+  .keypad-key { width: 100%; }
   .keypad-num { font-size: 14px; }
   .keypad-sub { font-size: 6px; letter-spacing: 0.06em; }
 }

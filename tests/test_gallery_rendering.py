@@ -106,6 +106,30 @@ class GalleryRenderingTest(unittest.TestCase):
             (self.out / file).unlink()
             self.assertFalse(gallery._pack_outputs_exist("demo", layout))
 
+    def test_dial_keys_crop_guides_and_remain_in_cache_inventory(self):
+        for suffix, color in (("", "red"), ("_night", "blue")):
+            self.add("dialpad" + suffix, "keypad_background", "white")
+            self.add("dialpad" + suffix, "keypad_button_bg", color, (318, 246), nine_patch=True)
+        _, layout = self.render()
+        self.assertEqual(len(layout["modes"]), 2)
+        for index, mode in enumerate(layout["modes"]):
+            self.assertFalse(mode["dial"])
+            self.assertIn("panel", mode)
+            with Image.open(self.out / mode["key"]) as key:
+                self.assertEqual(key.size, (318, 246))
+                self.assertGreater(key.getpixel((0, 0))[index * 2], 240)
+        with patch.object(gallery, "OUT", self.out.parent):
+            self.assertTrue(gallery._pack_outputs_exist("demo", layout))
+            (self.out / layout["modes"][1]["key"]).unlink()
+            self.assertFalse(gallery._pack_outputs_exist("demo", layout))
+
+    def test_dialer_ink_preserves_contrast_and_respects_readable_defaults(self):
+        dark_key = Image.new("RGB", (318, 246), "#182A31")
+        self.assertEqual(gallery.dial_ink(dark_key, "#253433"), "#FFFFFF")
+        self.assertEqual(gallery.dial_ink(dark_key, "#CCF3EC"), "#CCF3EC")
+        white_key = Image.new("RGB", (318, 246), "white")
+        self.assertEqual(gallery.dial_ink(white_key, "#FAF7FF"), "#000000")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -608,13 +608,13 @@
     /* switches, checkboxes, radios and the dialer, by day and by night */
     var ps = layout.sheet;
     var modes = layout.modes || [];
-    if (ps && modes.length) {
-      var PW = ps[1] * 96, PH = ps[2] * 96;
+    if (modes.length) {
+      var PW = ps && ps[1] * 96, PH = ps && ps[2] * 96;
       var at = function (cellInfo, span) { return sprite(cellInfo[1] * 96, cellInfo[2] * 96, 96, PW, PH, span); };
       var parts = el('div', 'arts-parts');
       parts.style.display = 'contents';
       modes.forEach(function (mode) {
-        if (!mode.switches.length && !mode.controls.length) return;
+        if (!ps || (!mode.switches.length && !mode.controls.length)) return;
         var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + (mode.switches.length + mode.controls.length));
         var surface = el('div', 'surface ' + mode.k);
         if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
@@ -654,14 +654,23 @@
         parts.appendChild(cd);
       });
       modes.forEach(function (mode) {
-        if (!mode.panel && !mode.dial.length) return;
-        var cd = card('Phone dialer art', mode.label + ' · ' + (mode.dial.length + (mode.panel ? 1 : 0)));
+        var hasPanel = mode.panel || mode.key;
+        if (!hasPanel && !mode.dial.length) return;
+        var cd = card('Phone dialer art', mode.label + ' · ' + (mode.dial.length + (hasPanel ? 1 : 0)));
         var box = el('div', 'dial');
-        if (mode.panel) {
+        if (hasPanel) {
           var fig = el('figure', 'keypad ' + mode.k);
-          fig.appendChild(picture(theme, mode.panel, theme.name + ': picture behind the keypad, ' + mode.label.toLowerCase(), 480, 604));
+          fig.setAttribute('role', 'img');
+          fig.setAttribute('aria-label', theme.name + ': dialpad, ' + mode.label.toLowerCase());
+          if (mode.panel) fig.appendChild(picture(theme, mode.panel, '', 480, 604));
           var keysOverlay = el('div', 'keypad-keys');
           keysOverlay.setAttribute('aria-hidden', 'true');
+          if (mode.key) {
+            keysOverlay.style.setProperty('--key-art', cssUrl(theme, mode.key));
+            var ink = mode.keyInk || (mode.k === 'day' ? c.pageInk : c.ink);
+            keysOverlay.style.setProperty('--key-ink', ink);
+            if (lum(ink) > 0.4) fig.classList.add('light-ink');
+          }
           DIAL_KEYS.forEach(function (k) {
             var key = el('span', 'keypad-key');
             key.appendChild(el('span', 'keypad-num', k[0]));
@@ -674,7 +683,7 @@
           fig.appendChild(padShield);
           box.appendChild(fig);
         }
-        if (mode.dial.length) {
+        if (ps && mode.dial.length) {
           var grid = el('div', 'grid g-dial');
           grid.setAttribute('role', 'img');
           grid.setAttribute('aria-label', 'Dialer buttons: ' + mode.dial.map(function (p) { return p[0]; }).join(', '));
@@ -689,7 +698,7 @@
         cd.appendChild(box);
         parts.appendChild(cd);
       });
-      sheet(parts, theme, ps[0], false);
+      if (ps) sheet(parts, theme, ps[0], false);
       arts.appendChild(parts);
     }
 

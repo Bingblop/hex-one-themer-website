@@ -34,9 +34,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W005 · Display dialer key artwork behind the labels
 
-**Open** · Medium
+**Corrected** · Medium
 
 `tools/build_themes.py:808–823`, `assets/themes.js:640–671`, `assets/site.css:808–844`, `hex-next-bot/tools/render_previews.py:1208–1264,2227–2246`. A single marked key is shown as an action button and none of the twelve digits receives its intended key surface. Four day palettes have insufficient contrast over these keys. The action button backgrounds in the light slide also differ from the website.
+
+**Result**  Day and night dialer samples now reuse the key face without guide pixels and share the same label and button contrast logic. The fallback affects only the gallery. Six gallery tests and eight slide tests passed, including the key positions and the dark key fallback.
 
 ## W006 · Keep the product identity independent in gallery and companion copy
 
