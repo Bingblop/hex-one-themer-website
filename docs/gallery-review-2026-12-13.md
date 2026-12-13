@@ -19,3 +19,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Low
 
 `assets/themes.js:197–214,527,555,638,686` and `assets/site.css:788`. A child sprite can inherit its parent sheet before its own sheet loads. Switching icon styles also changes the labels of unrelated sections. Check lazy loading, rapid tab changes and controls that use only the alternate switch.
+
+## W004 · Preserve gesture strips and navigation contrast
+
+**Open** · Medium
+
+`tools/build_themes.py:715–741`, `assets/themes.js:573–587`, `hex-next-bot/tools/render_previews.py:2272–2300`. Five wide gesture strips are squeezed into square tiles. Several dark navigation glyphs blend into the dark card. Check contrasting backgrounds on the six buttons and the authored proportions of all five strips.
