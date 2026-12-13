@@ -4,9 +4,11 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 
 ## W001 · Preserve the edges of status bar art
 
-**Open** · Medium
+**Corrected** · Medium
 
 `tools/build_themes.py:555–566,653–672` chooses a smaller lossy WebP for every status sheet. Across all 53 revised packs, the dark-background comparison of the first three Wi-Fi cells found 119,410 channel changes greater than 10 out of 255. Check every featured status icon on light and dark backgrounds with the same tile geometry.
+
+**Result**  Lossless WebP preserves the status sprites at their original positions. With the revised Android sources the in-memory comparison showed zero visible differences on either background across 1,060 icons, adding 404,312 bytes across 53 packs. The new regression failed on the old encoder and passed on the revised one. Schema 6 rebuilds cached sheets.
 
 ## W002 · Use the correct Quick panel artwork and surfaces
 

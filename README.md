@@ -29,6 +29,8 @@ The theme section of `index.html` (the tab strip and its manifest, between `them
 
     python3 tools/build_themes.py --packs <folder with <id>.zip> --work <scratch folder> --changed-only
 
+The gallery saves status icons as lossless WebP to preserve the edges of the small multicolor marks. Run `python3 -m unittest discover -s tests` with Pillow and NumPy installed to check the renderer.
+
 Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full rebuild. `tools/themes.lock.json` tracks per-pack zip SHA-256 digests so automated syncs from `Bingblop/Hex-Next` rebuild only changed packs. Only pictures and display names are copied to the site. `assets/themes/galaxy/preview-002.webp` is the middle phone of the hero and is kept by hand.
 
 ## One UI test (unlisted)

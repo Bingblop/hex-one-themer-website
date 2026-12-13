@@ -49,7 +49,7 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 5
+BUILD_SCHEMA_VERSION = 6
 OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
@@ -668,7 +668,9 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
             cy = (idx_sb // STATUS_BAR_COLS) * STATUS_BAR_TILE + (STATUS_BAR_TILE - im_sb.height) // 2
             sb_sheet.alpha_composite(im_sb, (cx, cy))
             sb_labels.append(sb_label)
-        save(sb_sheet, out / "status-bar.webp", 90)
+        # Tiny colored edges lose contrast under chroma subsampling, even at quality 90.
+        out.mkdir(parents=True, exist_ok=True)
+        sb_sheet.save(out / "status-bar.webp", "WEBP", lossless=True, quality=80, method=4)
         layout["statusBar"] = ["status-bar.webp", STATUS_BAR_COLS, sb_rows, sb_labels]
 
     # Flat Quick panel icons (qsglyph-qsflat): pure alpha masks tinted with readable ink on active tile color.
