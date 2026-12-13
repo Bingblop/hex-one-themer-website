@@ -6,7 +6,7 @@ Official Reddit Devvit Web bot for the **Hex One Themer** subreddit (`r/HexNext`
 
 - **Automated Multicolor Theme Pack Showcases (`Theme Share` flair)**:
   - Publishes one theme pack per post on your configured schedule.
-  - Embeds up to **16 high-resolution images per post** (15 crisp 1080×1350 website-style artwork cards with no phone frames: Slide 1 Pack Wallpaper cover; Slides 2–5 all 4 multicolor icon styles — Frameless & Framed, Unique & Universal — showing all 31 Settings dashboard icons plus 24 other app icon samples per slide; Slides 6–7 Dark & Light stacked Settings Header, Notification Card & Samsung Keyboard; Slide 8 Dark | Light Settings Background split with center dividing line; Slide 9 all Quick Panel 3D tile icons; Slide 10 all Flat Quick Panel icons; Slide 11 Lock Screen clock, lock/unlock/fingerprint icons & fingerprint unlock animation; Slide 12 stacked PIN & Pattern custom art; Slide 13 Dark & Light switches, One UI switches, checkboxes, radios & slider scrubbers; Slide 14 multicolor Status Bar art; Slide 15 Phone Dialer, Volume/Brightness bars, Navigation Bar & Popup Dialog boxes — plus the standard Google Play Store badge when configured).
+  - Embeds up to **17 high-resolution images per post** (16 crisp 1080×1350 website-style artwork cards with no phone frames: Slide 1 Pack Wallpaper cover; Slides 2–5 all 4 multicolor icon styles — Frameless & Framed, Unique & Universal — showing all 31 Settings dashboard icons plus 24 other app icon samples per slide; Slides 6–7 Dark & Light stacked Settings Header, Notification Card & Samsung Keyboard; Slide 8 Dark | Light Settings Background split with center dividing line; Slide 9 all Quick Panel 3D tile icons; Slide 10 all Flat Quick Panel icons; Slide 11 Lock Screen clock, lock/unlock/fingerprint icons & fingerprint unlock animation; Slide 12 stacked PIN & Pattern custom art; Slide 13 Dark & Light switches, One UI switches, checkboxes, radios & slider scrubbers; Slide 14 multicolor Status Bar art; Slide 15 Phone Dialer, Volume/Brightness bars, Navigation Bar & Popup Dialog boxes; Slide 16 all 103 custom Samsung & Google application icons with labels — plus the standard Google Play Store badge when configured).
   - Always fetches the latest live catalog and cache-busts every slide URL and Redis media cache entry with per-pack `artVersion` and per-slide SHA-256 hashes so updated pack artwork appears automatically on the very next post.
   - Uses short, jargon-free descriptions focused on what each pack looks like and its icon quality.
 - **53-Pack Non-Repeating Randomizer Gate, Ordered Queue & Force-Post Pack Picker**:
@@ -54,7 +54,7 @@ Official Reddit Devvit Web bot for the **Hex One Themer** subreddit (`r/HexNext`
 
 ## Preview Rendering Pipeline
 
-GitHub Pages runs `python3 hex-next-bot/tools/render_previews.py --out hex-next-bot/previews` during `.github/workflows/pages.yml` deployment, publishing all 53 packs' 15 high-resolution multicolor close-up slides (including Flat Quick Panel icons) and `catalog.json` without bloating git history.
+GitHub Pages runs `python3 hex-next-bot/tools/render_previews.py --out hex-next-bot/previews` during `.github/workflows/pages.yml` deployment, publishing all 53 packs' 16 high-resolution multicolor close-up slides (including Flat Quick Panel icons and all 103 custom Application Icons) and `catalog.json` without bloating git history.
 
 ## Local Tests
 

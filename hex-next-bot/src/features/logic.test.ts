@@ -46,16 +46,23 @@ function makePacks(count: number): CatalogPack[] {
         pageInk: '#0B0F17',
         pageAccent: '#1E6FD9',
       },
-      slides: Array.from({ length: 15 }, (_, s) => ({
+      slides: Array.from({ length: 16 }, (_, s) => ({
         file: `${String(s + 1).padStart(2, '0')}-slide.png`,
         caption: `${name} — Slide ${s + 1}`,
       })),
-      surfaces: ['Full-Bleed Wallpaper', '110 Flat Quick Panel Icons', 'Notification Cards', 'Samsung Keyboard'],
+      surfaces: [
+        'Full-Bleed Wallpaper',
+        '110 Flat Quick Panel Icons',
+        '103 Custom Application Icons (Samsung & Google)',
+        'Notification Cards',
+        'Samsung Keyboard',
+      ],
       partCounts: [
         { key: 'settingsicon', label: 'Settings icons', count: 54 },
         { key: 'myfilesicon', label: 'My Files icons', count: 42 },
         { key: 'qsglyph', label: 'Quick panel glyphs', count: 129 },
         { key: 'flatqs', label: 'Flat Quick panel icons', count: 110 },
+        { key: 'appicons', label: 'Application icons', count: 103 },
       ],
     };
   });
@@ -230,9 +237,9 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     assert.equal(getDueChangelogs(entries, ['3.0.0'], 6, t0 + 6 * 3_600_000).length, 1);
   });
 
-  it('respects Reddit 20-image cap with 15 slides + Play badge', () => {
+  it('respects Reddit 20-image cap with 16 slides + Play badge', () => {
     const slides = makePacks(1)[0]!.slides;
-    assert.equal(selectSlidesForPost(slides, true).length, 15);
+    assert.equal(selectSlidesForPost(slides, true).length, 16);
     assert.ok(selectSlidesForPost(slides, true).length + 1 <= MAX_REDDIT_IMAGES);
     const twentySlides = Array.from({ length: 22 }, (_, i) => ({
       file: `${i}.png`,
@@ -262,7 +269,7 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     const themeCopy = composeThemeCopy(pack, config);
     assert.match(themeCopy.title, /Pack 1/);
     assert.match(themeCopy.intro, /Pack 1/);
-    assert.match(themeCopy.intro, /15 full-resolution previews/);
+    assert.match(themeCopy.intro, /16 full-resolution previews/);
     assert.equal(themeCopy.footerHashtag, '#HexOneThemer');
     assert.equal(themeCopy.websiteLabel, 'Hex One Themer Website');
     assert.equal(themeCopy.websiteUrl, 'https://hex-one-themer.com/');
@@ -271,6 +278,7 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
       'https://play.google.com/store/apps/details?id=com.hexnext.themer'
     );
     assert.ok(themeCopy.highlights.some((h) => h.includes('Flat Quick Panel icons')));
+    assert.ok(themeCopy.highlights.some((h) => h.includes('103 custom application icons')));
 
     const combinedText = [themeCopy.title, themeCopy.headline, themeCopy.intro, ...themeCopy.highlights]
       .join(' ')
@@ -417,7 +425,7 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
 
     const firstPack = bundledSnapshot.packs[0]!;
     assert.ok(firstPack.artVersion && firstPack.artVersion.length >= 6);
-    assert.equal(firstPack.slides.length, 15);
+    assert.equal(firstPack.slides.length, 16);
     assert.equal(firstPack.slides[0]!.file, '01-wallpaper.jpg');
     assert.equal(firstPack.slides[1]!.file, '02-icons-frameless-unique.png');
     assert.equal(firstPack.slides[2]!.file, '03-icons-frameless-universal.png');
@@ -427,6 +435,7 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     assert.equal(firstPack.slides[8]!.file, '09-qs-tiles-3d.png');
     assert.equal(firstPack.slides[9]!.file, '10-qs-tiles-flat.png');
     assert.equal(firstPack.slides[14]!.file, '15-more-custom-art.png');
+    assert.equal(firstPack.slides[15]!.file, '16-app-icons.png');
     assert.match(firstPack.slides[0]!.hash ?? '', /^[0-9a-f]{8}$/);
   });
 

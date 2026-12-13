@@ -51,8 +51,9 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 6
+BUILD_SCHEMA_VERSION = 7
 OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
+APP_ICONS_FILE = "app-icons.webp"
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
@@ -980,6 +981,11 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         except Exception:
             fp_anim = None
 
+    app_icons_path = out / APP_ICONS_FILE
+    if app_icons_path.is_file():
+        with Image.open(app_icons_path) as ai_img:
+            layout["appIcons"] = [APP_ICONS_FILE, ai_img.width, ai_img.height]
+
     palette_c = {
         "bg": pack.colour("xx0", "#10141C"), "card": pack.colour("xx5", "#1B2230"), "ink": pack.colour("xx3", "#FFFFFF"),
         "accent": pack.colour("xx1", "#3DE0F5"), "second": pack.colour("xx2", "#FF6B5B"),
@@ -990,7 +996,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     }
     digest = hashlib.sha256()
     for path in sorted(out.glob("*.webp")):
-        if OWNED.fullmatch(path.name):
+        if OWNED.fullmatch(path.name) or path.name == APP_ICONS_FILE:
             digest.update(path.name.encode() + path.read_bytes())
     digest.update(pack.name.encode("utf-8"))
     digest.update(json.dumps(palette_c, sort_keys=True, separators=(",", ":")).encode("utf-8"))
@@ -1066,6 +1072,9 @@ def _pack_outputs_exist(pack_id: str, layout: dict) -> bool:
     fq = layout.get("flatQs")
     if fq:
         needed.append(fq[0])
+    ai = layout.get("appIcons")
+    if ai:
+        needed.append(ai[0])
     sheet_meta = layout.get("sheet")
     if sheet_meta:
         needed.append(sheet_meta[0])
@@ -1085,7 +1094,11 @@ def _build_one(task: tuple[str, str, str, str]) -> tuple[str, dict, dict, int, s
         pack = Pack(extract(Path(source_str), pack_work))
         entry, layout = build(pack, OUT / pack_id)
         entry["id"] = pack_id
-        size = sum(p.stat().st_size for p in (OUT / pack_id).glob("*.webp") if OWNED.fullmatch(p.name))
+        size = sum(
+            p.stat().st_size
+            for p in (OUT / pack_id).glob("*.webp")
+            if OWNED.fullmatch(p.name) or p.name == APP_ICONS_FILE
+        )
         return pack_id, entry, layout, size, zip_sha
     finally:
         shutil.rmtree(pack_work, ignore_errors=True)
@@ -1121,6 +1134,8 @@ def main() -> int:
             missing.append(pack_id)
             continue
         zip_sha = _file_sha256(source)
+        app_icons_path = OUT / pack_id / APP_ICONS_FILE
+        app_icons_sha = _file_sha256(app_icons_path) if app_icons_path.is_file() else None
         cached = cache.get(pack_id)
         if (
             args.changed_only
@@ -1128,6 +1143,7 @@ def main() -> int:
             and isinstance(cached, dict)
             and cached.get("schemaVersion") == BUILD_SCHEMA_VERSION
             and cached.get("zipSha256") == zip_sha
+            and cached.get("appIconsSha256") == app_icons_sha
             and isinstance(cached.get("layout"), dict)
             and _pack_outputs_exist(pack_id, cached["layout"])
         ):
@@ -1142,9 +1158,12 @@ def main() -> int:
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
                 built_results = list(pool.map(_build_one, to_build))
         for pack_id, entry, layout, size, zip_sha in built_results:
+            app_icons_path = OUT / pack_id / APP_ICONS_FILE
+            app_icons_sha = _file_sha256(app_icons_path) if app_icons_path.is_file() else None
             cache[pack_id] = {
                 "schemaVersion": BUILD_SCHEMA_VERSION,
                 "zipSha256": zip_sha,
+                "appIconsSha256": app_icons_sha,
                 "entry": entry,
                 "layout": layout,
             }
@@ -1165,7 +1184,12 @@ def main() -> int:
         if a < 0 or b < a:
             raise SystemExit("index.html has no themes:begin / themes:end block")
         INDEX.write_text(text[:a] + page_block(manifest) + text[b + len(END):], "utf-8")
-    total = sum(p.stat().st_size for t in themes for p in (OUT / t["id"]).glob("*.webp") if OWNED.fullmatch(p.name))
+    total = sum(
+        p.stat().st_size
+        for t in themes
+        for p in (OUT / t["id"]).glob("*.webp")
+        if OWNED.fullmatch(p.name) or p.name == APP_ICONS_FILE
+    )
     print(f"{len(themes)} themes ({len(to_build)} rebuilt, {skipped} unchanged), {total / 1e6:.1f} MB of pictures, {len(layouts)} layout(s)")
     if missing:
         print("no pack file for: " + ", ".join(missing), file=sys.stderr)

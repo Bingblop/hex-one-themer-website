@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parallel high-resolution website-style artwork renderer for the Hex One Themer Devvit bot.
 
-Generates 15 crisp, frameless, website-style custom artwork slides per theme pack (no phone frames
+Generates 16 crisp, frameless, website-style custom artwork slides per theme pack (no phone frames
 or mockups), matching the exact visual style of https://hex-one-themer.com/:
 
   01  Pack Wallpaper (Cover picture in the Reddit post)
@@ -19,6 +19,7 @@ or mockups), matching the exact visual style of https://hex-one-themer.com/:
   13  Controls (Dark & Light) — Custom Switches, One UI Switches, Checkboxes, Radios & Scrubbers
   14  Multicolor Status Bar Art — Dark & Light live strips + 20 featured icons (300+ per pack)
   15  More Custom Art — Phone Dialer (Dark & Light), Volume/Brightness Bars, Nav Bar & Dialog Boxes
+  16  Application Icons — All 103 custom Samsung & Google application icons with labels
 """
 from __future__ import annotations
 
@@ -1381,7 +1382,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     day_dial_btns = get_dial_items(day_mode)
     night_dial_btns = get_dial_items(night_mode) or day_dial_btns
 
-    total_slides = 15
+    app_icons_img = _open_img(pack_dir / "app-icons.webp")
+    total_slides = 16 if app_icons_img is not None else 15
     slides_meta: list[dict[str, str]] = []
 
     def emit(canvas: Image.Image, stem: str, caption: str, *, force_png: bool = False) -> None:
@@ -2360,6 +2362,23 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         force_png=True,
     )
 
+    # =========================================================================
+    # SLIDE 16 (LAST): All 103 Custom Application Icons (Samsung & Google)
+    # =========================================================================
+    if app_icons_img is not None:
+        c16 = _make_site_canvas(bg_rgb, accent_rgb)
+        if app_icons_img.size != (CANVAS_W, CANVAS_H):
+            app_icons_img = app_icons_img.resize((CANVAS_W, CANVAS_H), Image.Resampling.LANCZOS)
+        # Paste top 1306px onto the matching site canvas so the Reddit slide footer (16 / 16) sits cleanly below.
+        c16.paste(app_icons_img.crop((0, 0, CANVAS_W, 1306)).convert("RGBA"), (0, 0))
+        _draw_site_footer(c16, 16, total_slides, ink_rgb, accent_rgb)
+        emit(
+            c16,
+            "16-app-icons",
+            f"{pack_name} — All 103 Custom Application Icons (Samsung & Google)",
+            force_png=True,
+        )
+
     surfaces = ["Full-Bleed Wallpaper"]
     if flat_qs_icons:
         surfaces.append(f"{len(flat_qs_icons)} Flat Quick Panel Icons")
@@ -2379,6 +2398,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         surfaces.append("Phone Dialer Custom Keys & Action Buttons")
     if dialog_night or dialog_day:
         surfaces.append("Popup Dialog Box Art (Dark & Light)")
+    if app_icons_img is not None:
+        surfaces.append("103 Custom Application Icons (Samsung & Google)")
 
     part_counts = [
         {"key": p["k"], "label": p["label"], "count": len(p.get("names") or [])}
@@ -2386,6 +2407,8 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
     ]
     if flat_qs_icons:
         part_counts.append({"key": "flatqs", "label": "Flat Quick panel icons", "count": len(flat_qs_icons)})
+    if app_icons_img is not None:
+        part_counts.append({"key": "appicons", "label": "Application icons", "count": 103})
 
     description = PACK_DESCRIPTIONS.get(
         pack_id,

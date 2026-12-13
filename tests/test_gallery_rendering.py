@@ -132,6 +132,88 @@ class GalleryRenderingTest(unittest.TestCase):
         white_key = Image.new("RGB", (318, 246), "white")
         self.assertEqual(gallery.dial_ink(white_key, "#FAF7FF"), "#000000")
 
+    def test_app_icons_poster_preserved_and_registered(self):
+        self.add("qsglyph", "wifi", "green")
+        self.out.mkdir(parents=True, exist_ok=True)
+        poster_path = self.out / gallery.APP_ICONS_FILE
+        Image.new("RGB", (1080, 1350), "#10141C").save(poster_path, "WEBP", quality=85)
+        entry1, layout = self.render()
+        self.assertTrue(poster_path.is_file(), "build() must preserve app-icons.webp")
+        self.assertEqual(layout.get("appIcons"), [gallery.APP_ICONS_FILE, 1080, 1350])
+        with patch.object(gallery, "OUT", self.out.parent):
+            self.assertTrue(gallery._pack_outputs_exist("demo", layout))
+            Image.new("RGB", (1080, 1350), "#224466").save(poster_path, "WEBP", quality=85)
+            entry2, _ = self.render()
+            self.assertNotEqual(entry1["v"], entry2["v"])
+            poster_path.unlink()
+            self.assertFalse(gallery._pack_outputs_exist("demo", layout))
+
+    def test_absent_app_icons_omits_manifest_key(self):
+        self.add("qsglyph", "wifi", "green")
+        _entry, layout = self.render()
+        self.assertNotIn("appIcons", layout)
+        with patch.object(gallery, "OUT", self.out.parent):
+            self.assertTrue(gallery._pack_outputs_exist("demo", layout))
+
+
+class RenderAppIconsTest(unittest.TestCase):
+    def test_wrap_max_two_lines_modes_and_ellipsis_fallback(self):
+        from PIL import ImageDraw
+        from tools import render_app_icons as rai
+
+        canvas = Image.new("RGBA", (200, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas)
+
+        sz1, lines1 = rai._wrap_max_two_lines(draw, "Maps", 96)
+        self.assertEqual(sz1, 15)
+        self.assertEqual(lines1, ["Maps"])
+
+        sz2, lines2 = rai._wrap_max_two_lines(draw, "Samsung Health Monitor", 96)
+        self.assertEqual(len(lines2), 2)
+        self.assertGreaterEqual(sz2, 10)
+        self.assertFalse(any("…" in ln for ln in lines2))
+
+        sz3, lines3 = rai._wrap_max_two_lines(draw, "Supercalifragilisticexpialidocious", 70)
+        self.assertEqual(sz3, 9)
+        self.assertEqual(len(lines3), 1)
+        self.assertTrue(lines3[0].endswith("…"))
+
+    def test_compose_pack_poster_validates_atlas_and_handles_long_name(self):
+        from tools import render_app_icons as rai
+
+        pack = {
+            "id": "demo",
+            "name": "Ultra Extraordinarily Long Custom Pack Title",
+            "colors": {
+                "bg": "#10141C",
+                "card": "#1B2230",
+                "ink": "#FFFFFF",
+                "accent": "#3DE0F5",
+                "second": "#FF6B5B",
+                "page": "#F2F4F8",
+                "pageAccent": "#1E6FD9",
+            },
+        }
+        apps = [
+            {"pkg": "com.samsung.a", "group": "samsung", "label": "Camera", "glyph": "camera", "family": 0},
+            {"pkg": "com.google.b", "group": "google", "label": "Google Maps", "glyph": "maps", "family": 1},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            raw_ok = tmp_path / "ok.png"
+            Image.new("RGBA", (1120, 1232), (80, 180, 240, 255)).save(raw_ok, "PNG")
+            out_webp = tmp_path / "app-icons.webp"
+            pid, size = rai.compose_pack_poster(pack, apps, raw_ok, out_webp)
+            self.assertEqual(pid, "demo")
+            self.assertGreater(size, 0)
+            with Image.open(out_webp) as im:
+                self.assertEqual(im.size, (1080, 1350))
+
+            raw_small = tmp_path / "small.png"
+            Image.new("RGBA", (64, 64), (80, 180, 240, 255)).save(raw_small, "PNG")
+            with self.assertRaises(ValueError):
+                rai.compose_pack_poster(pack, apps, raw_small, tmp_path / "bad.webp")
+
 
 if __name__ == "__main__":
     unittest.main()

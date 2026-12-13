@@ -871,6 +871,52 @@ section { padding: 84px 0; position: relative; }
 .mini-bar { align-items: stretch; padding: 10px 12px; }
 .mini-bar img { width: 100%; height: 28px; object-fit: cover; border-radius: 999px; display: block; }
 .mini-art figcaption, .mini-dlg figcaption, .mini-bar figcaption { font-size: 12px; font-weight: 600; opacity: 0.78; text-align: center; }
+.app-icons-pic {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 820px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--md-line);
+  background: var(--p-card);
+  cursor: zoom-in;
+  box-shadow: var(--md-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-expressive), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.app-icons-pic:hover,
+.app-icons-pic:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--md-primary);
+  box-shadow: var(--md-shadow-md);
+}
+.app-icons-pic:active {
+  transform: scale(0.99);
+}
+.app-icons-pic img { display: block; width: 100%; height: auto; }
+.app-icons-pic .pic-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--md-scrim);
+  color: #ffffff;
+  opacity: 0.82;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
+}
+.app-icons-pic:hover .pic-zoom,
+.app-icons-pic:focus-visible .pic-zoom {
+  opacity: 1;
+  transform: scale(1.08);
+}
 
 @media (max-width: 860px) { .arts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) {
@@ -1258,13 +1304,14 @@ footer a { color: var(--md-fg); }
 }
 
 /* Site-wide image download & copy protection */
-img, picture, .sp, .pics figure, .keypad, .phone, .cell, .banner-top, .art-lightbox-stage {
+img, picture, .sp, .pics figure, .app-icons-pic, .keypad, .phone, .cell, .banner-top, .art-lightbox-stage {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
 }
 .pics img,
+.app-icons-pic img,
 .keypad img,
 .phone img,
 .banner-top img,
@@ -1428,6 +1475,7 @@ html[data-lite="true"] header.nav,
 html[data-lite="true"] .rail,
 html[data-lite="true"] .pics figcaption,
 html[data-lite="true"] .pics .pic-zoom,
+html[data-lite="true"] .app-icons-pic .pic-zoom,
 html[data-lite="true"] .art-lightbox,
 html[data-lite="true"] .art-lightbox-nav,
 html[data-lite="true"] .reddit {
@@ -1437,6 +1485,7 @@ html[data-lite="true"] .reddit {
 }
 html[data-lite="true"] .pics figcaption,
 html[data-lite="true"] .pics .pic-zoom,
+html[data-lite="true"] .app-icons-pic .pic-zoom,
 html[data-lite="true"] .art-lightbox-nav { background: rgba(8, 11, 20, 0.94) !important; }
 html[data-lite="true"] .art-lightbox { background: rgba(5, 8, 16, 0.94) !important; }
 html[data-lite="true"] .reddit { background: var(--md-card) !important; }
@@ -1452,6 +1501,7 @@ html[data-lite="true"] .feat,
 html[data-lite="true"] .model,
 html[data-lite="true"] .price,
 html[data-lite="true"] .art,
+html[data-lite="true"] .app-icons-pic,
 html[data-lite="true"] .card,
 html[data-lite="true"] .phone,
 html[data-lite="true"] .banner-top img,
@@ -1474,12 +1524,12 @@ html[data-lite="true"] [data-reveal] {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  header.nav, .rail, .pics figcaption, .pics .pic-zoom, .art-lightbox, .art-lightbox-nav, .reddit {
+  header.nav, .rail, .pics figcaption, .pics .pic-zoom, .app-icons-pic .pic-zoom, .art-lightbox, .art-lightbox-nav, .reddit {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   header.nav, .rail { background: var(--md-bg); }
-  .pics figcaption, .pics .pic-zoom, .art-lightbox-nav { background: rgba(8, 11, 20, 0.95); }
+  .pics figcaption, .pics .pic-zoom, .app-icons-pic .pic-zoom, .art-lightbox-nav { background: rgba(8, 11, 20, 0.95); }
   .art-lightbox { background: rgba(5, 8, 16, 0.95); }
   .reddit { background: var(--md-card); }
 }
