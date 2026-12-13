@@ -31,3 +31,9 @@ This review follows the [53-pack artwork update](https://github.com/Bingblop/Hex
 **Open** · Medium
 
 `tools/build_themes.py:808–823`, `assets/themes.js:640–671`, `assets/site.css:808–844`, `hex-next-bot/tools/render_previews.py:1208–1264,2227–2246`. A single marked key is shown as an action button and none of the twelve digits receives its intended key surface. Four day palettes have insufficient contrast over these keys. The action button backgrounds in the light slide also differ from the website.
+
+## W006 · Keep the product identity independent in gallery and companion copy
+
+**Open** · Medium
+
+`index.html:51,56,186,265`, `dependencies.html:51`, `faq.html:41`, `setup-guide.html:27,88,98`, `README.md:23` and `hex-next-bot/changelog_queue.json:15,18` name a separate launcher throughout the product description. Use feature names instead. Preserve technical identifiers and the non-affiliation statement. Legal files have synchronized sources in the app repository.
