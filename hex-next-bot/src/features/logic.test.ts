@@ -349,6 +349,23 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
       changelogExplicitUnchanged.vectorModuleLine,
       'Latest Vector Module Version: v3.9 (Unchanged)'
     );
+
+    const changelogDateUpdated = composeChangelogCopy(
+      {
+        version: '3.1.2',
+        vector_module_version: '3.20',
+        vector_module_updated: '2026-12-14',
+        received_at: '2026-12-14T14:11:54Z',
+        changes: ['Polish'],
+      },
+      config,
+      undefined,
+      null
+    );
+    assert.equal(
+      changelogDateUpdated.vectorModuleLine,
+      'Latest Vector Module Version: v3.20 (Updated)'
+    );
   });
 
   it('validates settings inputs, devvit.json contract, and 53-pack catalog snapshot', () => {

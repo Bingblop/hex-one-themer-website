@@ -49,7 +49,7 @@ export interface ChangelogEntry {
   version: string;
   version_code?: number;
   vector_module_version?: string;
-  vector_module_updated?: boolean;
+  vector_module_updated?: boolean | string;
   received_at: string;
   summary?: string;
   changes: string[];

@@ -43,7 +43,7 @@ export function normalizeModuleVersion(version?: unknown): string | undefined {
 export function isVectorModuleUpdated(
   currentVersion: string,
   previousVersion: string | null,
-  explicitUpdated?: boolean
+  explicitUpdated?: boolean | string
 ): boolean {
   const prev = normalizeModuleVersion(previousVersion);
   if (prev !== undefined) {
@@ -51,6 +51,13 @@ export function isVectorModuleUpdated(
   }
   if (typeof explicitUpdated === 'boolean') {
     return explicitUpdated;
+  }
+  if (typeof explicitUpdated === 'string') {
+    const normalized = explicitUpdated.trim().toLowerCase();
+    if (normalized === '' || normalized === 'false' || normalized === '0') {
+      return false;
+    }
+    return true;
   }
   return true;
 }
