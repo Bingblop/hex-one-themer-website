@@ -438,9 +438,15 @@
     return dark.concat(light);
   }
 
+  function srgbChannelToLinear(v) {
+    var s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+
   /**
-   * Samples the left icon well of a bar image (which maps to the bottom of a rotated vertical
-   * volume slider) so flat pack icons stay legible on both dark and light bar art.
+   * Samples the bar region directly behind the rotated vertical slider's flat icon
+   * (.vp-icon spans roughly x=5.5%..17.5%, y=22%..78% of the horizontal bar image)
+   * using linearized WCAG relative luminance so flat pack icons stay legible on all 53 packs.
    */
   function detectBarWellInk(theme, file, targetEl) {
     var url = src(theme, file);
@@ -454,6 +460,7 @@
         return;
       }
       var probe = new Image();
+      probe.crossOrigin = 'anonymous';
       probe.onload = function () {
         try {
           var w = probe.naturalWidth || probe.width;
@@ -466,22 +473,27 @@
           }
           var ctx = barProbeCanvas.getContext('2d', { willReadFrequently: true });
           if (!ctx) return;
-          var well = Math.min(w, h);
+          var sx = Math.round(w * 0.055);
+          var sw = Math.max(1, Math.round(w * 0.12));
+          var sy = Math.round(h * 0.22);
+          var sh = Math.max(1, Math.round(h * 0.56));
           ctx.clearRect(0, 0, 8, 8);
-          ctx.drawImage(probe, 0, 0, well, h, 0, 0, 8, 8);
+          ctx.drawImage(probe, sx, sy, sw, sh, 0, 0, 8, 8);
           var px = ctx.getImageData(0, 0, 8, 8).data;
           var sum = 0;
           var count = 0;
           for (var i = 0; i < px.length; i += 4) {
             if (px[i + 3] < 16) continue;
-            sum += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+            sum += 0.2126 * srgbChannelToLinear(px[i])
+              + 0.7152 * srgbChannelToLinear(px[i + 1])
+              + 0.0722 * srgbChannelToLinear(px[i + 2]);
             count++;
           }
-          var mode = (count && (sum / count) > 0.52) ? 'dark' : 'light';
+          var mode = (count && (sum / count) > 0.22) ? 'dark' : 'light';
           barWellInkCache[url] = mode;
           targetEl.classList.toggle('vp-ink-dark', mode === 'dark');
         } catch (e) {
-          barWellInkCache[url] = 'light';
+          /* Leave default light ink without permanently poisoning cache on SecurityError. */
         }
       };
       probe.src = url;
@@ -489,7 +501,7 @@
   }
 
   function mediaDims(kind) {
-    return kind === 'wall' ? [640, 1146]
+    return kind === 'wall' ? [640, 1387]
       : kind === 'sbg' ? [540, 960]
       : kind === 'shdr' ? [720, 360]
       : kind === 'keys' ? [720, 504]
@@ -938,10 +950,17 @@
       barCard.classList.add('art-bars');
 
       var resolve3dBarIcon = function (modeKey, candidates) {
-        var qsPart = (modeKey === 'night' && partsByKey.qsglyph_night) ? partsByKey.qsglyph_night : partsByKey.qsglyph;
-        if (!qsPart || !W || !H) return null;
-        var idx = findNameIndex(qsPart.names, candidates);
-        return idx >= 0 ? tileFromPart(qsPart, idx) : null;
+        if (!W || !H) return null;
+        var primary = (modeKey === 'night' && partsByKey.qsglyph_night) ? partsByKey.qsglyph_night : partsByKey.qsglyph;
+        if (primary) {
+          var idx = findNameIndex(primary.names, candidates);
+          if (idx >= 0) return tileFromPart(primary, idx);
+        }
+        if (primary !== partsByKey.qsglyph && partsByKey.qsglyph) {
+          var fallbackIdx = findNameIndex(partsByKey.qsglyph.names, candidates);
+          if (fallbackIdx >= 0) return tileFromPart(partsByKey.qsglyph, fallbackIdx);
+        }
+        return null;
       };
 
       var barGrid = el('div', 'hb-modes');

@@ -31,7 +31,7 @@ The theme section of `index.html` (the tab strip and its manifest, between `them
 
 Per-pack application icons posters (`assets/themes/<id>/app-icons.webp`, showing all 103 Samsung and Google app icons with their names above each icon) are composed by `tools/render_app_icons.py` from engine-rendered icon atlases and preserved across `tools/build_themes.py` rebuilds.
 
-The four style tabs apply to sections with alternate artwork (including the 3D icons seated on the horizontal volume & brightness bars). Controls, status icons, Flat Quick panel icons, and the expanded Volume panel's per-pack flat icons keep their own sheets while the next style loads.
+The four style tabs apply to sections with alternate artwork (Settings, My Files, Power menu, and App info). Quick panel glyphs (including the 3D icons seated on the horizontal volume & brightness bars), Controls, status icons, Flat Quick panel icons, and the expanded Volume panel's per-pack flat icons keep their own consistent artwork while the next style loads.
 
 Where a pack supplies both sets of Quick panel icons, the gallery shows the light and dark artwork over the corresponding tile colors. The dark slide uses the night artwork. The display sequence repeats two active tiles and one inactive tile. Flat icons retain the active tile color.
 

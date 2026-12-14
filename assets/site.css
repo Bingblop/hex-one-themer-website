@@ -720,7 +720,7 @@ section { padding: 84px 0; position: relative; }
   box-shadow: var(--md-shadow-md);
 }
 .media-pic:active { transform: scale(0.985); }
-.media-pic.media-wall { max-width: 260px; aspect-ratio: 768 / 1376; }
+.media-pic.media-wall { max-width: 244px; aspect-ratio: 640 / 1387; }
 .media-pic.media-card { aspect-ratio: 840 / 373; }
 .media-pic.media-keys { aspect-ratio: 720 / 504; }
 .media-pic.media-shdr { aspect-ratio: 720 / 360; }
@@ -756,9 +756,10 @@ section { padding: 84px 0; position: relative; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 .art-sbg-entity .media-pic.media-sbg {
+  margin-top: auto;
   border-radius: 18px;
 }
 
@@ -973,6 +974,7 @@ section { padding: 84px 0; position: relative; }
 .vp-section {
   margin-top: 6px;
   padding-top: 16px;
+  border-top: 1px solid var(--md-line);
   border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
   display: flex;
   flex-direction: column;
