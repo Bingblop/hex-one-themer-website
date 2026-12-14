@@ -87,7 +87,7 @@
   }
 
   /* ---------- Site-wide image download & copy protection ---------- */
-  var PROTECTED_SELECTOR = 'img, picture, figure, .sp, .pics, .arts, .phones, .phone, .keypad, .banner-top, .art-lightbox, .img-shield';
+  var PROTECTED_SELECTOR = 'img, picture, figure, .sp, .media-pic, .arts, .phones, .phone, .keypad, .banner-top, .art-lightbox, .img-shield';
 
   function hardenImages(root) {
     if (!root || !root.querySelectorAll) return;
@@ -163,7 +163,7 @@
 
     /* Delegate haptics to interactive elements */
     document.addEventListener('click', function (e) {
-      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for], .pics figure, .app-icons-pic') : null;
+      var target = e.target && e.target.closest ? e.target.closest('a, button, summary, label[for], .media-pic, .app-icons-pic') : null;
       if (!target || target.disabled) return;
       if (target.classList.contains('btn-primary') || target.hasAttribute('download')) {
         haptic('confirm');

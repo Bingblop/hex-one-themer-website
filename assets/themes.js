@@ -34,6 +34,18 @@
     ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
     ['*', ''], ['0', '+'], ['#', '']
   ];
+  var ZOOM_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  var SETTINGS_GEAR_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.17 7.17 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.51.39 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.12-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>';
+  /* One UI expanded Volume panel streams, matching PreviewSystemScreens.kt (left to right). */
+  var VOLUME_PANEL_STREAMS = [
+    { key: 'system', label: 'System', level: 67, flatNames: ['Sound vibrate', 'Graphics', 'Performance profile'] },
+    { key: 'notifications', label: 'Notifications', level: 53, flatNames: ['Dolphin qs icon 48dp', 'Do not disturb on'] },
+    { key: 'bixby', label: 'Bixby voice', level: 100, flatNames: ['Scribe qs icon 48dp', 'Microphone on'] },
+    { key: 'ringtone', label: 'Ringtone', level: 40, flatNames: ['Sound', 'Sound mode on'] },
+    { key: 'media', label: 'Media', level: 50, flatNames: ['Bluetooth cast', 'Gs music note vd'] }
+  ];
+  var barWellInkCache = {};
+  var barProbeCanvas = null;
   var current = -1;
   var lookKey = null;       // the icon look stays chosen from pack to pack
   var near = false;         // the gallery is close to the screen: pictures may load
@@ -401,6 +413,121 @@
     lbReturnFocus = null;
   }
 
+  /* ---------- bar & media helpers ---------- */
+  function findNameIndex(names, candidates) {
+    if (!names || !names.length || !candidates) return -1;
+    var i, j, target;
+    for (i = 0; i < candidates.length; i++) {
+      target = candidates[i].toLowerCase();
+      for (j = 0; j < names.length; j++) {
+        if (String(names[j]).toLowerCase() === target) return j;
+      }
+    }
+    return -1;
+  }
+
+  function isDarkPic(pic) {
+    return /-night\./i.test(pic[0]) || /dark mode/i.test(pic[1]);
+  }
+
+  function orderDarkFirst(items) {
+    var dark = [], light = [];
+    (items || []).forEach(function (p) {
+      if (isDarkPic(p)) dark.push(p); else light.push(p);
+    });
+    return dark.concat(light);
+  }
+
+  /**
+   * Samples the left icon well of a bar image (which maps to the bottom of a rotated vertical
+   * volume slider) so flat pack icons stay legible on both dark and light bar art.
+   */
+  function detectBarWellInk(theme, file, targetEl) {
+    var url = src(theme, file);
+    if (Object.prototype.hasOwnProperty.call(barWellInkCache, url)) {
+      targetEl.classList.toggle('vp-ink-dark', barWellInkCache[url] === 'dark');
+      return;
+    }
+    whenNear(function () {
+      if (Object.prototype.hasOwnProperty.call(barWellInkCache, url)) {
+        targetEl.classList.toggle('vp-ink-dark', barWellInkCache[url] === 'dark');
+        return;
+      }
+      var probe = new Image();
+      probe.onload = function () {
+        try {
+          var w = probe.naturalWidth || probe.width;
+          var h = probe.naturalHeight || probe.height;
+          if (!w || !h) return;
+          if (!barProbeCanvas) {
+            barProbeCanvas = document.createElement('canvas');
+            barProbeCanvas.width = 8;
+            barProbeCanvas.height = 8;
+          }
+          var ctx = barProbeCanvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) return;
+          var well = Math.min(w, h);
+          ctx.clearRect(0, 0, 8, 8);
+          ctx.drawImage(probe, 0, 0, well, h, 0, 0, 8, 8);
+          var px = ctx.getImageData(0, 0, 8, 8).data;
+          var sum = 0;
+          var count = 0;
+          for (var i = 0; i < px.length; i += 4) {
+            if (px[i + 3] < 16) continue;
+            sum += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+            count++;
+          }
+          var mode = (count && (sum / count) > 0.52) ? 'dark' : 'light';
+          barWellInkCache[url] = mode;
+          targetEl.classList.toggle('vp-ink-dark', mode === 'dark');
+        } catch (e) {
+          barWellInkCache[url] = 'light';
+        }
+      };
+      probe.src = url;
+    });
+  }
+
+  function mediaDims(kind) {
+    return kind === 'wall' ? [640, 1146]
+      : kind === 'sbg' ? [540, 960]
+      : kind === 'shdr' ? [720, 360]
+      : kind === 'keys' ? [720, 504]
+      : [840, 373];
+  }
+
+  function createMediaFigure(theme, file, label, kind, lbList, dimsOverride) {
+    var lbIdx = lbList.length;
+    lbList.push({
+      url: src(theme, file),
+      label: label,
+      alt: theme.name + ': ' + label.toLowerCase()
+    });
+    var fig = el('figure', 'media-pic media-' + kind);
+    fig.tabIndex = 0;
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-label', 'Expand ' + theme.name + ' ' + label);
+    var dims = dimsOverride || mediaDims(kind);
+    fig.appendChild(picture(theme, file, theme.name + ': ' + label.toLowerCase(), dims[0], dims[1]));
+    var shield = el('span', 'img-shield');
+    shield.setAttribute('aria-hidden', 'true');
+    fig.appendChild(shield);
+    var zoom = el('span', 'pic-zoom');
+    zoom.setAttribute('aria-hidden', 'true');
+    zoom.innerHTML = ZOOM_ICON_SVG;
+    fig.appendChild(zoom);
+    fig.addEventListener('click', function () {
+      openLightbox(theme, lbList, lbIdx, fig);
+    });
+    fig.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(theme, lbList, lbIdx, fig);
+      }
+    });
+    return fig;
+  }
+
   /* ---------- one pack ---------- */
   function build(index) {
     var theme = themes[index];
@@ -432,84 +559,57 @@
     head.appendChild(stepper(index, false));
     root.appendChild(head);
 
+    /* Group top-level media pictures by category (listed vertically without horizontal scrolling). */
     var lbList = [];
-    /* wallpaper, notification cards, Settings backgrounds/headers, and Samsung Keyboard */
-    if (layout.pics && layout.pics.length) {
-      var pics = el('div', 'pics');
-      pics.tabIndex = 0;
-      pics.setAttribute('role', 'group');
-      pics.setAttribute('aria-label', theme.name + ' wallpaper, notification cards, Settings artwork and keyboard');
-      lbList = layout.pics.map(function (p) {
-        return {
-          url: src(theme, p[0]),
-          label: p[1],
-          alt: theme.name + ': ' + p[1].toLowerCase()
-        };
+    var picsByKind = { wall: [], card: [], keys: [], shdr: [], sbg: [], other: [] };
+    (layout.pics || []).forEach(function (p) {
+      if (Object.prototype.hasOwnProperty.call(picsByKind, p[2])) picsByKind[p[2]].push(p);
+      else picsByKind.other.push(p);
+    });
+
+    /* Wallpaper — shown above the icon style selector */
+    if (picsByKind.wall.length) {
+      var wallCard = card('Wallpaper', 'Tap to expand', true);
+      wallCard.classList.add('art-wallpaper');
+      var wallWrap = el('div', 'wall-stage');
+      picsByKind.wall.forEach(function (p) {
+        wallWrap.appendChild(createMediaFigure(theme, p[0], p[1], 'wall', lbList));
       });
-      layout.pics.forEach(function (p, picIndex) {
-        var fig = el('figure', p[2]);
-        fig.tabIndex = 0;
-        fig.setAttribute('role', 'button');
-        fig.setAttribute('aria-label', 'Expand ' + theme.name + ' ' + p[1]);
-        var dims = p[2] === 'wall' ? [640, 1146]
-          : p[2] === 'sbg' ? [540, 960]
-          : p[2] === 'shdr' ? [720, 360]
-          : p[2] === 'keys' ? [720, 504]
-          : [840, 373];
-        fig.appendChild(picture(theme, p[0], theme.name + ': ' + p[1].toLowerCase(), dims[0], dims[1]));
-        var shield = el('span', 'img-shield');
-        shield.setAttribute('aria-hidden', 'true');
-        fig.appendChild(shield);
-        var zoom = el('span', 'pic-zoom');
-        zoom.setAttribute('aria-hidden', 'true');
-        zoom.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
-        fig.appendChild(zoom);
-        fig.appendChild(el('figcaption', null, p[1]));
-        fig.addEventListener('click', function () {
-          openLightbox(theme, lbList, picIndex, fig);
-        });
-        fig.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openLightbox(theme, lbList, picIndex, fig);
-          }
-        });
-        pics.appendChild(fig);
-      });
-      root.appendChild(pics);
-    }
-    if (layout.appIcons && layout.appIcons.length >= 3) {
-      lbList.push({
-        url: src(theme, layout.appIcons[0]),
-        label: 'Application icons (all 103)',
-        alt: theme.name + ': all 103 custom application icons'
-      });
+      wallCard.appendChild(wallWrap);
+      root.appendChild(wallCard);
     }
 
     var arts = el('div', 'arts');
-
-    /* the icon parts, in the chosen look */
     var looks = layout.looks || [];
-    if (looks.length && layout.parts.length) {
-      var chosen = Math.max(0, looks.map(function (l) { return l.k; }).indexOf(lookKey));
+    var partsList = layout.parts || [];
+    var partsByKey = {};
+    partsList.forEach(function (part) { partsByKey[part.k] = part; });
+    var W = layout.atlas ? layout.atlas[0] : 0;
+    var H = layout.atlas ? layout.atlas[1] : 0;
+    var cards = [];
+    var pickLook = null;
+    var chosenLook = 0;
+
+    /* Icon style selector — directly below wallpaper */
+    if (looks.length && partsList.length) {
+      chosenLook = Math.max(0, looks.map(function (l) { return l.k; }).indexOf(lookKey));
       var bar = el('div', 'looks');
       bar.appendChild(el('span', 'looks-label', 'Icon style'));
       var group = el('div', 'seg');
       group.setAttribute('role', 'radiogroup');
       group.setAttribute('aria-label', 'Icon style');
       var note = el('p', 'looks-note');
-      var cards = [];
       var buttons = looks.map(function (look, i) {
         var b = el('button', look.k === 'accent' ? 'is-m3-accent' : null, look.label.replace(/colour/g, 'color').replace(/Colour/g, 'Color'));
         b.type = 'button';
         b.setAttribute('role', 'radio');
-        b.addEventListener('click', function () { pick(i, true); });
+        b.addEventListener('click', function () { pickLook(i, true); });
         b.addEventListener('keydown', function (e) {
           var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
           if (!d) return;
           e.preventDefault();
           var n = (i + d + looks.length) % looks.length;
-          pick(n, true);
+          pickLook(n, true);
           buttons[n].focus();
         });
         group.appendChild(b);
@@ -521,7 +621,7 @@
         'unique-framed': 'Framed Icons (Unique) — bespoke per-pack multicolor art framed inside matching pack badges.',
         'regular-framed': 'Framed Icons (Generic) — classic Hex One Themer multicolor icons framed inside matching pack badges.'
       };
-      var pick = function (i, remember) {
+      pickLook = function (i, remember) {
         if (remember) lookKey = looks[i].k;
         buttons.forEach(function (b, n) {
           b.setAttribute('aria-checked', n === i ? 'true' : 'false');
@@ -543,81 +643,197 @@
       if (looks.length > 1) bar.appendChild(group);
       bar.appendChild(note);
       root.appendChild(bar);
-
-      var flatQsRendered = false;
-      var appendFlatQsCard = function () {
-        if (flatQsRendered || !layout.flatQs || layout.flatQs.length < 4) return;
-        flatQsRendered = true;
-        var fq = layout.flatQs;
-        var fqCols = fq[1], fqRows = fq[2], fqNames = fq[3] || [];
-        var fqW = fqCols * 60, fqH = fqRows * 60;
-        var fqCard = card('Flat Quick panel icons', fqNames.length + ' flat glyphs · active tile style', true);
-        var fqGrid = el('div', 'grid round g-flatqs');
-        fqGrid.setAttribute('role', 'img');
-        fqGrid.setAttribute('aria-label', 'Flat Quick panel icons: ' + fqNames.join(', '));
-        fqNames.forEach(function (lbl, idx) {
-          var cell = el('span', 'cell');
-          cell.title = lbl;
-          cell.appendChild(sprite((idx % fqCols) * 60, Math.floor(idx / fqCols) * 60, 60, fqW, fqH));
-          fqGrid.appendChild(cell);
-        });
-        sheet(fqGrid, theme, fq[0], false);
-        fqCard.appendChild(fqGrid);
-        arts.appendChild(fqCard);
-      };
-      var W = layout.atlas[0], H = layout.atlas[1];
-      layout.parts.forEach(function (part, index) {
-        var cd = card(part.label, '', part.kind === 'round');
-        var cols = Math.floor(W / part.t);
-        var tile = function (i) { return sprite((i % cols) * part.t, part.y + Math.floor(i / cols) * part.t, part.t, W, H); };
-        var listed = part.kind === 'list' ? Math.min(LIST_ROWS, part.names.length) : 0;
-        if (listed) {
-          var rows = el('ul', 'rows');
-          for (var i = 0; i < listed; i++) {
-            var li = el('li');
-            li.appendChild(tile(i));
-            li.appendChild(el('span', null, part.names[i]));
-            rows.appendChild(li);
-          }
-          cd.appendChild(rows);
-        }
-        if (part.names.length > listed) {
-          var grid = el('div', 'grid ' + part.kind + ' g-' + part.k);
-          if (part.panel) {
-            if (part.panel === 'light') grid.classList.add('panel-light');
-            var panel = 'qs-' + part.panel;
-            if (c[panel + '-on'] && c[panel + '-off']) {
-              grid.style.setProperty('--qs-on', c[panel + '-on']);
-              grid.style.setProperty('--qs-off', c[panel + '-off']);
-            }
-          }
-          grid.setAttribute('role', 'img');
-          grid.setAttribute('aria-label', part.label + ': ' + part.names.slice(listed).join(', '));
-          for (var j = listed; j < part.names.length; j++) {
-            var alternate = part.alt && part.alt.indexOf(j) !== -1;
-            var cell = el('span', alternate ? 'cell alt' : 'cell');
-            cell.title = part.names[j];
-            cell.appendChild(tile(j));
-            grid.appendChild(cell);
-          }
-          cd.appendChild(grid);
-        }
-        if (part.hints) {
-          var hints = picture(theme, part.hints[0], theme.name + ': gesture hints on dark and light screens', part.hints[1], part.hints[2]);
-          hints.className = 'gesture-hints';
-          cd.appendChild(hints);
-        }
-        var count = part.names.length + (part.hints ? ' icons · gesture hints' : '');
-        cards.push({ card: cd, count: count, hasLooks: part.hasLooks });
-        arts.appendChild(cd);
-        var next = layout.parts[index + 1];
-        if (part.kind === 'round' && (!next || next.kind !== 'round')) appendFlatQsCard();
-      });
-      appendFlatQsCard();
-      pick(chosen, false);
     }
 
-    /* switches, checkboxes, radios and the dialer, by day and by night */
+    function tileFromPart(part, tileIndex) {
+      var cols = Math.floor(W / part.t);
+      return sprite((tileIndex % cols) * part.t, part.y + Math.floor(tileIndex / cols) * part.t, part.t, W, H);
+    }
+
+    function appendPartCard(part, wide) {
+      if (!part) return;
+      var cd = card(part.label, '', wide || part.kind === 'round');
+      var listed = part.kind === 'list' ? Math.min(LIST_ROWS, part.names.length) : 0;
+      if (listed) {
+        var rows = el('ul', 'rows');
+        for (var i = 0; i < listed; i++) {
+          var li = el('li');
+          li.appendChild(tileFromPart(part, i));
+          li.appendChild(el('span', null, part.names[i]));
+          rows.appendChild(li);
+        }
+        cd.appendChild(rows);
+      }
+      if (part.names.length > listed) {
+        var grid = el('div', 'grid ' + part.kind + ' g-' + part.k);
+        if (part.panel) {
+          if (part.panel === 'light') grid.classList.add('panel-light');
+          var panelKey = 'qs-' + part.panel;
+          if (c[panelKey + '-on'] && c[panelKey + '-off']) {
+            grid.style.setProperty('--qs-on', c[panelKey + '-on']);
+            grid.style.setProperty('--qs-off', c[panelKey + '-off']);
+          }
+        }
+        grid.setAttribute('role', 'img');
+        grid.setAttribute('aria-label', part.label + ': ' + part.names.slice(listed).join(', '));
+        for (var j = listed; j < part.names.length; j++) {
+          var alternate = part.alt && part.alt.indexOf(j) !== -1;
+          var cell = el('span', alternate ? 'cell alt' : 'cell');
+          cell.title = part.names[j];
+          cell.appendChild(tileFromPart(part, j));
+          grid.appendChild(cell);
+        }
+        cd.appendChild(grid);
+      }
+      if (part.hints) {
+        var hints = picture(theme, part.hints[0], theme.name + ': gesture hints on dark and light screens', part.hints[1], part.hints[2]);
+        hints.className = 'gesture-hints';
+        cd.appendChild(hints);
+      }
+      var count = part.names.length + (part.hints ? ' icons · gesture hints' : '');
+      if (!pickLook) cd.sub.textContent = count;
+      cards.push({ card: cd, count: count, hasLooks: part.hasLooks });
+      arts.appendChild(cd);
+    }
+
+    function appendFlatQsCard() {
+      if (!layout.flatQs || layout.flatQs.length < 4) return;
+      var fq = layout.flatQs;
+      var fqCols = fq[1], fqRows = fq[2], fqNames = fq[3] || [];
+      var fqW = fqCols * 60, fqH = fqRows * 60;
+      var fqCard = card('Flat Quick panel icons', fqNames.length + ' flat glyphs · active tile style', true);
+      var fqGrid = el('div', 'grid round g-flatqs');
+      fqGrid.setAttribute('role', 'img');
+      fqGrid.setAttribute('aria-label', 'Flat Quick panel icons: ' + fqNames.join(', '));
+      fqNames.forEach(function (lbl, idx) {
+        var cell = el('span', 'cell');
+        cell.title = lbl;
+        cell.appendChild(sprite((idx % fqCols) * 60, Math.floor(idx / fqCols) * 60, 60, fqW, fqH));
+        fqGrid.appendChild(cell);
+      });
+      sheet(fqGrid, theme, fq[0], false);
+      fqCard.appendChild(fqGrid);
+      arts.appendChild(fqCard);
+    }
+
+    function appendStatusBarCard() {
+      if (!layout.statusBar || layout.statusBar.length < 4) return;
+      var sb = layout.statusBar;
+      var sbCols = sb[1], sbRows = sb[2], sbNames = sb[3] || [];
+      var sbW = sbCols * 72, sbH = sbRows * 72;
+      var sbCard = card('Multicolor status bar icons', sbNames.length + ' featured · 300+ per pack', true);
+      var sbGrid = el('div', 'grid g-statusbar');
+      sbGrid.setAttribute('role', 'img');
+      sbGrid.setAttribute('aria-label', 'Multicolor status bar icons: ' + sbNames.join(', '));
+      sbNames.forEach(function (lbl, idx) {
+        var cell = el('span', 'cell');
+        cell.title = lbl;
+        cell.appendChild(sprite((idx % sbCols) * 72, Math.floor(idx / sbCols) * 72, 72, sbW, sbH));
+        sbGrid.appendChild(cell);
+      });
+      sheet(sbGrid, theme, sb[0], false);
+      sbCard.appendChild(sbGrid);
+      arts.appendChild(sbCard);
+    }
+
+    function appendStackedMediaCard(sectionTitle, items, kind) {
+      if (!items || !items.length) return;
+      var ordered = orderDarkFirst(items);
+      var cd = card(sectionTitle, 'Dark & light mode · tap to expand', true);
+      cd.classList.add('art-media-stack', 'art-media-' + kind);
+      var stack = el('div', 'media-stack');
+      ordered.forEach(function (p) {
+        var dark = isDarkPic(p);
+        var slot = el('div', 'media-slot ' + (dark ? 'is-dark' : 'is-light'));
+        slot.appendChild(el('span', 'media-mode-label', dark ? 'Dark mode' : 'Light mode'));
+        slot.appendChild(createMediaFigure(theme, p[0], p[1], kind, lbList));
+        stack.appendChild(slot);
+      });
+      cd.appendChild(stack);
+      arts.appendChild(cd);
+    }
+
+    function appendSettingsBackgroundRow(items) {
+      if (!items || !items.length) return;
+      var ordered = orderDarkFirst(items);
+      var row = el('div', 'sbg-pair');
+      ordered.forEach(function (p) {
+        var dark = isDarkPic(p);
+        var cd = card('Settings background', (dark ? 'Dark mode' : 'Light mode') + ' · tap to expand', false);
+        cd.classList.add('art-sbg-entity', dark ? 'is-dark' : 'is-light');
+        cd.appendChild(createMediaFigure(theme, p[0], p[1], 'sbg', lbList));
+        row.appendChild(cd);
+      });
+      arts.appendChild(row);
+    }
+
+    /* 1. Core icon sections: Settings, My Files, Quick panel (3D & Flat), Power menu, App info */
+    var handledParts = {};
+    ['settingsicon', 'myfilesicon', 'qsglyph', 'qsglyph_night'].forEach(function (k) {
+      if (partsByKey[k]) {
+        appendPartCard(partsByKey[k], false);
+        handledParts[k] = true;
+      }
+    });
+    appendFlatQsCard();
+    ['powermenu', 'appinfo'].forEach(function (k) {
+      if (partsByKey[k]) {
+        appendPartCard(partsByKey[k], true);
+        handledParts[k] = true;
+      }
+    });
+
+    /* 2. Multicolor status bar icons — directly below App info buttons */
+    appendStatusBarCard();
+
+    /* 3. Navigation bar art (+ gesture hints) — directly under status bar icons */
+    if (partsByKey.navbar) {
+      appendPartCard(partsByKey.navbar, true);
+      handledParts.navbar = true;
+    }
+
+    /* 4. Stacked Dark/Light showcase sections directly under Navigation bar */
+    appendStackedMediaCard('Notification cards', picsByKind.card, 'card');
+    appendStackedMediaCard('Samsung Keyboard', picsByKind.keys, 'keys');
+    appendStackedMediaCard('Settings header', picsByKind.shdr, 'shdr');
+    appendSettingsBackgroundRow(picsByKind.sbg);
+    if (picsByKind.other.length) {
+      appendStackedMediaCard('Additional artwork', picsByKind.other, 'card');
+    }
+
+    /* Any unforeseen extra icon parts (other than lockscreen) */
+    partsList.forEach(function (part) {
+      if (!handledParts[part.k] && part.k !== 'lockscreen') {
+        appendPartCard(part, false);
+        handledParts[part.k] = true;
+      }
+    });
+
+    /* 5. Lock screen & fingerprint + Lock screen clock, PIN & pattern art */
+    if (partsByKey.lockscreen) {
+      appendPartCard(partsByKey.lockscreen, false);
+      handledParts.lockscreen = true;
+    }
+    var hasLockArt = !!(layout.lockArt && layout.lockArt.length);
+    var fpName = theme.fpAnim && theme.fpAnim.name ? theme.fpAnim.name : '';
+    if (hasLockArt || fpName) {
+      var fpLabel = fpName ? (hasLockArt ? ' · Fingerprint FX: ' : 'Fingerprint FX: ') + fpName : '';
+      var laCard = card('Lock screen clock, PIN & pattern art', (hasLockArt ? 'Custom lock screen artwork' : '') + fpLabel);
+      if (hasLockArt) {
+        var laGrid = el('div', 'custom-strip lock-strip');
+        layout.lockArt.forEach(function (item) {
+          var fig = el('figure', 'mini-art mini-' + item[2]);
+          var dims = item[2] === 'clock' ? [360, 144] : item[2] === 'pin' ? [192, 192] : [96, 96];
+          fig.appendChild(picture(theme, item[0], theme.name + ': ' + item[1].toLowerCase(), dims[0], dims[1]));
+          fig.appendChild(el('figcaption', null, item[1]));
+          laGrid.appendChild(fig);
+        });
+        laCard.appendChild(laGrid);
+      }
+      arts.appendChild(laCard);
+    }
+
+    /* 6. Switches, checkboxes, radios and phone dialer, by day and by night */
     var ps = layout.sheet;
     var modes = layout.modes || [];
     if (modes.length) {
@@ -715,63 +931,128 @@
       arts.appendChild(parts);
     }
 
-    /* Multicolor status bar icons */
-    if (layout.statusBar && layout.statusBar.length >= 4) {
-      var sb = layout.statusBar;
-      var sbCols = sb[1], sbRows = sb[2], sbNames = sb[3] || [];
-      var sbW = sbCols * 72, sbH = sbRows * 72;
-      var sbCard = card('Multicolor status bar icons', sbNames.length + ' featured · 300+ per pack');
-      var sbGrid = el('div', 'grid g-statusbar');
-      sbGrid.setAttribute('role', 'img');
-      sbGrid.setAttribute('aria-label', 'Multicolor status bar icons: ' + sbNames.join(', '));
-      sbNames.forEach(function (lbl, idx) {
-        var cell = el('span', 'cell');
-        cell.title = lbl;
-        cell.appendChild(sprite((idx % sbCols) * 72, Math.floor(idx / sbCols) * 72, 72, sbW, sbH));
-        sbGrid.appendChild(cell);
-      });
-      sheet(sbGrid, theme, sb[0], false);
-      sbCard.appendChild(sbGrid);
-      arts.appendChild(sbCard);
-    }
-
-    /* Lock screen clock, PIN & pattern art (+ fingerprint unlock animation label) */
-    var hasLockArt = !!(layout.lockArt && layout.lockArt.length);
-    var fpName = theme.fpAnim && theme.fpAnim.name ? theme.fpAnim.name : '';
-    if (hasLockArt || fpName) {
-      var fpLabel = fpName ? (hasLockArt ? ' · Fingerprint FX: ' : 'Fingerprint FX: ') + fpName : '';
-      var laCard = card('Lock screen clock, PIN & pattern art', (hasLockArt ? 'Custom lock screen artwork' : '') + fpLabel);
-      if (hasLockArt) {
-        var laGrid = el('div', 'custom-strip lock-strip');
-        layout.lockArt.forEach(function (item) {
-          var fig = el('figure', 'mini-art mini-' + item[2]);
-          var dims = item[2] === 'clock' ? [360, 144] : item[2] === 'pin' ? [192, 192] : [96, 96];
-          fig.appendChild(picture(theme, item[0], theme.name + ': ' + item[1].toLowerCase(), dims[0], dims[1]));
-          fig.appendChild(el('figcaption', null, item[1]));
-          laGrid.appendChild(fig);
-        });
-        laCard.appendChild(laGrid);
-      }
-      arts.appendChild(laCard);
-    }
-
-    /* Volume & brightness pack-art bars */
+    /* 7. Volume & brightness pack-art bars (50% full + 3D module icon in dark left area)
+     *    and the full expanded One UI Volume bar panel underneath with per-pack flat icons */
     if (layout.bars && layout.bars.length) {
-      var barCard = card('Volume & brightness bars', 'Light & dark mode slider tracks');
-      var barStack = el('div', 'bar-stack');
+      var barCard = card('Volume & brightness bars', '50% filled with 3D module icons · expanded Volume panel with pack flat icons', true);
+      barCard.classList.add('art-bars');
+
+      var resolve3dBarIcon = function (modeKey, candidates) {
+        var qsPart = (modeKey === 'night' && partsByKey.qsglyph_night) ? partsByKey.qsglyph_night : partsByKey.qsglyph;
+        if (!qsPart || !W || !H) return null;
+        var idx = findNameIndex(qsPart.names, candidates);
+        return idx >= 0 ? tileFromPart(qsPart, idx) : null;
+      };
+
+      var barGrid = el('div', 'hb-modes');
       layout.bars.forEach(function (item) {
-        var fig = el('figure', 'mini-bar ' + item[2]);
-        fig.appendChild(picture(theme, item[0], theme.name + ': volume & brightness bar, ' + item[1].toLowerCase(), 640, 80));
-        fig.appendChild(el('figcaption', null, item[1]));
-        barStack.appendChild(fig);
+        var modeFile = item[0], modeLabel = item[1], modeKey = item[2];
+        var box = el('div', 'hb-mode ' + modeKey);
+        whenNear(function () { box.style.setProperty('--bar-art', cssUrl(theme, modeFile)); });
+
+        [
+          { label: 'Brightness', names: ['Brightness full', 'Brightness medium', 'Brightness low'] },
+          { label: 'Media volume', names: ['Audio media note solid', 'Musicnote small', 'Sound'] }
+        ].forEach(function (spec) {
+          var track = el('div', 'hb-track');
+          track.setAttribute('role', 'img');
+          track.setAttribute('aria-label', theme.name + ': ' + spec.label + ' bar, ' + modeLabel.toLowerCase() + ', 50% full');
+          track.title = spec.label + ' · ' + modeLabel + ' (50%)';
+
+          var dim = el('span', 'hb-dim');
+          dim.setAttribute('aria-hidden', 'true');
+          var fill = el('span', 'hb-fill');
+          fill.setAttribute('aria-hidden', 'true');
+          fill.appendChild(el('span', 'hb-fill-art'));
+          var iconWrap = el('span', 'hb-icon');
+          iconWrap.setAttribute('aria-hidden', 'true');
+          var iconSprite = resolve3dBarIcon(modeKey, spec.names);
+          if (iconSprite) iconWrap.appendChild(iconSprite);
+
+          track.appendChild(dim);
+          track.appendChild(fill);
+          track.appendChild(iconWrap);
+          box.appendChild(track);
+        });
+
+        box.appendChild(el('span', 'hb-caption', modeLabel));
+        barGrid.appendChild(box);
       });
-      barCard.appendChild(barStack);
+      barCard.appendChild(barGrid);
+
+      /* Full expanded One UI Volume bar panel underneath, using this pack's own flat icons */
+      var fqBar = layout.flatQs && layout.flatQs.length >= 4 ? layout.flatQs : null;
+      var fqCols = fqBar ? fqBar[1] : 0;
+      var fqW = fqBar ? fqCols * 60 : 0;
+      var fqH = fqBar ? fqBar[2] * 60 : 0;
+      var fqNames = fqBar ? (fqBar[3] || []) : [];
+
+      var vpSection = el('div', 'vp-section');
+      vpSection.appendChild(el('p', 'vp-heading', 'Full volume panel · ' + theme.name + ' flat icons'));
+      var vpPanels = el('div', 'vp-panels');
+      if (fqBar) sheet(vpPanels, theme, fqBar[0], false);
+
+      layout.bars.forEach(function (item) {
+        var modeFile = item[0], modeLabel = item[1], modeKey = item[2];
+        var wrap = el('div', 'vp-mode ' + modeKey);
+        whenNear(function () { wrap.style.setProperty('--bar-art', cssUrl(theme, modeFile)); });
+        detectBarWellInk(theme, modeFile, wrap);
+
+        var vpPanel = el('div', 'vp-panel ' + modeKey);
+        vpPanel.setAttribute('role', 'group');
+        vpPanel.setAttribute('aria-label', theme.name + ' full volume panel, ' + modeLabel.toLowerCase());
+
+        var vpHead = el('div', 'vp-head');
+        vpHead.appendChild(el('span', 'vp-title', 'Volume'));
+        var gear = el('span', 'vp-gear');
+        gear.setAttribute('aria-hidden', 'true');
+        gear.innerHTML = SETTINGS_GEAR_SVG;
+        vpHead.appendChild(gear);
+        vpPanel.appendChild(vpHead);
+
+        var sliders = el('div', 'vp-sliders');
+        VOLUME_PANEL_STREAMS.forEach(function (stream) {
+          var slider = el('div', 'vp-slider');
+          slider.style.setProperty('--lvl', stream.level + '%');
+          slider.title = stream.label + ' · ' + stream.level + '%';
+          slider.setAttribute('role', 'img');
+          slider.setAttribute('aria-label', stream.label + ' volume, ' + stream.level + '%');
+
+          var track = el('div', 'vp-track');
+          var dim = el('span', 'vp-dim');
+          dim.setAttribute('aria-hidden', 'true');
+          var fill = el('span', 'vp-fill');
+          fill.setAttribute('aria-hidden', 'true');
+          fill.appendChild(el('span', 'vp-fill-art'));
+          var iconWrap = el('span', 'vp-icon');
+          iconWrap.setAttribute('aria-hidden', 'true');
+          if (fqBar) {
+            var fIdx = findNameIndex(fqNames, stream.flatNames);
+            if (fIdx >= 0) {
+              iconWrap.appendChild(sprite((fIdx % fqCols) * 60, Math.floor(fIdx / fqCols) * 60, 60, fqW, fqH));
+            }
+          }
+
+          track.appendChild(dim);
+          track.appendChild(fill);
+          track.appendChild(iconWrap);
+          slider.appendChild(track);
+          sliders.appendChild(slider);
+        });
+        vpPanel.appendChild(sliders);
+        wrap.appendChild(vpPanel);
+        wrap.appendChild(el('span', 'hb-caption', modeLabel));
+        vpPanels.appendChild(wrap);
+      });
+
+      vpSection.appendChild(vpPanels);
+      barCard.appendChild(vpSection);
       arts.appendChild(barCard);
     }
 
-    /* Popup dialog / alert box art */
+    /* 8. Popup dialog / alert box art */
     if (layout.dialogBox && layout.dialogBox.length) {
-      var dlgCard = card('Popup dialog boxes', 'Light & dark mode alert frames');
+      var dlgCard = card('Popup dialog boxes', 'Light & dark mode alert frames', true);
       var dlgGrid = el('div', 'custom-strip dlg-strip');
       layout.dialogBox.forEach(function (item) {
         var fig = el('figure', 'mini-dlg ' + item[2]);
@@ -783,36 +1064,19 @@
       arts.appendChild(dlgCard);
     }
 
-    /* Application icons custom art (all 103 Samsung & Google app icons — last picture) */
+    /* 9. Application icons custom art (all 103 Samsung & Google app icons — last picture) */
     if (layout.appIcons && layout.appIcons.length >= 3) {
       var ai = layout.appIcons;
       var aiCard = card('Application icons', 'All 103 custom app icons · Samsung & Google · tap to expand', true);
       aiCard.classList.add('art-appicons');
-      var aiFig = el('figure', 'app-icons-pic');
-      aiFig.tabIndex = 0;
-      aiFig.setAttribute('role', 'button');
+      var aiFig = createMediaFigure(theme, ai[0], 'Application icons (all 103)', 'appicons', lbList, [ai[1], ai[2]]);
+      aiFig.className = 'app-icons-pic';
       aiFig.setAttribute('aria-label', 'Expand ' + theme.name + ' application icons');
-      aiFig.appendChild(picture(theme, ai[0], theme.name + ': all 103 custom application icons', ai[1], ai[2]));
-      var aiShield = el('span', 'img-shield');
-      aiShield.setAttribute('aria-hidden', 'true');
-      aiFig.appendChild(aiShield);
-      var aiZoom = el('span', 'pic-zoom');
-      aiZoom.setAttribute('aria-hidden', 'true');
-      aiZoom.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
-      aiFig.appendChild(aiZoom);
-      var aiIdx = lbList.length - 1;
-      aiFig.addEventListener('click', function () {
-        if (aiIdx >= 0) openLightbox(theme, lbList, aiIdx, aiFig);
-      });
-      aiFig.addEventListener('keydown', function (e) {
-        if ((e.key === 'Enter' || e.key === ' ') && aiIdx >= 0) {
-          e.preventDefault();
-          openLightbox(theme, lbList, aiIdx, aiFig);
-        }
-      });
       aiCard.appendChild(aiFig);
       arts.appendChild(aiCard);
     }
+
+    if (pickLook) pickLook(chosenLook, false);
     root.appendChild(arts);
 
     var foot = el('footer', 'pack-foot');
