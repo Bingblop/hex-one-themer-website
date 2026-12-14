@@ -48,7 +48,7 @@
 </head>
 <body>
 <main class="doc">
-<nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
+<nav class="top"><a href="faq.html">← Information &amp; FAQ</a></nav>
 <h1>Contact</h1>
 <p class="meta">Report a problem with Hex One Themer or send the developer a message. Replies come by email.</p>
 
@@ -61,7 +61,7 @@
 
   <div class="card note" id="issue-note"><p style="margin:0">Issue reports are posted publicly on <a href="https://github.com/Bingblop/hex-one-themer-website/issues" rel="noopener">GitHub</a> so others can follow them. Your email address is never shown there; only the developer sees it.</p></div>
   <div class="card note" id="contact-note" hidden><p style="margin:0">Your message goes privately to the developer. Nothing is posted publicly.</p></div>
-  <div class="card note" id="delete-hub-note" hidden><p style="margin:0">This request goes privately to the developer and is never posted publicly. You can also delete your Theme Library data immediately inside the Hex One Themer app. Include your 6-character creator handle and your Google Play order number (<code>GPA.…</code>) or gift code so we can find and remove your hashed records.</p></div>
+  <div class="card note" id="delete-hub-note" hidden><p style="margin:0">This request goes privately to the developer and is never posted publicly. You can also delete your Theme Library data immediately inside the Hex One Themer app. Include your 6-character creator handle and your Google Play order number (<code>GPA.…</code>) so we can find and remove your hashed records.</p></div>
 
   <div class="field">
     <label for="email">Your email address</label>
@@ -91,7 +91,7 @@
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
 </div>
-<p class="meta" style="margin-top:16px"><a href="index.html">Hex One Themer</a> · <a href="faq.html">FAQ</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="hub-rules.html">Theme Library rules</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
+<p class="meta" style="margin-top:16px"><a href="faq.html">FAQ</a> · <a href="dependencies.html">Dependencies</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms-of-service.html">Terms of service</a> · <a href="hub-rules.html">Theme Library rules</a> · <a href="https://www.reddit.com/r/HexNext/" rel="noopener">r/HexNext</a></p>
 </main>
 <script>
 (function () {
@@ -104,7 +104,7 @@
   var COPY = {
     issue: { subject: 'What went wrong, in a few words', message: 'What happened', hint: 'Which app or screen, what you expected, and what you saw instead.', button: 'Send report' },
     contact: { subject: 'Subject', message: 'Your message', hint: '', button: 'Send message' },
-    delete_hub_data: { subject: 'Creator handle (optional)', message: 'Details to locate your Theme Library data', hint: 'Include your 6-character Theme Library handle and your Google Play order number (GPA.…) or gift code.', button: 'Request data deletion' }
+    delete_hub_data: { subject: 'Creator handle (optional)', message: 'Details to locate your Theme Library data', hint: 'Include your 6-character Theme Library handle and your Google Play order number (GPA.…).', button: 'Request data deletion' }
   };
   function kind() { return form.querySelector('input[name=kind]:checked').value; }
   function apply() {
