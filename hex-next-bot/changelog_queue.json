@@ -50,6 +50,22 @@
       ],
       "version_code": 2491189,
       "source_commit": "e23e26f053ec6fde9dd6deb4319bcc1a259c876b"
+    },
+    {
+      "version": "3.1.2",
+      "received_at": "2026-12-14T14:11:54Z",
+      "changes": [
+        "⭐ Welcome to Hex One Themer 3.1.2! The entire app and in-app User Guide now speak all 9 languages seamlessly, paired with major reliability, privacy, and polish upgrades across One UI 7, 8, 8.5, 9, and 9.5.",
+        "Full 9-Language Experience Everywhere: every screen, dialog, setting, What’s New update, and the complete in-app User Guide now read naturally in English, German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, and Simplified Chinese.",
+        "Smarter Privacy & Stronger Safeguards: new one-tap AI privacy consent before using any external AI helper, private report attachments that only the developer can see, and stricter verification for every download and purchase.",
+        "Smoother Theme Restores & Backup Clarity: themes restore more reliably after device restarts, backup folders clearly show when automatic backups are active or paused, and saving or editing custom packs never loses your chosen headers, backgrounds, or icons.",
+        "Crisper Studio Previews & One UI 7–9.5 Polish: sharper Settings headers and backgrounds behind every card, cleaner Lock Screen, Clock, and notification styling across One UI 7–9.5, and snappier press-and-hold previews across all 50 packs.",
+        "Faster, More Reliable Updates & Help: improved search in the User Guide now connects directly to Report Issue / Request Feature, and every guide path matches the current Settings layout."
+      ],
+      "version_code": 2500452,
+      "source_commit": "173a6b4cc35e9e64d0158b60e7978718de84d0eb",
+      "vector_module_version": "3.20",
+      "vector_module_updated": "2026-12-14"
     }
   ]
 }
