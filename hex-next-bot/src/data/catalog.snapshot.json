@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:24:30Z",
+  "generatedAt": "2026-12-15T08:22:57Z",
   "totalPacks": 53,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -7,7 +7,7 @@
       "id": "galaxy",
       "name": "Galaxy",
       "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
-      "artVersion": "ce4f81c1",
+      "artVersion": "8084b37e",
       "colors": {
         "bg": "#05070D",
         "card": "#141A24",
@@ -98,7 +98,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c41ba7b5"
+          "hash": "87ecd140"
         },
         {
           "file": "16-app-icons.png",
@@ -171,7 +171,7 @@
       "id": "heroes",
       "name": "Heroes",
       "description": "Bold comic-book reds, royal blues, and golden yellow accents bursting with heroic energy. Clean, punchy icons pop with sharp outlines and vivid color depth.",
-      "artVersion": "5f1ab2f3",
+      "artVersion": "7276ffe7",
       "colors": {
         "bg": "#140A0B",
         "card": "#2A1416",
@@ -262,7 +262,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heroes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "42f47a4b"
+          "hash": "ca4c9eb9"
         },
         {
           "file": "16-app-icons.png",
@@ -335,7 +335,7 @@
       "id": "kameha",
       "name": "Kameha",
       "description": "Blazing orange and super-gold energy tones set against deep midnight navy. High-detail, vibrant icons bring bold contrast and crisp edges to every menu.",
-      "artVersion": "78469925",
+      "artVersion": "4a1b9953",
       "colors": {
         "bg": "#0B1530",
         "card": "#16264A",
@@ -426,7 +426,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Kameha — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d0162b62"
+          "hash": "7f9a459e"
         },
         {
           "file": "16-app-icons.png",
@@ -499,7 +499,7 @@
       "id": "anime",
       "name": "Anime",
       "description": "Vibrant neon pink, violet, and cyan stage glow paired with dreamy starlight accents. Glossy, colorful icons look crisp, playful, and sharp on every surface.",
-      "artVersion": "c02576b8",
+      "artVersion": "79c3f856",
       "colors": {
         "bg": "#140A24",
         "card": "#24143D",
@@ -590,7 +590,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Anime — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "bfdd427b"
+          "hash": "97937ed8"
         },
         {
           "file": "16-app-icons.png",
@@ -663,7 +663,7 @@
       "id": "athletics",
       "name": "Athletics",
       "description": "Stadium-night navy energized with bright orange, electric blue, and crisp lime highlights. Clean, bold icons stay super legible and sharp in both dark and light modes.",
-      "artVersion": "2632336b",
+      "artVersion": "2b496100",
       "colors": {
         "bg": "#08121F",
         "card": "#13233A",
@@ -754,7 +754,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Athletics — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "76bef548"
+          "hash": "e9b663c8"
         },
         {
           "file": "16-app-icons.png",
@@ -827,7 +827,7 @@
       "id": "beachday",
       "name": "Beach Day",
       "description": "Warm golden sand, turquoise surf, and sunny coral tones for a bright coastal feel. Cheerful, crisp icons keep every menu looking fresh, colorful, and easy to read.",
-      "artVersion": "f1dbd780",
+      "artVersion": "f4fce44c",
       "colors": {
         "bg": "#05222E",
         "card": "#0D3644",
@@ -918,7 +918,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beach Day — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3376b390"
+          "hash": "92ba6227"
         },
         {
           "file": "16-app-icons.png",
@@ -991,7 +991,7 @@
       "id": "medieval",
       "name": "Medieval",
       "description": "Rich torchlit oak, stone charcoal, royal crimson, and gleaming gold accents. Detailed crest-inspired icons bring warm depth and sharp clarity across the interface.",
-      "artVersion": "943f498f",
+      "artVersion": "c910386a",
       "colors": {
         "bg": "#17110B",
         "card": "#2A2016",
@@ -1082,7 +1082,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Medieval — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4cbd27e1"
+          "hash": "1fd6b1a4"
         },
         {
           "file": "16-app-icons.png",
@@ -1155,7 +1155,7 @@
       "id": "aquatica",
       "name": "Aquatica",
       "description": "Deep ocean blues illuminated by glowing teal reefs and soft coral highlights. Luminous, crisp icons stay vivid and easy to spot on both dark and light panels.",
-      "artVersion": "cbe85741",
+      "artVersion": "beb9c7fa",
       "colors": {
         "bg": "#021A2B",
         "card": "#082D45",
@@ -1246,7 +1246,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Aquatica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "df7e71ff"
+          "hash": "33cacdaf"
         },
         {
           "file": "16-app-icons.png",
@@ -1319,7 +1319,7 @@
       "id": "rainforest",
       "name": "Rainforest",
       "description": "Deep canopy greens paired with bright lime foliage and warm tropical amber accents. Lush, sharp multicolor icons bring rich color and crisp detail to every screen.",
-      "artVersion": "cd280955",
+      "artVersion": "821c467f",
       "colors": {
         "bg": "#08190F",
         "card": "#12301C",
@@ -1410,7 +1410,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rainforest — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "99505da4"
+          "hash": "548fa1ef"
         },
         {
           "file": "16-app-icons.png",
@@ -1483,7 +1483,7 @@
       "id": "arcticfreeze",
       "name": "Arctic Freeze",
       "description": "Crystalline ice blues, polar navy, and frosted aurora violet highlights. Clean, razor-sharp icons gleam with cool contrast across dark and light menus.",
-      "artVersion": "c792291f",
+      "artVersion": "09937a40",
       "colors": {
         "bg": "#061226",
         "card": "#10223F",
@@ -1574,7 +1574,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Arctic Freeze — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "cc61cc5a"
+          "hash": "a832f2d6"
         },
         {
           "file": "16-app-icons.png",
@@ -1647,7 +1647,7 @@
       "id": "fluffkins",
       "name": "Fluffkins",
       "description": "Cozy pastel pinks, soft lavender, and sky-blue cloud tones with warm plush charm. Cute, bright icons stay clean, sharp, and effortless to read everywhere.",
-      "artVersion": "146c4e35",
+      "artVersion": "7879eeb7",
       "colors": {
         "bg": "#231A2A",
         "card": "#352841",
@@ -1738,7 +1738,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fluffkins — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "77a8f05e"
+          "hash": "04852910"
         },
         {
           "file": "16-app-icons.png",
@@ -1811,7 +1811,7 @@
       "id": "galactica",
       "name": "Galactica",
       "description": "Swirling violet nebulae, magenta starfields, and cosmic cyan accents on deep space black. Vivid, sharp icons shine with rich glow and crisp legibility.",
-      "artVersion": "a73ea958",
+      "artVersion": "09b474af",
       "colors": {
         "bg": "#0A0520",
         "card": "#1A1038",
@@ -1902,7 +1902,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galactica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "668279bc"
+          "hash": "73286a6c"
         },
         {
           "file": "16-app-icons.png",
@@ -1975,7 +1975,7 @@
       "id": "magical",
       "name": "Magical",
       "description": "Enchanted midnight purples accented with sparkling gold and dreamy pastel rose. Crisp, luminous icons give every menu a bright storybook shimmer.",
-      "artVersion": "a09e0514",
+      "artVersion": "30d799e0",
       "colors": {
         "bg": "#110A2C",
         "card": "#221748",
@@ -2066,7 +2066,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Magical — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b46d372d"
+          "hash": "27539ed2"
         },
         {
           "file": "16-app-icons.png",
@@ -2139,7 +2139,7 @@
       "id": "america",
       "name": "America",
       "description": "Classic midnight blue, bold crimson red, and crisp starlight white with festive energy. Clean, high-contrast icons stand out sharply across every screen.",
-      "artVersion": "3b766918",
+      "artVersion": "1e824d6b",
       "colors": {
         "bg": "#0A1630",
         "card": "#14254A",
@@ -2230,7 +2230,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "America — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "2d9e0eef"
+          "hash": "788a4b50"
         },
         {
           "file": "16-app-icons.png",
@@ -2303,7 +2303,7 @@
       "id": "earth",
       "name": "Earth",
       "description": "Deep orbital blues and lush emerald greens bathed in warm sunrise light. Crisp, natural multicolor icons bring clean balance and clarity to dark and light views.",
-      "artVersion": "1cb2de39",
+      "artVersion": "b984f309",
       "colors": {
         "bg": "#04121E",
         "card": "#0C2434",
@@ -2394,7 +2394,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Earth — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f518111b"
+          "hash": "e9fa8c4c"
         },
         {
           "file": "16-app-icons.png",
@@ -2467,7 +2467,7 @@
       "id": "bluedudes",
       "name": "Blue Dudes",
       "description": "Playful sky-blue and storybook forest tones accented with bright mushroom reds and soft white. Cheerful, sharp icons keep every row colorful and easy to scan.",
-      "artVersion": "2d00e38e",
+      "artVersion": "8ebee114",
       "colors": {
         "bg": "#071A33",
         "card": "#0F2B52",
@@ -2558,7 +2558,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Blue Dudes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "233cdd5e"
+          "hash": "b4dbdf7e"
         },
         {
           "file": "16-app-icons.png",
@@ -2631,7 +2631,7 @@
       "id": "nostalgia",
       "name": "Nostalgia",
       "description": "Bold 90s throwback purples paired with electric orange, bright lime, and teal pops. Fun, high-contrast icons stay crisp and punchy across every menu.",
-      "artVersion": "02d3f6de",
+      "artVersion": "d5285b03",
       "colors": {
         "bg": "#1A0F2E",
         "card": "#2A1A4A",
@@ -2722,7 +2722,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Nostalgia — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e454da35"
+          "hash": "b26430ab"
         },
         {
           "file": "16-app-icons.png",
@@ -2795,7 +2795,7 @@
       "id": "videogames1",
       "name": "Video Games 1",
       "description": "Bright retro-arcade reds, sunny gold coins, and vivid primary colors on deep navy. Sharp, playful icons pop with crisp edges and cheerful clarity.",
-      "artVersion": "df69c0fd",
+      "artVersion": "af32847e",
       "colors": {
         "bg": "#0E1B3D",
         "card": "#18295C",
@@ -2886,7 +2886,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 1 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "782844b6"
+          "hash": "c79d0769"
         },
         {
           "file": "16-app-icons.png",
@@ -2959,7 +2959,7 @@
       "id": "videogames2",
       "name": "Video Games 2",
       "description": "Cinematic midnight blues lit by electric cyan glow and cool metallic tones. Sleek, high-detail icons stay razor-sharp and readable on dark and light screens.",
-      "artVersion": "6ac52c46",
+      "artVersion": "46c30510",
       "colors": {
         "bg": "#05070F",
         "card": "#0E1630",
@@ -3050,7 +3050,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 2 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3ddf7992"
+          "hash": "85ba2595"
         },
         {
           "file": "16-app-icons.png",
@@ -3123,7 +3123,7 @@
       "id": "pocketmonsters",
       "name": "Poke",
       "description": "Energetic cobalt blues, bright lightning yellow, and fiery red adventure accents. Crisp, vibrant multicolor icons look lively and unmistakable across every screen.",
-      "artVersion": "10fbc2a3",
+      "artVersion": "81f7f792",
       "colors": {
         "bg": "#101426",
         "card": "#1C2340",
@@ -3214,7 +3214,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Poke — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0b168d04"
+          "hash": "16e284a4"
         },
         {
           "file": "16-app-icons.png",
@@ -3287,7 +3287,7 @@
       "id": "weather",
       "name": "Weather",
       "description": "Stormy slate blues lit by sky cyan and bright golden sunbreaks. Clean, sharp icons bring crisp contrast and an airy, polished look to every menu.",
-      "artVersion": "daa42860",
+      "artVersion": "48dc396f",
       "colors": {
         "bg": "#0B1626",
         "card": "#14263F",
@@ -3378,7 +3378,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Weather — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e3418ba6"
+          "hash": "028b1eb3"
         },
         {
           "file": "16-app-icons.png",
@@ -3451,7 +3451,7 @@
       "id": "autumn",
       "name": "Autumn",
       "description": "Cozy espresso browns warmed by maple orange, crimson leaf reds, and golden amber. Rich, crisp icons deliver inviting seasonal color with sharp clarity.",
-      "artVersion": "809279c7",
+      "artVersion": "e393e9a5",
       "colors": {
         "bg": "#1C0F08",
         "card": "#2E1A0F",
@@ -3542,7 +3542,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Autumn — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "dffd50e4"
+          "hash": "eedd5096"
         },
         {
           "file": "16-app-icons.png",
@@ -3615,7 +3615,7 @@
       "id": "junkfood",
       "name": "Junkfood",
       "description": "Sweet berry plum paired with cotton-candy pink, mint, and glossy sprinkle colors. Bright, playful icons pop with clean shapes and crisp detail.",
-      "artVersion": "92f18259",
+      "artVersion": "41a12bf0",
       "colors": {
         "bg": "#24101E",
         "card": "#3A1A30",
@@ -3706,7 +3706,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Junkfood — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a45f02bb"
+          "hash": "d7bccf23"
         },
         {
           "file": "16-app-icons.png",
@@ -3779,7 +3779,7 @@
       "id": "luxurycars",
       "name": "Luxury Cars",
       "description": "Sleek carbon black accented with gleaming champagne gold and glossy crimson highlights. Ultra-clean, refined icons deliver sharp contrast and a high-end finish.",
-      "artVersion": "ff8ec632",
+      "artVersion": "b5e9491a",
       "colors": {
         "bg": "#08080A",
         "card": "#16161A",
@@ -3870,7 +3870,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Luxury Cars — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "39ce8194"
+          "hash": "c39b8ae1"
         },
         {
           "file": "16-app-icons.png",
@@ -3943,7 +3943,7 @@
       "id": "heartattack",
       "name": "Heart Attack",
       "description": "Bold diner reds, warm cheddar gold, and rich dark espresso backdrops. Vivid, crisp icons pack punchy color and sharp detail into every menu.",
-      "artVersion": "1b468683",
+      "artVersion": "a8ed16ff",
       "colors": {
         "bg": "#1F0A08",
         "card": "#35130F",
@@ -4034,7 +4034,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heart Attack — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "70b2615e"
+          "hash": "097dc627"
         },
         {
           "file": "16-app-icons.png",
@@ -4107,7 +4107,7 @@
       "id": "sky",
       "name": "Sky",
       "description": "Calm azure and powder blues brightened by soft cloud whites and warm golden sunbeams. Crisp, airy icons keep both dark and light screens clean and effortless to read.",
-      "artVersion": "1fcc014e",
+      "artVersion": "7c72794a",
       "colors": {
         "bg": "#071A33",
         "card": "#102B4F",
@@ -4198,7 +4198,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Sky — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f4223991"
+          "hash": "626a9958"
         },
         {
           "file": "16-app-icons.png",
@@ -4271,7 +4271,7 @@
       "id": "upsetbirds",
       "name": "Upset Birds",
       "description": "Lively navy skies paired with bold cartoon red, sunny yellow, and sky-blue pops. Crisp, expressive icons stand out immediately with clean lines and vivid color.",
-      "artVersion": "706ecaf1",
+      "artVersion": "c9440cb4",
       "colors": {
         "bg": "#101A2E",
         "card": "#1C2B48",
@@ -4362,7 +4362,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Upset Birds — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1f15e68b"
+          "hash": "5e950a01"
         },
         {
           "file": "16-app-icons.png",
@@ -4435,7 +4435,7 @@
       "id": "zombieplanters",
       "name": "Zombie Planters",
       "description": "Playful midnight garden greens lit by neon leaf lime and sunny marigold accents. Bold, sharp icons bring punchy color and crisp clarity to every screen.",
-      "artVersion": "56622ca3",
+      "artVersion": "d9c6b865",
       "colors": {
         "bg": "#12201A",
         "card": "#1E3328",
@@ -4526,7 +4526,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Zombie Planters — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e294590a"
+          "hash": "774c60f3"
         },
         {
           "file": "16-app-icons.png",
@@ -4599,7 +4599,7 @@
       "id": "fantasy",
       "name": "Fantasy",
       "description": "Deep emerald forest tones enriched with antique gold and warm ember orange. Rich, crisp icons pair atmospheric color with sharp, clean legibility.",
-      "artVersion": "6fa57025",
+      "artVersion": "12db0235",
       "colors": {
         "bg": "#0F1A14",
         "card": "#1B2C22",
@@ -4690,7 +4690,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fantasy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "6d305d09"
+          "hash": "3407c761"
         },
         {
           "file": "16-app-icons.png",
@@ -4763,7 +4763,7 @@
       "id": "mmo",
       "name": "MMO",
       "description": "Deep midnight navy paired with glowing quest gold, royal blue, and bold crimson banners. Crisp, chunky multicolor icons stand out clearly across dark and light screens.",
-      "artVersion": "8e343dfd",
+      "artVersion": "9aef2834",
       "colors": {
         "bg": "#0E1424",
         "card": "#1A2440",
@@ -4854,7 +4854,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "MMO — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "9d00997f"
+          "hash": "7a55e506"
         },
         {
           "file": "16-app-icons.png",
@@ -4927,7 +4927,7 @@
       "id": "ff",
       "name": "FF",
       "description": "Deep sapphire blues accented with luminous crystal cyan and soft silver-violet light. Crisp, elegant icons shine with clean contrast and refined detail.",
-      "artVersion": "8b3b8473",
+      "artVersion": "27aa4540",
       "colors": {
         "bg": "#0A1030",
         "card": "#141E4A",
@@ -5018,7 +5018,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "FF — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "75152b06"
+          "hash": "c2a270b9"
         },
         {
           "file": "16-app-icons.png",
@@ -5091,7 +5091,7 @@
       "id": "pixelized",
       "name": "Pixelized",
       "description": "Clean dark charcoal and crisp light surfaces accented with soft sky blue and fresh mint green. Minimal, sharp icons keep every menu sleek, balanced, and easy to scan.",
-      "artVersion": "f1cef13d",
+      "artVersion": "726c967c",
       "colors": {
         "bg": "#131314",
         "card": "#1E1F20",
@@ -5182,7 +5182,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Pixelized — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4e702c68"
+          "hash": "37a03f4f"
         },
         {
           "file": "16-app-icons.png",
@@ -5260,7 +5260,7 @@
       "id": "miui",
       "name": "Moo Moo",
       "description": "Smooth slate charcoal paired with lively tangerine orange and crisp aqua accents. Clean, bright icons stay bold, modern, and effortless to read.",
-      "artVersion": "00889ced",
+      "artVersion": "9e058e34",
       "colors": {
         "bg": "#262A2E",
         "card": "#30353A",
@@ -5351,7 +5351,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Moo Moo — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f51bcc6b"
+          "hash": "76b42d5d"
         },
         {
           "file": "16-app-icons.png",
@@ -5429,7 +5429,7 @@
       "id": "apples",
       "name": "Apples",
       "description": "True-black dark mode and bright clean light mode paired with vibrant ocean blue and fresh green. Glossy, super-crisp icons bring sharp polish to every screen.",
-      "artVersion": "682312ab",
+      "artVersion": "25a894be",
       "colors": {
         "bg": "#000000",
         "card": "#1C1C1E",
@@ -5520,7 +5520,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Apples — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "92f4c1b0"
+          "hash": "248c4bbb"
         },
         {
           "file": "16-app-icons.png",
@@ -5598,7 +5598,7 @@
       "id": "color",
       "name": "Color",
       "description": "Crisp obsidian and pure white surfaces brightened with fresh emerald green and vivid sky blue. Clean, balanced icons pop with sharp shapes and high clarity.",
-      "artVersion": "511a53a3",
+      "artVersion": "637a0fc6",
       "colors": {
         "bg": "#0F1110",
         "card": "#1B1E1C",
@@ -5689,7 +5689,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Color — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d11a6a2c"
+          "hash": "516c4adb"
         },
         {
           "file": "16-app-icons.png",
@@ -5767,7 +5767,7 @@
       "id": "hyper",
       "name": "Hyper",
       "description": "Pure-black surfaces lit by electric royal blue and energetic orange accents. Smooth, glowing icons stay ultra-crisp and vibrant across both dark and light screens.",
-      "artVersion": "832ae316",
+      "artVersion": "e72ef57e",
       "colors": {
         "bg": "#000000",
         "card": "#1A1A1C",
@@ -5858,7 +5858,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Hyper — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e00d69b3"
+          "hash": "e5882906"
         },
         {
           "file": "16-app-icons.png",
@@ -5936,7 +5936,7 @@
       "id": "computer",
       "name": "Computer",
       "description": "Cool graphite darks and clean light surfaces accented with luminous sky blue and fresh green. Frosted, sharp icons bring crisp clarity and a sleek desktop feel.",
-      "artVersion": "fc07b61b",
+      "artVersion": "2331ec52",
       "colors": {
         "bg": "#202020",
         "card": "#2B2B2B",
@@ -6027,7 +6027,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Computer — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a8c7ac01"
+          "hash": "37a33184"
         },
         {
           "file": "16-app-icons.png",
@@ -6105,7 +6105,7 @@
       "id": "mac",
       "name": "Mactop",
       "description": "Refined graphite gray paired with smooth periwinkle indigo and warm amber accents. Glossy, clean icons deliver razor-sharp detail and calm contrast everywhere.",
-      "artVersion": "fbd4933e",
+      "artVersion": "8181a8d8",
       "colors": {
         "bg": "#1E1E1E",
         "card": "#2A2A2C",
@@ -6196,7 +6196,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Mactop — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "2edd2c63"
+          "hash": "a3e4b096"
         },
         {
           "file": "16-app-icons.png",
@@ -6274,7 +6274,7 @@
       "id": "fruity",
       "name": "Fruity Tooty",
       "description": "Deep berry purple energized with juicy citrus orange, zesty lime, and bright melon hues. Crisp, vibrant icons look fresh, colorful, and super clear on every screen.",
-      "artVersion": "b212a95b",
+      "artVersion": "44ddef45",
       "colors": {
         "bg": "#1B1026",
         "card": "#291A37",
@@ -6365,7 +6365,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fruity Tooty — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1533d5c8"
+          "hash": "9fd727e3"
         },
         {
           "file": "16-app-icons.png",
@@ -6443,7 +6443,7 @@
       "id": "beanie",
       "name": "Beanie",
       "description": "Warm plum tones brightened by soft rose pink and playful pastel lavender accents. Cozy, crisp icons keep every menu friendly, colorful, and sharp.",
-      "artVersion": "9cd9c224",
+      "artVersion": "2c41231e",
       "colors": {
         "bg": "#1F1626",
         "card": "#2C2036",
@@ -6534,7 +6534,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beanie — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "167dafac"
+          "hash": "b7fa8a0a"
         },
         {
           "file": "16-app-icons.png",
@@ -6612,7 +6612,7 @@
       "id": "stoneage",
       "name": "Stone Age",
       "description": "Warm earth browns and carved sandstone tones accented with fiery orange and turquoise. Bold, high-contrast icons stand out with crisp edges and rugged warmth.",
-      "artVersion": "c9321d75",
+      "artVersion": "5511abac",
       "colors": {
         "bg": "#231D17",
         "card": "#322A21",
@@ -6703,7 +6703,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Stone Age — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a2743d5d"
+          "hash": "0a41bbbd"
         },
         {
           "file": "16-app-icons.png",
@@ -6781,7 +6781,7 @@
       "id": "future",
       "name": "Future",
       "description": "Retro-futuristic midnight navy lit by bright atomic teal and warm coral accents. Sleek, sharp icons bring clean lines and vivid contrast across dark and light screens.",
-      "artVersion": "ea164b35",
+      "artVersion": "0929ed91",
       "colors": {
         "bg": "#101A2E",
         "card": "#1A2740",
@@ -6872,7 +6872,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Future — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "6d4dde3a"
+          "hash": "58b9cae6"
         },
         {
           "file": "16-app-icons.png",
@@ -6950,7 +6950,7 @@
       "id": "oz",
       "name": "Oz",
       "description": "Deep emerald greens sparkling with vivid jewel tones, ruby red, and bright rose highlights. Crisp, radiant icons shine with rich color and sharp definition.",
-      "artVersion": "ab9bfa03",
+      "artVersion": "f16b9f06",
       "colors": {
         "bg": "#0B1F16",
         "card": "#143024",
@@ -7041,7 +7041,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Oz — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0c809fe8"
+          "hash": "64d94dd5"
         },
         {
           "file": "16-app-icons.png",
@@ -7119,7 +7119,7 @@
       "id": "steroids",
       "name": "Steroids",
       "description": "Bold midnight slate energized by vivid electric blue and bright emerald accents. Chunky, glossy 3D-style icons pop with ultra-sharp depth and crystal-clear contrast.",
-      "artVersion": "1fbf07b4",
+      "artVersion": "c422ccc0",
       "colors": {
         "bg": "#0B0E14",
         "card": "#171C26",
@@ -7210,7 +7210,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Steroids — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f426afad"
+          "hash": "7308fb8b"
         },
         {
           "file": "16-app-icons.png",
@@ -7288,7 +7288,7 @@
       "id": "oceanlife",
       "name": "Ocean Life",
       "description": "Open-water navy illuminated by bright surf cyan and warm sunlit coral hues. Clean, crisp icons stay refreshing, colorful, and easy to read on every panel.",
-      "artVersion": "b666cf95",
+      "artVersion": "731116b5",
       "colors": {
         "bg": "#061A2E",
         "card": "#0E2A45",
@@ -7379,7 +7379,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Ocean Life — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "2abcb274"
+          "hash": "c6d511ff"
         },
         {
           "file": "16-app-icons.png",
@@ -7457,7 +7457,7 @@
       "id": "safari",
       "name": "Safari",
       "description": "Rich savanna earth tones accented with warm sunset amber and fresh acacia green. Warm, crisp icons bring bold contrast and natural clarity to every screen.",
-      "artVersion": "2bb82366",
+      "artVersion": "1316d6a5",
       "colors": {
         "bg": "#1F150D",
         "card": "#2E2116",
@@ -7548,7 +7548,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Safari — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "aadde70d"
+          "hash": "08c73b82"
         },
         {
           "file": "16-app-icons.png",
@@ -7626,7 +7626,7 @@
       "id": "overdrive",
       "name": "Overdrive",
       "description": "Midnight black-navy charged with neon racing green and electric cyan highlights. Razor-sharp glowing icons deliver high-voltage contrast across dark and light modes.",
-      "artVersion": "6e6a1de4",
+      "artVersion": "0b2dd11f",
       "colors": {
         "bg": "#090B12",
         "card": "#151A26",
@@ -7717,7 +7717,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Overdrive — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1b1809f0"
+          "hash": "a1de3450"
         },
         {
           "file": "16-app-icons.png",
@@ -7795,7 +7795,7 @@
       "id": "afterglow",
       "name": "Afterglow",
       "description": "Smooth twilight charcoal glowing with soft periwinkle blue and warm coral-pink light. Sleek, crisp icons pair subtle neon edges with effortless readability.",
-      "artVersion": "c05769ab",
+      "artVersion": "27e6400c",
       "colors": {
         "bg": "#1B1D22",
         "card": "#24272D",
@@ -7886,7 +7886,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Afterglow — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b009f76f"
+          "hash": "904865d0"
         },
         {
           "file": "16-app-icons.png",
@@ -7964,7 +7964,7 @@
       "id": "rockpaperscissors",
       "name": "Rock Paper Scissors",
       "description": "Pure obsidian black cut through with punchy neon lime and warm gold accents. Ultra-sharp line icons glow brightly with bold contrast on every screen.",
-      "artVersion": "f1e0a299",
+      "artVersion": "10749578",
       "colors": {
         "bg": "#050506",
         "card": "#16171F",
@@ -8055,7 +8055,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rock Paper Scissors — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a50101c7"
+          "hash": "de43b925"
         },
         {
           "file": "16-app-icons.png",
@@ -8133,7 +8133,7 @@
       "id": "titanium",
       "name": "Titanium",
       "description": "Stealth true black accented with brushed warm titanium gold and muted olive green. Ultra-clean, precision icons look crisp, understated, and razor-sharp.",
-      "artVersion": "0ce3303d",
+      "artVersion": "39bfb6a8",
       "colors": {
         "bg": "#000000",
         "card": "#141412",
@@ -8224,7 +8224,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Titanium — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7fb92a8b"
+          "hash": "35a4a7a2"
         },
         {
           "file": "16-app-icons.png",
@@ -8302,7 +8302,7 @@
       "id": "parasite",
       "name": "Parasite",
       "description": "Moody charcoal ink-wash textures and deep teal smoke on pitch-black surfaces, sparked with electric cyan-blue and bright mint highlights. Razor-sharp neon icons leap off every dark and light screen.",
-      "artVersion": "4b9ff071",
+      "artVersion": "90a9844a",
       "colors": {
         "bg": "#000000",
         "card": "#060F19",
@@ -8393,7 +8393,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Parasite — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3b480685"
+          "hash": "41f6452d"
         },
         {
           "file": "16-app-icons.png",
@@ -8471,7 +8471,7 @@
       "id": "aosp",
       "name": "AOSP",
       "description": "Deep ocean-teal wave tones paired with classic charcoal, clean white, and vibrant Android blue accents. Ultra-clean, sharp icons keep every menu minimal, timeless, and effortless to read.",
-      "artVersion": "4dd20c4d",
+      "artVersion": "2a1ee4ca",
       "colors": {
         "bg": "#16191D",
         "card": "#242A30",
@@ -8562,7 +8562,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "AOSP — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4f2c9bb8"
+          "hash": "60c7a2ff"
         },
         {
           "file": "16-app-icons.png",
@@ -8640,7 +8640,7 @@
       "id": "picasso",
       "name": "Picasso",
       "description": "Sleek dark monochrome geometry contrasted with bold neon lime, bright aqua, and vivid gallery colors. Striking, ultra-crisp multicolor icons bring high-energy clarity to every screen.",
-      "artVersion": "0ffde102",
+      "artVersion": "1b4f112c",
       "colors": {
         "bg": "#060609",
         "card": "#16161B",
@@ -8731,7 +8731,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Picasso — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7a161ec3"
+          "hash": "79560742"
         },
         {
           "file": "16-app-icons.png",
