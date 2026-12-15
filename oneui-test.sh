@@ -1,9 +1,9 @@
 #!/system/bin/sh
-# Hex Next: One UI compatibility test for volunteer testers (One UI 7 and One UI 8, root required).
+# Hex One Themer: One UI compatibility test for volunteer testers (One UI 7 and One UI 8, root required).
 #
 # What it does
 #   Reads technical facts about this phone's Samsung system apps (resource tables, Samsung's own
-#   color palette overlays, System UI class names), copies Hex Next's own scan and apply logs when
+#   color palette overlays, System UI class names), copies Hex One Themer's own scan and apply logs when
 #   the app is installed, takes a few screenshots of system screens in light and dark mode, and
 #   packs everything into ONE file in the Downloads folder.
 #
@@ -14,10 +14,11 @@
 # What it never reads
 #   Photos, messages, contacts, accounts, passwords, notifications, or the list of installed apps.
 #   Anything that would name another app is left out or replaced with "(app)": overlays of apps
-#   outside Android, Samsung and Google, Hex Next's App icons overlays (HexNextIcons_<app>) and
+#   outside Android, Samsung and Google, Hex One Themer's App icons overlays (HexNextIcons_<app>) and
 #   the log lines about them (version 3, round-4 review); other apps' overlays on system apps,
 #   their overlay files, the words on screen in the layout dumps, and root module names other than
-#   LSPosed, Zygisk and Hex Next's own (version 4, 2.6.3 bug check).
+#   LSPosed, Zygisk and Hex One Themer's own (version 4, 2.6.3 bug check); SemWT_/HexNext_ third-party
+#   targets, compact single-line ApplyReport JSON fields, and start-of-line emails (version 6).
 #
 # How a tester runs it (Termux, one line):
 #   curl -fsSL https://hex-one-themer.com/oneui-test.sh -o t.sh && su -c "sh $PWD/t.sh"
@@ -30,7 +31,7 @@
 # Written for /system/bin/sh (mksh) and the tools every Android 15+ phone has. Keep it that way:
 # no bash, no Termux packages.
 
-SCRIPT_VERSION=5
+SCRIPT_VERSION=6
 
 PATH=/system/bin:/system/xbin:/vendor/bin:/apex/com.android.art/bin:$PATH
 export PATH
@@ -95,8 +96,8 @@ clean() { printf '%s' "$1" | tr -c 'A-Za-z0-9._-' '_'; }
 # System packages may be named; any other app may not (it would say which apps are installed).
 SYSTEM_PKG='^(android|android\.[A-Za-z0-9_.]+|com\.android\.[A-Za-z0-9_.]+|com\.samsung\.[A-Za-z0-9_.]+|com\.sec\.[A-Za-z0-9_.]+|com\.google\.android\.[A-Za-z0-9_.]+|com\.hexnext\.[A-Za-z0-9_.]+)$'
 # names_other_app <text>: true when the text names a package outside Android, Samsung, Google and
-# Hex Next. Code and file names that look like packages (java.lang.Error, base.apk) do not count,
-# nor do the libraries System UI, Hex Next and its module run (Lottie, Dagger, Guava, Shizuku's
+# Hex One Themer. Code and file names that look like packages (java.lang.Error, base.apk) do not count,
+# nor do the libraries System UI, Hex One Themer and its module run (Lottie, Dagger, Guava, Shizuku's
 # code, the Xposed and LSPosed frames of a hook): a crash's frames name them. A file name has one
 # dot ("com.example.art" is an app); only native libraries and jars may have more. A name may end
 # a sentence ("Unknown package: com.example.app.").
@@ -115,28 +116,48 @@ only_system_lines() {
 }
 # no_posting_app: System UI's crash lines with the app a notification came from written "(app)"
 # (pkg=, opPkg=, "package <name>" and the |<name>| of a notification key), unless it is Android,
-# Samsung, Google or Hex Next. An e-mail address, or a chat id in a notification's tag (a phone
+# Samsung, Google or Hex One Themer. An e-mail address, or a chat id in a notification's tag (a phone
 # number, then @ and the chat service's host), is written "(id)".
 no_posting_app() {
   sed -E -e 's/(pkg=|opPkg=|packageName=|package=|package |[|])((android|com\.android\.[A-Za-z0-9_.]+|com\.samsung\.[A-Za-z0-9_.]+|com\.sec\.[A-Za-z0-9_.]+|com\.google\.android\.[A-Za-z0-9_.]+|com\.hexnext\.[A-Za-z0-9_.]+)([^A-Za-z0-9_.]|$))/\1@HN_KEEP@\2/g' \
     -e 's/(pkg=|opPkg=|packageName=|package=|package |[|])[a-z][a-z0-9_]*([.][A-Za-z0-9_]+)+/\1(app)/g' \
     -e 's/@HN_KEEP@//g' \
-    -e 's/([^@A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*([.][A-Za-z0-9-]+)+([^@A-Za-z0-9-]|$)/\1(id)\3/g'
+    -e 's/(^|[^@A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*([.][A-Za-z0-9-]+)+([^@A-Za-z0-9-]|$)/\1(id)\3/g' \
+    -e 's/(^|[^@A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*([.][A-Za-z0-9-]+)+([^@A-Za-z0-9-]|$)/\1(id)\3/g'
 }
-# no_app_names: Hex Next's own files, with App icons overlay names and other apps' targets
-# replaced by "(app)" and its icon pass log entries (which list apps) left out. Hex Next's JSON
-# writes / as \/ (Android's org.json), so that is read as / first, or no path rule would match.
+# no_app_names: Hex One Themer's own files, with App icons overlay names and other apps' targets
+# replaced by "(app)" and its icon pass log entries (which list apps) left out. Android's org.json
+# writes / as \/, so that is read as / first, or no path rule would match. Every JSON field rule
+# operates per token rather than negating whole lines, so compact single-line ApplyReport JSON
+# with both system and third-party targets redacts every third-party entry.
 no_app_names() {
   grep -v -E '"message": ?"(app icon |applyIconOverlays)' |
     sed -E -e 's#\\/#/#g' \
       -e 's/HexNextIcons_[A-Za-z0-9_.]+/HexNextIcons_(app)/g' \
-      -e '/"target": ?"(android"|com\.android\.|com\.samsung\.|com\.sec\.|com\.google\.android\.|")/!s/"target": ?"[^"]*"/"target": "(app)"/g' \
-      -e '/"overlayId": ?"(android[:"]|com\.android\.|com\.samsung\.|com\.sec\.|com\.google\.android\.)/!s/"overlayId": ?"[^"]*"/"overlayId": "(app)"/g' \
-      -e '/ -> (android|com\.android\.[A-Za-z0-9_.]+|com\.samsung\.[A-Za-z0-9_.]+|com\.sec\.[A-Za-z0-9_.]+|com\.google\.android\.[A-Za-z0-9_.]+)$/!s/ -> [A-Za-z0-9_.]+$/ -> (app)/' \
+      -e 's/(SemWT_)((android|com\.android\.[A-Za-z0-9_.]+|com\.samsung\.[A-Za-z0-9_.]+|com\.sec\.[A-Za-z0-9_.]+|com\.google\.android\.[A-Za-z0-9_.]+|com\.hexnext\.[A-Za-z0-9_.]+)([^A-Za-z0-9_.]|$))/\1@HN_KEEP@\2/g' \
+      -e 's/SemWT_[A-Za-z0-9_.]+/SemWT_(app)/g' \
+      -e 's/@HN_KEEP@//g' \
+      -e 's/(HexNext(Values|Fingerprint)?_)((android|com[._]android[._][A-Za-z0-9_.]+|com[._]samsung[._][A-Za-z0-9_.]+|com[._]sec[._][A-Za-z0-9_.]+|com[._]google[._]android[._][A-Za-z0-9_.]+|com[._]hexnext[._][A-Za-z0-9_.]+)([^A-Za-z0-9_.]|$))/\1@HN_KEEP@\3/g' \
+      -e 's/(HexNext(Values|Fingerprint)?_)([A-Za-z0-9]+[._][A-Za-z0-9_.]+|[._][A-Za-z0-9_.]+)/\1(app)/g' \
+      -e 's/@HN_KEEP@//g' \
+      -e 's/"target"(: ?"(android|com\.android\.[^"]*|com\.samsung\.[^"]*|com\.sec\.[^"]*|com\.google\.android\.[^"]*|com\.hexnext\.[^"]*)?")/"target"@HN_KEEP@\1/g' \
+      -e 's/"target": ?"[^"]+"/"target": "(app)"/g' \
+      -e 's/@HN_KEEP@//g' \
+      -e 's/"(overlayId|overlay)"(: ?"(android|android:[^"]*|com\.android\.[^"]*|com\.samsung\.[^"]*|com\.sec\.[^"]*|com\.google\.android\.[^"]*|com\.hexnext\.[^"]*)")/"\1"@HN_KEEP@\2/g' \
+      -e 's/"(overlayId|overlay)": ?"[^"]+"/"\1": "(app)"/g' \
+      -e 's/@HN_KEEP@//g' \
+      -e ':pt' \
+      -e 's/("pendingTargets": ?\[[^]]*)"(android|com\.android\.[^"]*|com\.samsung\.[^"]*|com\.sec\.[^"]*|com\.google\.android\.[^"]*|com\.hexnext\.[^"]*)"/\1@HN_PT1@\2@HN_PT2@/; t pt' \
+      -e ':pr' \
+      -e 's/("pendingTargets": ?\[[^]]*)"[^"]+"/\1@HN_PT1@(app)@HN_PT2@/; t pr' \
+      -e 's/@HN_PT[12]@/"/g' \
+      -e 's/( -> )((android|com\.android\.[A-Za-z0-9_.]+|com\.samsung\.[A-Za-z0-9_.]+|com\.sec\.[A-Za-z0-9_.]+|com\.google\.android\.[A-Za-z0-9_.]+|com\.hexnext\.[A-Za-z0-9_.]+)([^A-Za-z0-9_.]|$))/\1@HN_KEEP@\2/g' \
+      -e 's/ -> [A-Za-z0-9_.]+/ -> (app)/g' \
+      -e 's/@HN_KEEP@//g' \
       -e 's#/data/app/[^"[:space:]]*#/data/app/(left out)#g' \
-      -e 's#/data/resource-cache/((android|com\.android|com\.samsung|com\.sec|com\.google\.android|com\.hexnext)[.-])#@HN_KEEP@\1#g' \
+      -e 's#/data/resource-cache/((android|com\.android|com\.samsung|com\.sec|com\.google\.android|com\.hexnext)[.-])#@HN_RC@\1#g' \
       -e 's#/data/resource-cache/[^"[:space:]]*#/data/resource-cache/(app)#g' \
-      -e 's#@HN_KEEP@#/data/resource-cache/#g'
+      -e 's#@HN_RC@#/data/resource-cache/#g'
 }
 
 STEPS=6
@@ -156,7 +177,7 @@ ANDROID=$(getprop ro.build.version.release 2>/dev/null)
 # Start on an empty window, so the first picture shows this test and nothing typed before it.
 [ -t 1 ] && printf '\033[3J\033[2J\033[H'
 rule
-say " Hex Next: One UI test (version $SCRIPT_VERSION)"
+say " Hex One Themer: One UI test (version $SCRIPT_VERSION)"
 say " Phone: $MODEL, One UI $ONEUI, Android $ANDROID"
 say ""
 say " This takes 5 to 10 minutes."
@@ -214,14 +235,14 @@ step "Reading the phone's version"
   done
   t 10 su -v 2>&1 | head -2
   t 10 su -V 2>&1 | head -2
-  sec "root modules (LSPosed, Zygisk and Hex Next by name, the rest counted)"
+  sec "root modules (LSPosed, Zygisk and Hex One Themer by name, the rest counted)"
   # A module's folder name says which root tool it is: only the ones the System UI module and the
   # early recovery need are named.
   mods=$(ls /data/adb/modules 2>/dev/null)
   printf '%s\n' "$mods" | grep -i -E 'hexnext|lsposed|zygisk'
   say "(other modules: $(printf '%s\n' "$mods" | grep -c -v -i -E '^$|hexnext|lsposed|zygisk'))"
   sec "Shizuku"; pidof shizuku_server 2>&1; pm path moe.shizuku.privileged.api 2>&1
-  sec "Hex Next builds installed"; say "${HN_ALL:- none}"
+  sec "Hex One Themer builds installed"; say "${HN_ALL:- none}"
   sec "free space (KB)"; df -k /data 2>&1 | tail -1
 } >"$R/device.txt" 2>&1
 
@@ -246,7 +267,7 @@ step "Reading the phone's version"
 # ---------------------------------------------------------------- 2. overlays
 step "Reading the theme overlays that are on right now"
 # The full list stays in the work folder (deleted at the end); the result keeps the overlays of
-# Android, Samsung and Google apps only, without #Hex Next's App icons overlays: those would
+# Android, Samsung and Google apps only, without #Hex One Themer's App icons overlays: those would
 # name the apps installed on the phone. They are counted instead.
 t 40 cmd overlay list --user current >"$W/overlay-all.txt" 2>&1
 SEMWT_ON=$(grep -c -E '^ *\[x\].*SemWT_' "$W/overlay-all.txt" 2>/dev/null)
@@ -320,7 +341,7 @@ shot() {
   t 20 uiautomator dump "$W/ui.xml" >/dev/null 2>&1
   # The layout without its words: a media player, a notification or another app's tile would
   # name an app. Views and sizes stay, and so do the ids and window names of Android, Samsung,
-  # Google and Hex Next; another app's (a notification it drew, a keyboard) become "(app)".
+  # Google and Hex One Themer; another app's (a notification it drew, a keyboard) become "(app)".
   # tap_enabled_text reads the work copy.
   [ -s "$W/ui.xml" ] || return 0
   sed -E -e 's/ (text|content-desc|hint|tooltip-text)="[^"]*"/ \1=""/g' \
@@ -383,7 +404,7 @@ if [ -z "${HEXNEXT_NOSHOTS:-}" ]; then
       ORIG_NIGHT=$NIGHT
       if [ "$NOW" = dark ]; then OTHER=light; t 10 cmd uimode night no >/dev/null 2>&1
       else OTHER=dark; t 10 cmd uimode night yes >/dev/null 2>&1; fi
-      # Samsung rebuilds its palette overlays after the switch and Hex Next answers; wait for both.
+      # Samsung rebuilds its palette overlays after the switch and Hex One Themer answers; wait for both.
       sleep 25
       [ -n "$TOP" ] && t 15 am start -n "$TOP" >/dev/null 2>&1
       sleep 3; MODE=$OTHER; shot terminal
@@ -515,8 +536,8 @@ if [ -n "$UNZIP" ] && [ -n "$SYSUI" ]; then
     grep -E '^[A-Za-z0-9_.$:/-]+$' | head -3000 >"$R/systemui-dumpables.txt"
 fi
 
-# ---------------------------------------------------------------- 5. Hex Next's own files
-step "Copying Hex Next's own scan and apply logs"
+# ---------------------------------------------------------------- 5. Hex One Themer's own files
+step "Copying Hex One Themer's own scan and apply logs"
 APPLY_SEEN=
 SCAN_SEEN=
 for pkg in $HN_ALL; do
@@ -574,7 +595,7 @@ lookup() { printf '%s %s -> %s\n' "$1" "$2" "$(t 10 cmd overlay lookup --user cu
     bool/theme_status_bar_icon_color; do
     lookup com.android.systemui "$n"
   done
-  # The first names Hex Next itself asked for, per app, when the app kept its requests.
+  # The first names Hex One Themer itself asked for, per app, when the app kept its requests.
   for pkg in $HN_ALL; do
     for f in "$R/app/$pkg/requests/"*.txt; do
       [ -f "$f" ] || continue
@@ -588,7 +609,7 @@ lookup() { printf '%s %s -> %s\n' "$1" "$2" "$(t 10 cmd overlay lookup --user cu
 
 # Crashes and overlay messages only; never the whole log.
 {
-  sec "crash buffer: System UI, system server and Hex Next"
+  sec "crash buffer: System UI, system server and Hex One Themer"
   # Only the lines of those processes, found by the PID that logged the crash: the buffer holds
   # other apps' crashes too, and their names would say which apps are installed.
   t 30 logcat -d -b crash -v threadtime >"$W/crash.txt" 2>/dev/null
@@ -602,7 +623,7 @@ lookup() { printf '%s %s -> %s\n' "$1" "$2" "$(t 10 cmd overlay lookup --user cu
   done | sort | tail -400 | no_posting_app |
     sed -E 's/(, name: )[^ ]*[.][^ ]*( +>>> )/\1(thread)\2/' | only_system_lines
   rm -f "$W/crash.txt"
-  sec "overlay and Hex Next lines (lines naming another app left out)"
+  sec "overlay and Hex One Themer lines (lines naming another app left out)"
   t 30 logcat -d 2>/dev/null | grep -i -E 'OverlayManager|idmap2|FabricatedOverlay|HexNext|ThemeService|ThemeApplier|FrroWriter' |
     grep -v -E 'HexNextIcons_|/data/app/' | tail -400 | only_system_lines
 } >"$R/logcat.txt" 2>&1
@@ -613,15 +634,15 @@ NOTES=
 note() { NOTES="$NOTES
  * $1"; }
 if [ -z "$HN" ]; then
-  note "Hex Next is not installed on this phone yet. Do PART 2 of the instructions, then paste the command again."
+  note "Hex One Themer is not installed on this phone yet. Do PART 2 of the instructions, then paste the command again."
 elif [ -z "$APPLY_SEEN" ] || [ "$HN_OVERLAYS_ON" -eq 0 ] 2>/dev/null; then
-  note "No Hex Next theme is on right now. Open Hex Next, tap \"Apply theme\", wait for \"Theme applied\", then paste the command again."
+  note "No Hex One Themer theme is on right now. Open Hex One Themer, tap \"Apply theme\", wait for \"Theme applied\", then paste the command again."
 fi
 if [ "$SEMWT_ON" -eq 0 ] 2>/dev/null; then
   note "The Samsung color palette is off. Do step 1 of PART 1 of the instructions (Settings > Wallpaper and style > Color palette), wait one minute, then paste the command again."
 fi
 {
-  say "Hex Next One UI test, script version $SCRIPT_VERSION"
+  say "Hex One Themer One UI test, script version $SCRIPT_VERSION"
   say "date: $(date)"
   say "phone: $MODEL"
   say "oneui: $ONEUI (raw $ONEUI_RAW)"
