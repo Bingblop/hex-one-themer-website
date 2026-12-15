@@ -37,7 +37,7 @@ export function composeThemeCopy(pack: CatalogPack, config: BotConfig): ThemeCop
       : `${pack.name} brings bold colors, crisp high-detail multicolor icons, and a cohesive dark and light look across your phone.`;
 
   const highlights: string[] = [
-    '4 multicolor icon styles — Frameless and Framed in both Unique and Universal looks, with sharp, vibrant icons across Settings, My Files, Power Menu, and more.',
+    '4 multicolor icon styles — Frameless and Framed in both Unique and Generic looks, with sharp, vibrant icons across Settings, My Files, Power Menu, and more.',
     '3D & Flat Quick Panel icons — includes full sets of both vivid 3D tile icons and clean Flat Quick Panel icons.',
     '103 custom application icons — matching Samsung and Google app icons in this pack’s colors and style.',
     'Full Dark & Light coverage — matching wallpaper, keyboards, notification cards, Settings backgrounds and headers, multicolor status bar icons, switches, sliders, phone dialer, and lock screen art.',
