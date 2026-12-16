@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T08:22:57Z",
-  "totalPacks": 53,
+  "generatedAt": "2026-12-16T22:26:42Z",
+  "totalPacks": 54,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
     {
@@ -8771,6 +8771,170 @@
         {
           "key": "qsglyph_night",
           "label": "Quick panel glyphs · Dark mode",
+          "count": 129
+        },
+        {
+          "key": "powermenu",
+          "label": "Power menu",
+          "count": 8
+        },
+        {
+          "key": "navbar",
+          "label": "Navigation bar",
+          "count": 6
+        },
+        {
+          "key": "appinfo",
+          "label": "App info buttons",
+          "count": 10
+        },
+        {
+          "key": "lockscreen",
+          "label": "Lock screen & fingerprint",
+          "count": 3
+        },
+        {
+          "key": "flatqs",
+          "label": "Flat Quick panel icons",
+          "count": 110
+        },
+        {
+          "key": "appicons",
+          "label": "Application icons",
+          "count": 103
+        }
+      ]
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "description": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
+      "artVersion": "79ff2b53",
+      "colors": {
+        "bg": "#0A1120",
+        "card": "#131F38",
+        "ink": "#FFFFFF",
+        "accent": "#4B8BFF",
+        "second": "#F2B705",
+        "qsTile": "#1D4ED8",
+        "qs-light-on": "#1D4ED8",
+        "qs-light-off": "#DAE5FA",
+        "qs-dark-on": "#1D4ED8",
+        "qs-dark-off": "#182747",
+        "page": "#EFF4FF",
+        "pageCard": "#DAE5FA",
+        "pageInk": "#0C152B",
+        "pageAccent": "#1D4ED8"
+      },
+      "slides": [
+        {
+          "file": "01-wallpaper.jpg",
+          "caption": "DC — Pack Wallpaper (Cover)",
+          "hash": "ba02f723"
+        },
+        {
+          "file": "02-icons-frameless-unique.png",
+          "caption": "DC — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "cb458f6f"
+        },
+        {
+          "file": "03-icons-frameless-universal.png",
+          "caption": "DC — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "b0235423"
+        },
+        {
+          "file": "04-icons-framed-unique.png",
+          "caption": "DC — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "5fe2de7a"
+        },
+        {
+          "file": "05-icons-framed-universal.png",
+          "caption": "DC — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "86540d1a"
+        },
+        {
+          "file": "06-dark-keyboard-notif-header.jpg",
+          "caption": "DC — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
+          "hash": "3104b4f2"
+        },
+        {
+          "file": "07-light-keyboard-notif-header.jpg",
+          "caption": "DC — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
+          "hash": "7c92c290"
+        },
+        {
+          "file": "08-settings-background-split.jpg",
+          "caption": "DC — Settings Background: Dark Mode & Light Mode Side-by-Side",
+          "hash": "50a5236c"
+        },
+        {
+          "file": "09-qs-tiles-3d.png",
+          "caption": "DC — All 129 Quick Panel 3D Tile Icons",
+          "hash": "2861b9e3"
+        },
+        {
+          "file": "10-qs-tiles-flat.png",
+          "caption": "DC — All 110 Flat Quick Panel Icons",
+          "hash": "5b2a638b"
+        },
+        {
+          "file": "11-lockscreen-art.png",
+          "caption": "DC — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
+          "hash": "71b6cecb"
+        },
+        {
+          "file": "12-lockscreen-pin-pattern.png",
+          "caption": "DC — Lock Screen PIN Number & Pattern Custom Art",
+          "hash": "3d105d63"
+        },
+        {
+          "file": "13-controls-switches-checkboxes-scrubbers.png",
+          "caption": "DC — Switches (Dark & Light), Checkboxes, Radios & Sliders",
+          "hash": "ba8e76d6"
+        },
+        {
+          "file": "14-status-bar-multicolor.png",
+          "caption": "DC — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
+          "hash": "1ecbf483"
+        },
+        {
+          "file": "15-more-custom-art.png",
+          "caption": "DC — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
+          "hash": "e90d024c"
+        },
+        {
+          "file": "16-app-icons.png",
+          "caption": "DC — All 103 Custom Application Icons (Samsung & Google)",
+          "hash": "82d85407"
+        }
+      ],
+      "surfaces": [
+        "Full-Bleed Wallpaper",
+        "110 Flat Quick Panel Icons",
+        "Lock Screen Clock, Fingerprint Animation, PIN & Pattern Art",
+        "300+ Multicolor Status Bar Icons",
+        "Dark & Light Notification Cards",
+        "Dark & Light Settings Backgrounds & Headers",
+        "Volume & Brightness Pack-Art Bars + Custom & One UI Switches",
+        "Samsung Keyboard (Dark & Light)",
+        "Phone Dialer Custom Keys & Action Buttons",
+        "Popup Dialog Box Art (Dark & Light)",
+        "103 Custom Application Icons (Samsung & Google)"
+      ],
+      "partCounts": [
+        {
+          "key": "settingsicon",
+          "label": "Settings icons",
+          "count": 54
+        },
+        {
+          "key": "myfilesicon",
+          "label": "My Files icons",
+          "count": 42
+        },
+        {
+          "key": "qsglyph",
+          "label": "Quick panel glyphs",
           "count": 129
         },
         {

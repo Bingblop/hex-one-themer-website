@@ -68,33 +68,33 @@ function makePacks(count: number): CatalogPack[] {
   });
 }
 
-describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate', () => {
-  it('posts all 53 packs without repeating randomly before resetting the gate', () => {
-    const packs = makePacks(53);
+describe('hex-next-bot scheduling, force-post picker & 54-pack randomizer gate', () => {
+  it('posts all 54 packs without repeating randomly before resetting the gate', () => {
+    const packs = makePacks(54);
     let state = createInitialState();
     const seen = new Set<string>();
 
-    for (let step = 0; step < 53; step += 1) {
+    for (let step = 0; step < 54; step += 1) {
       const res = selectNextThemePack(state, packs, step * 3_600_000, () => 0);
       assert.equal(res.source, 'random');
       assert.equal(res.cycleReset, false);
-      assert.equal(seen.has(res.pack.id), false, `Duplicate pack ${res.pack.id} before 53 completed`);
+      assert.equal(seen.has(res.pack.id), false, `Duplicate pack ${res.pack.id} before 54 completed`);
       seen.add(res.pack.id);
       state = res.nextState;
     }
 
-    assert.equal(seen.size, 53);
-    assert.equal(state.postedInCycle.length, 53);
+    assert.equal(seen.size, 54);
+    assert.equal(state.postedInCycle.length, 54);
 
-    // 54th selection must reset the randomizer gate cleanly.
-    const nextCycle = selectNextThemePack(state, packs, 53 * 3_600_000, () => 0);
+    // 55th selection must reset the randomizer gate cleanly.
+    const nextCycle = selectNextThemePack(state, packs, 54 * 3_600_000, () => 0);
     assert.equal(nextCycle.cycleReset, true);
     assert.equal(nextCycle.nextState.postedInCycle.length, 1);
     assert.equal(nextCycle.nextState.postedInCycle[0], nextCycle.pack.id);
   });
 
-  it('posts queued theme packs in exact FIFO order and counts them toward the 53-pack gate', () => {
-    const packs = makePacks(53);
+  it('posts queued theme packs in exact FIFO order and counts them toward the 54-pack gate', () => {
+    const packs = makePacks(54);
     let state = createInitialState();
     state = syncSettingsQueue(state, 'pack-10, Pack 3\npack-42', packs);
     assert.deepEqual(state.themeQueue, ['pack-10', 'pack-03', 'pack-42']);
@@ -117,10 +117,10 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     const resynced = syncSettingsQueue(third.nextState, 'pack-10, Pack 3\npack-42', packs);
     assert.deepEqual(resynced.themeQueue, []);
 
-    // Next 50 random posts must never pick pack-10, pack-03, or pack-42 until all 53 are done.
+    // Next 51 random posts must never pick pack-10, pack-03, or pack-42 until all 54 are done.
     let current = resynced;
     const randomIds = new Set<string>();
-    for (let i = 0; i < 50; i += 1) {
+    for (let i = 0; i < 51; i += 1) {
       const pick = selectNextThemePack(current, packs, (i + 4) * 1_000, () => 0);
       assert.equal(pick.source, 'random');
       assert.equal(pick.cycleReset, false);
@@ -128,10 +128,10 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
       randomIds.add(pick.pack.id);
       current = pick.nextState;
     }
-    assert.equal(randomIds.size, 50);
-    assert.equal(current.postedInCycle.length, 53);
+    assert.equal(randomIds.size, 51);
+    assert.equal(current.postedInCycle.length, 54);
 
-    // 54th post resets the gate.
+    // 55th post resets the gate.
     const resetPick = selectNextThemePack(current, packs, 999_000, () => 0);
     assert.equal(resetPick.cycleReset, true);
   });
@@ -368,7 +368,7 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     );
   });
 
-  it('validates settings inputs, devvit.json contract, and 53-pack catalog snapshot', () => {
+  it('validates settings inputs, devvit.json contract, and 54-pack catalog snapshot', () => {
     assert.equal(validateHoursRange(24, 1, 720, 'Interval'), undefined);
     assert.ok(validateHoursRange(0, 1, 720, 'Interval'));
     assert.equal(validateHttpsUrl('', true), undefined);
@@ -423,15 +423,15 @@ describe('hex-next-bot scheduling, force-post picker & 53-pack randomizer gate',
     ) as {
       packs: CatalogPack[];
     };
-    assert.equal(bundledSnapshot.packs.length, 53);
+    assert.equal(bundledSnapshot.packs.length, 54);
     const ids = new Set(bundledSnapshot.packs.map((p) => p.id));
-    for (const expectedId of ['galaxy', 'parasite', 'aosp', 'picasso']) {
+    for (const expectedId of ['galaxy', 'parasite', 'aosp', 'picasso', 'dc']) {
       assert.ok(ids.has(expectedId), `Catalog snapshot missing ${expectedId}`);
     }
 
-    // Verify force-post picker includes all 53 pack display names + Auto option.
+    // Verify force-post picker includes all 54 pack display names + Auto option.
     const pickerOptions = buildForcePostPackOptions(bundledSnapshot.packs);
-    assert.equal(pickerOptions.length, 54);
+    assert.equal(pickerOptions.length, 55);
     assert.equal(pickerOptions[0]?.value, FORCE_POST_NEXT_VALUE);
 
     const config = normalizeConfig({});

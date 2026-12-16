@@ -42,7 +42,7 @@
       "themeQueue": {
         "type": "paragraph",
         "label": "Theme Pack Queue (Posted Next in Order)",
-        "helpText": "Optional comma- or newline-separated theme pack IDs or names to post next in exact order (e.g. galaxy, aquatica, kameha). Leave blank to pick randomly without repeating until all 53 packs have been posted.",
+        "helpText": "Optional comma- or newline-separated theme pack IDs or names to post next in exact order (e.g. galaxy, aquatica, kameha). Leave blank to pick randomly without repeating until all 54 packs have been posted.",
         "defaultValue": ""
       },
       "changelogDelayHours": {
@@ -124,7 +124,7 @@
       },
       {
         "label": "Hex Next Bot: Status",
-        "description": "View 53-pack cycle progress, active queue, and toggle states",
+        "description": "View 54-pack cycle progress, active queue, and toggle states",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/status"
