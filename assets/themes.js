@@ -446,7 +446,7 @@
   /**
    * Samples the bar region directly behind the rotated vertical slider's flat icon
    * (.vp-icon spans roughly x=5.5%..17.5%, y=22%..78% of the horizontal bar image)
-   * using linearized WCAG relative luminance so flat pack icons stay legible on all 54 packs.
+   * using linearized WCAG relative luminance so flat pack icons stay legible on every pack.
    */
   function detectBarWellInk(theme, file, targetEl) {
     var url = src(theme, file);
