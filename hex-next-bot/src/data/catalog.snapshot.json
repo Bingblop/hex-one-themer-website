@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:26:42Z",
+  "generatedAt": "2026-12-18T06:04:16Z",
   "totalPacks": 54,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -8809,7 +8809,7 @@
       "id": "dc",
       "name": "DC",
       "description": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
-      "artVersion": "79ff2b53",
+      "artVersion": "6e0a1d96",
       "colors": {
         "bg": "#0A1120",
         "card": "#131F38",
@@ -8835,22 +8835,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "DC — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cb458f6f"
+          "hash": "ac1826fa"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "DC — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b0235423"
+          "hash": "5192f860"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "DC — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5fe2de7a"
+          "hash": "49fa35ba"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "DC — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "86540d1a"
+          "hash": "15355825"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8870,7 +8870,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "DC — All 129 Quick Panel 3D Tile Icons",
-          "hash": "2861b9e3"
+          "hash": "cb4bbad9"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8880,7 +8880,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "DC — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "71b6cecb"
+          "hash": "2d1fde96"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8900,7 +8900,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "DC — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e90d024c"
+          "hash": "e3007fa7"
         },
         {
           "file": "16-app-icons.png",
