@@ -49,13 +49,15 @@ class RenderPreviewsTest(unittest.TestCase):
             for x in range(3):
                 self.assertEqual(canvas.getpixel((39 + x * 88, 48 + y * 85)), (255, 0, 0, 255))
 
-    def test_extracts_all_54_theme_packs(self) -> None:
+    def test_extracts_all_55_theme_packs(self) -> None:
         packs, _layouts = render_previews.load_site_manifest(REPO_ROOT)
-        self.assertEqual(len(packs), 54)
+        self.assertEqual(len(packs), 55)
         ids = {p["id"] for p in packs}
-        self.assertTrue({"galaxy", "parasite", "aosp", "picasso", "dc"}.issubset(ids))
+        self.assertEqual(len(ids), len(packs))
+        self.assertEqual([p["id"] for p in packs[-2:]], ["dc", "hogwart"])
+        self.assertTrue({"galaxy", "parasite", "aosp", "picasso", "dc", "hogwart"}.issubset(ids))
 
-    def test_all_54_packs_have_short_jargon_free_descriptions(self) -> None:
+    def test_all_55_packs_have_short_jargon_free_descriptions(self) -> None:
         packs, _layouts = render_previews.load_site_manifest(REPO_ROOT)
         forbidden = (
             "frro",
@@ -101,7 +103,7 @@ class RenderPreviewsTest(unittest.TestCase):
 
     def test_renders_16_website_style_slides_including_flat_qs_and_app_icons(self) -> None:
         packs, layouts = render_previews.load_site_manifest(REPO_ROOT)
-        for pack_id in ("galaxy", "parasite", "aosp", "picasso", "dc"):
+        for pack_id in ("galaxy", "parasite", "aosp", "picasso", "dc", "hogwart"):
             pack = next(p for p in packs if p["id"] == pack_id)
             layout = layouts[pack["l"]]
             self.assertIn("flatQs", layout, f"{pack_id} layout missing flatQs")
@@ -192,9 +194,9 @@ class RenderPreviewsTest(unittest.TestCase):
         self.assertNotEqual(arrow, notdef, "Right arrow glyph should not collapse to .notdef tofu")
         self.assertNotEqual(times, notdef, "Multiplication sign should not collapse to .notdef tofu")
 
-    def test_readable_accent_maintains_legible_contrast_across_all_54_packs(self) -> None:
+    def test_readable_accent_maintains_legible_contrast_across_all_55_packs(self) -> None:
         packs, _layouts = render_previews.load_site_manifest(REPO_ROOT)
-        self.assertEqual(len(packs), 54)
+        self.assertEqual(len(packs), 55)
         for pack in packs:
             c = pack["colors"]
             page = render_previews._hex_to_rgb(c["page"])

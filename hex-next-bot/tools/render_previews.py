@@ -44,7 +44,7 @@ REPO_ROOT = BOT_DIR.parent
 CANVAS_W = 1080
 CANVAS_H = 1350
 
-# Short, plain-English visual descriptions for all 54 theme packs.
+# Short, plain-English visual descriptions for all theme packs.
 # Focuses strictly on look, palette vibe, and icon quality — zero jargon, zero design process, zero AI mention.
 PACK_DESCRIPTIONS: dict[str, str] = {
     "galaxy": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
@@ -101,6 +101,7 @@ PACK_DESCRIPTIONS: dict[str, str] = {
     "aosp": "Deep ocean-teal wave tones paired with classic charcoal, clean white, and vibrant Android blue accents. Ultra-clean, sharp icons keep every menu minimal, timeless, and effortless to read.",
     "picasso": "Sleek dark monochrome geometry contrasted with bold neon lime, bright aqua, and vivid gallery colors. Striking, ultra-crisp multicolor icons bring high-energy clarity to every screen.",
     "dc": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
+    "hogwart": "Gold light spills from the towers of a moonlit academy onto a deep blue lake. Emerald and sapphire icons echo the stained glass, with fine brass edges and tiny stars.",
 }
 
 DIAL_KEYS: list[tuple[str, str]] = [
