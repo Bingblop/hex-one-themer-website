@@ -1,8 +1,11 @@
 {
- "_comment": "The packs on the website, in tab order: the three first packs, then the order of the app's Packs list. tools/build_themes.py reads <id>.zip for each.",
+ "_comment": "The packs on the website, in tab order: Heroes (free) first, then featured packs and the order of the app's Packs list. tools/build_themes.py reads <id>.zip for each.",
+ "free": [
+  "heroes"
+ ],
  "order": [
-  "galaxy",
   "heroes",
+  "galaxy",
   "kameha",
   "anime",
   "athletics",

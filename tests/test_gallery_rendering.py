@@ -281,6 +281,22 @@ class RenderAppIconsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rai.compose_pack_poster(pack, too_many_samsung, raw_ok, tmp_path / "overflow.webp")
 
+    def test_page_block_lists_free_pack_first_with_badge(self):
+        manifest = {
+            "base": "assets/themes/",
+            "layouts": [{}],
+            "themes": [
+                {"id": "heroes", "name": "Heroes", "v": "11111111", "c": {"accent": "#ED1D24"}, "l": 0, "free": True},
+                {"id": "galaxy", "name": "Galaxy", "v": "22222222", "c": {"accent": "#FFE81F"}, "l": 0},
+            ],
+        }
+        block = gallery.page_block(manifest)
+        self.assertIn('id="b-heroes" data-theme="heroes" aria-selected="true"', block)
+        self.assertIn('Heroes<span class="tab-free">Free</span></button>', block)
+        self.assertIn('aria-labelledby="b-heroes"', block)
+        self.assertNotIn('Galaxy<span class="tab-free">Free</span>', block)
+        self.assertLess(block.index('id="b-heroes"'), block.index('id="b-galaxy"'))
+
 
 if __name__ == "__main__":
     unittest.main()

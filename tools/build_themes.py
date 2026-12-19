@@ -1018,10 +1018,11 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
 def page_block(manifest: dict) -> str:
     tabs = []
     for i, theme in enumerate(manifest["themes"]):
+        free_badge = '<span class="tab-free">Free</span>' if theme.get("free") else ""
         tabs.append(
             f'<button class="tab" role="tab" type="button" id="b-{theme["id"]}" data-theme="{theme["id"]}" '
             f'aria-selected="{"true" if i == 0 else "false"}" aria-controls="theme-panel" tabindex="{0 if i == 0 else -1}" '
-            f'style="--accent:{theme["c"]["accent"]}"><i></i>{html.escape(theme["name"])}</button>'
+            f'style="--accent:{theme["c"]["accent"]}"><i></i>{html.escape(theme["name"])}{free_badge}</button>'
         )
     data = json.dumps(manifest, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     return (
@@ -1169,13 +1170,17 @@ def main() -> int:
             }
             print(f"{pack_id:16} {entry['name']:18} {size / 1024:7.0f} KB", flush=True)
 
+    free_ids = set(config.get("free") or ())
     for pack_id in order:
         if pack_id not in cache:
             continue
         entry, layout = cache[pack_id]["entry"], cache[pack_id]["layout"]
         if layout not in layouts:
             layouts.append(layout)
-        themes.append({**entry, "l": layouts.index(layout)})
+        item = {**entry, "l": layouts.index(layout)}
+        if pack_id in free_ids:
+            item["free"] = True
+        themes.append(item)
     cache_path.write_text("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(cache[k], separators=(",", ":"), ensure_ascii=False) for k in order if k in cache) + "\n}" + "\n", "utf-8")
     manifest = {"base": "assets/themes/", "layouts": layouts, "themes": themes}
     if not args.no_page and themes:

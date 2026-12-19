@@ -557,9 +557,15 @@
     /* heading: name, colors, previous and next */
     var head = el('header', 'pack-head');
     var title = el('div', 'pack-title');
-    title.appendChild(el('span', 'eyebrow', 'Pack ' + (index + 1) + ' of ' + themes.length));
-    title.appendChild(el('h3', null, theme.name));
-    title.appendChild(el('p', null, 'All art · every look'));
+    var isFree = !!theme.free;
+    title.appendChild(el('span', 'eyebrow', 'Pack ' + (index + 1) + ' of ' + themes.length + (isFree ? ' · Free pack' : '')));
+    var titleRow = el('div', 'pack-title-row');
+    titleRow.appendChild(el('h3', null, theme.name));
+    if (isFree) {
+      titleRow.appendChild(el('span', 'pack-free-badge', 'Free'));
+    }
+    title.appendChild(titleRow);
+    title.appendChild(el('p', null, isFree ? 'Free pack included with Hex One Themer · All art · every look' : 'All art · every look'));
     head.appendChild(title);
     var sw = el('div', 'swatches');
     sw.setAttribute('role', 'img');

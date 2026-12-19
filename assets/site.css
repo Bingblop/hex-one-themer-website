@@ -248,6 +248,39 @@ h1, h2, h3, h4 {
   box-shadow: var(--md-shadow-sm);
 }
 
+.btn-guide-lg {
+  font-family: "Outfit", "DM Sans", sans-serif;
+  font-size: clamp(19px, 2.8vw, 22px);
+  font-weight: 700;
+  padding: 16px 28px;
+  letter-spacing: -0.01em;
+}
+
+.module-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-family: "Outfit", "DM Sans", sans-serif;
+  font-size: clamp(18px, 2.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--md-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding: 4px 2px;
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-spring);
+}
+.module-guide-link:hover {
+  opacity: 0.88;
+  transform: translateX(2px);
+}
+.module-guide-row {
+  margin: 10px 0 18px;
+}
+
 .btn-ghost {
   border-color: var(--md-line);
   color: var(--md-fg);
@@ -574,6 +607,19 @@ section { padding: 84px 0; position: relative; }
   background: var(--md-card2);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent, var(--md-primary)) 26%, transparent);
 }
+.tab-free {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 1px solid color-mix(in oklch, var(--md-primary) 42%, transparent);
+}
 
 .rail-btn {
   position: absolute;
@@ -624,7 +670,28 @@ section { padding: 84px 0; position: relative; }
 }
 .pack-title { flex: 1 1 220px; min-width: 0; }
 .pack-title .eyebrow { color: var(--p-accent); }
-.pack-title h3 { font-size: clamp(30px, 4vw, 42px); margin: 10px 0 4px; }
+.pack-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+.pack-title h3 { font-size: clamp(30px, 4vw, 42px); margin: 0; }
+.pack-free-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-family: "Outfit", "DM Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-shadow-sm);
+}
 .pack-title p { margin: 0; color: var(--md-muted); font-size: 15px; }
 
 .swatches { display: flex; gap: 8px; }
