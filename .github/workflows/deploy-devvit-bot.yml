@@ -62,7 +62,11 @@ jobs:
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
         env:
           DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
-        run: npx devvit upload --just-do-it
+        run: |
+          if ! npx devvit upload --just-do-it < /dev/null; then
+            echo "::error::Devvit upload failed. If Reddit returned 'HTTP error 400 / Authentication required', run 'npx devvit login --copy-paste' locally and update the DEVVIT_AUTH_TOKEN repository secret with the full JSON from ~/.devvit/token."
+            exit 1
+          fi
 
       - name: Install or upgrade bot on target subreddit
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && (github.event_name == 'workflow_run' || inputs.install_subreddit != '') }}
