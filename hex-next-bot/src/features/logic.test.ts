@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { accessSync, constants, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { composeChangelogCopy, composeThemeCopy } from './copywriter.ts';
 import {
@@ -67,6 +67,12 @@ function makePacks(count: number): CatalogPack[] {
     };
   });
 }
+
+it('installs the local Devvit executable needed for upload and install', () => {
+  // The deprecated devvit 1.0.0 package can pass a Vite build without shipping a CLI.
+  const command = process.platform === 'win32' ? 'devvit.cmd' : 'devvit';
+  accessSync(new URL(`../../node_modules/.bin/${command}`, import.meta.url), constants.X_OK);
+});
 
 describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate', () => {
   it('posts all 55 packs without repeating randomly before resetting the gate', () => {
