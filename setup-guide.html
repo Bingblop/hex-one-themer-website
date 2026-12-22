@@ -24,7 +24,7 @@
 <main class="doc">
 <nav class="top"><a href="index.html">← Hex One Themer home</a></nav>
 <h1>Root &amp; Module Setup Guide</h1>
-<p class="meta">This root help guide lives exclusively on <b>hex-one-themer.com</b> (not inside the Android app). Follow the steps below to obtain root or temporary root on a Samsung Galaxy phone, then install Zygisk, Vector (LSPosed), and the optional Hex-One-Themer-Module so Hex One Themer can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, Lock Screen &amp; AOD styling, Settings backgrounds and headers, home screen folders, custom fonts across system apps and keyboards, and more.</p>
+<p class="meta">This root help guide lives exclusively on <b>hex-one-themer.com</b> (not inside the Android app). Follow the steps below to obtain root or temporary root on a Samsung Galaxy phone, then install Zygisk, Vector (LSPosed), and the optional Hex-One-Themer-Module so Hex One Themer can reach parts standard overlays cannot: full-color Quick panel tiles, notification card art, Lock Screen and AOD styling, Settings backgrounds and headers, home screen folders, custom fonts across system apps and keyboards, and more.</p>
 
 <div class="card warn"><p style="margin:0">Rooting can void your warranty, trip Samsung Knox, and in rare cases stop a phone from starting normally. These tools are made by independent developers, not by Hex One Themer. Follow each project's own instructions, keep a backup, and only use them on a phone you own.</p></div>
 
@@ -73,9 +73,9 @@
 <p>Zygisk and Vector come first (step 2). The community guide keeps their current list for temporary root: <a href="https://github.com/fynks/awesome-temporary-root#modules" rel="noopener">Awesome Temporary Root › Modules</a>.</p>
 <ol>
   <li>Install the APK.</li>
-  <li>In your root manager, allow root for <b>Hex-One-Themer-Module</b> (<code>com.hexnext.qstiles</code>) if it appears. Verify the package name before granting access.</li>
+  <li>After installation, check your root manager for <b>Hex-One-Themer-Module</b>. Grant root only if the manager lists <code>com.hexnext.qstiles</code> and supports a direct grant. The module does not prompt for root. If it is absent, continue to Vector.</li>
   <li>Open Vector from its notification, or from KernelSU › Modules › Vector.</li>
-  <li>With Vector open, go to the Modules tab and tap <b>Hex-One-Themer-Module</b>. <b>Don't enable it yet.</b></li>
+  <li>With Vector open, go to the Modules tab and select <code>com.hexnext.qstiles</code>. The installed name is <b>Hex-One-Themer-Module</b> from version 3.31 onward. Earlier versions display a different name. <b>Don't enable it yet.</b></li>
   <li>Check <b>System UI</b> in its scope first (you may need to use the filter to show system apps). Choose any installed companion apps you want to enhance. Starting with version 3.30, there are <a href="index.html#module">31 optional packages</a>.
     <ul>
       <li><b>Settings &amp; companion screens:</b> Settings, Device Care, Samsung Account, Permission Controller, Package Installer (Google &amp; Android), Accessibility, Digital Wellbeing, Settings Search, Modes &amp; Routines (card outlines, glass surfaces, pack backgrounds &amp; collapsing headers, custom fonts).</li>
@@ -92,7 +92,7 @@
 <p>For Samsung Weather, check <b>Additional Widgets</b> in Hex One Themer Settings. In the Samsung Weather widget editor, open <b>Extra Widgets</b> and choose Samsung Default, Weather Frog, At-a-Glance Pill, Weather Card or Forecast Card. Starting with 3.30, Weather Frog appears only on widgets and in their previews.</p>
 <p>Hex One Themer can now theme your phone to its fullest, with no further setup. The hooks load by themselves every time you grant root after a restart. Just don't forget the soft reboot each time, or Zygisk won't load and the modules that depend on it won't run.</p>
 <p>In Hex One Themer, Settings › Module Hook Enhancements (or System UI &amp; Theme Enhancements on Google Play) shows a green running badge once active, with the module version on your phone and the newest release. Uncheck an app here to pause its module effects while keeping your saved choices and regular theme overlays.</p>
-<p>Open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen &amp; AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, home screen folder surfaces, and custom fonts per app.</p>
+<p>Open <b>Custom Theming</b> to enable <b>Quick panel tiles in full color</b>, <b>Custom notification art</b>, <b>Alternate brightness bar</b>, Lock Screen and AOD clock/pattern/PIN styling, Settings cards &amp; pack backgrounds, home screen folder surfaces, and custom fonts per app.</p>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>
