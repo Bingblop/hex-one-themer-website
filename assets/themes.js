@@ -851,7 +851,7 @@
       arts.appendChild(laCard);
     }
 
-    /* 6. Switches, checkboxes, radios and phone dialer, by day and by night */
+    /* 6. Show controls once on the dark surface. Both dialer modes still use the shared sheet. */
     var ps = layout.sheet;
     var modes = layout.modes || [];
     if (modes.length) {
@@ -860,9 +860,11 @@
       var parts = el('div', 'arts-parts');
       parts.style.display = 'contents';
       modes.forEach(function (mode) {
+        if (mode.k !== 'night') return;
         var count = mode.switches.length + (mode.oneuiSwitches || []).length + mode.controls.length;
         if (!ps || !count) return;
-        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + count);
+        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + count, true);
+        cd.classList.add('art-controls');
         var surface = el('div', 'surface ' + mode.k);
         if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
           var rows = el('ul', 'rows switches');
@@ -971,8 +973,8 @@
 
       var barGrid = el('div', 'hb-modes');
       layout.bars.forEach(function (item) {
-        var modeFile = item[0], modeLabel = item[1], modeKey = item[2];
-        var box = el('div', 'hb-mode ' + modeKey);
+        var modeFile = item[0], modeKey = item[2];
+        var box = el('div', 'hb-mode');
         whenNear(function () { box.style.setProperty('--bar-art', cssUrl(theme, modeFile)); });
 
         [
@@ -981,8 +983,8 @@
         ].forEach(function (spec) {
           var track = el('div', 'hb-track');
           track.setAttribute('role', 'img');
-          track.setAttribute('aria-label', theme.name + ': ' + spec.label + ' bar, ' + modeLabel.toLowerCase() + ', 50% full');
-          track.title = spec.label + ' · ' + modeLabel + ' (50%)';
+          track.setAttribute('aria-label', theme.name + ': ' + spec.label + ' bar, 50% full');
+          track.title = spec.label + ' (50%)';
 
           var dim = el('span', 'hb-dim');
           dim.setAttribute('aria-hidden', 'true');
@@ -1000,7 +1002,6 @@
           box.appendChild(track);
         });
 
-        box.appendChild(el('span', 'hb-caption', modeLabel));
         barGrid.appendChild(box);
       });
       barCard.appendChild(barGrid);
@@ -1018,14 +1019,14 @@
       if (fqBar) sheet(vpPanels, theme, fqBar[0], false);
 
       layout.bars.forEach(function (item) {
-        var modeFile = item[0], modeLabel = item[1], modeKey = item[2];
-        var wrap = el('div', 'vp-mode ' + modeKey);
+        var modeFile = item[0];
+        var wrap = el('div', 'vp-mode');
         whenNear(function () { wrap.style.setProperty('--bar-art', cssUrl(theme, modeFile)); });
         detectBarWellInk(theme, modeFile, wrap);
 
-        var vpPanel = el('div', 'vp-panel ' + modeKey);
+        var vpPanel = el('div', 'vp-panel');
         vpPanel.setAttribute('role', 'group');
-        vpPanel.setAttribute('aria-label', theme.name + ' full volume panel, ' + modeLabel.toLowerCase());
+        vpPanel.setAttribute('aria-label', theme.name + ' full volume panel');
 
         var vpHead = el('div', 'vp-head');
         vpHead.appendChild(el('span', 'vp-title', 'Volume'));
@@ -1066,7 +1067,6 @@
         });
         vpPanel.appendChild(sliders);
         wrap.appendChild(vpPanel);
-        wrap.appendChild(el('span', 'hb-caption', modeLabel));
         vpPanels.appendChild(wrap);
       });
 
@@ -1075,17 +1075,13 @@
       arts.appendChild(barCard);
     }
 
-    /* 8. Popup dialog / alert box art */
-    if (layout.dialogBox && layout.dialogBox.length) {
-      var dlgCard = card('Popup dialog boxes', 'Light & dark mode alert frames', true);
-      var dlgGrid = el('div', 'custom-strip dlg-strip');
-      layout.dialogBox.forEach(function (item) {
-        var fig = el('figure', 'mini-dlg ' + item[2]);
-        fig.appendChild(picture(theme, item[0], theme.name + ': popup dialog box, ' + item[1].toLowerCase(), 460, 170));
-        fig.appendChild(el('figcaption', null, item[1]));
-        dlgGrid.appendChild(fig);
-      });
-      dlgCard.appendChild(dlgGrid);
+    /* 8. A single large dark dialog preview. Both source images stay in the pack. */
+    var dialog = (layout.dialogBox || []).find(function (item) { return item[2] === 'night'; });
+    if (dialog) {
+      var dlgCard = card('Popup dialog boxes', 'Dark mode alert frame', true);
+      var frame = el('figure', 'mini-dlg night');
+      frame.appendChild(picture(theme, dialog[0], theme.name + ': dark mode popup dialog box', 460, 170));
+      dlgCard.appendChild(frame);
       arts.appendChild(dlgCard);
     }
 
