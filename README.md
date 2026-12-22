@@ -4,7 +4,7 @@ Public website for the **Hex One Themer** Android app (`com.hexnext.themer`), se
 
 - https://hex-one-themer.com/ — landing page
 - https://hex-one-themer.com/faq.html — Play-safe Information & FAQ page
-- https://hex-one-themer.com/dependencies.html — Play-safe Dependencies & System UI overview
+- https://hex-one-themer.com/dependencies.html — Play-safe module and System UI overview
 - https://hex-one-themer.com/privacy-policy.html — privacy policy (Google Play Console URL)
 - https://hex-one-themer.com/terms-of-service.html — terms of service
 - https://hex-one-themer.com/hub-rules.html — Theme Library community rules
