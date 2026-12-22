@@ -66,6 +66,23 @@
       "source_commit": "173a6b4cc35e9e64d0158b60e7978718de84d0eb",
       "vector_module_version": "3.20",
       "vector_module_updated": "2026-12-14"
+    },
+    {
+      "version": "3.3",
+      "received_at": "2026-12-22T14:37:59Z",
+      "changes": [
+        "⭐ One UI Applications now comes before Lock Screen and AOD. See whether Lock Screen theming is ON or OFF even with the section closed.",
+        "Turn off Always On Display theming to restore the Samsung clock and Now Bar, even as the phone switches between screens.",
+        "Samsung Camera settings now appear in both editions. Camera status refreshes when you return, and turning off theming restores the original settings screen.",
+        "System UI module 3.31 brings your Settings dividers to more apps. Permission Manager keeps long options together on one card and shows your custom selection icons.",
+        "Device Care keeps its glow inside the status card, and battery icons keep their own colors when you change bar colors.",
+        "Your saved 3D Quick Settings icons now match the preview even when you use frames in Settings.",
+        "Samsung Weather widgets using the retired style return to Samsung Default. The other three custom styles are still available."
+      ],
+      "version_code": 2511491,
+      "source_commit": "02ff67a331b5ec77b338dcaeff6d55dcf5f412ce",
+      "vector_module_version": "3.31",
+      "vector_module_updated": "2026-12-22"
     }
   ]
 }
