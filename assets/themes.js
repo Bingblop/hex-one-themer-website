@@ -863,7 +863,7 @@
         if (mode.k !== 'night') return;
         var count = mode.switches.length + (mode.oneuiSwitches || []).length + mode.controls.length;
         if (!ps || !count) return;
-        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + count, true);
+        var cd = card('Switches, checkboxes and radios', count + (count === 1 ? ' item' : ' items'), true);
         cd.classList.add('art-controls');
         var surface = el('div', 'surface ' + mode.k);
         if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
@@ -1078,7 +1078,7 @@
     /* 8. A single large dark dialog preview. Both source images stay in the pack. */
     var dialog = (layout.dialogBox || []).find(function (item) { return item[2] === 'night'; });
     if (dialog) {
-      var dlgCard = card('Popup dialog boxes', 'Dark mode alert frame', true);
+      var dlgCard = card('Popup dialog boxes', 'Alert frame', true);
       var frame = el('figure', 'mini-dlg night');
       frame.appendChild(picture(theme, dialog[0], theme.name + ': dark mode popup dialog box', 460, 170));
       dlgCard.appendChild(frame);
