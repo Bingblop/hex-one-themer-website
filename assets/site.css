@@ -1467,7 +1467,7 @@ section { padding: 84px 0; position: relative; }
 /* Companion module scope chips */
 .scope-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   gap: 10px;
   margin: 22px 0 24px;
 }
@@ -1481,7 +1481,7 @@ section { padding: 84px 0; position: relative; }
 .scope-card:hover { border-color: var(--md-line-strong); transform: translateY(-2px); }
 .scope-card b { display: block; font-size: 14.5px; color: var(--md-fg); margin-bottom: 3px; }
 .scope-card span { display: block; font-size: 13px; color: var(--md-muted); line-height: 1.45; }
-.scope-card code { font-size: 11.5px; color: var(--md-primary); opacity: 0.9; }
+.scope-card code { font-size: 11.5px; color: var(--md-primary); opacity: 0.9; overflow-wrap: anywhere; }
 
 /* Accordions (FAQ & setup details) */
 details {

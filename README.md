@@ -20,7 +20,7 @@ The sources of record for `privacy-policy.html`, `terms-of-service.html`, `hub-r
 
 ## downloads/
 
-`HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) covering System UI plus 17 optional companion Samsung and Android system packages (including Settings, home screen, AOD, Biometrics, Weather, Camera, Samsung Keyboard, Permission Controller, and Package Installer).
+`HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) for System UI and optional Samsung and Android packages. Starting with 3.30, the [package list](index.html#module) covers 32 packages including 14 that support only Settings-style preference card finishes and outlines.
 Owner builds of the app read `downloads/module.json` (`versionCode`, `versionName`, `sha256`, `apk`) and install the APK only when its SHA-256 matches. Update both together.
 
 ## Theme gallery
