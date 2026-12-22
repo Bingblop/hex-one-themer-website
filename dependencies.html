@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-<title>Hex One Themer — Dependencies</title>
-<meta name="description" content="What Hex One Themer needs on your phone: root or Shizuku for theming, and what the optional System UI dependency adds on One UI 7 through 9.5.">
+<title>Hex One Themer — Module</title>
+<meta name="description" content="What Hex One Themer needs on your phone: root or Shizuku for theming, and what the optional System UI module adds on One UI 7 through 9.5.">
 <link rel="canonical" href="https://hex-one-themer.com/dependencies.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hex-one-themer.com/dependencies.html">
-<meta property="og:title" content="Hex One Themer — Dependencies">
-<meta property="og:description" content="What Hex One Themer needs on your phone and what the optional System UI dependency adds on One UI 7 through 9.5.">
+<meta property="og:title" content="Hex One Themer — Module">
+<meta property="og:description" content="What Hex One Themer needs on your phone and what the optional System UI module adds on One UI 7 through 9.5.">
 <meta property="og:image" content="https://hex-one-themer.com/assets/og-image.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
@@ -23,8 +23,8 @@
 <body>
 <main class="doc">
 <nav class="top"><a href="faq.html">← Information &amp; FAQ</a></nav>
-<h1>Dependencies</h1>
-<p class="meta">What Hex One Themer needs on your phone, and what each part lets it theme. When the app says <b>Dependency missing</b>, this page explains what that optional component does.</p>
+<h1>Module</h1>
+<p class="meta">What Hex One Themer needs on your phone, and what each part lets it theme. When the app says <b>Module missing</b>, this page explains what that optional component does.</p>
 
 <h2 id="theming">For theming: root or Shizuku</h2>
 <ul>
@@ -33,8 +33,8 @@
 </ul>
 <p>Hex One Themer asks for root or Shizuku itself the first time it needs it. It never roots a phone.</p>
 
-<h2 id="system-ui">Optional System UI dependency</h2>
-<p>Samsung draws some parts of One UI directly in code rather than static theme files, so standard overlays cannot style them on their own. When the optional System UI dependency is installed separately on a rooted device, Hex One Themer can style additional visual surfaces across One UI 7 through 9.5:</p>
+<h2 id="system-ui">Optional System UI module</h2>
+<p>Samsung draws some parts of One UI directly in code rather than static theme files, so standard overlays cannot style them on their own. When the optional System UI module is installed separately on a rooted device, Hex One Themer can style additional visual surfaces across One UI 7 through 9.5:</p>
 
 <h3>System UI (always unlocked)</h3>
 <ul>
@@ -49,31 +49,32 @@
   <div class="scope-card"><b>Settings &amp; System Pages</b><span>Settings, My Files, Device Care, Samsung Account, Permission Controller, Package Installer, Accessibility, Digital Wellbeing, Settings Search, and Modes &amp; Routines — card outlines, refractive glass &amp; gradient surfaces, pack backgrounds, collapsing headers, and custom fonts. In 3.30, the Device Care outline follows the inset status card.</span></div>
   <div class="scope-card"><b>Lock Screen, AOD &amp; Biometrics</b><span>Lock screen clock colors, gradients &amp; custom fonts, custom lock/fingerprint art, 55 fingerprint unlock animations, styled Pattern &amp; PIN keypads, OLED-safe AOD clocks, and themed Now Bar pills. In 3.30, split lock screen digits share one clock frame.</span></div>
   <div class="scope-card"><b>Home screen</b><span>Unclipped custom app icon shapes with shadows &amp; rims, Day/Night adaptive palettes, themed folder backgrounds, and custom notification badges.</span></div>
-  <div class="scope-card"><b>Samsung Weather</b><span>Use your card style and custom font in Weather settings. Turn on <b>Additional Widgets</b> in Hex One Themer Settings, then choose a style under <b>Extra Widgets</b> in the Weather widget editor. Starting with 3.30, Weather Frog appears only on widgets and in their previews.</span></div>
-  <div class="scope-card"><b>Camera &amp; Samsung Keyboard</b><span>Theme-matched surfaces, accents, and imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> fonts without modifying system partitions.</span></div>
+  <div class="scope-card"><b>Samsung Weather</b><span>Use your card style and custom font in Weather settings. Turn on <b>Additional Widgets</b> in Hex One Themer Settings, then choose a style under <b>Extra Widgets</b> in the Weather widget editor.</span></div>
+  <div class="scope-card"><b>Camera</b><span>Theme accents and surfaces in Camera settings.</span></div>
+  <div class="scope-card"><b>Samsung Keyboard</b><span>The module adds imported <code>.ttf</code>, <code>.otf</code>, or <code>.ttc</code> fonts alongside pack artwork and keyboard colors.</span></div>
 </div>
 
 <h3 id="settings-cards">Settings cards in 14 more apps (3.30+)</h3>
-<p>With a subscription or lifetime unlock, you can use your Settings card finish and outline on compatible preference lists in these apps. This enhancement leaves app content unchanged.</p>
+<p>With a subscription or lifetime unlock, you can use your Settings card finish and outline on compatible preference lists in these apps. With Hex 3.3 and module 3.31, supported list dividers also follow your Settings colors. This enhancement leaves app content unchanged.</p>
 <ul>
   <li>Samsung Internet, Samsung Notes, Calendar, Samsung Email and Reminder</li>
   <li>Gallery, Samsung Music, Voice Recorder and Quick Share</li>
   <li>Smart Suggestions, Game Booster, Air command, Camera Assistant and Separate app sound</li>
 </ul>
 
-<p>Without the optional System UI dependency, Hex One Themer still themes everything standard One UI overlays reach, and the visual surfaces above keep One UI's stock look or a single color.</p>
+<p>Without the optional System UI module, Hex One Themer still themes everything standard One UI overlays reach, and the visual surfaces above keep One UI's stock look or a single color.</p>
 
 <h2 id="setup">Setup overview</h2>
 <ol>
   <li>Use a rooted Samsung Galaxy phone running One UI 7 through 9.5.</li>
-  <li>Ensure the optional System UI dependency is installed and active for System UI (plus any optional companion apps you choose to enable).</li>
+  <li>Ensure the optional System UI module is installed and active for System UI (plus any optional companion apps you choose to enable).</li>
   <li>Force stop Hex One Themer from Android App Info (Settings › Apps › Hex One Themer › <b>Force stop</b>) and reopen it. If the status card in Hex One Themer Settings still reports not running, restart your device.</li>
   <li>Open <b>Custom Theming</b> in Hex One Themer, choose your surface finishes, outlines, and artwork, and tap <b>Apply theme</b>.</li>
 </ol>
 <div class="card note"><p style="margin:0">The <b>System UI &amp; Theme Enhancements</b> card in Hex One Themer Settings displays live status for each supported app, the version on your phone, and the latest published version. Uncheck an app here to pause its enhancements. Your saved choices and ordinary theme overlays stay in place.</p></div>
 
 <h2 id="safety">Before you change system software</h2>
-<div class="card warn"><p style="margin:0">Root managers are built by independent developers, not by Hex One Themer. Rooting can void your warranty or trip Samsung Knox. Keep a backup before making system changes. The optional System UI dependency only styles visual theme surfaces from Hex One Themer and sends no personal data itself (optional Samsung Weather artwork fetches expose your phone's IP address to <code>raw.githubusercontent.com</code> and <code>ssl.gstatic.com</code> like any HTTPS request, and carry no account, location, or device identifier; see the <a href="privacy-policy.html#module-artwork">Privacy policy</a>).</p></div>
+<div class="card warn"><p style="margin:0">Root managers are built by independent developers, not by Hex One Themer. Rooting can void your warranty or trip Samsung Knox. Keep a backup before making system changes. The optional System UI module styles visual elements and sends no account, location or device identifier. Samsung Weather widgets can request icons from <code>ssl.gstatic.com</code>. Versions before 3.31 could also request scenes from <code>raw.githubusercontent.com</code>. Each download exposes your phone's IP address to the host. See the <a href="privacy-policy.html#module-artwork">Privacy policy</a>.</p></div>
 
 <div class="footer-status" style="margin-top:44px">
   <button type="button" id="lite-toggle" class="lite-toggle" aria-pressed="false">Lite mode: OFF</button>

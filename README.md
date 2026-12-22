@@ -4,7 +4,7 @@ Public website for the **Hex One Themer** Android app (`com.hexnext.themer`), se
 
 - https://hex-one-themer.com/ — landing page
 - https://hex-one-themer.com/faq.html — Play-safe Information & FAQ page
-- https://hex-one-themer.com/dependencies.html — Play-safe Dependencies & System UI overview
+- https://hex-one-themer.com/dependencies.html — Play-safe module and System UI overview
 - https://hex-one-themer.com/privacy-policy.html — privacy policy (Google Play Console URL)
 - https://hex-one-themer.com/terms-of-service.html — terms of service
 - https://hex-one-themer.com/hub-rules.html — Theme Library community rules
@@ -20,7 +20,7 @@ The sources of record for `privacy-policy.html`, `terms-of-service.html`, `hub-r
 
 ## downloads/
 
-`HexNext-QS-Notifications-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) for System UI and optional Samsung and Android packages. Starting with 3.30, the [package list](index.html#module) covers 32 packages including 14 that support only Settings-style preference card finishes and outlines.
+`Hex-One-Themer-Module.apk` is the optional companion LSPosed module (`Bingblop/Hex-Next` `android/qstiles`) for System UI and optional Samsung and Android packages. Starting with 3.30, the [package list](index.html#module) covers 32 packages including 14 that support only Settings-style preference card finishes and outlines.
 Owner builds of the app read `downloads/module.json` (`versionCode`, `versionName`, `sha256`, `apk`) and install the APK only when its SHA-256 matches. Update both together.
 
 ## Theme gallery
