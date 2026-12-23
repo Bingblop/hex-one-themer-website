@@ -83,6 +83,30 @@
       "source_commit": "02ff67a331b5ec77b338dcaeff6d55dcf5f412ce",
       "vector_module_version": "3.31",
       "vector_module_updated": "2026-12-22"
+    },
+    {
+      "version": "3.4",
+      "received_at": "2026-12-23T11:26:34Z",
+      "changes": [
+        "⭐ Make all four icon groups match in a few taps. Link their colors, then change the style from Settings, My Files, App info or Power menu. Unlink them to keep those colors and edit each group separately.",
+        "Use the arrows below an icon preview to try framed and frameless designs. Theme pack default brings back the original colors. All 12 Legacy packs gain matching icons, including missing designs for Kraken and Deluxe.",
+        "Press and hold a pack to explore its artwork. The full gallery opens on Both every time. Choose Dark or Light to see that mode first, with shared artwork below.",
+        "Apply can prepare several overlays and app icons at once. Auto adjusts to available memory. On a phone with less memory, set Apply thread limit to 1.",
+        "Quick Settings shapes and outlines fit better on One UI 9. The AOSP brightness bar and its thickness setting work in the half panel on One UI 9 and later.",
+        "One UI switch thumbs default to black in light mode and white in dark mode. Pick any color to use it in both modes. Customize buttons are easier to read with text tinting on.",
+        "Device Care has a more even background. Lock screen patterns keep their colors as you draw, and App info icons regain their colors when a button becomes available.",
+        "Quick panel switches keep their pack artwork when you open a tile. Samsung Keyboard responds more reliably to Keys Cafe tap effects.",
+        "Give AI icons a distinctive look with cutouts, layered shapes or fine lines. You can stop a drawing and keep finished pictures. Rotating the screen keeps file selections with the right chat.",
+        "Theme Library imports can finish after you leave the screen. Restoring a backup keeps the names of your existing AI icon themes.",
+        "Interrupted downloads of purchased packs can resume where they left off. You can also use larger imported backgrounds as wallpaper.",
+        "Google Drive can resume large uploads after an interruption. Before switching accounts, you can review what will be cleared from the phone.",
+        "Search, TalkBack and translations now cover more controls. Long labels wrap more reliably, and previews stay readable at larger text sizes.",
+        "Recovery handles interrupted theme changes and font removal more reliably. After a restart, reconnect to let One UI restore its colors when a test theme has ended."
+      ],
+      "version_code": 2511492,
+      "source_commit": "8c67f34b0cf64875d3d6046917bce3dae3d3a66c",
+      "vector_module_version": "3.32",
+      "vector_module_updated": "2026-12-23"
     }
   ]
 }
