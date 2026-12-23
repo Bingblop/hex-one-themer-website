@@ -1,177 +1,13 @@
 {
-  "generatedAt": "2026-12-18T09:55:06Z",
+  "generatedAt": "2026-12-23T07:22:24Z",
   "totalPacks": 55,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
     {
-      "id": "galaxy",
-      "name": "Galaxy",
-      "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
-      "artVersion": "8084b37e",
-      "colors": {
-        "bg": "#05070D",
-        "card": "#141A24",
-        "ink": "#FFFFFF",
-        "accent": "#FFE81F",
-        "second": "#3FA9FF",
-        "qsTile": "#0E3A6B",
-        "qs-light-on": "#1E6FD9",
-        "qs-light-off": "#D5DBE4",
-        "qs-dark-on": "#0E3A6B",
-        "qs-dark-off": "#1E2836",
-        "page": "#EEF1F5",
-        "pageCard": "#D5DBE4",
-        "pageInk": "#0B0F17",
-        "pageAccent": "#1E6FD9"
-      },
-      "slides": [
-        {
-          "file": "01-wallpaper.jpg",
-          "caption": "Galaxy — Pack Wallpaper (Cover)",
-          "hash": "4fd6c53a"
-        },
-        {
-          "file": "02-icons-frameless-unique.png",
-          "caption": "Galaxy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "057699c8"
-        },
-        {
-          "file": "03-icons-frameless-universal.png",
-          "caption": "Galaxy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ccd54b36"
-        },
-        {
-          "file": "04-icons-framed-unique.png",
-          "caption": "Galaxy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9558d0c2"
-        },
-        {
-          "file": "05-icons-framed-universal.png",
-          "caption": "Galaxy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a405af0c"
-        },
-        {
-          "file": "06-dark-keyboard-notif-header.jpg",
-          "caption": "Galaxy — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "682d5466"
-        },
-        {
-          "file": "07-light-keyboard-notif-header.jpg",
-          "caption": "Galaxy — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c7d8db51"
-        },
-        {
-          "file": "08-settings-background-split.jpg",
-          "caption": "Galaxy — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "e2562d09"
-        },
-        {
-          "file": "09-qs-tiles-3d.png",
-          "caption": "Galaxy — All 129 Quick Panel 3D Tile Icons",
-          "hash": "e1d9c90d"
-        },
-        {
-          "file": "10-qs-tiles-flat.png",
-          "caption": "Galaxy — All 110 Flat Quick Panel Icons",
-          "hash": "592a1bd9"
-        },
-        {
-          "file": "11-lockscreen-art.png",
-          "caption": "Galaxy — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "ac449f25"
-        },
-        {
-          "file": "12-lockscreen-pin-pattern.png",
-          "caption": "Galaxy — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "434dc392"
-        },
-        {
-          "file": "13-controls-switches-checkboxes-scrubbers.png",
-          "caption": "Galaxy — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "b2878875"
-        },
-        {
-          "file": "14-status-bar-multicolor.png",
-          "caption": "Galaxy — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "493d3116"
-        },
-        {
-          "file": "15-more-custom-art.png",
-          "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "87ecd140"
-        },
-        {
-          "file": "16-app-icons.png",
-          "caption": "Galaxy — All 103 Custom Application Icons (Samsung & Google)",
-          "hash": "7a6552fd"
-        }
-      ],
-      "surfaces": [
-        "Full-Bleed Wallpaper",
-        "110 Flat Quick Panel Icons",
-        "Lock Screen Clock, Fingerprint Animation, PIN & Pattern Art",
-        "300+ Multicolor Status Bar Icons",
-        "Dark & Light Notification Cards",
-        "Dark & Light Settings Backgrounds & Headers",
-        "Volume & Brightness Pack-Art Bars + Custom & One UI Switches",
-        "Samsung Keyboard (Dark & Light)",
-        "Phone Dialer Custom Keys & Action Buttons",
-        "Popup Dialog Box Art (Dark & Light)",
-        "103 Custom Application Icons (Samsung & Google)"
-      ],
-      "partCounts": [
-        {
-          "key": "settingsicon",
-          "label": "Settings icons",
-          "count": 54
-        },
-        {
-          "key": "myfilesicon",
-          "label": "My Files icons",
-          "count": 42
-        },
-        {
-          "key": "qsglyph",
-          "label": "Quick panel glyphs",
-          "count": 129
-        },
-        {
-          "key": "powermenu",
-          "label": "Power menu",
-          "count": 8
-        },
-        {
-          "key": "navbar",
-          "label": "Navigation bar",
-          "count": 6
-        },
-        {
-          "key": "appinfo",
-          "label": "App info buttons",
-          "count": 10
-        },
-        {
-          "key": "lockscreen",
-          "label": "Lock screen & fingerprint",
-          "count": 3
-        },
-        {
-          "key": "flatqs",
-          "label": "Flat Quick panel icons",
-          "count": 110
-        },
-        {
-          "key": "appicons",
-          "label": "Application icons",
-          "count": 103
-        }
-      ]
-    },
-    {
       "id": "heroes",
       "name": "Heroes",
       "description": "Bold comic-book reds, royal blues, and golden yellow accents bursting with heroic energy. Clean, punchy icons pop with sharp outlines and vivid color depth.",
-      "artVersion": "7276ffe7",
+      "artVersion": "06e8b376",
       "colors": {
         "bg": "#140A0B",
         "card": "#2A1416",
@@ -217,12 +53,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Heroes — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4c6cb9fc"
+          "hash": "188173e9"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Heroes — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "50d76250"
+          "hash": "b37bbf0c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -252,7 +88,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Heroes — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "602bde82"
+          "hash": "9ad4f504"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -262,7 +98,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heroes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "ca4c9eb9"
+          "hash": "2d29067f"
         },
         {
           "file": "16-app-icons.png",
@@ -332,10 +168,174 @@
       ]
     },
     {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
+      "artVersion": "1ce43f1c",
+      "colors": {
+        "bg": "#05070D",
+        "card": "#141A24",
+        "ink": "#FFFFFF",
+        "accent": "#FFE81F",
+        "second": "#3FA9FF",
+        "qsTile": "#0E3A6B",
+        "qs-light-on": "#1E6FD9",
+        "qs-light-off": "#D5DBE4",
+        "qs-dark-on": "#0E3A6B",
+        "qs-dark-off": "#1E2836",
+        "page": "#EEF1F5",
+        "pageCard": "#D5DBE4",
+        "pageInk": "#0B0F17",
+        "pageAccent": "#1E6FD9"
+      },
+      "slides": [
+        {
+          "file": "01-wallpaper.jpg",
+          "caption": "Galaxy — Pack Wallpaper (Cover)",
+          "hash": "4fd6c53a"
+        },
+        {
+          "file": "02-icons-frameless-unique.png",
+          "caption": "Galaxy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "057699c8"
+        },
+        {
+          "file": "03-icons-frameless-universal.png",
+          "caption": "Galaxy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "ccd54b36"
+        },
+        {
+          "file": "04-icons-framed-unique.png",
+          "caption": "Galaxy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "9558d0c2"
+        },
+        {
+          "file": "05-icons-framed-universal.png",
+          "caption": "Galaxy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
+          "hash": "a405af0c"
+        },
+        {
+          "file": "06-dark-keyboard-notif-header.jpg",
+          "caption": "Galaxy — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
+          "hash": "56034d76"
+        },
+        {
+          "file": "07-light-keyboard-notif-header.jpg",
+          "caption": "Galaxy — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
+          "hash": "ad057dbb"
+        },
+        {
+          "file": "08-settings-background-split.jpg",
+          "caption": "Galaxy — Settings Background: Dark Mode & Light Mode Side-by-Side",
+          "hash": "e2562d09"
+        },
+        {
+          "file": "09-qs-tiles-3d.png",
+          "caption": "Galaxy — All 129 Quick Panel 3D Tile Icons",
+          "hash": "e1d9c90d"
+        },
+        {
+          "file": "10-qs-tiles-flat.png",
+          "caption": "Galaxy — All 110 Flat Quick Panel Icons",
+          "hash": "592a1bd9"
+        },
+        {
+          "file": "11-lockscreen-art.png",
+          "caption": "Galaxy — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
+          "hash": "ac449f25"
+        },
+        {
+          "file": "12-lockscreen-pin-pattern.png",
+          "caption": "Galaxy — Lock Screen PIN Number & Pattern Custom Art",
+          "hash": "434dc392"
+        },
+        {
+          "file": "13-controls-switches-checkboxes-scrubbers.png",
+          "caption": "Galaxy — Switches (Dark & Light), Checkboxes, Radios & Sliders",
+          "hash": "bfd838d7"
+        },
+        {
+          "file": "14-status-bar-multicolor.png",
+          "caption": "Galaxy — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
+          "hash": "493d3116"
+        },
+        {
+          "file": "15-more-custom-art.png",
+          "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
+          "hash": "2da62abb"
+        },
+        {
+          "file": "16-app-icons.png",
+          "caption": "Galaxy — All 103 Custom Application Icons (Samsung & Google)",
+          "hash": "7a6552fd"
+        }
+      ],
+      "surfaces": [
+        "Full-Bleed Wallpaper",
+        "110 Flat Quick Panel Icons",
+        "Lock Screen Clock, Fingerprint Animation, PIN & Pattern Art",
+        "300+ Multicolor Status Bar Icons",
+        "Dark & Light Notification Cards",
+        "Dark & Light Settings Backgrounds & Headers",
+        "Volume & Brightness Pack-Art Bars + Custom & One UI Switches",
+        "Samsung Keyboard (Dark & Light)",
+        "Phone Dialer Custom Keys & Action Buttons",
+        "Popup Dialog Box Art (Dark & Light)",
+        "103 Custom Application Icons (Samsung & Google)"
+      ],
+      "partCounts": [
+        {
+          "key": "settingsicon",
+          "label": "Settings icons",
+          "count": 54
+        },
+        {
+          "key": "myfilesicon",
+          "label": "My Files icons",
+          "count": 42
+        },
+        {
+          "key": "qsglyph",
+          "label": "Quick panel glyphs",
+          "count": 129
+        },
+        {
+          "key": "powermenu",
+          "label": "Power menu",
+          "count": 8
+        },
+        {
+          "key": "navbar",
+          "label": "Navigation bar",
+          "count": 6
+        },
+        {
+          "key": "appinfo",
+          "label": "App info buttons",
+          "count": 10
+        },
+        {
+          "key": "lockscreen",
+          "label": "Lock screen & fingerprint",
+          "count": 3
+        },
+        {
+          "key": "flatqs",
+          "label": "Flat Quick panel icons",
+          "count": 110
+        },
+        {
+          "key": "appicons",
+          "label": "Application icons",
+          "count": 103
+        }
+      ]
+    },
+    {
       "id": "kameha",
       "name": "Kameha",
       "description": "Blazing orange and super-gold energy tones set against deep midnight navy. High-detail, vibrant icons bring bold contrast and crisp edges to every menu.",
-      "artVersion": "4a1b9953",
+      "artVersion": "33d221a6",
       "colors": {
         "bg": "#0B1530",
         "card": "#16264A",
@@ -381,12 +381,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Kameha — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c3e42316"
+          "hash": "16dbee65"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Kameha — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "6508288e"
+          "hash": "700bf3c4"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -406,17 +406,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Kameha — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "3a410001"
+          "hash": "76a1e22b"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Kameha — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "86c7dc79"
+          "hash": "255dd9dd"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Kameha — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "a95fec7a"
+          "hash": "08a5072d"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -426,7 +426,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Kameha — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7f9a459e"
+          "hash": "92f75bcc"
         },
         {
           "file": "16-app-icons.png",
@@ -499,7 +499,7 @@
       "id": "anime",
       "name": "Anime",
       "description": "Vibrant neon pink, violet, and cyan stage glow paired with dreamy starlight accents. Glossy, colorful icons look crisp, playful, and sharp on every surface.",
-      "artVersion": "79c3f856",
+      "artVersion": "de1a1e4a",
       "colors": {
         "bg": "#140A24",
         "card": "#24143D",
@@ -530,7 +530,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Anime — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9cebbd7b"
+          "hash": "8817ab04"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -545,12 +545,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Anime — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "8627845e"
+          "hash": "1df7235b"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Anime — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "627381c6"
+          "hash": "f15e5867"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -580,7 +580,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Anime — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "3b1b975e"
+          "hash": "deb695a8"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -590,7 +590,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Anime — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "97937ed8"
+          "hash": "c426ba38"
         },
         {
           "file": "16-app-icons.png",
@@ -663,7 +663,7 @@
       "id": "athletics",
       "name": "Athletics",
       "description": "Stadium-night navy energized with bright orange, electric blue, and crisp lime highlights. Clean, bold icons stay super legible and sharp in both dark and light modes.",
-      "artVersion": "2b496100",
+      "artVersion": "46ac204e",
       "colors": {
         "bg": "#08121F",
         "card": "#13233A",
@@ -694,7 +694,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Athletics — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f9a6f0dd"
+          "hash": "d093b510"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -709,12 +709,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Athletics — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b595df2e"
+          "hash": "c4a77a06"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Athletics — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "bba25c9a"
+          "hash": "0148a05b"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -744,7 +744,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Athletics — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "aecb8e52"
+          "hash": "be997cf7"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -754,7 +754,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Athletics — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e9b663c8"
+          "hash": "cf9a645d"
         },
         {
           "file": "16-app-icons.png",
@@ -827,7 +827,7 @@
       "id": "beachday",
       "name": "Beach Day",
       "description": "Warm golden sand, turquoise surf, and sunny coral tones for a bright coastal feel. Cheerful, crisp icons keep every menu looking fresh, colorful, and easy to read.",
-      "artVersion": "f4fce44c",
+      "artVersion": "c448e993",
       "colors": {
         "bg": "#05222E",
         "card": "#0D3644",
@@ -858,7 +858,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Beach Day — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ef0be259"
+          "hash": "4ac1d5fe"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -873,12 +873,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Beach Day — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "79587e00"
+          "hash": "0831f44f"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Beach Day — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "235577be"
+          "hash": "8a8b95e6"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -908,7 +908,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Beach Day — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "0c9e7196"
+          "hash": "fedcfb46"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -918,7 +918,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beach Day — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "92ba6227"
+          "hash": "20f80248"
         },
         {
           "file": "16-app-icons.png",
@@ -991,7 +991,7 @@
       "id": "medieval",
       "name": "Medieval",
       "description": "Rich torchlit oak, stone charcoal, royal crimson, and gleaming gold accents. Detailed crest-inspired icons bring warm depth and sharp clarity across the interface.",
-      "artVersion": "c910386a",
+      "artVersion": "80ff4b91",
       "colors": {
         "bg": "#17110B",
         "card": "#2A2016",
@@ -1022,7 +1022,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Medieval — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "421de19e"
+          "hash": "a4e1075d"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -1037,12 +1037,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Medieval — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f3d5e588"
+          "hash": "62d61694"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Medieval — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "55ff8933"
+          "hash": "83aa5fbc"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1072,7 +1072,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Medieval — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "21f0831e"
+          "hash": "49e4881c"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1082,7 +1082,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Medieval — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1fd6b1a4"
+          "hash": "dc1420ca"
         },
         {
           "file": "16-app-icons.png",
@@ -1155,7 +1155,7 @@
       "id": "aquatica",
       "name": "Aquatica",
       "description": "Deep ocean blues illuminated by glowing teal reefs and soft coral highlights. Luminous, crisp icons stay vivid and easy to spot on both dark and light panels.",
-      "artVersion": "beb9c7fa",
+      "artVersion": "b84e595f",
       "colors": {
         "bg": "#021A2B",
         "card": "#082D45",
@@ -1186,7 +1186,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Aquatica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "debb442b"
+          "hash": "706d7d40"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -1201,12 +1201,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Aquatica — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "60d13782"
+          "hash": "e000e5a6"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Aquatica — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e3b4f399"
+          "hash": "765182d7"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1236,7 +1236,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Aquatica — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "349da2b5"
+          "hash": "a9b29dd8"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1246,7 +1246,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Aquatica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "33cacdaf"
+          "hash": "2b2808dd"
         },
         {
           "file": "16-app-icons.png",
@@ -1319,7 +1319,7 @@
       "id": "rainforest",
       "name": "Rainforest",
       "description": "Deep canopy greens paired with bright lime foliage and warm tropical amber accents. Lush, sharp multicolor icons bring rich color and crisp detail to every screen.",
-      "artVersion": "821c467f",
+      "artVersion": "7b6af460",
       "colors": {
         "bg": "#08190F",
         "card": "#12301C",
@@ -1350,7 +1350,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Rainforest — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "caf2edee"
+          "hash": "9b5a7963"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -1365,12 +1365,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Rainforest — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "89587ca8"
+          "hash": "39fd4b87"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Rainforest — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "2ff12f54"
+          "hash": "3908cdca"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1390,17 +1390,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Rainforest — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "18fdbbe3"
+          "hash": "c9cac158"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Rainforest — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "d0efc4cf"
+          "hash": "686d244b"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Rainforest — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "d6709141"
+          "hash": "d9d2a323"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1410,7 +1410,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rainforest — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "548fa1ef"
+          "hash": "2f2de80f"
         },
         {
           "file": "16-app-icons.png",
@@ -1483,7 +1483,7 @@
       "id": "arcticfreeze",
       "name": "Arctic Freeze",
       "description": "Crystalline ice blues, polar navy, and frosted aurora violet highlights. Clean, razor-sharp icons gleam with cool contrast across dark and light menus.",
-      "artVersion": "09937a40",
+      "artVersion": "d56870e7",
       "colors": {
         "bg": "#061226",
         "card": "#10223F",
@@ -1529,12 +1529,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Arctic Freeze — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "06b65be2"
+          "hash": "f808d154"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Arctic Freeze — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "a8cddd29"
+          "hash": "34f872ae"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1564,7 +1564,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Arctic Freeze — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "f9e9b0bf"
+          "hash": "6038743b"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1574,7 +1574,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Arctic Freeze — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a832f2d6"
+          "hash": "784dd6ec"
         },
         {
           "file": "16-app-icons.png",
@@ -1647,7 +1647,7 @@
       "id": "fluffkins",
       "name": "Fluffkins",
       "description": "Cozy pastel pinks, soft lavender, and sky-blue cloud tones with warm plush charm. Cute, bright icons stay clean, sharp, and effortless to read everywhere.",
-      "artVersion": "7879eeb7",
+      "artVersion": "430da126",
       "colors": {
         "bg": "#231A2A",
         "card": "#352841",
@@ -1678,7 +1678,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fluffkins — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "55a07b4f"
+          "hash": "2b10c64e"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -1693,12 +1693,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Fluffkins — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e07ed300"
+          "hash": "97457b98"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fluffkins — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "0da5bac1"
+          "hash": "ef29eab6"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1728,7 +1728,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Fluffkins — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "efdf8576"
+          "hash": "3d3f5b43"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1738,7 +1738,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fluffkins — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "04852910"
+          "hash": "78ec1321"
         },
         {
           "file": "16-app-icons.png",
@@ -1811,7 +1811,7 @@
       "id": "galactica",
       "name": "Galactica",
       "description": "Swirling violet nebulae, magenta starfields, and cosmic cyan accents on deep space black. Vivid, sharp icons shine with rich glow and crisp legibility.",
-      "artVersion": "09b474af",
+      "artVersion": "24885a15",
       "colors": {
         "bg": "#0A0520",
         "card": "#1A1038",
@@ -1842,7 +1842,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Galactica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "152b7f62"
+          "hash": "f72e634a"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -1857,12 +1857,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Galactica — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "5017b230"
+          "hash": "5f2a5f44"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Galactica — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "ab18a843"
+          "hash": "db542e9f"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1892,7 +1892,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Galactica — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "6f8bf3e9"
+          "hash": "bbaebed6"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -1902,7 +1902,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galactica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "73286a6c"
+          "hash": "a1a178d4"
         },
         {
           "file": "16-app-icons.png",
@@ -1975,7 +1975,7 @@
       "id": "magical",
       "name": "Magical",
       "description": "Enchanted midnight purples accented with sparkling gold and dreamy pastel rose. Crisp, luminous icons give every menu a bright storybook shimmer.",
-      "artVersion": "30d799e0",
+      "artVersion": "06733dd3",
       "colors": {
         "bg": "#110A2C",
         "card": "#221748",
@@ -2006,7 +2006,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Magical — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "236c5890"
+          "hash": "d8d34fa7"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2021,12 +2021,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Magical — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e81c2cfe"
+          "hash": "c57fe809"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Magical — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f28ee230"
+          "hash": "2e8f7a15"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2056,7 +2056,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Magical — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "e3e087de"
+          "hash": "2a2785fa"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2066,7 +2066,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Magical — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "27539ed2"
+          "hash": "ef621a7a"
         },
         {
           "file": "16-app-icons.png",
@@ -2139,7 +2139,7 @@
       "id": "america",
       "name": "America",
       "description": "Classic midnight blue, bold crimson red, and crisp starlight white with festive energy. Clean, high-contrast icons stand out sharply across every screen.",
-      "artVersion": "1e824d6b",
+      "artVersion": "11decf7d",
       "colors": {
         "bg": "#0A1630",
         "card": "#14254A",
@@ -2170,7 +2170,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "America — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f13b1369"
+          "hash": "7fbe8f60"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2185,12 +2185,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "America — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "553e9c2f"
+          "hash": "2c7c8ccb"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "America — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1538cdc0"
+          "hash": "736de58b"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2220,7 +2220,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "America — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "f2e74e07"
+          "hash": "9ecdb753"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2230,7 +2230,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "America — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "788a4b50"
+          "hash": "83099c06"
         },
         {
           "file": "16-app-icons.png",
@@ -2303,7 +2303,7 @@
       "id": "earth",
       "name": "Earth",
       "description": "Deep orbital blues and lush emerald greens bathed in warm sunrise light. Crisp, natural multicolor icons bring clean balance and clarity to dark and light views.",
-      "artVersion": "b984f309",
+      "artVersion": "87c263f1",
       "colors": {
         "bg": "#04121E",
         "card": "#0C2434",
@@ -2334,7 +2334,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Earth — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6f6a2905"
+          "hash": "5bd1b1d4"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2349,12 +2349,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Earth — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "564c1010"
+          "hash": "f5222925"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Earth — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "62e78adf"
+          "hash": "69f2cb43"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2384,7 +2384,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Earth — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "dee8cc4b"
+          "hash": "9b62b6d5"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2394,7 +2394,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Earth — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e9fa8c4c"
+          "hash": "a1f126fd"
         },
         {
           "file": "16-app-icons.png",
@@ -2467,7 +2467,7 @@
       "id": "bluedudes",
       "name": "Blue Dudes",
       "description": "Playful sky-blue and storybook forest tones accented with bright mushroom reds and soft white. Cheerful, sharp icons keep every row colorful and easy to scan.",
-      "artVersion": "8ebee114",
+      "artVersion": "69b80d2d",
       "colors": {
         "bg": "#071A33",
         "card": "#0F2B52",
@@ -2498,7 +2498,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Blue Dudes — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d30605f4"
+          "hash": "c5ed3aed"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2513,12 +2513,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Blue Dudes — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "00a1b562"
+          "hash": "831f025d"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Blue Dudes — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "8f074e03"
+          "hash": "8daf7f7b"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2548,7 +2548,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Blue Dudes — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "991d9b92"
+          "hash": "3f3f19c8"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2558,7 +2558,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Blue Dudes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b4dbdf7e"
+          "hash": "1d0b49f7"
         },
         {
           "file": "16-app-icons.png",
@@ -2631,7 +2631,7 @@
       "id": "nostalgia",
       "name": "Nostalgia",
       "description": "Bold 90s throwback purples paired with electric orange, bright lime, and teal pops. Fun, high-contrast icons stay crisp and punchy across every menu.",
-      "artVersion": "d5285b03",
+      "artVersion": "3d43ca86",
       "colors": {
         "bg": "#1A0F2E",
         "card": "#2A1A4A",
@@ -2662,7 +2662,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Nostalgia — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "34c5e02d"
+          "hash": "3afca5e3"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2677,12 +2677,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Nostalgia — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "585632fa"
+          "hash": "055f7397"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Nostalgia — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "122d736c"
+          "hash": "98ba3d99"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2712,7 +2712,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Nostalgia — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "af587e51"
+          "hash": "9c7467a7"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2722,7 +2722,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Nostalgia — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b26430ab"
+          "hash": "6eaae9e6"
         },
         {
           "file": "16-app-icons.png",
@@ -2795,7 +2795,7 @@
       "id": "videogames1",
       "name": "Video Games 1",
       "description": "Bright retro-arcade reds, sunny gold coins, and vivid primary colors on deep navy. Sharp, playful icons pop with crisp edges and cheerful clarity.",
-      "artVersion": "af32847e",
+      "artVersion": "bd95e772",
       "colors": {
         "bg": "#0E1B3D",
         "card": "#18295C",
@@ -2826,7 +2826,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 1 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8cfff6f2"
+          "hash": "2e02e8bf"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -2841,12 +2841,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Video Games 1 — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "2da71674"
+          "hash": "2b3fd3e0"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Video Games 1 — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f0cfff32"
+          "hash": "c5e22db5"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -2866,17 +2866,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Video Games 1 — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7c032e30"
+          "hash": "cafc8c48"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Video Games 1 — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "e8e5c785"
+          "hash": "25ddf35f"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Video Games 1 — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "e565a6bd"
+          "hash": "4f2b28f7"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -2886,7 +2886,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 1 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c79d0769"
+          "hash": "1f3d693d"
         },
         {
           "file": "16-app-icons.png",
@@ -2959,7 +2959,7 @@
       "id": "videogames2",
       "name": "Video Games 2",
       "description": "Cinematic midnight blues lit by electric cyan glow and cool metallic tones. Sleek, high-detail icons stay razor-sharp and readable on dark and light screens.",
-      "artVersion": "46c30510",
+      "artVersion": "e538b501",
       "colors": {
         "bg": "#05070F",
         "card": "#0E1630",
@@ -2990,7 +2990,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 2 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0879b6dd"
+          "hash": "7432f0c1"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3005,12 +3005,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Video Games 2 — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "395ad618"
+          "hash": "96868021"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Video Games 2 — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "86cd5e11"
+          "hash": "dc8577b0"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3030,17 +3030,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Video Games 2 — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7999d14b"
+          "hash": "e97dfbb9"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Video Games 2 — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "b93ff5f2"
+          "hash": "8adeac63"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Video Games 2 — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "5a8ca20b"
+          "hash": "114f27b0"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3050,7 +3050,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 2 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "85ba2595"
+          "hash": "ac7a7244"
         },
         {
           "file": "16-app-icons.png",
@@ -3123,7 +3123,7 @@
       "id": "pocketmonsters",
       "name": "Poke",
       "description": "Energetic cobalt blues, bright lightning yellow, and fiery red adventure accents. Crisp, vibrant multicolor icons look lively and unmistakable across every screen.",
-      "artVersion": "81f7f792",
+      "artVersion": "6a1f8470",
       "colors": {
         "bg": "#101426",
         "card": "#1C2340",
@@ -3154,7 +3154,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Poke — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3238f8a8"
+          "hash": "7e13497d"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3169,12 +3169,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Poke — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "2b60cf77"
+          "hash": "777d598e"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Poke — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c68cdda5"
+          "hash": "817994c7"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3194,17 +3194,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Poke — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0ef645f0"
+          "hash": "b24039e9"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Poke — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "2db4400b"
+          "hash": "1cea6ee7"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Poke — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "92f2d328"
+          "hash": "a0b1f3ee"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3214,7 +3214,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Poke — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "16e284a4"
+          "hash": "b4a66d97"
         },
         {
           "file": "16-app-icons.png",
@@ -3287,7 +3287,7 @@
       "id": "weather",
       "name": "Weather",
       "description": "Stormy slate blues lit by sky cyan and bright golden sunbreaks. Clean, sharp icons bring crisp contrast and an airy, polished look to every menu.",
-      "artVersion": "48dc396f",
+      "artVersion": "56a99fb7",
       "colors": {
         "bg": "#0B1626",
         "card": "#14263F",
@@ -3333,12 +3333,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Weather — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d48dda7c"
+          "hash": "f4332e40"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Weather — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d3e95a06"
+          "hash": "9ed6a15d"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3358,17 +3358,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Weather — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "f368136b"
+          "hash": "da7ebfc3"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Weather — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "efb684fb"
+          "hash": "d155dd65"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Weather — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "e22c9cb8"
+          "hash": "57d85bc0"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3378,7 +3378,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Weather — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "028b1eb3"
+          "hash": "f098dc98"
         },
         {
           "file": "16-app-icons.png",
@@ -3451,7 +3451,7 @@
       "id": "autumn",
       "name": "Autumn",
       "description": "Cozy espresso browns warmed by maple orange, crimson leaf reds, and golden amber. Rich, crisp icons deliver inviting seasonal color with sharp clarity.",
-      "artVersion": "e393e9a5",
+      "artVersion": "bf5e00e4",
       "colors": {
         "bg": "#1C0F08",
         "card": "#2E1A0F",
@@ -3482,7 +3482,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Autumn — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c8c9d759"
+          "hash": "f713868d"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3497,12 +3497,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Autumn — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "64f1d52e"
+          "hash": "488ba24b"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Autumn — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1f09f58a"
+          "hash": "935bad29"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3532,7 +3532,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Autumn — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "ecae7900"
+          "hash": "15204ab2"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3542,7 +3542,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Autumn — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "eedd5096"
+          "hash": "749821d0"
         },
         {
           "file": "16-app-icons.png",
@@ -3615,7 +3615,7 @@
       "id": "junkfood",
       "name": "Junkfood",
       "description": "Sweet berry plum paired with cotton-candy pink, mint, and glossy sprinkle colors. Bright, playful icons pop with clean shapes and crisp detail.",
-      "artVersion": "41a12bf0",
+      "artVersion": "a21c0f2f",
       "colors": {
         "bg": "#24101E",
         "card": "#3A1A30",
@@ -3646,7 +3646,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Junkfood — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8990e215"
+          "hash": "3ed4e719"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3661,12 +3661,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Junkfood — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "bec281cf"
+          "hash": "563219e6"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Junkfood — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c8ea765b"
+          "hash": "d5aff398"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3696,7 +3696,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Junkfood — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "f258947d"
+          "hash": "0cf0ab1c"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3706,7 +3706,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Junkfood — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d7bccf23"
+          "hash": "9a345371"
         },
         {
           "file": "16-app-icons.png",
@@ -3779,7 +3779,7 @@
       "id": "luxurycars",
       "name": "Luxury Cars",
       "description": "Sleek carbon black accented with gleaming champagne gold and glossy crimson highlights. Ultra-clean, refined icons deliver sharp contrast and a high-end finish.",
-      "artVersion": "b5e9491a",
+      "artVersion": "fdd76903",
       "colors": {
         "bg": "#08080A",
         "card": "#16161A",
@@ -3810,7 +3810,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Luxury Cars — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "026207c5"
+          "hash": "c15fe3d1"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3825,12 +3825,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Luxury Cars — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "dcb40c45"
+          "hash": "fc56b9bd"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Luxury Cars — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "bf1b2fc1"
+          "hash": "9b46c27c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3860,7 +3860,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Luxury Cars — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "e6715997"
+          "hash": "462a7223"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -3870,7 +3870,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Luxury Cars — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c39b8ae1"
+          "hash": "c1f3d3f4"
         },
         {
           "file": "16-app-icons.png",
@@ -3943,7 +3943,7 @@
       "id": "heartattack",
       "name": "Heart Attack",
       "description": "Bold diner reds, warm cheddar gold, and rich dark espresso backdrops. Vivid, crisp icons pack punchy color and sharp detail into every menu.",
-      "artVersion": "a8ed16ff",
+      "artVersion": "55f02f71",
       "colors": {
         "bg": "#1F0A08",
         "card": "#35130F",
@@ -3974,7 +3974,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Heart Attack — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6441533c"
+          "hash": "ff2380e0"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -3989,12 +3989,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Heart Attack — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e0328e21"
+          "hash": "437a769c"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Heart Attack — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "22037dae"
+          "hash": "1ae667cf"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4024,7 +4024,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Heart Attack — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "2c52ee99"
+          "hash": "ce787aaf"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4034,7 +4034,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heart Attack — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "097dc627"
+          "hash": "76f16df8"
         },
         {
           "file": "16-app-icons.png",
@@ -4107,7 +4107,7 @@
       "id": "sky",
       "name": "Sky",
       "description": "Calm azure and powder blues brightened by soft cloud whites and warm golden sunbeams. Crisp, airy icons keep both dark and light screens clean and effortless to read.",
-      "artVersion": "7c72794a",
+      "artVersion": "e5d3cf70",
       "colors": {
         "bg": "#071A33",
         "card": "#102B4F",
@@ -4138,7 +4138,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Sky — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "aaef16a5"
+          "hash": "bd68498f"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4153,12 +4153,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Sky — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7d6498f7"
+          "hash": "b00031d9"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Sky — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "8383f7af"
+          "hash": "13740898"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4173,22 +4173,22 @@
         {
           "file": "10-qs-tiles-flat.png",
           "caption": "Sky — All 110 Flat Quick Panel Icons",
-          "hash": "ddd9cea2"
+          "hash": "fee46c63"
         },
         {
           "file": "11-lockscreen-art.png",
           "caption": "Sky — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "64055814"
+          "hash": "ff73e050"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Sky — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "0b8dbda2"
+          "hash": "1b0ac704"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Sky — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "f11feca3"
+          "hash": "ddea1fd9"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4198,7 +4198,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Sky — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "626a9958"
+          "hash": "bdc2bacd"
         },
         {
           "file": "16-app-icons.png",
@@ -4271,7 +4271,7 @@
       "id": "upsetbirds",
       "name": "Upset Birds",
       "description": "Lively navy skies paired with bold cartoon red, sunny yellow, and sky-blue pops. Crisp, expressive icons stand out immediately with clean lines and vivid color.",
-      "artVersion": "c9440cb4",
+      "artVersion": "be26467c",
       "colors": {
         "bg": "#101A2E",
         "card": "#1C2B48",
@@ -4302,7 +4302,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Upset Birds — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c3bc13ec"
+          "hash": "4726daf5"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4317,12 +4317,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Upset Birds — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "437653a0"
+          "hash": "8c07f812"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Upset Birds — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e067ca34"
+          "hash": "58f317ae"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4342,17 +4342,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Upset Birds — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "1650eb2d"
+          "hash": "f183dedb"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Upset Birds — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "156dcf69"
+          "hash": "6f78c30c"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Upset Birds — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "bce7f43a"
+          "hash": "96b5a333"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4362,7 +4362,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Upset Birds — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "5e950a01"
+          "hash": "d0de98da"
         },
         {
           "file": "16-app-icons.png",
@@ -4435,7 +4435,7 @@
       "id": "zombieplanters",
       "name": "Zombie Planters",
       "description": "Playful midnight garden greens lit by neon leaf lime and sunny marigold accents. Bold, sharp icons bring punchy color and crisp clarity to every screen.",
-      "artVersion": "d9c6b865",
+      "artVersion": "2fff542d",
       "colors": {
         "bg": "#12201A",
         "card": "#1E3328",
@@ -4466,7 +4466,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Zombie Planters — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6f98a4f6"
+          "hash": "b371124e"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4481,12 +4481,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Zombie Planters — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "364cfbb5"
+          "hash": "f2aae016"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Zombie Planters — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "336fcaad"
+          "hash": "470be903"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4506,17 +4506,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Zombie Planters — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "c2d111a5"
+          "hash": "1c17f8e8"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Zombie Planters — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "ada45bac"
+          "hash": "cbe00688"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Zombie Planters — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "eb97bb5f"
+          "hash": "b2a55961"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4526,7 +4526,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Zombie Planters — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "774c60f3"
+          "hash": "717435c7"
         },
         {
           "file": "16-app-icons.png",
@@ -4599,7 +4599,7 @@
       "id": "fantasy",
       "name": "Fantasy",
       "description": "Deep emerald forest tones enriched with antique gold and warm ember orange. Rich, crisp icons pair atmospheric color with sharp, clean legibility.",
-      "artVersion": "12db0235",
+      "artVersion": "ba99ba2a",
       "colors": {
         "bg": "#0F1A14",
         "card": "#1B2C22",
@@ -4630,7 +4630,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fantasy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7b5faa24"
+          "hash": "a4af5c86"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4645,12 +4645,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Fantasy — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9c5d4271"
+          "hash": "6c41712d"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fantasy — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "510f35ea"
+          "hash": "2312bfff"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4680,7 +4680,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Fantasy — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "17dc55d9"
+          "hash": "4704dde2"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4690,7 +4690,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fantasy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3407c761"
+          "hash": "12de8da7"
         },
         {
           "file": "16-app-icons.png",
@@ -4763,7 +4763,7 @@
       "id": "mmo",
       "name": "MMO",
       "description": "Deep midnight navy paired with glowing quest gold, royal blue, and bold crimson banners. Crisp, chunky multicolor icons stand out clearly across dark and light screens.",
-      "artVersion": "9aef2834",
+      "artVersion": "792f4fef",
       "colors": {
         "bg": "#0E1424",
         "card": "#1A2440",
@@ -4794,7 +4794,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "MMO — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6dc6f0b1"
+          "hash": "13bb7921"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4809,12 +4809,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "MMO — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "ed65cfb6"
+          "hash": "a34c16d1"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "MMO — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "ad0ba838"
+          "hash": "9fffe7b3"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4844,7 +4844,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "MMO — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "8cb0cc22"
+          "hash": "41c163e3"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -4854,7 +4854,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "MMO — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7a55e506"
+          "hash": "e2f25a93"
         },
         {
           "file": "16-app-icons.png",
@@ -4927,7 +4927,7 @@
       "id": "ff",
       "name": "FF",
       "description": "Deep sapphire blues accented with luminous crystal cyan and soft silver-violet light. Crisp, elegant icons shine with clean contrast and refined detail.",
-      "artVersion": "27aa4540",
+      "artVersion": "de45b4ed",
       "colors": {
         "bg": "#0A1030",
         "card": "#141E4A",
@@ -4958,7 +4958,7 @@
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "FF — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ee9a1dab"
+          "hash": "2dfe35ab"
         },
         {
           "file": "04-icons-framed-unique.png",
@@ -4973,12 +4973,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "FF — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "699d814a"
+          "hash": "00a2fc20"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "FF — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b3b7766c"
+          "hash": "e01cb223"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5008,7 +5008,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "FF — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "a05a7f37"
+          "hash": "aeeff160"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5018,7 +5018,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "FF — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c2a270b9"
+          "hash": "af74b9a0"
         },
         {
           "file": "16-app-icons.png",
@@ -5091,7 +5091,7 @@
       "id": "pixelized",
       "name": "Pixelized",
       "description": "Clean dark charcoal and crisp light surfaces accented with soft sky blue and fresh mint green. Minimal, sharp icons keep every menu sleek, balanced, and easy to scan.",
-      "artVersion": "726c967c",
+      "artVersion": "32685248",
       "colors": {
         "bg": "#131314",
         "card": "#1E1F20",
@@ -5137,12 +5137,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Pixelized — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "736c730a"
+          "hash": "9f66da42"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Pixelized — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "5ff6be1e"
+          "hash": "83c76453"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5162,17 +5162,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Pixelized — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "34d89b4b"
+          "hash": "fdb60d53"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Pixelized — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "b9879524"
+          "hash": "49b3b33f"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Pixelized — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "b5303924"
+          "hash": "578bfe82"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5182,7 +5182,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Pixelized — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "37a03f4f"
+          "hash": "66ae59fd"
         },
         {
           "file": "16-app-icons.png",
@@ -5260,7 +5260,7 @@
       "id": "miui",
       "name": "Moo Moo",
       "description": "Smooth slate charcoal paired with lively tangerine orange and crisp aqua accents. Clean, bright icons stay bold, modern, and effortless to read.",
-      "artVersion": "9e058e34",
+      "artVersion": "66681d30",
       "colors": {
         "bg": "#262A2E",
         "card": "#30353A",
@@ -5306,12 +5306,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Moo Moo — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "28e45790"
+          "hash": "58a12ff3"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Moo Moo — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e82d7fca"
+          "hash": "a2a6a7af"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5341,7 +5341,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Moo Moo — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "2d3354dd"
+          "hash": "393b6cf7"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5351,7 +5351,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Moo Moo — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "76b42d5d"
+          "hash": "c59a4159"
         },
         {
           "file": "16-app-icons.png",
@@ -5429,7 +5429,7 @@
       "id": "apples",
       "name": "Apples",
       "description": "True-black dark mode and bright clean light mode paired with vibrant ocean blue and fresh green. Glossy, super-crisp icons bring sharp polish to every screen.",
-      "artVersion": "25a894be",
+      "artVersion": "0ccee6b7",
       "colors": {
         "bg": "#000000",
         "card": "#1C1C1E",
@@ -5455,32 +5455,32 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Apples — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a32652dc"
+          "hash": "e1f2103d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Apples — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5de8309f"
+          "hash": "67cffebf"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Apples — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "14ee6a38"
+          "hash": "364040dd"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Apples — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fc13b419"
+          "hash": "79e6e4cb"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Apples — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "a9e33a5c"
+          "hash": "36ea7982"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Apples — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "a64b1495"
+          "hash": "1c50952d"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5490,17 +5490,17 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Apples — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ddc2012d"
+          "hash": "6f07ae2f"
         },
         {
           "file": "10-qs-tiles-flat.png",
           "caption": "Apples — All 110 Flat Quick Panel Icons",
-          "hash": "57891c9b"
+          "hash": "d1db20a4"
         },
         {
           "file": "11-lockscreen-art.png",
           "caption": "Apples — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "afd5a434"
+          "hash": "27ac9f95"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5510,7 +5510,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Apples — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "ac680696"
+          "hash": "3338aaa3"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5520,7 +5520,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Apples — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "248c4bbb"
+          "hash": "96677e1a"
         },
         {
           "file": "16-app-icons.png",
@@ -5598,7 +5598,7 @@
       "id": "color",
       "name": "Color",
       "description": "Crisp obsidian and pure white surfaces brightened with fresh emerald green and vivid sky blue. Clean, balanced icons pop with sharp shapes and high clarity.",
-      "artVersion": "637a0fc6",
+      "artVersion": "910ad669",
       "colors": {
         "bg": "#0F1110",
         "card": "#1B1E1C",
@@ -5644,12 +5644,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Color — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "abf816c3"
+          "hash": "d4ef3077"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Color — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "edd4fcc7"
+          "hash": "e36172cd"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5679,7 +5679,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Color — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "f426f84d"
+          "hash": "db72f2e0"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5689,7 +5689,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Color — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "516c4adb"
+          "hash": "e3f89558"
         },
         {
           "file": "16-app-icons.png",
@@ -5767,7 +5767,7 @@
       "id": "hyper",
       "name": "Hyper",
       "description": "Pure-black surfaces lit by electric royal blue and energetic orange accents. Smooth, glowing icons stay ultra-crisp and vibrant across both dark and light screens.",
-      "artVersion": "e72ef57e",
+      "artVersion": "daf7156c",
       "colors": {
         "bg": "#000000",
         "card": "#1A1A1C",
@@ -5813,12 +5813,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Hyper — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "76d2d69f"
+          "hash": "330433cd"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Hyper — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9398706b"
+          "hash": "a19c5571"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5848,7 +5848,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Hyper — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "fe5489f2"
+          "hash": "3bd70336"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -5858,7 +5858,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Hyper — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e5882906"
+          "hash": "f7433eb4"
         },
         {
           "file": "16-app-icons.png",
@@ -5936,7 +5936,7 @@
       "id": "computer",
       "name": "Computer",
       "description": "Cool graphite darks and clean light surfaces accented with luminous sky blue and fresh green. Frosted, sharp icons bring crisp clarity and a sleek desktop feel.",
-      "artVersion": "2331ec52",
+      "artVersion": "ae303bf6",
       "colors": {
         "bg": "#202020",
         "card": "#2B2B2B",
@@ -5982,12 +5982,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Computer — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f7fdc661"
+          "hash": "e52af3a0"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Computer — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e9c8d722"
+          "hash": "9a0f4a32"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6017,7 +6017,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Computer — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "333721a1"
+          "hash": "f65c3241"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6027,7 +6027,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Computer — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "37a33184"
+          "hash": "0d27cf61"
         },
         {
           "file": "16-app-icons.png",
@@ -6105,7 +6105,7 @@
       "id": "mac",
       "name": "Mactop",
       "description": "Refined graphite gray paired with smooth periwinkle indigo and warm amber accents. Glossy, clean icons deliver razor-sharp detail and calm contrast everywhere.",
-      "artVersion": "8181a8d8",
+      "artVersion": "0e05b56b",
       "colors": {
         "bg": "#1E1E1E",
         "card": "#2A2A2C",
@@ -6151,12 +6151,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Mactop — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "61f1b531"
+          "hash": "187d2bf3"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Mactop — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "57bcb5b7"
+          "hash": "78748f0b"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6186,7 +6186,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Mactop — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "72b469f6"
+          "hash": "bca8ac13"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6196,7 +6196,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Mactop — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a3e4b096"
+          "hash": "409e1923"
         },
         {
           "file": "16-app-icons.png",
@@ -6274,7 +6274,7 @@
       "id": "fruity",
       "name": "Fruity Tooty",
       "description": "Deep berry purple energized with juicy citrus orange, zesty lime, and bright melon hues. Crisp, vibrant icons look fresh, colorful, and super clear on every screen.",
-      "artVersion": "44ddef45",
+      "artVersion": "442dc9e7",
       "colors": {
         "bg": "#1B1026",
         "card": "#291A37",
@@ -6320,12 +6320,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Fruity Tooty — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "0b41aa75"
+          "hash": "fff455c0"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fruity Tooty — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "77b0e228"
+          "hash": "11981a6c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6355,7 +6355,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Fruity Tooty — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "d92bd96b"
+          "hash": "73b4327d"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6365,7 +6365,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fruity Tooty — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "9fd727e3"
+          "hash": "45ebcab6"
         },
         {
           "file": "16-app-icons.png",
@@ -6443,7 +6443,7 @@
       "id": "beanie",
       "name": "Beanie",
       "description": "Warm plum tones brightened by soft rose pink and playful pastel lavender accents. Cozy, crisp icons keep every menu friendly, colorful, and sharp.",
-      "artVersion": "2c41231e",
+      "artVersion": "235f8a58",
       "colors": {
         "bg": "#1F1626",
         "card": "#2C2036",
@@ -6489,12 +6489,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Beanie — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9769ccd9"
+          "hash": "aff67d6e"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Beanie — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4a9584fd"
+          "hash": "afbe2292"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6524,7 +6524,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Beanie — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "8a017455"
+          "hash": "f812c497"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6534,7 +6534,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beanie — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b7fa8a0a"
+          "hash": "59ae3819"
         },
         {
           "file": "16-app-icons.png",
@@ -6612,7 +6612,7 @@
       "id": "stoneage",
       "name": "Stone Age",
       "description": "Warm earth browns and carved sandstone tones accented with fiery orange and turquoise. Bold, high-contrast icons stand out with crisp edges and rugged warmth.",
-      "artVersion": "5511abac",
+      "artVersion": "90f85d0b",
       "colors": {
         "bg": "#231D17",
         "card": "#322A21",
@@ -6658,12 +6658,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Stone Age — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "2db8c8a4"
+          "hash": "8c2f4e9f"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Stone Age — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "35487045"
+          "hash": "a5e39309"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6683,17 +6683,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Stone Age — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "44524027"
+          "hash": "9cc26dbb"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Stone Age — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "851c78b3"
+          "hash": "99ba5758"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Stone Age — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "5368dd99"
+          "hash": "3779c1dc"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6703,7 +6703,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Stone Age — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0a41bbbd"
+          "hash": "4db8e813"
         },
         {
           "file": "16-app-icons.png",
@@ -6781,7 +6781,7 @@
       "id": "future",
       "name": "Future",
       "description": "Retro-futuristic midnight navy lit by bright atomic teal and warm coral accents. Sleek, sharp icons bring clean lines and vivid contrast across dark and light screens.",
-      "artVersion": "0929ed91",
+      "artVersion": "6f507db0",
       "colors": {
         "bg": "#101A2E",
         "card": "#1A2740",
@@ -6827,12 +6827,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Future — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "fa763b4c"
+          "hash": "e1a6251e"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Future — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "db30e213"
+          "hash": "3380c991"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -6862,7 +6862,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Future — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "28e4cd0a"
+          "hash": "34605a0e"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -6872,7 +6872,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Future — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "58b9cae6"
+          "hash": "04531b62"
         },
         {
           "file": "16-app-icons.png",
@@ -6950,7 +6950,7 @@
       "id": "oz",
       "name": "Oz",
       "description": "Deep emerald greens sparkling with vivid jewel tones, ruby red, and bright rose highlights. Crisp, radiant icons shine with rich color and sharp definition.",
-      "artVersion": "f16b9f06",
+      "artVersion": "376214ec",
       "colors": {
         "bg": "#0B1F16",
         "card": "#143024",
@@ -6996,12 +6996,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Oz — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "43ef8123"
+          "hash": "bfafac2b"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Oz — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4883c6bf"
+          "hash": "d7720af9"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7021,17 +7021,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Oz — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "82a1c92e"
+          "hash": "7ab3d9c1"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Oz — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "07fe20ab"
+          "hash": "3135456e"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Oz — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "80edfe35"
+          "hash": "220c4070"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7041,7 +7041,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Oz — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "64d94dd5"
+          "hash": "d25e0ebf"
         },
         {
           "file": "16-app-icons.png",
@@ -7119,7 +7119,7 @@
       "id": "steroids",
       "name": "Steroids",
       "description": "Bold midnight slate energized by vivid electric blue and bright emerald accents. Chunky, glossy 3D-style icons pop with ultra-sharp depth and crystal-clear contrast.",
-      "artVersion": "c422ccc0",
+      "artVersion": "5b8b5633",
       "colors": {
         "bg": "#0B0E14",
         "card": "#171C26",
@@ -7165,12 +7165,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Steroids — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "892e492f"
+          "hash": "e52ee4bc"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Steroids — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1c724f75"
+          "hash": "3218ffb7"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7190,17 +7190,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Steroids — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "09423ec9"
+          "hash": "8aadd006"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Steroids — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "7ac3fd74"
+          "hash": "c7f0cd99"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Steroids — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "c7369d85"
+          "hash": "86b0c940"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7210,7 +7210,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Steroids — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "7308fb8b"
+          "hash": "48bf58fe"
         },
         {
           "file": "16-app-icons.png",
@@ -7288,7 +7288,7 @@
       "id": "oceanlife",
       "name": "Ocean Life",
       "description": "Open-water navy illuminated by bright surf cyan and warm sunlit coral hues. Clean, crisp icons stay refreshing, colorful, and easy to read on every panel.",
-      "artVersion": "731116b5",
+      "artVersion": "0b34c7b1",
       "colors": {
         "bg": "#061A2E",
         "card": "#0E2A45",
@@ -7334,12 +7334,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Ocean Life — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c01d851d"
+          "hash": "7839a022"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Ocean Life — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "10895e2e"
+          "hash": "aa1b045c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7369,7 +7369,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Ocean Life — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "9fb9a7a0"
+          "hash": "0a14a6b9"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7379,7 +7379,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Ocean Life — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c6d511ff"
+          "hash": "eff18814"
         },
         {
           "file": "16-app-icons.png",
@@ -7457,7 +7457,7 @@
       "id": "safari",
       "name": "Safari",
       "description": "Rich savanna earth tones accented with warm sunset amber and fresh acacia green. Warm, crisp icons bring bold contrast and natural clarity to every screen.",
-      "artVersion": "1316d6a5",
+      "artVersion": "97aea68a",
       "colors": {
         "bg": "#1F150D",
         "card": "#2E2116",
@@ -7503,12 +7503,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Safari — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7b5d2eea"
+          "hash": "b4734247"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Safari — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "45e8db0a"
+          "hash": "7e5e8027"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7528,17 +7528,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Safari — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "2f7f937b"
+          "hash": "0ff7906c"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Safari — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "6d34d34c"
+          "hash": "a0eff5ae"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Safari — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "bf2e0fe2"
+          "hash": "d92ad707"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7548,7 +7548,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Safari — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "08c73b82"
+          "hash": "a08cc3f7"
         },
         {
           "file": "16-app-icons.png",
@@ -7626,7 +7626,7 @@
       "id": "overdrive",
       "name": "Overdrive",
       "description": "Midnight black-navy charged with neon racing green and electric cyan highlights. Razor-sharp glowing icons deliver high-voltage contrast across dark and light modes.",
-      "artVersion": "0b2dd11f",
+      "artVersion": "7d0a3bc7",
       "colors": {
         "bg": "#090B12",
         "card": "#151A26",
@@ -7672,12 +7672,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Overdrive — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "ca58923c"
+          "hash": "5acb8f4e"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Overdrive — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "638c4a09"
+          "hash": "a228e13c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7707,7 +7707,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Overdrive — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "571296dd"
+          "hash": "944a4943"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7717,7 +7717,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Overdrive — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a1de3450"
+          "hash": "fa900490"
         },
         {
           "file": "16-app-icons.png",
@@ -7795,7 +7795,7 @@
       "id": "afterglow",
       "name": "Afterglow",
       "description": "Smooth twilight charcoal glowing with soft periwinkle blue and warm coral-pink light. Sleek, crisp icons pair subtle neon edges with effortless readability.",
-      "artVersion": "27e6400c",
+      "artVersion": "712ef999",
       "colors": {
         "bg": "#1B1D22",
         "card": "#24272D",
@@ -7841,7 +7841,7 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Afterglow — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f63e9138"
+          "hash": "dd186347"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
@@ -7876,7 +7876,7 @@
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Afterglow — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "ea5462d4"
+          "hash": "855e3865"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -7886,7 +7886,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Afterglow — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "904865d0"
+          "hash": "bc847ed0"
         },
         {
           "file": "16-app-icons.png",
@@ -7964,7 +7964,7 @@
       "id": "rockpaperscissors",
       "name": "Rock Paper Scissors",
       "description": "Pure obsidian black cut through with punchy neon lime and warm gold accents. Ultra-sharp line icons glow brightly with bold contrast on every screen.",
-      "artVersion": "10749578",
+      "artVersion": "7ac4ac59",
       "colors": {
         "bg": "#050506",
         "card": "#16171F",
@@ -8010,12 +8010,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Rock Paper Scissors — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1b09c289"
+          "hash": "6587ecaf"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Rock Paper Scissors — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7724bd26"
+          "hash": "b08c5e3c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -8035,17 +8035,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Rock Paper Scissors — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "9470835b"
+          "hash": "68bedbf5"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Rock Paper Scissors — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "30a44a0b"
+          "hash": "849dffe6"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Rock Paper Scissors — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "770db936"
+          "hash": "8ece33da"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -8055,7 +8055,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rock Paper Scissors — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "de43b925"
+          "hash": "b8dda628"
         },
         {
           "file": "16-app-icons.png",
@@ -8133,7 +8133,7 @@
       "id": "titanium",
       "name": "Titanium",
       "description": "Stealth true black accented with brushed warm titanium gold and muted olive green. Ultra-clean, precision icons look crisp, understated, and razor-sharp.",
-      "artVersion": "39bfb6a8",
+      "artVersion": "64fb2da0",
       "colors": {
         "bg": "#000000",
         "card": "#141412",
@@ -8179,12 +8179,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Titanium — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "06af66e6"
+          "hash": "e5c299af"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Titanium — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "97d9aef8"
+          "hash": "2dacce1f"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -8204,17 +8204,17 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Titanium — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "1302db38"
+          "hash": "97858b76"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Titanium — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "719be611"
+          "hash": "fe0d486c"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Titanium — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "1a8d7b19"
+          "hash": "1136f68e"
         },
         {
           "file": "14-status-bar-multicolor.png",
@@ -8224,7 +8224,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Titanium — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "35a4a7a2"
+          "hash": "0d8305bc"
         },
         {
           "file": "16-app-icons.png",
@@ -8302,7 +8302,7 @@
       "id": "parasite",
       "name": "Parasite",
       "description": "Moody charcoal ink-wash textures and deep teal smoke on pitch-black surfaces, sparked with electric cyan-blue and bright mint highlights. Razor-sharp neon icons leap off every dark and light screen.",
-      "artVersion": "90a9844a",
+      "artVersion": "6801b3a8",
       "colors": {
         "bg": "#000000",
         "card": "#060F19",
@@ -8393,7 +8393,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Parasite — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "41f6452d"
+          "hash": "8fb96672"
         },
         {
           "file": "16-app-icons.png",
@@ -8471,7 +8471,7 @@
       "id": "aosp",
       "name": "AOSP",
       "description": "Deep ocean-teal wave tones paired with classic charcoal, clean white, and vibrant Android blue accents. Ultra-clean, sharp icons keep every menu minimal, timeless, and effortless to read.",
-      "artVersion": "2a1ee4ca",
+      "artVersion": "1956130c",
       "colors": {
         "bg": "#16191D",
         "card": "#242A30",
@@ -8562,7 +8562,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "AOSP — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "60c7a2ff"
+          "hash": "27cbe030"
         },
         {
           "file": "16-app-icons.png",
@@ -8640,7 +8640,7 @@
       "id": "picasso",
       "name": "Picasso",
       "description": "Sleek dark monochrome geometry contrasted with bold neon lime, bright aqua, and vivid gallery colors. Striking, ultra-crisp multicolor icons bring high-energy clarity to every screen.",
-      "artVersion": "1b4f112c",
+      "artVersion": "519fdae8",
       "colors": {
         "bg": "#060609",
         "card": "#16161B",
@@ -8731,7 +8731,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Picasso — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "79560742"
+          "hash": "a29dec8b"
         },
         {
           "file": "16-app-icons.png",
@@ -8809,7 +8809,7 @@
       "id": "dc",
       "name": "DC",
       "description": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
-      "artVersion": "6e0a1d96",
+      "artVersion": "cb790ede",
       "colors": {
         "bg": "#0A1120",
         "card": "#131F38",
@@ -8900,7 +8900,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "DC — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e3007fa7"
+          "hash": "c5c42682"
         },
         {
           "file": "16-app-icons.png",
@@ -8973,7 +8973,7 @@
       "id": "hogwart",
       "name": "Hogwart",
       "description": "Gold light spills from the towers of a moonlit academy onto a deep blue lake. Emerald and sapphire icons echo the stained glass, with fine brass edges and tiny stars.",
-      "artVersion": "1797cde4",
+      "artVersion": "9f26d82f",
       "colors": {
         "bg": "#090F23",
         "card": "#172540",
@@ -8994,82 +8994,82 @@
         {
           "file": "01-wallpaper.jpg",
           "caption": "Hogwart — Pack Wallpaper (Cover)",
-          "hash": "5e2c2b12"
+          "hash": "f97c210f"
         },
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Hogwart — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "57eb4fc5"
+          "hash": "39e1fc44"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Hogwart — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a74333ad"
+          "hash": "12c7956e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Hogwart — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "43c1d0f7"
+          "hash": "2ea36e8f"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Hogwart — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c81d0900"
+          "hash": "60ec1441"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Hogwart — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "11c20690"
+          "hash": "0f1996e1"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Hogwart — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "be60b4b3"
+          "hash": "d051c1d3"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Hogwart — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "4d2ac15b"
+          "hash": "78200c69"
         },
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Hogwart — All 129 Quick Panel 3D Tile Icons",
-          "hash": "8406ad8d"
+          "hash": "6b214834"
         },
         {
           "file": "10-qs-tiles-flat.png",
           "caption": "Hogwart — All 110 Flat Quick Panel Icons",
-          "hash": "d273e839"
+          "hash": "100172d3"
         },
         {
           "file": "11-lockscreen-art.png",
           "caption": "Hogwart — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "386b1a37"
+          "hash": "729bda7e"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
           "caption": "Hogwart — Lock Screen PIN Number & Pattern Custom Art",
-          "hash": "531a1460"
+          "hash": "0c554de6"
         },
         {
           "file": "13-controls-switches-checkboxes-scrubbers.png",
           "caption": "Hogwart — Switches (Dark & Light), Checkboxes, Radios & Sliders",
-          "hash": "24bced24"
+          "hash": "3d1473f7"
         },
         {
           "file": "14-status-bar-multicolor.png",
           "caption": "Hogwart — Multicolor Status Bar Art (300+ Custom Icons per Pack)",
-          "hash": "430e3057"
+          "hash": "0f78c626"
         },
         {
           "file": "15-more-custom-art.png",
           "caption": "Hogwart — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f059c4cb"
+          "hash": "f4896721"
         },
         {
           "file": "16-app-icons.png",
           "caption": "Hogwart — All 103 Custom Application Icons (Samsung & Google)",
-          "hash": "0f2e94be"
+          "hash": "1fa13ecf"
         }
       ],
       "surfaces": [
