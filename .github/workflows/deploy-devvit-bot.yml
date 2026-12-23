@@ -56,15 +56,21 @@ jobs:
       - name: Skip upload when DEVVIT_AUTH_TOKEN secret is not configured
         if: ${{ env.HAS_DEVVIT_TOKEN != 'true' }}
         run: |
-          echo "::notice::DEVVIT_AUTH_TOKEN secret is not configured yet. Run 'npx devvit login --copy-paste', copy ~/.devvit/token, and add it as DEVVIT_AUTH_TOKEN in Repository Settings -> Secrets and variables -> Actions to enable automatic Devvit uploads."
+          echo "::notice::DEVVIT_AUTH_TOKEN secret is not configured yet. Run 'npx devvit login' on a computer with a browser and save the complete ~/.devvit/token JSON privately in the DEVVIT_AUTH_TOKEN repository secret."
 
       - name: Upload bot to Reddit Devvit
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
         env:
           DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
         run: |
-          if ! npx devvit upload --just-do-it < /dev/null; then
-            echo "::error::Devvit upload failed. If Reddit returned 'HTTP error 400 / Authentication required', run 'npx devvit login --copy-paste' locally and update the DEVVIT_AUTH_TOKEN repository secret with the full JSON from ~/.devvit/token."
+          # Upload starts an interactive OAuth callback server on failed refresh, even with
+          # closed stdin. Check the existing session without starting a login or logging it.
+          if ! timeout -k 5s 45s ./node_modules/.bin/devvit whoami </dev/null >/dev/null 2>&1; then
+            echo "::error::Reddit session check failed or timed out. Check Reddit availability. If the session expired, run 'npx devvit login' on a computer with a browser and replace DEVVIT_AUTH_TOKEN privately with the complete ~/.devvit/token JSON."
+            exit 1
+          fi
+          if ! timeout -k 10s 5m ./node_modules/.bin/devvit upload --just-do-it </dev/null; then
+            echo "::error::Devvit upload failed or timed out. Check Reddit before retrying the upload."
             exit 1
           fi
 
@@ -82,7 +88,7 @@ jobs:
           # Reddit needs a brief processing window after `devvit upload` before the new version can be installed.
           sleep 10
           for attempt in 1 2 3 4 5 6; do
-            if npx devvit install "r/$sub"; then
+            if timeout -k 5s 45s ./node_modules/.bin/devvit install "r/$sub" </dev/null; then
               exit 0
             fi
             if [ "$attempt" -eq 6 ]; then
