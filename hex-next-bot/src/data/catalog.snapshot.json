@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T09:03:15Z",
+  "generatedAt": "2026-12-26T12:27:31Z",
   "totalPacks": 55,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -7,7 +7,7 @@
       "id": "heroes",
       "name": "Heroes",
       "description": "Bold comic-book reds, royal blues, and golden yellow accents bursting with heroic energy. Clean, punchy icons pop with sharp outlines and vivid color depth.",
-      "artVersion": "28904900",
+      "artVersion": "a71bc2a9",
       "colors": {
         "bg": "#140A0B",
         "card": "#2A1416",
@@ -33,22 +33,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Heroes — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a7bbac2d"
+          "hash": "0ed10a5a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Heroes — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fc67f656"
+          "hash": "69eab230"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Heroes — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "bd3c5bd9"
+          "hash": "90c5ffed"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Heroes — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b46b742b"
+          "hash": "774ca8a3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -68,7 +68,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Heroes — All 129 Quick Panel 3D Tile Icons",
-          "hash": "c9c8894d"
+          "hash": "6a8dfe26"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -78,7 +78,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Heroes — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "c1549f14"
+          "hash": "7f714f1f"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -98,7 +98,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heroes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "28acb762"
+          "hash": "f0abcd3f"
         },
         {
           "file": "16-app-icons.png",
@@ -156,9 +156,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -176,7 +181,7 @@
       "id": "galaxy",
       "name": "Galaxy",
       "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
-      "artVersion": "8b11fe99",
+      "artVersion": "326e1e01",
       "colors": {
         "bg": "#05070D",
         "card": "#141A24",
@@ -202,22 +207,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Galaxy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3e043c31"
+          "hash": "caef0481"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Galaxy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "65d693f4"
+          "hash": "612fe066"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Galaxy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "58028ac3"
+          "hash": "15f1f8f5"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Galaxy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e197c664"
+          "hash": "b9b3a7e8"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -237,7 +242,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Galaxy — All 129 Quick Panel 3D Tile Icons",
-          "hash": "f3c55a70"
+          "hash": "c6a85ab1"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -247,7 +252,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Galaxy — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "a1af806d"
+          "hash": "81dc4b71"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -267,7 +272,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galaxy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "41537e4f"
+          "hash": "2462ba63"
         },
         {
           "file": "16-app-icons.png",
@@ -325,9 +330,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -345,7 +355,7 @@
       "id": "kameha",
       "name": "Kameha",
       "description": "Blazing orange and super-gold energy tones set against deep midnight navy. High-detail, vibrant icons bring bold contrast and crisp edges to every menu.",
-      "artVersion": "07b7cf30",
+      "artVersion": "52fac6bd",
       "colors": {
         "bg": "#0B1530",
         "card": "#16264A",
@@ -371,22 +381,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Kameha — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fae28b3c"
+          "hash": "52e6ac47"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Kameha — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "546580ee"
+          "hash": "f81d9c27"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Kameha — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0b0ed7d5"
+          "hash": "d52e46ad"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Kameha — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2b151fb1"
+          "hash": "ea2a7a78"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -406,7 +416,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Kameha — All 129 Quick Panel 3D Tile Icons",
-          "hash": "884bd968"
+          "hash": "1471e851"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -416,7 +426,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Kameha — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7764d4f7"
+          "hash": "0878dbcb"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -436,7 +446,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Kameha — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b68f4f1a"
+          "hash": "3fdf49da"
         },
         {
           "file": "16-app-icons.png",
@@ -494,9 +504,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -514,7 +529,7 @@
       "id": "anime",
       "name": "Anime",
       "description": "Vibrant neon pink, violet, and cyan stage glow paired with dreamy starlight accents. Glossy, colorful icons look crisp, playful, and sharp on every surface.",
-      "artVersion": "e18010da",
+      "artVersion": "32fefe87",
       "colors": {
         "bg": "#140A24",
         "card": "#24143D",
@@ -540,22 +555,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Anime — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "efb538d9"
+          "hash": "0fce998a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Anime — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e548a60a"
+          "hash": "4df50bf9"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Anime — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "38b16b60"
+          "hash": "dceed7d4"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Anime — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b5d7e2b4"
+          "hash": "ebf7029c"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -575,7 +590,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Anime — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1175aef9"
+          "hash": "45445da0"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -585,7 +600,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Anime — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "9b7729d1"
+          "hash": "41afcf15"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -605,7 +620,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Anime — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "526904a2"
+          "hash": "e77943ed"
         },
         {
           "file": "16-app-icons.png",
@@ -663,9 +678,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -683,7 +703,7 @@
       "id": "athletics",
       "name": "Athletics",
       "description": "Stadium-night navy energized with bright orange, electric blue, and crisp lime highlights. Clean, bold icons stay super legible and sharp in both dark and light modes.",
-      "artVersion": "24ba9e03",
+      "artVersion": "4a7caaf5",
       "colors": {
         "bg": "#08121F",
         "card": "#13233A",
@@ -709,22 +729,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Athletics — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d830f49f"
+          "hash": "a241878a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Athletics — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "15f85091"
+          "hash": "e096025e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Athletics — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f7695ca1"
+          "hash": "d9d596d2"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Athletics — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9f54d723"
+          "hash": "968556bd"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -744,7 +764,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Athletics — All 129 Quick Panel 3D Tile Icons",
-          "hash": "5b81ad0a"
+          "hash": "fc03ed1a"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -754,7 +774,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Athletics — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0acf4489"
+          "hash": "3ba18810"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -774,7 +794,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Athletics — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f7b142fb"
+          "hash": "836cc0da"
         },
         {
           "file": "16-app-icons.png",
@@ -832,9 +852,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -852,7 +877,7 @@
       "id": "beachday",
       "name": "Beach Day",
       "description": "Warm golden sand, turquoise surf, and sunny coral tones for a bright coastal feel. Cheerful, crisp icons keep every menu looking fresh, colorful, and easy to read.",
-      "artVersion": "6f433d4f",
+      "artVersion": "df145b59",
       "colors": {
         "bg": "#05222E",
         "card": "#0D3644",
@@ -878,22 +903,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Beach Day — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c2346370"
+          "hash": "05a0d9b5"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Beach Day — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "27f7c207"
+          "hash": "49ac3786"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Beach Day — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "372b2883"
+          "hash": "222b0579"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Beach Day — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "76b7c67f"
+          "hash": "2517d026"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -913,7 +938,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Beach Day — All 129 Quick Panel 3D Tile Icons",
-          "hash": "bd5d2da4"
+          "hash": "c1b032d8"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -923,7 +948,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Beach Day — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "5c326222"
+          "hash": "a826b25d"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -943,7 +968,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beach Day — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0b24e98e"
+          "hash": "c18dffcb"
         },
         {
           "file": "16-app-icons.png",
@@ -1001,9 +1026,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1021,7 +1051,7 @@
       "id": "medieval",
       "name": "Medieval",
       "description": "Rich torchlit oak, stone charcoal, royal crimson, and gleaming gold accents. Detailed crest-inspired icons bring warm depth and sharp clarity across the interface.",
-      "artVersion": "ee84bc3b",
+      "artVersion": "4b527008",
       "colors": {
         "bg": "#17110B",
         "card": "#2A2016",
@@ -1047,22 +1077,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Medieval — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b463c808"
+          "hash": "aa94004a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Medieval — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f341cafc"
+          "hash": "a2e92b4a"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Medieval — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "63365730"
+          "hash": "4a9878c4"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Medieval — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b2f70754"
+          "hash": "6525fa7f"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1082,7 +1112,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Medieval — All 129 Quick Panel 3D Tile Icons",
-          "hash": "5f26d0d1"
+          "hash": "43238e6b"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1092,7 +1122,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Medieval — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "f94f7e90"
+          "hash": "906294b2"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1112,7 +1142,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Medieval — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "8ef231a0"
+          "hash": "5d9c43c4"
         },
         {
           "file": "16-app-icons.png",
@@ -1170,9 +1200,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1190,7 +1225,7 @@
       "id": "aquatica",
       "name": "Aquatica",
       "description": "Deep ocean blues illuminated by glowing teal reefs and soft coral highlights. Luminous, crisp icons stay vivid and easy to spot on both dark and light panels.",
-      "artVersion": "9d1f46df",
+      "artVersion": "6a1a6b01",
       "colors": {
         "bg": "#021A2B",
         "card": "#082D45",
@@ -1216,22 +1251,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Aquatica — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2783f2d1"
+          "hash": "a41d59b2"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Aquatica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f1795826"
+          "hash": "53ffb144"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Aquatica — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "43528b89"
+          "hash": "287a5fcd"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Aquatica — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a1ad46e2"
+          "hash": "401a0765"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1251,7 +1286,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Aquatica — All 129 Quick Panel 3D Tile Icons",
-          "hash": "c487a603"
+          "hash": "fc9b25dd"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1261,7 +1296,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Aquatica — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "5d3b75d7"
+          "hash": "706fcf0a"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1281,7 +1316,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Aquatica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "cd9fd6ac"
+          "hash": "07130696"
         },
         {
           "file": "16-app-icons.png",
@@ -1339,9 +1374,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1359,7 +1399,7 @@
       "id": "rainforest",
       "name": "Rainforest",
       "description": "Deep canopy greens paired with bright lime foliage and warm tropical amber accents. Lush, sharp multicolor icons bring rich color and crisp detail to every screen.",
-      "artVersion": "ca9030c3",
+      "artVersion": "26a16b77",
       "colors": {
         "bg": "#08190F",
         "card": "#12301C",
@@ -1385,22 +1425,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Rainforest — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e8b67ef7"
+          "hash": "67554008"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Rainforest — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0ca7367e"
+          "hash": "092858a4"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Rainforest — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3a0d4501"
+          "hash": "d6222c0c"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Rainforest — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "acf30891"
+          "hash": "0c9e05b3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1420,7 +1460,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Rainforest — All 129 Quick Panel 3D Tile Icons",
-          "hash": "c1449dab"
+          "hash": "3c7caf5c"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1430,7 +1470,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Rainforest — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "52376d61"
+          "hash": "63c9bcc5"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1450,7 +1490,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rainforest — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d91e5cd6"
+          "hash": "5171ce1f"
         },
         {
           "file": "16-app-icons.png",
@@ -1508,9 +1548,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1528,7 +1573,7 @@
       "id": "arcticfreeze",
       "name": "Arctic Freeze",
       "description": "Crystalline ice blues, polar navy, and frosted aurora violet highlights. Clean, razor-sharp icons gleam with cool contrast across dark and light menus.",
-      "artVersion": "8b38257c",
+      "artVersion": "78b61787",
       "colors": {
         "bg": "#061226",
         "card": "#10223F",
@@ -1554,22 +1599,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Arctic Freeze — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "be833dc0"
+          "hash": "d3159a7d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Arctic Freeze — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c2a25c79"
+          "hash": "af5c659c"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Arctic Freeze — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c975adb3"
+          "hash": "95878379"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Arctic Freeze — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c6baed75"
+          "hash": "f5e7cfab"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1589,7 +1634,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Arctic Freeze — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ef37171a"
+          "hash": "53e723c2"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1599,7 +1644,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Arctic Freeze — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7ab1ae36"
+          "hash": "34f8b0ec"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1619,7 +1664,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Arctic Freeze — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "551a9e47"
+          "hash": "0f9c5db9"
         },
         {
           "file": "16-app-icons.png",
@@ -1677,9 +1722,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1697,7 +1747,7 @@
       "id": "fluffkins",
       "name": "Fluffkins",
       "description": "Cozy pastel pinks, soft lavender, and sky-blue cloud tones with warm plush charm. Cute, bright icons stay clean, sharp, and effortless to read everywhere.",
-      "artVersion": "7c384570",
+      "artVersion": "bae536a1",
       "colors": {
         "bg": "#231A2A",
         "card": "#352841",
@@ -1723,22 +1773,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fluffkins — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "acf3d20c"
+          "hash": "c02ef784"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fluffkins — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c2129bf4"
+          "hash": "01fd7831"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fluffkins — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "93ee7d5b"
+          "hash": "c747f4bd"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fluffkins — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "60ac19d2"
+          "hash": "99919d23"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1758,7 +1808,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Fluffkins — All 129 Quick Panel 3D Tile Icons",
-          "hash": "258a8f50"
+          "hash": "8ba11dbc"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1768,7 +1818,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Fluffkins — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "bbbe5685"
+          "hash": "ab2a4f8f"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1788,7 +1838,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fluffkins — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "ba4cd82e"
+          "hash": "435aa420"
         },
         {
           "file": "16-app-icons.png",
@@ -1846,9 +1896,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -1866,7 +1921,7 @@
       "id": "galactica",
       "name": "Galactica",
       "description": "Swirling violet nebulae, magenta starfields, and cosmic cyan accents on deep space black. Vivid, sharp icons shine with rich glow and crisp legibility.",
-      "artVersion": "c72d5c01",
+      "artVersion": "c346e41d",
       "colors": {
         "bg": "#0A0520",
         "card": "#1A1038",
@@ -1892,22 +1947,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Galactica — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "11c121b4"
+          "hash": "5e9459f7"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Galactica — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f45aa103"
+          "hash": "f40f5c3b"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Galactica — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ec3f2130"
+          "hash": "d65b8397"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Galactica — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6e54c75b"
+          "hash": "b794f85a"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -1927,7 +1982,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Galactica — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ed91fe17"
+          "hash": "10ba1cf6"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -1937,7 +1992,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Galactica — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7f15f1b0"
+          "hash": "8c051413"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -1957,7 +2012,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Galactica — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d2f0af91"
+          "hash": "a7fddc82"
         },
         {
           "file": "16-app-icons.png",
@@ -2015,9 +2070,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2035,7 +2095,7 @@
       "id": "magical",
       "name": "Magical",
       "description": "Enchanted midnight purples accented with sparkling gold and dreamy pastel rose. Crisp, luminous icons give every menu a bright storybook shimmer.",
-      "artVersion": "085b396a",
+      "artVersion": "a1449e90",
       "colors": {
         "bg": "#110A2C",
         "card": "#221748",
@@ -2061,22 +2121,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Magical — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "be10dc80"
+          "hash": "7070d33e"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Magical — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "924e9c35"
+          "hash": "68038a86"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Magical — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d6e42ef8"
+          "hash": "7e03bc3e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Magical — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f54b71c1"
+          "hash": "60090af0"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2096,7 +2156,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Magical — All 129 Quick Panel 3D Tile Icons",
-          "hash": "aa1cc9de"
+          "hash": "d7d44393"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2106,7 +2166,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Magical — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "3a9d9048"
+          "hash": "99892d86"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2126,7 +2186,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Magical — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "e5b2e255"
+          "hash": "435339df"
         },
         {
           "file": "16-app-icons.png",
@@ -2184,9 +2244,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2204,7 +2269,7 @@
       "id": "america",
       "name": "America",
       "description": "Classic midnight blue, bold crimson red, and crisp starlight white with festive energy. Clean, high-contrast icons stand out sharply across every screen.",
-      "artVersion": "54777076",
+      "artVersion": "f35e1a61",
       "colors": {
         "bg": "#0A1630",
         "card": "#14254A",
@@ -2230,22 +2295,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "America — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4fcb798b"
+          "hash": "35299ae5"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "America — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7b50c812"
+          "hash": "1a106cd2"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "America — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3e8e4d09"
+          "hash": "51a3ef77"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "America — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "61689c34"
+          "hash": "b05256c0"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2265,7 +2330,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "America — All 129 Quick Panel 3D Tile Icons",
-          "hash": "6b547246"
+          "hash": "544f8fb9"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2275,7 +2340,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "America — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "e448a9bf"
+          "hash": "bc2e6a27"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2295,7 +2360,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "America — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "429c3ce6"
+          "hash": "2ffb80fb"
         },
         {
           "file": "16-app-icons.png",
@@ -2353,9 +2418,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2373,7 +2443,7 @@
       "id": "earth",
       "name": "Earth",
       "description": "Deep orbital blues and lush emerald greens bathed in warm sunrise light. Crisp, natural multicolor icons bring clean balance and clarity to dark and light views.",
-      "artVersion": "ab0b00ac",
+      "artVersion": "f35c417b",
       "colors": {
         "bg": "#04121E",
         "card": "#0C2434",
@@ -2399,22 +2469,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Earth — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9d30196b"
+          "hash": "299180dd"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Earth — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5dccc7db"
+          "hash": "6a111fe1"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Earth — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e1f51d52"
+          "hash": "643ea8a4"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Earth — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "13fb72db"
+          "hash": "3f7cf556"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2434,7 +2504,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Earth — All 129 Quick Panel 3D Tile Icons",
-          "hash": "f245fb99"
+          "hash": "2b3d6818"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2444,7 +2514,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Earth — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "98671b2c"
+          "hash": "0b4cbf59"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2464,7 +2534,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Earth — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "41340277"
+          "hash": "ba76220f"
         },
         {
           "file": "16-app-icons.png",
@@ -2522,9 +2592,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2542,7 +2617,7 @@
       "id": "bluedudes",
       "name": "Blue Dudes",
       "description": "Playful sky-blue and storybook forest tones accented with bright mushroom reds and soft white. Cheerful, sharp icons keep every row colorful and easy to scan.",
-      "artVersion": "26d651a7",
+      "artVersion": "552935be",
       "colors": {
         "bg": "#071A33",
         "card": "#0F2B52",
@@ -2568,22 +2643,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Blue Dudes — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "87ddb1a6"
+          "hash": "b99655ed"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Blue Dudes — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "53117285"
+          "hash": "1b2a9173"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Blue Dudes — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "df02f9e1"
+          "hash": "f08db5c8"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Blue Dudes — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3951bb3e"
+          "hash": "a6c97297"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2603,7 +2678,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Blue Dudes — All 129 Quick Panel 3D Tile Icons",
-          "hash": "6f2e593c"
+          "hash": "fea58013"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2613,7 +2688,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Blue Dudes — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "79c2d4e7"
+          "hash": "db314931"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2633,7 +2708,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Blue Dudes — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "713623c5"
+          "hash": "76188f34"
         },
         {
           "file": "16-app-icons.png",
@@ -2691,9 +2766,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2711,7 +2791,7 @@
       "id": "nostalgia",
       "name": "Nostalgia",
       "description": "Bold 90s throwback purples paired with electric orange, bright lime, and teal pops. Fun, high-contrast icons stay crisp and punchy across every menu.",
-      "artVersion": "36cfc815",
+      "artVersion": "b9fb34cd",
       "colors": {
         "bg": "#1A0F2E",
         "card": "#2A1A4A",
@@ -2737,22 +2817,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Nostalgia — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "efa0b6d9"
+          "hash": "c830675b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Nostalgia — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "38edf186"
+          "hash": "3e961044"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Nostalgia — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "dcef96fd"
+          "hash": "78b19181"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Nostalgia — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7ca5fb09"
+          "hash": "c37b6da3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2772,7 +2852,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Nostalgia — All 129 Quick Panel 3D Tile Icons",
-          "hash": "a395e839"
+          "hash": "9104f913"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2782,7 +2862,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Nostalgia — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "9f181d13"
+          "hash": "074045f5"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2802,7 +2882,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Nostalgia — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "209d55c8"
+          "hash": "071dc13f"
         },
         {
           "file": "16-app-icons.png",
@@ -2860,9 +2940,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -2880,7 +2965,7 @@
       "id": "videogames1",
       "name": "Video Games 1",
       "description": "Bright retro-arcade reds, sunny gold coins, and vivid primary colors on deep navy. Sharp, playful icons pop with crisp edges and cheerful clarity.",
-      "artVersion": "bb5075a6",
+      "artVersion": "a43ad7e4",
       "colors": {
         "bg": "#0E1B3D",
         "card": "#18295C",
@@ -2906,22 +2991,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Video Games 1 — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2f0dca8b"
+          "hash": "45055694"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 1 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ed8e1128"
+          "hash": "6317b179"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Video Games 1 — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b0e49050"
+          "hash": "b53e2fc0"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Video Games 1 — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "84aab010"
+          "hash": "837b4fb6"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -2941,7 +3026,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Video Games 1 — All 129 Quick Panel 3D Tile Icons",
-          "hash": "dc55aeeb"
+          "hash": "e6eb8067"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -2951,7 +3036,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Video Games 1 — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "116c4e06"
+          "hash": "b301c770"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -2971,7 +3056,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 1 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4059e119"
+          "hash": "1da3102f"
         },
         {
           "file": "16-app-icons.png",
@@ -3029,9 +3114,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3049,7 +3139,7 @@
       "id": "videogames2",
       "name": "Video Games 2",
       "description": "Cinematic midnight blues lit by electric cyan glow and cool metallic tones. Sleek, high-detail icons stay razor-sharp and readable on dark and light screens.",
-      "artVersion": "c3c2afb9",
+      "artVersion": "2f812938",
       "colors": {
         "bg": "#05070F",
         "card": "#0E1630",
@@ -3075,22 +3165,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Video Games 2 — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5a91c8cb"
+          "hash": "ebaaafaf"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Video Games 2 — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "65d4a0ae"
+          "hash": "9a4eb901"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Video Games 2 — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "deff614b"
+          "hash": "10697750"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Video Games 2 — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ec6ba9f7"
+          "hash": "d56e8d11"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3110,7 +3200,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Video Games 2 — All 129 Quick Panel 3D Tile Icons",
-          "hash": "20c112f1"
+          "hash": "6796d593"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3120,7 +3210,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Video Games 2 — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "8d73a854"
+          "hash": "5aa44f97"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3140,7 +3230,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Video Games 2 — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0c0fb587"
+          "hash": "b797f2cd"
         },
         {
           "file": "16-app-icons.png",
@@ -3198,9 +3288,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3218,7 +3313,7 @@
       "id": "pocketmonsters",
       "name": "Poke",
       "description": "Energetic cobalt blues, bright lightning yellow, and fiery red adventure accents. Crisp, vibrant multicolor icons look lively and unmistakable across every screen.",
-      "artVersion": "2324955a",
+      "artVersion": "66ef931e",
       "colors": {
         "bg": "#101426",
         "card": "#1C2340",
@@ -3244,22 +3339,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Poke — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d995bb3e"
+          "hash": "53d8462b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Poke — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "faab115a"
+          "hash": "e4da067d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Poke — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a418f4e6"
+          "hash": "2197de00"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Poke — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3d40b8c4"
+          "hash": "bc59d59c"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3279,7 +3374,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Poke — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1efe0125"
+          "hash": "fbdebe44"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3289,7 +3384,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Poke — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "83153555"
+          "hash": "94059f30"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3309,7 +3404,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Poke — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "d828711d"
+          "hash": "58577c90"
         },
         {
           "file": "16-app-icons.png",
@@ -3367,9 +3462,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3387,7 +3487,7 @@
       "id": "weather",
       "name": "Weather",
       "description": "Stormy slate blues lit by sky cyan and bright golden sunbreaks. Clean, sharp icons bring crisp contrast and an airy, polished look to every menu.",
-      "artVersion": "bfdb3ad4",
+      "artVersion": "7e3f0e90",
       "colors": {
         "bg": "#0B1626",
         "card": "#14263F",
@@ -3413,22 +3513,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Weather — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "36590ef2"
+          "hash": "0cda01b8"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Weather — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f4bc619b"
+          "hash": "34b9e833"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Weather — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ba1337ae"
+          "hash": "c153b7eb"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Weather — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "94a2d24d"
+          "hash": "46254033"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3448,7 +3548,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Weather — All 129 Quick Panel 3D Tile Icons",
-          "hash": "2ef6cf99"
+          "hash": "2445429c"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3458,7 +3558,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Weather — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "5dd02038"
+          "hash": "53fbda2b"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3478,7 +3578,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Weather — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b29e556b"
+          "hash": "c6b80e74"
         },
         {
           "file": "16-app-icons.png",
@@ -3536,9 +3636,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3556,7 +3661,7 @@
       "id": "autumn",
       "name": "Autumn",
       "description": "Cozy espresso browns warmed by maple orange, crimson leaf reds, and golden amber. Rich, crisp icons deliver inviting seasonal color with sharp clarity.",
-      "artVersion": "a5a50bbf",
+      "artVersion": "eebe689a",
       "colors": {
         "bg": "#1C0F08",
         "card": "#2E1A0F",
@@ -3582,22 +3687,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Autumn — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d3532ee9"
+          "hash": "0e86edfc"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Autumn — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5490a3b1"
+          "hash": "91d9afa5"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Autumn — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6dc07d11"
+          "hash": "73479716"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Autumn — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "186069bc"
+          "hash": "46043dd7"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3617,7 +3722,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Autumn — All 129 Quick Panel 3D Tile Icons",
-          "hash": "c819bbef"
+          "hash": "b0252d0a"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3627,7 +3732,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Autumn — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "17e2b037"
+          "hash": "5ea7cd02"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3647,7 +3752,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Autumn — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a16029ca"
+          "hash": "c7f98a55"
         },
         {
           "file": "16-app-icons.png",
@@ -3705,9 +3810,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3725,7 +3835,7 @@
       "id": "junkfood",
       "name": "Junkfood",
       "description": "Sweet berry plum paired with cotton-candy pink, mint, and glossy sprinkle colors. Bright, playful icons pop with clean shapes and crisp detail.",
-      "artVersion": "0ead8dce",
+      "artVersion": "cd8aa022",
       "colors": {
         "bg": "#24101E",
         "card": "#3A1A30",
@@ -3751,22 +3861,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Junkfood — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0774865a"
+          "hash": "673fc2f9"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Junkfood — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cbdd8435"
+          "hash": "ba3e596e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Junkfood — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c386bda4"
+          "hash": "e7c3461e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Junkfood — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0b09f3cf"
+          "hash": "bfcb5ada"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3786,7 +3896,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Junkfood — All 129 Quick Panel 3D Tile Icons",
-          "hash": "a0a84f13"
+          "hash": "95c0f72e"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3796,7 +3906,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Junkfood — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "a8d6dcb8"
+          "hash": "32577c51"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3816,7 +3926,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Junkfood — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "6282186f"
+          "hash": "dbbb44aa"
         },
         {
           "file": "16-app-icons.png",
@@ -3874,9 +3984,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -3894,7 +4009,7 @@
       "id": "luxurycars",
       "name": "Luxury Cars",
       "description": "Sleek carbon black accented with gleaming champagne gold and glossy crimson highlights. Ultra-clean, refined icons deliver sharp contrast and a high-end finish.",
-      "artVersion": "cfdaebf6",
+      "artVersion": "9a25b74f",
       "colors": {
         "bg": "#08080A",
         "card": "#16161A",
@@ -3920,22 +4035,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Luxury Cars — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "54897edc"
+          "hash": "4a42349f"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Luxury Cars — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b1e1dbd1"
+          "hash": "fa5f424f"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Luxury Cars — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "2961b2b5"
+          "hash": "9f0459ec"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Luxury Cars — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d14eb3c6"
+          "hash": "e4afc285"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -3955,7 +4070,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Luxury Cars — All 129 Quick Panel 3D Tile Icons",
-          "hash": "80b83802"
+          "hash": "83876a2d"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -3965,7 +4080,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Luxury Cars — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "4a5be8e6"
+          "hash": "7d9b0dd5"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -3985,7 +4100,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Luxury Cars — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4360ea34"
+          "hash": "945897bd"
         },
         {
           "file": "16-app-icons.png",
@@ -4043,9 +4158,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4063,7 +4183,7 @@
       "id": "heartattack",
       "name": "Heart Attack",
       "description": "Bold diner reds, warm cheddar gold, and rich dark espresso backdrops. Vivid, crisp icons pack punchy color and sharp detail into every menu.",
-      "artVersion": "40401aad",
+      "artVersion": "b97630c0",
       "colors": {
         "bg": "#1F0A08",
         "card": "#35130F",
@@ -4089,22 +4209,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Heart Attack — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1c9f6aff"
+          "hash": "28f078e0"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Heart Attack — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c8fd67d5"
+          "hash": "4b7d6448"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Heart Attack — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0a1aa30d"
+          "hash": "a0da0510"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Heart Attack — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f09eed67"
+          "hash": "079b7e96"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4124,7 +4244,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Heart Attack — All 129 Quick Panel 3D Tile Icons",
-          "hash": "227576a5"
+          "hash": "db85a69c"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4134,7 +4254,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Heart Attack — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "92c71c82"
+          "hash": "a14bb14f"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4154,7 +4274,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Heart Attack — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3b728879"
+          "hash": "48cbd4f7"
         },
         {
           "file": "16-app-icons.png",
@@ -4212,9 +4332,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4232,7 +4357,7 @@
       "id": "sky",
       "name": "Sky",
       "description": "Calm azure and powder blues brightened by soft cloud whites and warm golden sunbeams. Crisp, airy icons keep both dark and light screens clean and effortless to read.",
-      "artVersion": "277bcf3a",
+      "artVersion": "1e103799",
       "colors": {
         "bg": "#071A33",
         "card": "#102B4F",
@@ -4258,22 +4383,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Sky — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d556ebe7"
+          "hash": "866f8938"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Sky — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "098280f5"
+          "hash": "5966eb6d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Sky — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d047cb36"
+          "hash": "00304a53"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Sky — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8c7172a1"
+          "hash": "cc93d79e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4293,7 +4418,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Sky — All 129 Quick Panel 3D Tile Icons",
-          "hash": "a35f0fd1"
+          "hash": "cf39e23e"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4303,7 +4428,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Sky — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "076cdee8"
+          "hash": "5240e0c7"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4323,7 +4448,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Sky — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "c74a601d"
+          "hash": "15edc67b"
         },
         {
           "file": "16-app-icons.png",
@@ -4381,9 +4506,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4401,7 +4531,7 @@
       "id": "upsetbirds",
       "name": "Upset Birds",
       "description": "Lively navy skies paired with bold cartoon red, sunny yellow, and sky-blue pops. Crisp, expressive icons stand out immediately with clean lines and vivid color.",
-      "artVersion": "14faab22",
+      "artVersion": "1066426d",
       "colors": {
         "bg": "#101A2E",
         "card": "#1C2B48",
@@ -4427,22 +4557,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Upset Birds — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ac079fad"
+          "hash": "4d6a4019"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Upset Birds — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "76a88730"
+          "hash": "d6bd9abc"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Upset Birds — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4596097a"
+          "hash": "a3ad38b9"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Upset Birds — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7415fe6b"
+          "hash": "c03a5480"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4462,7 +4592,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Upset Birds — All 129 Quick Panel 3D Tile Icons",
-          "hash": "9631ef67"
+          "hash": "c8f89031"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4472,7 +4602,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Upset Birds — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "54249e1d"
+          "hash": "d2184339"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4492,7 +4622,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Upset Birds — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f8609a94"
+          "hash": "8c77ca08"
         },
         {
           "file": "16-app-icons.png",
@@ -4550,9 +4680,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4570,7 +4705,7 @@
       "id": "zombieplanters",
       "name": "Zombie Planters",
       "description": "Playful midnight garden greens lit by neon leaf lime and sunny marigold accents. Bold, sharp icons bring punchy color and crisp clarity to every screen.",
-      "artVersion": "8c602624",
+      "artVersion": "2ab90d1b",
       "colors": {
         "bg": "#12201A",
         "card": "#1E3328",
@@ -4596,22 +4731,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Zombie Planters — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7788877a"
+          "hash": "7af61e51"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Zombie Planters — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e6ab5109"
+          "hash": "bd672f8b"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Zombie Planters — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d082228e"
+          "hash": "ae066b4e"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Zombie Planters — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8ec00fdc"
+          "hash": "dc5f20da"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4631,7 +4766,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Zombie Planters — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1008f402"
+          "hash": "3accf4b3"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4641,7 +4776,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Zombie Planters — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0b5131e2"
+          "hash": "187d64df"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4661,7 +4796,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Zombie Planters — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "62272143"
+          "hash": "142dca93"
         },
         {
           "file": "16-app-icons.png",
@@ -4719,9 +4854,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4739,7 +4879,7 @@
       "id": "fantasy",
       "name": "Fantasy",
       "description": "Deep emerald forest tones enriched with antique gold and warm ember orange. Rich, crisp icons pair atmospheric color with sharp, clean legibility.",
-      "artVersion": "0552150d",
+      "artVersion": "702ccbbb",
       "colors": {
         "bg": "#0F1A14",
         "card": "#1B2C22",
@@ -4765,22 +4905,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fantasy — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "53db1786"
+          "hash": "e0928649"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fantasy — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5002d6d0"
+          "hash": "25cc924f"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fantasy — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "50a96237"
+          "hash": "dbf4c557"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fantasy — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8d756303"
+          "hash": "aa765f18"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4800,7 +4940,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Fantasy — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1e671b7a"
+          "hash": "6ebeec6b"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4810,7 +4950,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Fantasy — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "833680d5"
+          "hash": "768d496b"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4830,7 +4970,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fantasy — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "b51adeb4"
+          "hash": "443098bd"
         },
         {
           "file": "16-app-icons.png",
@@ -4888,9 +5028,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -4908,7 +5053,7 @@
       "id": "mmo",
       "name": "MMO",
       "description": "Deep midnight navy paired with glowing quest gold, royal blue, and bold crimson banners. Crisp, chunky multicolor icons stand out clearly across dark and light screens.",
-      "artVersion": "8e8c5f31",
+      "artVersion": "a799732f",
       "colors": {
         "bg": "#0E1424",
         "card": "#1A2440",
@@ -4934,22 +5079,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "MMO — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "916fc532"
+          "hash": "daab6c2a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "MMO — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9d4b3dd1"
+          "hash": "f36115b2"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "MMO — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f969e64f"
+          "hash": "c279b04d"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "MMO — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "85b9f2a2"
+          "hash": "8c35b2b8"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -4969,7 +5114,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "MMO — All 129 Quick Panel 3D Tile Icons",
-          "hash": "b1188b14"
+          "hash": "74854616"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -4979,7 +5124,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "MMO — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "928176f8"
+          "hash": "5d901d56"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -4999,7 +5144,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "MMO — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "66b06495"
+          "hash": "0a2e8361"
         },
         {
           "file": "16-app-icons.png",
@@ -5057,9 +5202,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5077,7 +5227,7 @@
       "id": "ff",
       "name": "FF",
       "description": "Deep sapphire blues accented with luminous crystal cyan and soft silver-violet light. Crisp, elegant icons shine with clean contrast and refined detail.",
-      "artVersion": "b1fc9c73",
+      "artVersion": "e3a957ce",
       "colors": {
         "bg": "#0A1030",
         "card": "#141E4A",
@@ -5103,22 +5253,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "FF — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "07e52368"
+          "hash": "840ecf2b"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "FF — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3effa6d8"
+          "hash": "db284995"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "FF — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "aa4a1dea"
+          "hash": "47df9bbb"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "FF — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1039ec7e"
+          "hash": "65f89020"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5138,7 +5288,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "FF — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ec4749e2"
+          "hash": "8a680cfa"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -5148,7 +5298,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "FF — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "9f9d32e8"
+          "hash": "3757955c"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5168,7 +5318,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "FF — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "894cc646"
+          "hash": "b94835ef"
         },
         {
           "file": "16-app-icons.png",
@@ -5226,9 +5376,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5246,7 +5401,7 @@
       "id": "pixelized",
       "name": "Pixelized",
       "description": "Clean dark charcoal and crisp light surfaces accented with soft sky blue and fresh mint green. Minimal, sharp icons keep every menu sleek, balanced, and easy to scan.",
-      "artVersion": "b92a2d1e",
+      "artVersion": "85b35ddd",
       "colors": {
         "bg": "#131314",
         "card": "#1E1F20",
@@ -5272,22 +5427,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Pixelized — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "66020cb6"
+          "hash": "5e5f9659"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Pixelized — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "89f29004"
+          "hash": "fe96e782"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Pixelized — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e77253c5"
+          "hash": "c7fd31be"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Pixelized — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0904cee6"
+          "hash": "7aeed5d9"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5307,7 +5462,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Pixelized — All 129 Quick Panel 3D Tile Icons",
-          "hash": "8073fd54"
+          "hash": "42362212"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -5317,7 +5472,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Pixelized — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "d76613c8"
+          "hash": "871d43db"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5337,7 +5492,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Pixelized — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1e766d77"
+          "hash": "ea1babc2"
         },
         {
           "file": "16-app-icons.png",
@@ -5400,9 +5555,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5420,7 +5580,7 @@
       "id": "miui",
       "name": "Moo Moo",
       "description": "Smooth slate charcoal paired with lively tangerine orange and crisp aqua accents. Clean, bright icons stay bold, modern, and effortless to read.",
-      "artVersion": "95607d64",
+      "artVersion": "4523e8a9",
       "colors": {
         "bg": "#262A2E",
         "card": "#30353A",
@@ -5446,22 +5606,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Moo Moo — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5633d66c"
+          "hash": "04e08497"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Moo Moo — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7219bb42"
+          "hash": "c7261aa1"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Moo Moo — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "634d151c"
+          "hash": "646f3c05"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Moo Moo — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "aae9afe7"
+          "hash": "f99f5224"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5481,7 +5641,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Moo Moo — All 129 Quick Panel 3D Tile Icons",
-          "hash": "0053c702"
+          "hash": "3d21099b"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -5491,7 +5651,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Moo Moo — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "f25c73c4"
+          "hash": "d9648484"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5511,7 +5671,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Moo Moo — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "9f9eba90"
+          "hash": "8e883376"
         },
         {
           "file": "16-app-icons.png",
@@ -5574,9 +5734,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5594,7 +5759,7 @@
       "id": "apples",
       "name": "Apples",
       "description": "True-black dark mode and bright clean light mode paired with vibrant ocean blue and fresh green. Glossy, super-crisp icons bring sharp polish to every screen.",
-      "artVersion": "c44a47b8",
+      "artVersion": "a247a921",
       "colors": {
         "bg": "#000000",
         "card": "#1C1C1E",
@@ -5620,22 +5785,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Apples — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "04931950"
+          "hash": "06509f61"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Apples — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "913ad5bf"
+          "hash": "e5f92400"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Apples — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f592bc1b"
+          "hash": "1c86c592"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Apples — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fc95d665"
+          "hash": "ff5df3ba"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5655,7 +5820,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Apples — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1a1c28c1"
+          "hash": "76c09d49"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -5665,7 +5830,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Apples — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "94302b37"
+          "hash": "f653b48e"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5685,7 +5850,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Apples — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f505f8be"
+          "hash": "2c4898b9"
         },
         {
           "file": "16-app-icons.png",
@@ -5748,9 +5913,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5768,7 +5938,7 @@
       "id": "color",
       "name": "Color",
       "description": "Crisp obsidian and pure white surfaces brightened with fresh emerald green and vivid sky blue. Clean, balanced icons pop with sharp shapes and high clarity.",
-      "artVersion": "8a8b62f7",
+      "artVersion": "2d9d7b54",
       "colors": {
         "bg": "#0F1110",
         "card": "#1B1E1C",
@@ -5794,22 +5964,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Color — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c3734e35"
+          "hash": "b1a4022a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Color — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "82cb8049"
+          "hash": "dd872d55"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Color — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "23454e4a"
+          "hash": "3c486c82"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Color — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fa7d7b9e"
+          "hash": "43f952e4"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -5829,7 +5999,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Color — All 129 Quick Panel 3D Tile Icons",
-          "hash": "75d73245"
+          "hash": "3a49eabd"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -5839,7 +6009,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Color — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "a4b966ff"
+          "hash": "00a95bcc"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -5859,7 +6029,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Color — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "fc1be9af"
+          "hash": "dbb462b8"
         },
         {
           "file": "16-app-icons.png",
@@ -5922,9 +6092,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -5942,7 +6117,7 @@
       "id": "hyper",
       "name": "Hyper",
       "description": "Pure-black surfaces lit by electric royal blue and energetic orange accents. Smooth, glowing icons stay ultra-crisp and vibrant across both dark and light screens.",
-      "artVersion": "4ad490a3",
+      "artVersion": "b6a8434a",
       "colors": {
         "bg": "#000000",
         "card": "#1A1A1C",
@@ -5968,22 +6143,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Hyper — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c771d8e6"
+          "hash": "ca12b746"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Hyper — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "14dad570"
+          "hash": "7a024f96"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Hyper — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5d436a21"
+          "hash": "c25220a6"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Hyper — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "3729a284"
+          "hash": "ffc90da2"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6003,7 +6178,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Hyper — All 129 Quick Panel 3D Tile Icons",
-          "hash": "682ca34b"
+          "hash": "91f5c3f9"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6013,7 +6188,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Hyper — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "b62cd305"
+          "hash": "8c6b6c35"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6033,7 +6208,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Hyper — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "beb84691"
+          "hash": "9f6c4beb"
         },
         {
           "file": "16-app-icons.png",
@@ -6096,9 +6271,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6116,7 +6296,7 @@
       "id": "computer",
       "name": "Computer",
       "description": "Cool graphite darks and clean light surfaces accented with luminous sky blue and fresh green. Frosted, sharp icons bring crisp clarity and a sleek desktop feel.",
-      "artVersion": "ccb1076c",
+      "artVersion": "1f90104f",
       "colors": {
         "bg": "#202020",
         "card": "#2B2B2B",
@@ -6142,22 +6322,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Computer — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a87510c5"
+          "hash": "a1c9646d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Computer — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fe9c730d"
+          "hash": "e62d77ab"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Computer — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "22c7d245"
+          "hash": "10c453eb"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Computer — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d8ea8d82"
+          "hash": "a0c0a1bd"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6177,7 +6357,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Computer — All 129 Quick Panel 3D Tile Icons",
-          "hash": "b37645b9"
+          "hash": "bc2769f2"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6187,7 +6367,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Computer — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "5d32658a"
+          "hash": "8b435aea"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6207,7 +6387,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Computer — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "481feae1"
+          "hash": "6ae369ad"
         },
         {
           "file": "16-app-icons.png",
@@ -6270,9 +6450,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6290,7 +6475,7 @@
       "id": "mac",
       "name": "Mactop",
       "description": "Refined graphite gray paired with smooth periwinkle indigo and warm amber accents. Glossy, clean icons deliver razor-sharp detail and calm contrast everywhere.",
-      "artVersion": "252fb8eb",
+      "artVersion": "6d1e800b",
       "colors": {
         "bg": "#1E1E1E",
         "card": "#2A2A2C",
@@ -6316,22 +6501,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Mactop — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "6698856c"
+          "hash": "fbad507d"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Mactop — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f30a504a"
+          "hash": "50618be9"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Mactop — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "dde78c56"
+          "hash": "6dd47364"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Mactop — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "afb096b4"
+          "hash": "4f4225bb"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6351,7 +6536,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Mactop — All 129 Quick Panel 3D Tile Icons",
-          "hash": "e1401797"
+          "hash": "ed4d97e5"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6361,7 +6546,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Mactop — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "b0543faa"
+          "hash": "b2704796"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6381,7 +6566,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Mactop — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "6e565e1c"
+          "hash": "1214ce57"
         },
         {
           "file": "16-app-icons.png",
@@ -6444,9 +6629,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6464,7 +6654,7 @@
       "id": "fruity",
       "name": "Fruity Tooty",
       "description": "Deep berry purple energized with juicy citrus orange, zesty lime, and bright melon hues. Crisp, vibrant icons look fresh, colorful, and super clear on every screen.",
-      "artVersion": "2e4d751e",
+      "artVersion": "d0e3eb92",
       "colors": {
         "bg": "#1B1026",
         "card": "#291A37",
@@ -6490,22 +6680,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Fruity Tooty — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "478a01aa"
+          "hash": "5b949299"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Fruity Tooty — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5656e175"
+          "hash": "7736a9e5"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Fruity Tooty — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "12812eee"
+          "hash": "53bf29c5"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Fruity Tooty — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a1b58b1d"
+          "hash": "34e5096b"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6525,7 +6715,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Fruity Tooty — All 129 Quick Panel 3D Tile Icons",
-          "hash": "60e8187f"
+          "hash": "f1bc5d6a"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6535,7 +6725,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Fruity Tooty — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "c26913dd"
+          "hash": "a2a3c18b"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6555,7 +6745,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Fruity Tooty — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "9e8d3136"
+          "hash": "012a9ae3"
         },
         {
           "file": "16-app-icons.png",
@@ -6618,9 +6808,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6638,7 +6833,7 @@
       "id": "beanie",
       "name": "Beanie",
       "description": "Warm plum tones brightened by soft rose pink and playful pastel lavender accents. Cozy, crisp icons keep every menu friendly, colorful, and sharp.",
-      "artVersion": "b9479861",
+      "artVersion": "8091bbae",
       "colors": {
         "bg": "#1F1626",
         "card": "#2C2036",
@@ -6664,22 +6859,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Beanie — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c7de2e2f"
+          "hash": "368b6d04"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Beanie — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d4574129"
+          "hash": "0dad5101"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Beanie — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "4e2ca5ac"
+          "hash": "2d38b946"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Beanie — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "76f9a9fc"
+          "hash": "d4a5495d"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6699,7 +6894,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Beanie — All 129 Quick Panel 3D Tile Icons",
-          "hash": "46e2fb45"
+          "hash": "ae058b14"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6709,7 +6904,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Beanie — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "7bfdcf8b"
+          "hash": "32dfa7e3"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6729,7 +6924,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Beanie — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "ba9cd1e4"
+          "hash": "909dd814"
         },
         {
           "file": "16-app-icons.png",
@@ -6792,9 +6987,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6812,7 +7012,7 @@
       "id": "stoneage",
       "name": "Stone Age",
       "description": "Warm earth browns and carved sandstone tones accented with fiery orange and turquoise. Bold, high-contrast icons stand out with crisp edges and rugged warmth.",
-      "artVersion": "ecfe71e9",
+      "artVersion": "1636305c",
       "colors": {
         "bg": "#231D17",
         "card": "#322A21",
@@ -6838,22 +7038,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Stone Age — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "60696305"
+          "hash": "dd05716a"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Stone Age — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a7be6451"
+          "hash": "58351fb2"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Stone Age — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "344e8c27"
+          "hash": "717a2abe"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Stone Age — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "16498d34"
+          "hash": "932630f3"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -6873,7 +7073,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Stone Age — All 129 Quick Panel 3D Tile Icons",
-          "hash": "b3be9cdb"
+          "hash": "75f71b55"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -6883,7 +7083,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Stone Age — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0dbb5cb0"
+          "hash": "52b39c88"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -6903,7 +7103,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Stone Age — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "052535ef"
+          "hash": "11117bcf"
         },
         {
           "file": "16-app-icons.png",
@@ -6966,9 +7166,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -6986,7 +7191,7 @@
       "id": "future",
       "name": "Future",
       "description": "Retro-futuristic midnight navy lit by bright atomic teal and warm coral accents. Sleek, sharp icons bring clean lines and vivid contrast across dark and light screens.",
-      "artVersion": "efc2f468",
+      "artVersion": "10ae3c94",
       "colors": {
         "bg": "#101A2E",
         "card": "#1A2740",
@@ -7012,22 +7217,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Future — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a41d6f2a"
+          "hash": "de7de358"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Future — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e1475608"
+          "hash": "804fc52d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Future — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a99f6902"
+          "hash": "7f317323"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Future — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d96210ad"
+          "hash": "2a63b96e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7047,7 +7252,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Future — All 129 Quick Panel 3D Tile Icons",
-          "hash": "63ceea57"
+          "hash": "ade0c978"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7057,7 +7262,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Future — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "c3df893c"
+          "hash": "baa434d5"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7077,7 +7282,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Future — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "a6d9d4d7"
+          "hash": "c5baaf5a"
         },
         {
           "file": "16-app-icons.png",
@@ -7140,9 +7345,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -7160,7 +7370,7 @@
       "id": "oz",
       "name": "Oz",
       "description": "Deep emerald greens sparkling with vivid jewel tones, ruby red, and bright rose highlights. Crisp, radiant icons shine with rich color and sharp definition.",
-      "artVersion": "5bf030e8",
+      "artVersion": "b46a2ac2",
       "colors": {
         "bg": "#0B1F16",
         "card": "#143024",
@@ -7186,22 +7396,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Oz — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b75fd4d6"
+          "hash": "e2db45f6"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Oz — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7fd1d16b"
+          "hash": "0478d49e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Oz — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9a1c3dcb"
+          "hash": "c0e31018"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Oz — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "daf07673"
+          "hash": "d4a8e23f"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7221,7 +7431,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Oz — All 129 Quick Panel 3D Tile Icons",
-          "hash": "22200541"
+          "hash": "87128b10"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7231,7 +7441,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Oz — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0ddc6e0b"
+          "hash": "c268fe1d"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7251,7 +7461,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Oz — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "0e8ad170"
+          "hash": "65f6de7b"
         },
         {
           "file": "16-app-icons.png",
@@ -7314,9 +7524,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -7334,7 +7549,7 @@
       "id": "steroids",
       "name": "Steroids",
       "description": "Bold midnight slate energized by vivid electric blue and bright emerald accents. Chunky, glossy 3D-style icons pop with ultra-sharp depth and crystal-clear contrast.",
-      "artVersion": "f863293b",
+      "artVersion": "e37c3bd2",
       "colors": {
         "bg": "#0B0E14",
         "card": "#171C26",
@@ -7360,22 +7575,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Steroids — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b6919e5d"
+          "hash": "406b74f7"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Steroids — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "f915daf3"
+          "hash": "1bd3a456"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Steroids — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "16f93688"
+          "hash": "2ea14cf3"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Steroids — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "26af62ad"
+          "hash": "410becce"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7395,7 +7610,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Steroids — All 129 Quick Panel 3D Tile Icons",
-          "hash": "38e30f43"
+          "hash": "7e89f0b4"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7405,7 +7620,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Steroids — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "71c4907c"
+          "hash": "2001c729"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7425,7 +7640,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Steroids — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "1ada45eb"
+          "hash": "bef0cee3"
         },
         {
           "file": "16-app-icons.png",
@@ -7488,9 +7703,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -7508,7 +7728,7 @@
       "id": "oceanlife",
       "name": "Ocean Life",
       "description": "Open-water navy illuminated by bright surf cyan and warm sunlit coral hues. Clean, crisp icons stay refreshing, colorful, and easy to read on every panel.",
-      "artVersion": "3212a092",
+      "artVersion": "4a8c639c",
       "colors": {
         "bg": "#061A2E",
         "card": "#0E2A45",
@@ -7534,22 +7754,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Ocean Life — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c16a60cf"
+          "hash": "ab1defc3"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Ocean Life — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "7d212a56"
+          "hash": "09f8906e"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Ocean Life — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "18c86b00"
+          "hash": "b1b643f9"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Ocean Life — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fe49bb4c"
+          "hash": "042c9c25"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7569,7 +7789,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Ocean Life — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ff98c2fa"
+          "hash": "a28aa268"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7579,7 +7799,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Ocean Life — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "ba63579d"
+          "hash": "e6c75663"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7599,7 +7819,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Ocean Life — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4e4fabef"
+          "hash": "7b5c44a0"
         },
         {
           "file": "16-app-icons.png",
@@ -7662,9 +7882,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -7682,7 +7907,7 @@
       "id": "safari",
       "name": "Safari",
       "description": "Rich savanna earth tones accented with warm sunset amber and fresh acacia green. Warm, crisp icons bring bold contrast and natural clarity to every screen.",
-      "artVersion": "681235d8",
+      "artVersion": "52150bb1",
       "colors": {
         "bg": "#1F150D",
         "card": "#2E2116",
@@ -7708,22 +7933,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Safari — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ba7c2a77"
+          "hash": "57290a06"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Safari — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9ef0dde9"
+          "hash": "7aeff34b"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Safari — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8f199fd5"
+          "hash": "f7c5dbc7"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Safari — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c765226f"
+          "hash": "bec406c6"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7743,7 +7968,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Safari — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ef2c7171"
+          "hash": "c6533b81"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7753,7 +7978,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Safari — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "0960322a"
+          "hash": "4c976683"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7773,7 +7998,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Safari — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "45eb5183"
+          "hash": "0d643bc0"
         },
         {
           "file": "16-app-icons.png",
@@ -7836,9 +8061,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -7856,7 +8086,7 @@
       "id": "overdrive",
       "name": "Overdrive",
       "description": "Midnight black-navy charged with neon racing green and electric cyan highlights. Razor-sharp glowing icons deliver high-voltage contrast across dark and light modes.",
-      "artVersion": "51ca4d67",
+      "artVersion": "efd0484f",
       "colors": {
         "bg": "#090B12",
         "card": "#151A26",
@@ -7882,22 +8112,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Overdrive — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cde8b80a"
+          "hash": "b334b541"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Overdrive — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9e09e85a"
+          "hash": "0cd1cf9d"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Overdrive — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "e18234a0"
+          "hash": "9605d0e3"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Overdrive — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "863de6c3"
+          "hash": "cd069593"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -7917,7 +8147,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Overdrive — All 129 Quick Panel 3D Tile Icons",
-          "hash": "c6850b23"
+          "hash": "b1eb0969"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -7927,7 +8157,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Overdrive — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "e3bfc144"
+          "hash": "7e345dc3"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -7947,7 +8177,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Overdrive — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "3cf7dc96"
+          "hash": "77c7ae4a"
         },
         {
           "file": "16-app-icons.png",
@@ -8010,9 +8240,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8030,7 +8265,7 @@
       "id": "afterglow",
       "name": "Afterglow",
       "description": "Smooth twilight charcoal glowing with soft periwinkle blue and warm coral-pink light. Sleek, crisp icons pair subtle neon edges with effortless readability.",
-      "artVersion": "34912cfd",
+      "artVersion": "9e62ea9a",
       "colors": {
         "bg": "#1B1D22",
         "card": "#24272D",
@@ -8056,22 +8291,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Afterglow — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "1b2e9768"
+          "hash": "1ecbce7c"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Afterglow — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a3fc7323"
+          "hash": "23b984d7"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Afterglow — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "32236b00"
+          "hash": "8e1d6880"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Afterglow — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "ca9cf0d2"
+          "hash": "b249bbaa"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8091,7 +8326,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Afterglow — All 129 Quick Panel 3D Tile Icons",
-          "hash": "ad50c348"
+          "hash": "9e742458"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8101,7 +8336,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Afterglow — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "ec961688"
+          "hash": "02469bfa"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8121,7 +8356,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Afterglow — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "75e3610a"
+          "hash": "342cf929"
         },
         {
           "file": "16-app-icons.png",
@@ -8184,9 +8419,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8204,7 +8444,7 @@
       "id": "rockpaperscissors",
       "name": "Rock Paper Scissors",
       "description": "Pure obsidian black cut through with punchy neon lime and warm gold accents. Ultra-sharp line icons glow brightly with bold contrast on every screen.",
-      "artVersion": "654a731e",
+      "artVersion": "a79cc040",
       "colors": {
         "bg": "#050506",
         "card": "#16171F",
@@ -8230,22 +8470,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Rock Paper Scissors — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "62860691"
+          "hash": "3b309d59"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Rock Paper Scissors — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c9d2ab10"
+          "hash": "e725f48b"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Rock Paper Scissors — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "970c2490"
+          "hash": "d445aa24"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Rock Paper Scissors — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "89e6072f"
+          "hash": "2e7a636e"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8265,7 +8505,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Rock Paper Scissors — All 129 Quick Panel 3D Tile Icons",
-          "hash": "1743d5c9"
+          "hash": "e1002b62"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8275,7 +8515,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Rock Paper Scissors — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "3fba383c"
+          "hash": "379a7b72"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8295,7 +8535,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Rock Paper Scissors — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "027bda4c"
+          "hash": "c593f56d"
         },
         {
           "file": "16-app-icons.png",
@@ -8358,9 +8598,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8378,7 +8623,7 @@
       "id": "titanium",
       "name": "Titanium",
       "description": "Stealth true black accented with brushed warm titanium gold and muted olive green. Ultra-clean, precision icons look crisp, understated, and razor-sharp.",
-      "artVersion": "79452782",
+      "artVersion": "fefd6951",
       "colors": {
         "bg": "#000000",
         "card": "#141412",
@@ -8404,22 +8649,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Titanium — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "15c4d756"
+          "hash": "558b70c7"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Titanium — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "38f56a72"
+          "hash": "874f6a03"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Titanium — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cc5caf24"
+          "hash": "c8a85442"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Titanium — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "762e83f2"
+          "hash": "3c6baa9c"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8439,7 +8684,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Titanium — All 129 Quick Panel 3D Tile Icons",
-          "hash": "42435b56"
+          "hash": "49e8fe3c"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8449,7 +8694,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Titanium — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "ba802d0c"
+          "hash": "a5e45c6a"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8469,7 +8714,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Titanium — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "12647101"
+          "hash": "11aadf07"
         },
         {
           "file": "16-app-icons.png",
@@ -8532,9 +8777,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8552,7 +8802,7 @@
       "id": "parasite",
       "name": "Parasite",
       "description": "Moody charcoal ink-wash textures and deep teal smoke on pitch-black surfaces, sparked with electric cyan-blue and bright mint highlights. Razor-sharp neon icons leap off every dark and light screen.",
-      "artVersion": "ec12d586",
+      "artVersion": "a72f2c37",
       "colors": {
         "bg": "#000000",
         "card": "#060F19",
@@ -8578,22 +8828,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Parasite — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "5aa07ca3"
+          "hash": "a1ca8bcc"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Parasite — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fc914162"
+          "hash": "596c0213"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Parasite — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "c7808bac"
+          "hash": "d74f5f80"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Parasite — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "cf6750eb"
+          "hash": "ec8f70ba"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8613,7 +8863,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Parasite — All 129 Quick Panel 3D Tile Icons",
-          "hash": "afa6a47b"
+          "hash": "dd043151"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8623,7 +8873,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Parasite — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "f33b1b58"
+          "hash": "0ec1d144"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8643,7 +8893,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Parasite — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "bfafb7b9"
+          "hash": "30e16c5f"
         },
         {
           "file": "16-app-icons.png",
@@ -8706,9 +8956,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8726,7 +8981,7 @@
       "id": "aosp",
       "name": "AOSP",
       "description": "Deep ocean-teal wave tones paired with classic charcoal, clean white, and vibrant Android blue accents. Ultra-clean, sharp icons keep every menu minimal, timeless, and effortless to read.",
-      "artVersion": "f7510acd",
+      "artVersion": "882331b5",
       "colors": {
         "bg": "#16191D",
         "card": "#242A30",
@@ -8752,22 +9007,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "AOSP — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "98a893fe"
+          "hash": "a74a2d38"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "AOSP — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "b2a7e7ee"
+          "hash": "7f36faaa"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "AOSP — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d590569d"
+          "hash": "4218f05f"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "AOSP — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a0f907a9"
+          "hash": "37cee528"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8787,7 +9042,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "AOSP — All 129 Quick Panel 3D Tile Icons",
-          "hash": "485aaada"
+          "hash": "cd09177c"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8797,7 +9052,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "AOSP — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "b4e9cd4d"
+          "hash": "e78f9ddd"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8817,7 +9072,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "AOSP — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "2006f0e9"
+          "hash": "6760eca0"
         },
         {
           "file": "16-app-icons.png",
@@ -8880,9 +9135,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -8900,7 +9160,7 @@
       "id": "picasso",
       "name": "Picasso",
       "description": "Sleek dark monochrome geometry contrasted with bold neon lime, bright aqua, and vivid gallery colors. Striking, ultra-crisp multicolor icons bring high-energy clarity to every screen.",
-      "artVersion": "088b09ff",
+      "artVersion": "11a905b4",
       "colors": {
         "bg": "#060609",
         "card": "#16161B",
@@ -8926,22 +9186,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Picasso — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "fd02ec70"
+          "hash": "688a80b9"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Picasso — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "45c90227"
+          "hash": "8d8486e9"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Picasso — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8429f5e3"
+          "hash": "541b429b"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Picasso — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "d2f321eb"
+          "hash": "459822a1"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -8961,7 +9221,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Picasso — All 129 Quick Panel 3D Tile Icons",
-          "hash": "205ba29a"
+          "hash": "3a8fa6f8"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -8971,7 +9231,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Picasso — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "a0801086"
+          "hash": "3889729f"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -8991,7 +9251,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Picasso — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "4719ab5e"
+          "hash": "4a1ff3eb"
         },
         {
           "file": "16-app-icons.png",
@@ -9054,9 +9314,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -9074,7 +9339,7 @@
       "id": "dc",
       "name": "DC",
       "description": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
-      "artVersion": "8af02f9f",
+      "artVersion": "8222b24c",
       "colors": {
         "bg": "#0A1120",
         "card": "#131F38",
@@ -9100,22 +9365,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "DC — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "0433d23c"
+          "hash": "14da40c0"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "DC — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "43d2a594"
+          "hash": "5dc21aa4"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "DC — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a43f733e"
+          "hash": "7fed4ce8"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "DC — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9c4aef1b"
+          "hash": "4eb0d844"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -9135,7 +9400,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "DC — All 129 Quick Panel 3D Tile Icons",
-          "hash": "3fe9a78c"
+          "hash": "8a7dddb2"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -9145,7 +9410,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "DC — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "b0701f8c"
+          "hash": "c6cb0451"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -9165,7 +9430,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "DC — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "212953ba"
+          "hash": "7ea7ec33"
         },
         {
           "file": "16-app-icons.png",
@@ -9223,9 +9488,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
@@ -9243,7 +9513,7 @@
       "id": "hogwart",
       "name": "Hogwart",
       "description": "Gold light spills from the towers of a moonlit academy onto a deep blue lake. Emerald and sapphire icons echo the stained glass, with fine brass edges and tiny stars.",
-      "artVersion": "71c469b9",
+      "artVersion": "f6a4d4b2",
       "colors": {
         "bg": "#090F23",
         "card": "#172540",
@@ -9269,22 +9539,22 @@
         {
           "file": "02-icons-frameless-unique.png",
           "caption": "Hogwart — Frameless Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "8785f3e7"
+          "hash": "50949ab3"
         },
         {
           "file": "03-icons-frameless-universal.png",
           "caption": "Hogwart — Frameless Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "77f654c4"
+          "hash": "fa14aebb"
         },
         {
           "file": "04-icons-framed-unique.png",
           "caption": "Hogwart — Framed Icons (Unique): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "9ab82cb9"
+          "hash": "9c0496af"
         },
         {
           "file": "05-icons-framed-universal.png",
           "caption": "Hogwart — Framed Icons (Universal / Generic): All 31 Settings Dashboard Icons & App Icon Sample",
-          "hash": "a31d0652"
+          "hash": "d5479d45"
         },
         {
           "file": "06-dark-keyboard-notif-header.jpg",
@@ -9304,7 +9574,7 @@
         {
           "file": "09-qs-tiles-3d.png",
           "caption": "Hogwart — All 129 Quick Panel 3D Tile Icons",
-          "hash": "76a29a21"
+          "hash": "49ea75fc"
         },
         {
           "file": "10-qs-tiles-flat.png",
@@ -9314,7 +9584,7 @@
         {
           "file": "11-lockscreen-art.png",
           "caption": "Hogwart — Lock Screen Clock, Lock/Fingerprint Icons & Unlock Animation",
-          "hash": "27b3c69f"
+          "hash": "9c9ece1c"
         },
         {
           "file": "12-lockscreen-pin-pattern.png",
@@ -9334,7 +9604,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Hogwart — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "255d70b5"
+          "hash": "3c5a136e"
         },
         {
           "file": "16-app-icons.png",
@@ -9397,9 +9667,14 @@
           "count": 3
         },
         {
+          "key": "misc_night",
+          "label": "Miscellaneous · Dark mode",
+          "count": 117
+        },
+        {
           "key": "misc",
-          "label": "Miscellaneous",
-          "count": 105
+          "label": "Miscellaneous · Light mode",
+          "count": 117
         },
         {
           "key": "flatqs",
