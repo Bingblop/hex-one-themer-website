@@ -887,6 +887,8 @@ section { padding: 84px 0; position: relative; }
 .grid.round.g-flatqs { --qs-on: var(--p-qs-tile, var(--p-accent)); }
 .grid.round .cell .sp { background-color: transparent; }
 .grid.round.panel-light { background: var(--p-page); border-radius: 12px; box-shadow: 0 0 0 6px var(--p-page); }
+.grid:not(.round).panel-light { --p-card: var(--p-page); background: var(--p-page); border-radius: 12px; padding: 6px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07) inset; }
+.grid:not(.round).panel-light .cell { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07) inset; }
 .gesture-hints { display: block; width: 100%; max-width: 720px; height: auto; margin: 12px auto 0; border-radius: 12px; }
 .grid.g-powermenu { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
 .grid.g-lockscreen { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
