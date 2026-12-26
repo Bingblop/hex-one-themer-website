@@ -686,10 +686,12 @@
         var grid = el('div', 'grid ' + part.kind + ' g-' + part.k);
         if (part.panel) {
           if (part.panel === 'light') grid.classList.add('panel-light');
-          var panelKey = 'qs-' + part.panel;
-          if (c[panelKey + '-on'] && c[panelKey + '-off']) {
-            grid.style.setProperty('--qs-on', c[panelKey + '-on']);
-            grid.style.setProperty('--qs-off', c[panelKey + '-off']);
+          if (part.kind === 'round') {
+            var panelKey = 'qs-' + part.panel;
+            if (c[panelKey + '-on'] && c[panelKey + '-off']) {
+              grid.style.setProperty('--qs-on', c[panelKey + '-on']);
+              grid.style.setProperty('--qs-off', c[panelKey + '-off']);
+            }
           }
         }
         grid.setAttribute('role', 'img');
@@ -818,6 +820,14 @@
     if (picsByKind.other.length) {
       appendStackedMediaCard('Additional artwork', picsByKind.other, 'card');
     }
+
+    /* Miscellaneous artwork: Dark mode first, then Light mode */
+    ['misc_night', 'misc'].forEach(function (k) {
+      if (partsByKey[k]) {
+        appendPartCard(partsByKey[k], true);
+        handledParts[k] = true;
+      }
+    });
 
     /* Any unforeseen extra icon parts (other than lockscreen) */
     partsList.forEach(function (part) {

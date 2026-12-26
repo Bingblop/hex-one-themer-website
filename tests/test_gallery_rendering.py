@@ -216,6 +216,38 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertNotEqual(lock1["entry"]["v"], lock3["entry"]["v"])
 
 
+    def test_miscellaneous_shows_dark_then_light_and_strips_nine_patch_guides(self):
+        self.add("misc", "misc_icon", "red")
+        self.add("misc", "misc_btn_primary", "#00FF00", (60, 60), nine_patch=True)
+        self.add("misc_night", "misc_icon", "blue")
+        self.add("misc_night", "misc_btn_primary", "#00FFFF", (60, 60), nine_patch=True)
+        # Non-misc categories still exclude nine-patch drawables from icon grids.
+        self.add("settingsicon", "sec_ic_settings_wifi", "white")
+        self.add("settingsicon", "ignored_patch", "yellow", (60, 60), nine_patch=True)
+        _, layout = self.render()
+        keys = [part["k"] for part in layout["parts"]]
+        self.assertEqual(keys, ["settingsicon", "misc_night", "misc"])
+        settings, dark_misc, light_misc = layout["parts"]
+        self.assertEqual(len(settings["names"]), 1)
+        self.assertEqual(dark_misc["label"], "Miscellaneous · Dark mode")
+        self.assertEqual(light_misc["label"], "Miscellaneous · Light mode")
+        self.assertEqual([dark_misc["panel"], light_misc["panel"]], ["dark", "light"])
+        self.assertEqual(dark_misc["names"], ["Button primary", "Icon"])
+        self.assertEqual(light_misc["names"], ["Button primary", "Icon"])
+        with Image.open(self.out / layout["looks"][0]["file"]) as sheet:
+            tile = dark_misc["t"]
+            # Button primary is index 0 (nine-patch): cropped guide must leave cyan pixels with no black guide border.
+            btn_tile = sheet.convert("RGBA").crop((0, dark_misc["y"], tile, dark_misc["y"] + tile))
+            solid = [px for px in btn_tile.getdata() if px[3] > 200]
+            self.assertTrue(solid)
+            self.assertTrue(all(px[1] > 200 and px[2] > 200 for px in solid), "nine-patch black guide border leaked")
+            # Light mode button primary is green with no black guide border.
+            light_btn = sheet.convert("RGBA").crop((0, light_misc["y"], tile, light_misc["y"] + tile))
+            solid_l = [px for px in light_btn.getdata() if px[3] > 200]
+            self.assertTrue(solid_l)
+            self.assertTrue(all(px[1] > 200 and px[0] < 30 and px[2] < 30 for px in solid_l), "light nine-patch guide leaked")
+
+
 class RenderAppIconsTest(unittest.TestCase):
     def test_wrap_max_two_lines_modes_and_ellipsis_fallback(self):
         from PIL import ImageDraw

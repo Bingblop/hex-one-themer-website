@@ -104,6 +104,8 @@ ICON_PARTS = [
     ("navbar", "Navigation bar", "grid", 60),
     ("appinfo", "App info buttons", "grid", 72),
     ("lockscreen", "Lock screen & fingerprint", "grid", 72),
+    ("misc_night", "Miscellaneous · Dark mode", "grid", 72),
+    ("misc", "Miscellaneous", "grid", 72),
 ]
 OTHER_TILE = 72
 CONTROL, DIALPAD = "control", "dialpad"
@@ -136,7 +138,7 @@ WORDS = {
     "multicontrol": "multi control", "emergencymode": "emergency mode", "emergencysos": "emergency SOS",
     "medicalinfo": "medical info", "mobiledata": "mobile data", "poweroff": "power off",
     "safemode": "safe mode", "sysbar": "", "samsung": "", "videocall": "video call", "wificall": "Wi-Fi call",
-    "bluetoothcasttile": "Bluetooth cast", "fab": "call button", "bg": "", "image": "",
+    "bluetoothcasttile": "Bluetooth cast", "fab": "call button", "btn": "button", "nav": "navigation", "bg": "", "image": "",
 }
 NAMES = {
     "google": "services", "galaxy_ai": "AI features", "home_google_drive": "cloud drive",
@@ -149,10 +151,20 @@ NAMES = {
     "quick_panel_icon": "tile", "ic_quick_panel": "quick panel",
     "lock_fingerprint_": "fingerprint sensor", "lock_icon_locked_": "lock icon (locked)",
     "lock_icon_unlocked_": "lock icon (unlocked)",
+    "clock_digit_0": "clock digit 0",
+    "clock_digit_1": "clock digit 1",
+    "clock_digit_2": "clock digit 2",
+    "clock_digit_3": "clock digit 3",
+    "clock_digit_4": "clock digit 4",
+    "clock_digit_5": "clock digit 5",
+    "clock_digit_6": "clock digit 6",
+    "clock_digit_7": "clock digit 7",
+    "clock_digit_8": "clock digit 8",
+    "clock_digit_9": "clock digit 9",
 }
 PREFIXES = ("sec_ic_settings_", "sec_st_ic_", "sec_ic_", "ic_samsung_", "ic_quick_panel_icon_", "ic_quick_panel_",
             "quick_panel_icon_", "tile_icon_", "tw_ic_do_", "phone_keypad_ic_", "phone_keypad_", "file_type_",
-            "home_category_", "home_", "ic_", "sec_")
+            "home_category_", "home_", "misc_", "ic_", "sec_")
 
 
 def caption(resource: str) -> str:
@@ -801,6 +813,9 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     night_qs = any(pack.stack("qsglyph_night", n) for n in pack.resources("qsglyph_night"))
     if night_qs:
         bases.append("qsglyph_night")
+    night_misc = any(pack.stack("misc_night", n) for n in pack.resources("misc_night"))
+    if night_misc:
+        bases.append("misc_night")
     known = [p for p in ICON_PARTS if p[0] in bases]
     labels = pack.json.get("categories") or {}
     for base in bases:
@@ -810,7 +825,11 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         known.append((base, label, "grid", OTHER_TILE))
     y = 0
     for base, label, kind, tile in known:
-        names = [r for r in pack.resources(base) if pack.stack(base, r) and not pack.stack(base, r)[0][0].name.endswith(".9.png")]
+        allow_nine_patch = base in ("misc", "misc_night")
+        names = [
+            r for r in pack.resources(base)
+            if pack.stack(base, r) and (allow_nine_patch or not pack.stack(base, r)[0][0].name.endswith(".9.png"))
+        ]
         hints = []
         if base == "navbar":
             names, hints = gesture_hints(pack, names, out)
@@ -818,9 +837,15 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
             continue
         if base == "qsglyph" and night_qs:
             label += " · Light mode"
+        if base == "misc" and night_misc:
+            label += " · Light mode"
         part = {"k": base, "label": label, "kind": kind, "t": tile, "y": y, "names": [caption(n) for n in names], "_res": names}
         if kind == "round":
             part["panel"] = "light" if base == "qsglyph" and night_qs else "dark"
+        elif base == "misc_night":
+            part["panel"] = "dark"
+        elif base == "misc" and night_misc:
+            part["panel"] = "light"
         if hints:
             part["hints"] = hints
         if any(base + suffix in pack.by_category for suffix in ("-unique", "-frameless", "-unique-frameless")):
@@ -848,6 +873,11 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
                 picture = compose(pack, stack, night_slots=part.get("panel") != "light")
                 if picture is None:
                     continue
+                guide_path = next((p for p, _ in stack if p.name.lower().endswith(".9.png")), None)
+                if guide_path is not None:
+                    with Image.open(guide_path) as guide:
+                        if guide.size == picture.size:
+                            picture = Patch(picture, guide).image
                 if base == "navbar" and index == 0 and backdrop(picture, card_colour, page_colour) == page_colour:
                     part.setdefault("alt", []).append(i)
                 sheet.alpha_composite(on(None, picture, tile, tile, ICON_SHARE), ((i % cols) * tile, part["y"] + (i // cols) * tile))
