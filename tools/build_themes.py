@@ -844,7 +844,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
             part["panel"] = "light" if base == "qsglyph" and night_qs else "dark"
         elif base == "misc_night":
             part["panel"] = "dark"
-        elif base == "misc" and night_misc:
+        elif base == "misc":
             part["panel"] = "light"
         if hints:
             part["hints"] = hints
