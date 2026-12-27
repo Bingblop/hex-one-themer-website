@@ -65,6 +65,8 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertEqual(pack["name"], expected)
                 self.assertEqual(theme.get("free", False), pack_id == "heroes")
                 self.assertEqual(theme["v"], pack["artVersion"])
+                self.assertEqual(len(pack["slides"]), 16)
+                self.assertEqual(len({slide["file"] for slide in pack["slides"]}), 16)
                 for slide in pack["slides"]:
                     self.assertTrue(slide["caption"].startswith(expected + " — "))
 
