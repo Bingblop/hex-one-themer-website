@@ -147,7 +147,7 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
       { ...makePacks(1)[0]!, id: 'titanium', name: 'Titanium' },
       { ...makePacks(1)[0]!, id: 'aosp', name: 'AOSP' },
       { ...makePacks(1)[0]!, id: 'parasite', name: 'Parasite' },
-      { ...makePacks(1)[0]!, id: 'picasso', name: 'Picasso' },
+      { ...makePacks(1)[0]!, id: 'picasso', name: 'Gangum Style' },
     ];
     const options = buildForcePostPackOptions(samplePacks);
     assert.equal(options.length, 5);
@@ -157,7 +157,7 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
     });
     assert.deepEqual(
       options.slice(1).map((opt) => opt.label),
-      ['AOSP', 'Parasite', 'Picasso', 'Titanium']
+      ['AOSP', 'Gangum Style', 'Parasite', 'Titanium']
     );
 
     assert.equal(resolveSelectedFormValue(['parasite']), 'parasite');
@@ -432,7 +432,7 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
     assert.equal(bundledSnapshot.packs.length, 55);
     const hogwart = bundledSnapshot.packs.at(-1)!;
     assert.equal(hogwart.id, 'hogwart');
-    assert.equal(hogwart.name, 'Hogwart');
+    assert.equal(hogwart.name, 'Harry Potter');
     assert.equal(hogwart.slides.length, 16);
     assert.equal(hogwart.slides[15]!.file, '16-app-icons.png');
     const ids = new Set(bundledSnapshot.packs.map((p) => p.id));
@@ -445,7 +445,7 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
     const pickerOptions = buildForcePostPackOptions(bundledSnapshot.packs);
     assert.equal(pickerOptions.length, bundledSnapshot.packs.length + 1);
     assert.equal(pickerOptions[0]?.value, FORCE_POST_NEXT_VALUE);
-    assert.ok(pickerOptions.some((p) => p.value === 'hogwart' && p.label === 'Hogwart'));
+    assert.ok(pickerOptions.some((p) => p.value === 'hogwart' && p.label === 'Harry Potter'));
 
     const config = normalizeConfig({});
     for (const pack of bundledSnapshot.packs) {
@@ -455,6 +455,8 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
       assert.equal(/\b(frro|seekbar|gemini|ai)\b/.test(body), false, `Forbidden term in ${pack.id}`);
     }
 
+    const allNames = bundledSnapshot.packs.map((pack) => pack.name).join(', ');
+    assert.deepEqual(parseQueueInput(allNames, bundledSnapshot.packs), [...ids]);
     const firstPack = bundledSnapshot.packs[0]!;
     assert.ok(firstPack.artVersion && firstPack.artVersion.length >= 6);
     assert.equal(firstPack.slides.length, 16);
@@ -476,14 +478,14 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
     const v1 = buildSlideUploadItem(
       base,
       'galaxy',
-      { file: '01-wallpaper.jpg', caption: 'Galaxy — Pack Wallpaper (Cover)', hash: 'aaa11111' },
+      { file: '01-wallpaper.jpg', caption: 'Star Wars — Pack Wallpaper (Cover)', hash: 'aaa11111' },
       'v1pack00',
       '2026-12-12T00:00:00Z'
     );
     const v2 = buildSlideUploadItem(
       base,
       'galaxy',
-      { file: '01-wallpaper.jpg', caption: 'Galaxy — Pack Wallpaper (Cover)', hash: 'bbb22222' },
+      { file: '01-wallpaper.jpg', caption: 'Star Wars — Pack Wallpaper (Cover)', hash: 'bbb22222' },
       'v2pack00',
       '2026-12-12T00:00:00Z'
     );
@@ -491,6 +493,16 @@ describe('hex-next-bot scheduling, force-post picker & 55-pack randomizer gate',
       v1.url,
       'https://hex-one-themer.com/hex-next-bot/previews/galaxy/01-wallpaper.jpg?v=v1pack00-aaa11111'
     );
+    const renamed = buildSlideUploadItem(
+      base,
+      'galaxy',
+      { file: '01-wallpaper.jpg', caption: 'Star Wars — Pack Wallpaper (Cover)', hash: 'aaa11111' },
+      'v1pack00',
+      '2026-12-12T00:00:00Z',
+      'Star Wars'
+    );
+    assert.notEqual(renamed.url, v1.url);
+    assert.notEqual(renamed.cacheKeyToken, v1.cacheKeyToken);
     assert.notEqual(v1.url, v2.url);
     assert.notEqual(v1.cacheKeyToken, v2.cacheKeyToken);
     assert.ok(v1.cacheKeyToken.startsWith('hex_next_bot:slide_media:v2:'));

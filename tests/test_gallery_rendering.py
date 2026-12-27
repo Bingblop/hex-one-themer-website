@@ -1,5 +1,6 @@
 """Gallery regression tests using known layer colors and geometry, without pack archives."""
 import json
+import os
 import random
 from pathlib import Path
 import tempfile
@@ -41,6 +42,47 @@ class GalleryRenderingTest(unittest.TestCase):
     def render(self):
         (self.folder / "pack.json").write_text(json.dumps(self.manifest))
         return gallery.build(gallery.Pack(self.folder), self.out)
+
+    def test_catalogue_names_match_cached_gallery_and_every_preview(self):
+        import re
+        config = json.loads(gallery.CONFIG.read_text("utf-8"))
+        lock = json.loads((gallery.SITE / "tools/themes.lock.json").read_text("utf-8"))
+        bot = json.loads((gallery.SITE / "hex-next-bot/src/data/catalog.snapshot.json").read_text("utf-8"))
+        html = gallery.INDEX.read_text("utf-8")
+        manifest = json.loads(re.search(r'id="themes-data">(.*)</script>', html)[1])
+        self.assertIn(gallery.page_block(manifest), html)
+        self.assertEqual(list(lock), config["order"])
+        self.assertEqual([theme["id"] for theme in manifest["themes"]], config["order"])
+        self.assertEqual([pack["id"] for pack in bot["packs"]], config["order"])
+        self.assertEqual(set(config["displayNames"]), set(config["order"]))
+        self.assertEqual(len(set(config["displayNames"].values())), 55)
+        for theme, pack in zip(manifest["themes"], bot["packs"]):
+            pack_id = theme["id"]
+            expected = config["displayNames"][pack_id]
+            with self.subTest(pack=pack_id):
+                self.assertEqual(theme["name"], expected)
+                self.assertEqual(lock[pack_id]["entry"]["name"], expected)
+                self.assertEqual(pack["name"], expected)
+                self.assertEqual(theme.get("free", False), pack_id == "heroes")
+                self.assertEqual(theme["v"], pack["artVersion"])
+                for slide in pack["slides"]:
+                    self.assertTrue(slide["caption"].startswith(expected + " — "))
+
+    def test_optional_panel_backgrounds_are_separate_from_qs_icon_layers(self):
+        self.add("qsglyph", "quick_panel_background", "green")
+        _, before = self.render()
+        self.assertEqual(before["pics"], [])
+        folder = self.folder / "quick_panel"
+        folder.mkdir()
+        for suffix in ("day", "night"):
+            Image.new("RGB", (120, 240), "blue").save(folder / f"bg_{suffix}.png")
+        _, layout = self.render()
+        self.assertEqual([p[0] for p in layout["pics"]], ["qs-bg.webp", "qs-bg-night.webp"])
+        self.assertEqual(layout["parts"][0]["k"], "qsglyph")
+        with patch.object(gallery, "OUT", self.out.parent):
+            self.assertTrue(gallery._pack_outputs_exist("demo", layout))
+            (self.out / "qs-bg.webp").unlink()
+            self.assertFalse(gallery._pack_outputs_exist("demo", layout))
 
     def test_status_sheet_preserves_visible_pixels(self):
         name = "stat_sys_wifi_signal_4"
@@ -192,6 +234,7 @@ class GalleryRenderingTest(unittest.TestCase):
                 patch.object(gallery, "CONFIG", tools_dir / "themes.json"),
                 patch.object(gallery, "OUT", out_dir),
                 patch.object(sys, "argv", ["build_themes.py", *argv]),
+                patch.dict(os.environ, {"HEX_PACK_DISPLAY_NAMES": ""}),
             ):
                 buf1 = io.StringIO()
                 with redirect_stdout(buf1):
@@ -199,11 +242,24 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertIn("1 rebuilt, 0 unchanged", buf1.getvalue())
                 lock1 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
 
-                # Second run with identical zip and identical app-icons.webp must skip.
+                # A label change must reach cached entries without touching artwork.
+                labels = tmp_path / "names.json"
+                labels.write_text(json.dumps({"demo": "Pokémon"}), "utf-8")
+                os.environ["HEX_PACK_DISPLAY_NAMES"] = str(labels)
                 buf2 = io.StringIO()
                 with redirect_stdout(buf2):
                     gallery.main()
                 self.assertIn("0 rebuilt, 1 unchanged", buf2.getvalue())
+                lock2 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+                self.assertEqual(lock2["entry"]["name"], "Pokémon")
+                self.assertEqual(lock2["entry"]["v"], lock1["entry"]["v"])
+                self.assertEqual(json.loads(gallery.CONFIG.read_text("utf-8"))["displayNames"]["demo"], "Pokémon")
+
+                # A partial or malformed upstream export must leave the saved config intact.
+                labels.write_text("{}", "utf-8")
+                with self.assertRaisesRegex(SystemExit, "must include a title"):
+                    gallery.main()
+                del os.environ["HEX_PACK_DISPLAY_NAMES"]
 
                 # Mutating app-icons.webp bytes alone must invalidate --changed-only and update v + appIconsSha256.
                 Image.new("RGB", (1080, 1350), "#336699").save(poster_path, "WEBP", quality=85)
@@ -212,6 +268,7 @@ class GalleryRenderingTest(unittest.TestCase):
                     gallery.main()
                 self.assertIn("1 rebuilt, 0 unchanged", buf3.getvalue())
                 lock3 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+                self.assertEqual(lock3["entry"]["name"], "Pokémon")
                 self.assertNotEqual(lock1["appIconsSha256"], lock3["appIconsSha256"])
                 self.assertNotEqual(lock1["entry"]["v"], lock3["entry"]["v"])
 
@@ -318,15 +375,15 @@ class RenderAppIconsTest(unittest.TestCase):
             "base": "assets/themes/",
             "layouts": [{}],
             "themes": [
-                {"id": "heroes", "name": "Heroes", "v": "11111111", "c": {"accent": "#ED1D24"}, "l": 0, "free": True},
-                {"id": "galaxy", "name": "Galaxy", "v": "22222222", "c": {"accent": "#FFE81F"}, "l": 0},
+                {"id": "heroes", "name": "Avengers", "v": "11111111", "c": {"accent": "#ED1D24"}, "l": 0, "free": True},
+                {"id": "galaxy", "name": "Star Wars", "v": "22222222", "c": {"accent": "#FFE81F"}, "l": 0},
             ],
         }
         block = gallery.page_block(manifest)
         self.assertIn('id="b-heroes" data-theme="heroes" aria-selected="true"', block)
-        self.assertIn('Heroes<span class="tab-free">Free</span></button>', block)
+        self.assertIn('Avengers<span class="tab-free">Free</span></button>', block)
         self.assertIn('aria-labelledby="b-heroes"', block)
-        self.assertNotIn('Galaxy<span class="tab-free">Free</span>', block)
+        self.assertNotIn('Star Wars<span class="tab-free">Free</span>', block)
         self.assertLess(block.index('id="b-heroes"'), block.index('id="b-galaxy"'))
 
 

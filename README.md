@@ -33,6 +33,8 @@ Per-pack application icons posters (`assets/themes/<id>/app-icons.webp`, showing
 
 The four style tabs apply to sections with alternate artwork (Settings, My Files, Power menu, and App info). Quick panel glyphs (including the 3D icons seated on the horizontal volume & brightness bars), Controls, status icons, Flat Quick panel icons, and the expanded Volume panel's per-pack flat icons keep their own consistent artwork while the next style loads.
 
+The gallery shows both light and dark controls, popup backgrounds, and Miscellaneous grids when available. It recognizes optional Quick panel backgrounds in `quick_panel/bg_day.*` and `quick_panel/bg_night.*` alongside the separate Quick panel glyphs.
+
 Where a pack supplies both sets of Quick panel icons, the gallery shows the light and dark artwork over the corresponding tile colors. The dark slide uses the night artwork. The display sequence repeats two active tiles and one inactive tile. Flat icons retain the active tile color.
 
 The gallery and slide 15 show navigation buttons on contrasting surfaces. Gesture handles occupy horizontal strips beneath the buttons.
@@ -40,6 +42,8 @@ The gallery and slide 15 show navigation buttons on contrasting surfaces. Gestur
 The dialer uses the key art behind the digits. If the usual label color is hard to read, the gallery picks a contrasting light or dark label. This only affects previews.
 
 The gallery saves status icons as lossless WebP to preserve the edges of the small multicolor marks. Run `python3 -m unittest discover -s tests` with Pillow and NumPy installed to check the renderer.
+
+The gallery reads public names from `displayNames` in `tools/themes.json`, keyed by the same archive IDs as Hex-Next. A label change updates cached tabs and the manifest without re-encoding artwork. Set `HEX_PACK_DISPLAY_NAMES` to the path of Hex-Next’s `tools/theme_packs/new_pack_names.json` during synchronization. The builder validates the incoming map and saves it for standalone runs.
 
 Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full rebuild. `tools/themes.lock.json` tracks per-pack zip SHA-256 digests so automated syncs from `Bingblop/Hex-Next` rebuild only changed packs. Only pictures and display names are copied to the site. `assets/themes/galaxy/preview-002.webp` is the middle phone of the hero and is kept by hand.
 
