@@ -214,6 +214,36 @@
       "source_commit": "2c4aa68119096c92db53fbc8cf5ab29684ebebef",
       "vector_module_version": "3.37",
       "vector_module_updated": "2026-12-26"
+    },
+    {
+      "version": "3.5",
+      "received_at": "2026-12-28T05:20:22Z",
+      "changes": [
+        "Instant module updates is on by default in Settings › Behavior. Turn it off to wait for Apply. Turn it back on to send your latest changes to enabled apps.",
+        "Flat icons use On primary on accent backgrounds. On other backgrounds, the accent gets lighter or darker to keep the icons visible.",
+        "If pinned text or an icon nearly disappears against its background, Hex One Themer adjusts the contrast for display. Your saved color stays the same.",
+        "Samsung Keyboard settings and other One UI apps keep page backgrounds separate from cards.",
+        "Each of the 55 New packs has a distinct pattern for horizontal list dividers. Outlines never use artwork. Enabled outlines use one accent color without the System UI module and follow your choices with it.",
+        "System UI module 3.38 brings Settings card backgrounds, outlines and dividers to supported Edge panels and Wi-Fi Calling settings. Floating panels stay unchanged.",
+        "Primary and Secondary share the Primary button design. With System UI module 3.38, Device control and Media output can use it too. A dedicated Quick panel style takes priority.",
+        "Artwork assigned to a specific part takes priority over Miscellaneous. One UI keeps its own drop-down indicators, loading animations, My Files progress indicators and widget resize frames.",
+        "The Legacy dialpad picker shows the pack’s call button, handset or keypad background even when the panel background is off.",
+        "The full-width Keys Cafe button opens a compact popup. The effects preview plays every 1.5 seconds or when you tap a key. With a theme applied, effects update live when Instant module updates is on. Tap Apply to update keyboard colors.",
+        "System UI module 3.38 fixes themed backgrounds in Wallpaper and style and on the bottom toolbar in App info. Separate cards in Device Care and other One UI apps keep their own backgrounds.",
+        "Edge lighting follows the rounded corners reported by your phone. If Android provides no measurements, Hex One Themer uses a gentle curve based on screen size.",
+        "Give notification icons their own color without a module. Pick Notification icon in Element Colors or Notifications. It follows On primary until you pin a color. Notification accent controls the circle behind it.",
+        "On One UI 8.5 and later, System UI module 3.38 matches the backgrounds and outlines of the full Quick panel’s horizontal AOSP brightness and volume bars to the panel color and transparency. This removes the visible cutout.",
+        "System UI module 3.38 keeps vertical volume sliders clear with just colors and gradients. Horizontal Quick Panel bars still show pack artwork.",
+        "Explore new Miscellaneous artwork in all 55 New packs, including light and dark designs for weather icons and clock digits. The 12 Legacy packs keep their original artwork where available.",
+        "Find Miscellaneous icons in Controls and the Power menu icons in Settings, alongside two full-width buttons. New Sharing Hub covers and galleries use the same layouts, with fewer tabs to swipe through.",
+        "Find pack actions and the extra options menu beside the pack picker. Separate lines explain what Simple and Advanced keep when you change the default pack.",
+        "See the newest changes first. After a patch, What’s new and the Changelog in Settings both show the full release notes with their version number.",
+        "With System UI module 3.39, Device control and Media output use the outline you set in Quick Panel Design. Change its color or gradient, thickness and transparency without changing notification cards."
+      ],
+      "version_code": 2511496,
+      "source_commit": "74634d1646a7ddc15ffede035b97badfbfc6297a",
+      "vector_module_version": "3.40",
+      "vector_module_updated": "2026-12-28"
     }
   ]
 }
