@@ -49,4 +49,4 @@ Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full
 
 ## One UI test (unlisted)
 
-`oneui-test.html` is the step-by-step page for volunteers who test One UI 7 and One UI 8 on a rooted phone, and `oneui-test.sh` is the script its one command downloads and runs. The script's source of record is `tools/device/oneui-test.sh` in the Hex-Next app repository; copy it here byte-for-byte when it changes. The page is not linked from the landing page and asks search engines not to index it.
+`oneui-test.html` is the step-by-step page for volunteers who test One UI 7, 8 and 9 on a rooted phone, and `oneui-test.sh` is the script its one command downloads and runs. The script's source of record is `tools/device/oneui-test.sh` in the Hex-Next app repository; copy it here byte-for-byte when it changes. The page is not linked from the landing page and asks search engines not to index it.
