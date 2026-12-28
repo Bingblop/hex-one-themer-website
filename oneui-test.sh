@@ -1,11 +1,11 @@
 #!/system/bin/sh
-# Hex One Themer: One UI compatibility test for volunteer testers (One UI 7 and One UI 8, root required).
+# Hex One Themer: One UI compatibility test for volunteer testers (One UI 7 through 9, root required).
 #
 # What it does
-#   Reads technical facts about this phone's Samsung system apps (resource tables, Samsung's own
-#   color palette overlays, System UI class names), copies Hex One Themer's own scan and apply logs when
-#   the app is installed, takes a few screenshots of system screens in light and dark mode, and
-#   packs everything into ONE file in the Downloads folder.
+#   Reads resource tables for system apps and Samsung modules including Good Lock and Good Guardians.
+#   Collects Samsung's color palette overlays, System UI class names, and Hex One Themer's own scan
+#   and apply logs when installed. Takes a few screenshots of system screens in light and dark mode
+#   and packs everything into ONE file in the Downloads folder.
 #
 # What it changes
 #   Nothing for good. Dark mode is switched once and switched back. Nothing is installed, removed
@@ -33,7 +33,7 @@
 # Written for /system/bin/sh (mksh) and the tools every Android 15+ phone has. Keep it that way:
 # no bash, no Termux packages.
 
-SCRIPT_VERSION=8
+SCRIPT_VERSION=9
 
 PATH=/system/bin:/system/xbin:/vendor/bin:/apex/com.android.art/bin:$PATH
 export PATH
@@ -435,7 +435,7 @@ else
 fi
 
 # ---------------------------------------------------------------- 4. system apps
-step "Reading the system apps' resource tables (the slow part, about 2 minutes)"
+step "Reading resource tables for system apps and Samsung modules"
 TARGETS="android com.android.systemui com.android.settings com.sec.android.app.launcher
 com.samsung.android.honeyboard com.samsung.android.dialer com.samsung.android.incallui
 com.samsung.android.app.contacts com.sec.android.app.myfiles com.sec.android.gallery3d
@@ -463,7 +463,17 @@ com.samsung.app.newtrim com.samsung.android.visionintelligence com.samsung.andro
 com.samsung.android.messaging com.samsung.android.app.galaxyfinder com.samsung.android.themecenter
 com.samsung.systemui.navillera com.samsung.android.goodlock com.samsung.android.themedesigner
 com.sec.android.app.samsungapps com.osp.app.signin com.samsung.android.scpm
-com.android.bluetooth com.google.android.permissioncontroller"
+com.android.bluetooth com.google.android.permissioncontroller
+com.samsung.android.app.clockface com.samsung.android.displayassistant com.samsung.dropship_client
+com.samsung.android.edgelightingplus com.samsung.android.app.edgetouch com.samsung.android.gts
+com.samsung.android.game.gameboosterplus com.samsung.android.app.homestar com.samsung.android.keyscafe
+com.samsung.systemui.lockstar com.samsung.android.multistar com.samsung.android.app.goodcatch
+com.samsung.android.app.captureplugin com.samsung.systemui.notilus com.samsung.android.sidegesturepad
+com.samsung.android.pentastic com.samsung.android.qstuner com.samsung.android.app.galaxyregistry
+com.samsung.android.app.routineplus com.samsung.android.soundassistant com.samsung.android.wonderland.wallpaper
+com.android.samsung.utilityapp com.samsung.android.statsd com.android.samsung.batteryusage
+com.samsung.android.appbooster com.samsung.android.mediaguardian com.samsung.android.memoryguardian
+com.samsung.android.thermalguardian"
 
 UNZIP=
 for c in unzip /system/bin/unzip /data/adb/magisk/busybox /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox; do
