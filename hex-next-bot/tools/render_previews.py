@@ -2371,8 +2371,13 @@ def render_single_pack(task: tuple[dict[str, Any], dict[str, Any], str, str]) ->
         c16 = _make_site_canvas(bg_rgb, accent_rgb)
         if app_icons_img.size != (CANVAS_W, CANVAS_H):
             app_icons_img = app_icons_img.resize((CANVAS_W, CANVAS_H), Image.Resampling.LANCZOS)
-        # Paste top 1306px onto the matching site canvas so the Reddit slide footer (16 / 16) sits cleanly below.
-        c16.paste(app_icons_img.crop((0, 0, CANVAS_W, 1306)).convert("RGBA"), (0, 0))
+        # The embedded poster can predate the latest catalogue title. Reuse the
+        # complete icon grid and give it a fresh heading and slide footer.
+        c16.paste(app_icons_img.crop((0, 90, CANVAS_W, 1306)).convert("RGBA"), (0, 90))
+        heading = ImageDraw.Draw(c16)
+        heading.text((24, 24), pack_name, font=_load_font(34, bold=True), fill=ink_rgb)
+        heading.text((CANVAS_W - 24, 44), "103 application icons · Samsung & Google",
+                     font=_load_font(18), fill=ink_rgb, anchor="rm")
         _draw_site_footer(c16, 16, total_slides, ink_rgb, accent_rgb)
         emit(
             c16,

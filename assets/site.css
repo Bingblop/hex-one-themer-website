@@ -962,6 +962,7 @@ section { padding: 84px 0; position: relative; }
 }
 .mini-art img { max-width: 100%; max-height: 76px; width: auto; height: auto; object-fit: contain; }
 .mini-dlg { width: min(100%, 720px); align-self: center; }
+.mini-dlg.day { background: var(--p-page); }
 .mini-dlg img { width: 100%; height: auto; object-fit: contain; display: block; }
 .mini-art figcaption { font-size: 12px; font-weight: 600; opacity: 0.78; text-align: center; }
 
@@ -1179,7 +1180,10 @@ section { padding: 84px 0; position: relative; }
 .app-icons-pic:active {
   transform: scale(0.99);
 }
-.app-icons-pic img { display: block; width: 100%; height: auto; }
+/* The 1080 × 1350 poster's original title occupies the top 90px. Keep the
+   whole grid and show the current name in the gallery and lightbox headings. */
+.app-icons-pic img { display: block; width: 100%; height: auto; margin-top: -8.333333%; }
+.art-lightbox-stage img.app-icons-grid { clip-path: inset(6.666667% 0 0); transform: translateY(-3.333333%); }
 .app-icons-pic .pic-zoom {
   position: absolute;
   top: 12px;

@@ -107,7 +107,8 @@ export function parseQueueInput(raw: string, packs: readonly CatalogPack[]): str
 
   const ordered: string[] = [];
   const seen = new Set<string>();
-  const tokens = raw.split(/[\n,;]+/);
+  // A thousands separator in a title such as "10,000 feet" belongs to that pack.
+  const tokens = raw.split(/[\n;]|(?<!\d),|,(?!\d{3}\b)/);
   for (const token of tokens) {
     const norm = normalizeToken(token);
     if (!norm) {
@@ -385,9 +386,13 @@ export function buildSlideUploadItem(
   packId: string,
   slide: SlideEntry,
   packArtVersion?: string,
-  catalogGeneratedAt?: string
+  catalogGeneratedAt?: string,
+  packName?: string
 ): { url: string; caption: string; cacheKeyToken: string } {
-  const versionToken = resolveSlideVersionToken(slide, packArtVersion, catalogGeneratedAt);
+  // The image renderer prints the pack name. A rename can precede the next
+  // artwork sync, while the bundled fallback still has the last render's hash.
+  const revision = resolveSlideVersionToken(slide, packArtVersion, catalogGeneratedAt);
+  const versionToken = packName ? revision + '-' + packName : revision;
   const baseUrl = `${siteBaseUrl}/hex-next-bot/previews/${encodeURIComponent(packId)}/${encodeURIComponent(slide.file)}`;
   return {
     url: `${baseUrl}?v=${encodeURIComponent(versionToken)}`,

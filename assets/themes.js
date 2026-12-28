@@ -382,6 +382,7 @@
     var lb = ensureLightbox();
     var item = lbItems[lbIndex];
     if (!item) return;
+    lb.img.classList.toggle('app-icons-grid', item.poster);
     lb.img.src = item.url;
     lb.img.alt = item.alt;
     lb.title.textContent = lbThemeName + ' · ' + item.label;
@@ -512,6 +513,7 @@
     var lbIdx = lbList.length;
     lbList.push({
       url: src(theme, file),
+      poster: kind === 'appicons',
       label: label,
       alt: theme.name + ': ' + label.toLowerCase()
     });
@@ -579,7 +581,7 @@
 
     /* Group top-level media pictures by category (listed vertically without horizontal scrolling). */
     var lbList = [];
-    var picsByKind = { wall: [], card: [], keys: [], shdr: [], sbg: [], other: [] };
+    var picsByKind = { wall: [], card: [], keys: [], shdr: [], sbg: [], qsbg: [], other: [] };
     (layout.pics || []).forEach(function (p) {
       if (Object.prototype.hasOwnProperty.call(picsByKind, p[2])) picsByKind[p[2]].push(p);
       else picsByKind.other.push(p);
@@ -773,13 +775,13 @@
       arts.appendChild(cd);
     }
 
-    function appendSettingsBackgroundRow(items) {
+    function appendBackgroundRow(items, title) {
       if (!items || !items.length) return;
       var ordered = orderDarkFirst(items);
       var row = el('div', 'sbg-pair');
       ordered.forEach(function (p) {
         var dark = isDarkPic(p);
-        var cd = card('Settings background', (dark ? 'Dark mode' : 'Light mode') + ' · tap to expand', false);
+        var cd = card(title, (dark ? 'Dark mode' : 'Light mode') + ' · tap to expand', false);
         cd.classList.add('art-sbg-entity', dark ? 'is-dark' : 'is-light');
         cd.appendChild(createMediaFigure(theme, p[0], p[1], 'sbg', lbList));
         row.appendChild(cd);
@@ -796,6 +798,7 @@
       }
     });
     appendFlatQsCard();
+    appendBackgroundRow(picsByKind.qsbg, 'Quick panel background');
     ['powermenu', 'appinfo'].forEach(function (k) {
       if (partsByKey[k]) {
         appendPartCard(partsByKey[k], true);
@@ -816,7 +819,7 @@
     appendStackedMediaCard('Notification cards', picsByKind.card, 'card');
     appendStackedMediaCard('Samsung Keyboard', picsByKind.keys, 'keys');
     appendStackedMediaCard('Settings header', picsByKind.shdr, 'shdr');
-    appendSettingsBackgroundRow(picsByKind.sbg);
+    appendBackgroundRow(picsByKind.sbg, 'Settings background');
     if (picsByKind.other.length) {
       appendStackedMediaCard('Additional artwork', picsByKind.other, 'card');
     }
@@ -861,7 +864,7 @@
       arts.appendChild(laCard);
     }
 
-    /* 6. Show controls once on the dark surface. Both dialer modes still use the shared sheet. */
+    /* 6. Controls and dialers use each available mode from the shared sheet. */
     var ps = layout.sheet;
     var modes = layout.modes || [];
     if (modes.length) {
@@ -870,10 +873,9 @@
       var parts = el('div', 'arts-parts');
       parts.style.display = 'contents';
       modes.forEach(function (mode) {
-        if (mode.k !== 'night') return;
         var count = mode.switches.length + (mode.oneuiSwitches || []).length + mode.controls.length;
         if (!ps || !count) return;
-        var cd = card('Switches, checkboxes and radios', count + (count === 1 ? ' item' : ' items'), true);
+        var cd = card('Switches, checkboxes and radios', mode.label + ' · ' + count + (count === 1 ? ' item' : ' items'), true);
         cd.classList.add('art-controls');
         var surface = el('div', 'surface ' + mode.k);
         if (mode.switches.length || (mode.oneuiSwitches && mode.oneuiSwitches.length)) {
@@ -1085,20 +1087,20 @@
       arts.appendChild(barCard);
     }
 
-    /* 8. A single large dark dialog preview. Both source images stay in the pack. */
-    var dialog = (layout.dialogBox || []).find(function (item) { return item[2] === 'night'; });
-    if (dialog) {
-      var dlgCard = card('Popup dialog boxes', 'Alert frame', true);
-      var frame = el('figure', 'mini-dlg night');
-      frame.appendChild(picture(theme, dialog[0], theme.name + ': dark mode popup dialog box', 460, 170));
+    /* 8. Keep the light and dark dialog frames on their own surfaces. */
+    var dialogs = layout.dialogBox || [];
+    dialogs.forEach(function (dialog) {
+      var dlgCard = card('Popup dialog boxes', dialog[1], dialogs.length === 1);
+      var frame = el('figure', 'mini-dlg ' + dialog[2]);
+      frame.appendChild(picture(theme, dialog[0], theme.name + ': ' + dialog[1] + ' popup dialog box', 460, 170));
       dlgCard.appendChild(frame);
       arts.appendChild(dlgCard);
-    }
+    });
 
     /* 9. Application icons custom art (all 103 Samsung & Google app icons — last picture) */
     if (layout.appIcons && layout.appIcons.length >= 3) {
       var ai = layout.appIcons;
-      var aiCard = card('Application icons', 'All 103 custom app icons · Samsung & Google · tap to expand', true);
+      var aiCard = card('Application icons · ' + theme.name, 'All 103 custom app icons · Samsung & Google · tap to expand', true);
       aiCard.classList.add('art-appicons');
       var aiFig = createMediaFigure(theme, ai[0], 'Application icons (all 103)', 'appicons', lbList, [ai[1], ai[2]]);
       aiFig.className = 'app-icons-pic';

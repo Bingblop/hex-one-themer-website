@@ -6,6 +6,7 @@ WebP files to assets/themes/<id>/:
 
     wallpaper.webp                     the pack wallpaper
     card.webp, card-night.webp         the notification card art
+    qs-bg.webp, qs-bg-night.webp       optional Quick panel backgrounds
     look-<key>.webp                    one RGBA sprite sheet per multicolor icon look in order
                                        (Unique frameless, Unique framed, Regular frameless, Regular
                                        framed): Settings, My Files, Quick panel, power menu,
@@ -51,8 +52,8 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 7
-OWNED = re.compile(r"(wallpaper|card|card-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
+BUILD_SCHEMA_VERSION = 8  # Refresh previously cached layouts with the new background slots.
+OWNED = re.compile(r"(wallpaper|card|card-night|qs-bg|qs-bg-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
 APP_ICONS_FILE = "app-icons.webp"
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
@@ -714,6 +715,17 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
         if src_img is not None:
             photo(src_img, out / out_name, max_w, 84)
             layout["pics"].append([out_name, label, kind])
+    # Only stand-alone backgrounds are photos. Quick panel glyph layers stay
+    # in their own icon grids, even when a resource name includes "background".
+    for night, output in ((False, "qs-bg.webp"), (True, "qs-bg-night.webp")):
+        suffix = r"[_-](?:night|dark)" if night else r"(?:[_-](?:day|light))?"
+        match = re.compile(r"(?:quick[_-]?panel|qs)/(?:bg|background)" + suffix, re.I)
+        background = next((p for stem, p in pack.files.items() if match.fullmatch(stem)), None)
+        if background is not None:
+            photo(background, out / output, 540, 88)
+            label = "Quick panel background" + (", dark mode" if night else "")
+            layout["pics"].append([output, label, "qsbg"])
+
     bars_out: list[list[str]] = []
     for stem, out_name, label, mode_k in (
         ("bar/track", "bar.webp", "Light mode", "day"),
@@ -1028,7 +1040,7 @@ def build(pack: Pack, out: Path) -> tuple[dict, dict]:
     for path in sorted(out.glob("*.webp")):
         if OWNED.fullmatch(path.name) or path.name == APP_ICONS_FILE:
             digest.update(path.name.encode() + path.read_bytes())
-    digest.update(pack.name.encode("utf-8"))
+    # Display labels change independently of the WebP data.
     digest.update(json.dumps(palette_c, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     if fp_anim:
         digest.update(json.dumps(fp_anim, sort_keys=True, separators=(",", ":")).encode("utf-8"))
@@ -1149,6 +1161,16 @@ def main() -> int:
 
     config = json.loads(CONFIG.read_text("utf-8"))
     order = config["order"]
+    names = config.get("displayNames", {})
+    external_names = os.environ.get("HEX_PACK_DISPLAY_NAMES")
+    if external_names:
+        supplied = json.loads(Path(external_names).read_text("utf-8"))
+        if not isinstance(supplied, dict) or any(
+            not isinstance(supplied.get(key), str) or not supplied[key].strip()
+            for key in order
+        ):
+            raise SystemExit("HEX_PACK_DISPLAY_NAMES must include a title for each website pack")
+        names = {key: supplied[key] for key in sorted(order)}
     only = {x for x in args.only.split(",") if x}
     cache_path = SITE / "tools" / "themes.lock.json"
     cache = json.loads(cache_path.read_text("utf-8")) if cache_path.is_file() else {}
@@ -1198,13 +1220,17 @@ def main() -> int:
                 "entry": entry,
                 "layout": layout,
             }
-            print(f"{pack_id:16} {entry['name']:18} {size / 1024:7.0f} KB", flush=True)
+            print(f"{pack_id:16} {names.get(pack_id, entry['name']):18} {size / 1024:7.0f} KB", flush=True)
 
     free_ids = set(config.get("free") or ())
     for pack_id in order:
         if pack_id not in cache:
             continue
         entry, layout = cache[pack_id]["entry"], cache[pack_id]["layout"]
+        # The public name may change while installed archives still use the previous
+        # title. Apply it to cache hits, partial runs and rebuilt entries alike.
+        if pack_id in names:
+            entry["name"] = names[pack_id]
         if layout not in layouts:
             layouts.append(layout)
         item = {**entry, "l": layouts.index(layout)}
@@ -1219,6 +1245,10 @@ def main() -> int:
         if a < 0 or b < a:
             raise SystemExit("index.html has no themes:begin / themes:end block")
         INDEX.write_text(text[:a] + page_block(manifest) + text[b + len(END):], "utf-8")
+    if external_names and config.get("displayNames") != names:
+        # Keep manual rebuilds in sync after the upstream catalogue job exits.
+        config["displayNames"] = names
+        CONFIG.write_text(json.dumps(config, ensure_ascii=False, indent=1) + "\n", "utf-8")
     total = sum(
         p.stat().st_size
         for t in themes

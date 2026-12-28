@@ -328,7 +328,7 @@ export async function publishNextThemePack(
     const includePlayBadge = Boolean(config.playStoreUrl);
     const chosenSlides = selectSlidesForPost(pack.slides, includePlayBadge);
     const slideInputs = chosenSlides.map((slide) =>
-      buildSlideUploadItem(config.siteBaseUrl, pack.id, slide, pack.artVersion, catalog.generatedAt)
+      buildSlideUploadItem(config.siteBaseUrl, pack.id, slide, pack.artVersion, catalog.generatedAt, pack.name)
     );
 
     const { uploaded: uploadedSlides, firstError } = await uploadImagesBatched(

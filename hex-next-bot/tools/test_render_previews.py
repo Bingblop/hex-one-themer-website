@@ -139,7 +139,7 @@ class RenderPreviewsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             entry = render_previews.render_single_pack((galaxy, layout, str(REPO_ROOT), tmp))
             self.assertEqual(entry["id"], "galaxy")
-            self.assertEqual(entry["name"], "Galaxy")
+            self.assertEqual(entry["name"], "Star Wars")
             self.assertTrue(entry.get("description"), "Expected pack visual description")
             self.assertTrue(entry.get("artVersion"), "Expected non-empty pack artVersion")
             self.assertEqual(len(entry["slides"]), 16)
