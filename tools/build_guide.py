@@ -106,8 +106,8 @@ class Ids(dict):
         super().__init__({name: name for name in known})
 
 
-def play_switches(gradle: Path) -> dict[str, bool]:
-    """The ON and OFF switches the build file gives the Play edition (`BuildConfig`)."""
+def play_switches(gradle: Path) -> dict[str, bool | str]:
+    """`BuildConfig` of a released Play edition: its name and the ON and OFF switches of the build file."""
     text = gradle.read_text(encoding="utf-8")
     start = text.find('create("play") {')
     if start < 0:
@@ -119,7 +119,7 @@ def play_switches(gradle: Path) -> dict[str, bool]:
             block = block[:match.end()]
             break
     found = re.findall(r'^\s*buildConfigField\("boolean", "(\w+)", "(true|false)"\)', block, re.M)
-    return {name: value == "true" for name, value in found}
+    return {"FLAVOR": "play", "DEBUG": False, **{name: value == "true" for name, value in found}}
 
 
 def join_names(names: list[str]) -> str:
@@ -216,6 +216,10 @@ def list_html(items: list[str]) -> str:
     steps = [re.match(r"(\d+)\.\s+(.+)", item, re.S) for item in items]
     if len(steps) > 1 and all(steps) and [int(s.group(1)) for s in steps] == list(range(1, len(steps) + 1)):
         return "<ol>" + "".join(f"<li>{rich(step.group(2))}</li>" for step in steps) + "</ol>"
+    # A list of options reads "Name: what it does" on every line; the names stand out then.
+    named = [re.match(r"([^:.\n]{2,120}): (.+)", item, re.S) for item in items]
+    if len(items) > 2 and all(named):
+        return "<ul>" + "".join(f"<li><b>{rich(n.group(1))}:</b> {rich(n.group(2))}</li>" for n in named) + "</ul>"
     return "<ul>" + "".join(f"<li>{rich(item)}</li>" for item in items) + "</ul>"
 
 

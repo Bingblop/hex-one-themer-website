@@ -91,6 +91,26 @@ class BuildGuideTest(unittest.TestCase):
         for foreign in ("Mine", "root only"):
             self.assertNotIn(foreign, page)
 
+    def test_option_names_stand_out_when_every_line_has_one(self):
+        self.assertIn("<li><b>Bb:</b> 2</li>", build_guide.list_html(["Aa: 1", "Bb: 2", "Cc: 3"]))
+        self.assertNotIn("<b>", build_guide.list_html(["Aa: 1", "Bb: 2", "No name here"]))
+
+    def test_nested_classes_and_maps_are_known(self):
+        self.write("app/src/play/java/Edition.kt", PACKAGE + '''
+object Edition {
+    data class App(val name: String)
+    private val APPS = listOf(App("Shop"), App("Shop"), App("Mail"))
+    private val TEXTS = linkedMapOf("Shop" to 1, "Mail" to 2, "Gone" to 3)
+    fun extras() = buildList {
+        val shown = APPS.map { it.name }
+        for ((name, _) in TEXTS.filterKeys { it in shown }.entries.distinctBy { it.value }) add(name)
+    }
+}''')
+        page = self.build()
+        self.assertIn('id="guide-mail"', page)
+        self.assertIn("3 topics", page)
+        self.assertNotIn("Gone", page)
+
     def test_unknown_code_stops_the_run(self):
         self.write("app/src/main/java/GuideContent.kt", CONTENT.replace(".toList(), id", ".shuffled(), id"))
         with self.assertRaisesRegex(KotlinError, r"GuideContent\.kt:\d+: shuffled\(\)"):

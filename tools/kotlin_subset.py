@@ -1064,8 +1064,10 @@ class Evaluator:
             if name in ("indices", "lastIndex"):
                 return list(range(len(target))) if name == "indices" else len(target) - 1
             return list(target) if name == "keys" else list(target.values())
-        elif isinstance(target, tuple) and name in ("first", "second"):
-            return target[name == "second"]
+        elif isinstance(target, dict) and name == "entries":
+            return list(target.items())
+        elif isinstance(target, tuple) and name in ("first", "second", "key", "value"):
+            return target[name in ("second", "value")]
         if default is MISSING:
             return MISSING
         for decl in self.extensions(name, scope, "val"):
@@ -1231,6 +1233,9 @@ class Evaluator:
             if found:
                 chosen = self.overload(found, args, scope, line)
                 return self.invoke(chosen, args, TypeRef(chosen.owner), scope, line)
+            nested = next((d for d in owner.members if d.kind == "class" and d.name == name), None)
+            if nested:
+                return self.invoke_value(TypeRef(nested), args, scope, line)
             owner = owner.owner
         top = self.top_level(name, scope.file)
         found = [d for d in top if d.kind == "fun" and not d.receiver]
@@ -1510,6 +1515,15 @@ def unique(values):
     return found
 
 
+def distinct_by(values, key):
+    keys, found = [], []
+    for value in values:
+        if (k := key(value)) not in keys:
+            keys.append(k)
+            found.append(value)
+    return found
+
+
 def build_list(*args):
     built = Builder()
     args[-1].on(built)
@@ -1539,7 +1553,15 @@ def apply(value, block):
     return value
 
 
+def required(value, message=None):
+    if value is None:
+        raise KotlinError(f"a value the app needs is missing: {message() if message else 'no details'}")
+    return value
+
+
 BUILTIN_FUNCTIONS = {
+    "checkNotNull": required,
+    "requireNotNull": required,
     "listOf": lambda *a: list(a),
     "mutableListOf": lambda *a: list(a),
     "arrayOf": lambda *a: list(a),
@@ -1586,6 +1608,11 @@ BUILTIN_MEMBERS = {
     "first": lambda v, *f: next(x for x in v if not f or f[0](x)),
     "firstOrNull": lambda v, *f: next((x for x in v if not f or f[0](x)), None),
     "last": lambda v: v[-1],
+    "distinctBy": distinct_by,
+    "sortedBy": lambda v, f: sorted(v, key=f),
+    "filterKeys": lambda v, f: {k: x for k, x in v.items() if f(k)},
+    "filterValues": lambda v, f: {k: x for k, x in v.items() if f(x)},
+    "associateBy": lambda v, f: {f(x): x for x in v},
     "distinct": lambda v: unique(v),
     "sorted": lambda v: sorted(v),
     "take": lambda v, n: v[:n],
