@@ -15,6 +15,11 @@ on:
         type: string
         required: false
         default: "HexNext"
+      submit_unlisted:
+        description: "Submit this version to Reddit as an unlisted app (sends its source code to Reddit's review team)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -69,12 +74,36 @@ jobs:
 
       # From here the CLI uses the login that the check saved in ~/.devvit/token.
       - name: Upload bot to Reddit Devvit
-        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && !inputs.submit_unlisted }}
         run: |
           if ! timeout -k 10s 5m ./node_modules/.bin/devvit upload --just-do-it </dev/null; then
             echo "::error::Devvit upload failed or timed out. Check Reddit before retrying the upload."
             exit 1
           fi
+
+      # Reddit installs a private version only in subreddits with fewer than 200 members. This uploads
+      # a new version, submits it for review and makes it unlisted. Only a manual run can ask for it.
+      - name: Submit bot to Reddit as an unlisted app
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && inputs.submit_unlisted }}
+        env:
+          DEVVIT_ALLOW_SOURCE_UPLOAD: "1"
+        run: |
+          set -o pipefail
+          log="$RUNNER_TEMP/devvit-publish.log"
+          status=0
+          timeout -k 10s 8m ./node_modules/.bin/devvit publish </dev/null 2>&1 | tee "$log" || status=$?
+          # The CLI can stop at a question and still exit with 0, so only its own words count as success.
+          if [ "$status" -eq 0 ] && grep -q "Your app is now unlisted" "$log"; then
+            exit 0
+          fi
+          if grep -q "must have terms & conditions" "$log"; then
+            echo "::error::Nothing was submitted. Add the terms and privacy policy links at https://developers.reddit.com/apps/hex-next-bot/developer-settings, then run this again."
+          elif grep -q "Once approved, you'll be able to install" "$log"; then
+            echo "::error::The version was submitted, but Reddit has to approve it before it can be installed. Do not submit it again."
+          else
+            echo "::error::Devvit publish failed or timed out. Check Reddit before submitting again."
+          fi
+          exit 1
 
       - name: Install or upgrade bot on target subreddit
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && (github.event_name == 'workflow_run' || inputs.install_subreddit != '') }}
@@ -88,13 +117,19 @@ jobs:
           fi
           # Reddit needs a brief processing window after `devvit upload` before the new version can be installed.
           sleep 10
+          set -o pipefail
+          log="$RUNNER_TEMP/devvit-install.log"
           for attempt in 1 2 3 4 5 6; do
-            if timeout -k 5s 45s ./node_modules/.bin/devvit install "r/$sub" </dev/null; then
+            if timeout -k 5s 45s ./node_modules/.bin/devvit install "r/$sub" </dev/null 2>&1 | tee "$log"; then
               exit 0
+            fi
+            if grep -q "only allowed to install private apps" "$log"; then
+              echo "::error::Reddit does not install a private app in a subreddit with 200 or more members, so r/$sub keeps its current version. Run this workflow by hand with submit_unlisted on."
+              exit 1
             fi
             if [ "$attempt" -eq 6 ]; then
               exit 1
             fi
-            echo "Version still processing on Reddit (attempt $attempt/6); retrying in 10s..."
+            echo "Install failed, the version may still be processing on Reddit (attempt $attempt/6); retrying in 10s..."
             sleep 10
           done
