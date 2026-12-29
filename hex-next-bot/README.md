@@ -39,7 +39,7 @@ Official Reddit Devvit Web bot for the **Hex One Themer** subreddit (`r/HexNext`
    npx devvit login --copy-paste
    cat ~/.devvit/token
    ```
-2. Add the entire output of `~/.devvit/token` to **`Bingblop/hex-one-themer-website` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback).
+2. Add the entire output of `~/.devvit/token` to **`Bingblop/hex-one-themer-website` → Settings → Secrets and variables → Actions** as **`DEVVIT_AUTH_TOKEN`** (legacy `DEVVIT_TOKEN` is also accepted as a fallback). The step **Check the Reddit login** in the deploy run says which secret it used, or why Reddit refused it, without showing the login (`tools/reddit_login.mjs`).
 3. Run **Actions → Deploy Devvit Bot → Run workflow** (with `install_subreddit` set to `HexNext`), which builds, uploads the bot to Reddit Devvit (`npx devvit upload --just-do-it`), and installs/upgrades it on `r/HexNext` (`npx devvit install r/HexNext`). Future pushes to `hex-next-bot/**` or `downloads/module.json` on `main` automatically build, upload, and upgrade `r/HexNext`.
 4. Or upload and upgrade manually from a terminal:
    ```bash

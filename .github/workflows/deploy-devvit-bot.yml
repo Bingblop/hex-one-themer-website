@@ -58,17 +58,19 @@ jobs:
         run: |
           echo "::notice::DEVVIT_AUTH_TOKEN secret is not configured yet. Run 'npx devvit login' on a computer with a browser and save the complete ~/.devvit/token JSON privately in the DEVVIT_AUTH_TOKEN repository secret."
 
-      - name: Upload bot to Reddit Devvit
+      # Upload starts an interactive OAuth callback server when it has no working login, even with
+      # closed stdin, so a login Reddit refuses has to stop the job here.
+      - name: Check the Reddit login
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
         env:
-          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
+          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN }}
+          DEVVIT_TOKEN: ${{ secrets.DEVVIT_TOKEN }}
+        run: timeout -k 5s 90s node tools/reddit_login.mjs </dev/null
+
+      # From here the CLI uses the login that the check saved in ~/.devvit/token.
+      - name: Upload bot to Reddit Devvit
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' }}
         run: |
-          # Upload starts an interactive OAuth callback server on failed refresh, even with
-          # closed stdin. Check the existing session without starting a login or logging it.
-          if ! timeout -k 5s 45s ./node_modules/.bin/devvit whoami </dev/null >/dev/null 2>&1; then
-            echo "::error::Reddit session check failed or timed out. Check Reddit availability. If the session expired, run 'npx devvit login' on a computer with a browser and replace DEVVIT_AUTH_TOKEN privately with the complete ~/.devvit/token JSON."
-            exit 1
-          fi
           if ! timeout -k 10s 5m ./node_modules/.bin/devvit upload --just-do-it </dev/null; then
             echo "::error::Devvit upload failed or timed out. Check Reddit before retrying the upload."
             exit 1
@@ -77,7 +79,6 @@ jobs:
       - name: Install or upgrade bot on target subreddit
         if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && (github.event_name == 'workflow_run' || inputs.install_subreddit != '') }}
         env:
-          DEVVIT_AUTH_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN || secrets.DEVVIT_TOKEN }}
           TARGET_SUBREDDIT: ${{ github.event_name == 'workflow_run' && 'HexNext' || inputs.install_subreddit }}
         run: |
           sub="${TARGET_SUBREDDIT#r/}"
