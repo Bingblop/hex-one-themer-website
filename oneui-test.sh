@@ -473,7 +473,8 @@ com.samsung.android.pentastic com.samsung.android.qstuner com.samsung.android.ap
 com.samsung.android.app.routineplus com.samsung.android.soundassistant com.samsung.android.wonderland.wallpaper
 com.android.samsung.utilityapp com.samsung.android.statsd com.android.samsung.batteryusage
 com.samsung.android.appbooster com.samsung.android.mediaguardian com.samsung.android.memoryguardian
-com.samsung.android.thermalguardian"
+com.samsung.android.thermalguardian com.samsung.android.game.honeyplayplus
+com.samsung.android.gallery.assistant.app com.samsung.android.imageenhancer"
 
 UNZIP=
 for c in unzip /system/bin/unzip /data/adb/magisk/busybox /data/adb/ksu/bin/busybox /data/adb/ap/bin/busybox; do
