@@ -10,7 +10,7 @@
     "deploy": "devvit upload",
     "launch": "devvit publish",
     "test:types": "tsc --noEmit",
-    "test:unit": "node --test src/features/logic.test.ts",
+    "test:unit": "node --test src/features/logic.test.ts tools/reddit_login.test.mjs",
     "test": "npm run test:types && npm run test:unit && npm run build"
   },
   "dependencies": {
