@@ -223,7 +223,7 @@ def link_html(link) -> str:
     url = link["url"]
     if not re.match(r"https://", url):
         raise GuideError(f"the link {link['label']!r} goes to {url!r}, which a web page cannot open")
-    label = html.escape(link["label"], quote=False)
+    label = html.escape(re.sub(r"\s*\(hex-one-themer\.com\)$", "", link["label"]), quote=False)
     if url.startswith(HOME):
         return f'<a class="btn btn-tonal" href="{html.escape(url[len(HOME):] or "index.html")}">{label}</a>'
     return f'<a class="btn btn-tonal" href="{html.escape(url)}" rel="noopener">{label}</a>'

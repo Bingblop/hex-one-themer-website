@@ -7,7 +7,8 @@
   var input = document.getElementById('guide-search');
   var status = document.getElementById('guide-status');
 
-  function words(node) { return (node ? node.textContent : '').toLowerCase().replace(/\s+/g, ' '); }
+  function plain(text) { return text.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' '); }
+  function words(node) { return plain(node ? node.textContent : ''); }
   var chapters = [].map.call(section.querySelectorAll('.guide-chapter'), function (node) {
     var intro = node.querySelector('.guide-intro');
     var count = node.querySelector('.guide-count');
@@ -27,7 +28,7 @@
   // with its matching topics only. A few hits open at once; more stay a list of titles to tap.
   var OPEN_AT_MOST = 3;
   function search() {
-    var query = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    var query = plain(input.value.trim());
     var hits = [];
     var found = 0;
     chapters.forEach(function (chapter) {
@@ -83,6 +84,7 @@
   }
 
   function follow() {
+    if (release) release(); // Back, or another link: let the page go where it is sent
     var target = /^#guide(-|$)/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (!target) return;
     if (target.hidden || (target.parentNode && target.parentNode.hidden)) { input.value = ''; search(); }

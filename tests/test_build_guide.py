@@ -33,7 +33,7 @@ object GuideContent {
                     GuideParagraph("1. First", GuideParagraphKind.BULLET),
                     GuideParagraph("2. Second", GuideParagraphKind.BULLET),
                     GuideParagraph("Try it", GuideParagraphKind.TIP),
-                ).linked(GuideLink("Questions", "https://hex-one-themer.com/faq.html")))
+                ).linked(GuideLink("Questions (hex-one-themer.com)", "https://hex-one-themer.com/faq.html")))
                 for (name in Edition.extras()) add(topic(name, name, GuideParagraph(name)))
                 if (BuildConfig.POWER_EXEMPTION) add(topic("root", "Root", GuideParagraph("root only")))
             }),
