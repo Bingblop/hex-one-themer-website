@@ -47,6 +47,14 @@ The gallery reads public names from `displayNames` in `tools/themes.json`, keyed
 
 Add `--only id,id` to redraw specific packs, or omit `--changed-only` for a full rebuild. `tools/themes.lock.json` tracks per-pack zip SHA-256 digests so automated syncs from `Bingblop/Hex-Next` rebuild only changed packs. Only pictures and display names are copied to the site. `assets/themes/galaxy/preview-002.webp` is the middle phone of the hero and is kept by hand.
 
+## User Guide
+
+The "User Guide" section at the bottom of `index.html` (between `guide:begin` and `guide:end`) is the app's own in-app guide, in English and as the Google Play edition shows it. `tools/build_guide.py` writes it from a checkout of the app's repository; `tools/kotlin_subset.py` runs the guide's Kotlin code for it, so new chapters, topics and texts arrive by themselves. Never edit the block by hand. To refresh after the guide in the app changed:
+
+    python3 tools/build_guide.py --app <checkout of the app's repository>
+
+Add `--check` to only see whether the page is current. The script stops, and leaves the page alone, when it meets code it does not know, a missing text, an unfilled placeholder or text of another edition. `assets/guide.js` adds the search and opens links such as `index.html#guide-first-theme`; without it the chapters and topics still open on tap.
+
 ## One UI test (unlisted)
 
 `oneui-test.html` is the step-by-step page for volunteers who test One UI 7, 8 and 9 on a rooted phone, and `oneui-test.sh` is the script its one command downloads and runs. The script's source of record is `tools/device/oneui-test.sh` in the Hex-Next app repository; copy it here byte-for-byte when it changes. The page is not linked from the landing page and asks search engines not to index it.
