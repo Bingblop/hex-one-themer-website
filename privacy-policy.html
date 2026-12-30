@@ -8,18 +8,21 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hex One Themer Privacy Policy</title>
 <link rel="canonical" href="https://hex-one-themer.com/privacy-policy.html">
 <link rel="icon" href="assets/favicon.png">
 <style>
-  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaee; --bg:#16181e; --muted:#9aa0ad; --line:#2a2e38; } }
+  :root { color-scheme: light dark; --fg:#1b1c20; --bg:#ffffff; --muted:#5a5f6b; --line:#e3e5ea; --link:#0e7490; --link-visited:#155e75; --code-bg:#eef2f8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f1f5f9; --bg:#07090e; --muted:#94a3b8; --line:#1e293b; --link:#67e8f9; --link-visited:#a5f3fc; --code-bg:#121a2b; } }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-  h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:20px; margin:32px 0 8px; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; padding:calc(32px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 4px; } h2 { font-size:20px; line-height:1.3; margin:32px 0 8px; }
+  a { color:var(--link); text-underline-offset:2px; } a:visited { color:var(--link-visited); } a:focus-visible { outline:2px solid var(--link); outline-offset:2px; border-radius:2px; }
+  code { background:var(--code-bg); padding:1px 5px; border-radius:4px; font-size:0.9em; overflow-wrap:anywhere; }
   p.meta { color:var(--muted); margin:0 0 24px; } ul { padding-left:20px; } li { margin:4px 0; }
-  table { border-collapse:collapse; width:100%; } td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table { border-collapse:collapse; width:100%; } td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
@@ -105,6 +108,7 @@
 </ul>
 
 <h2>Permissions</h2>
+<div class="table-wrap">
 <table>
   <tr><th>Permission</th><th>Why</th></tr>
   <tr><td>Internet</td><td>Checking the pack catalog when the app starts, downloading the free Legacy packs, the New pack previews and the packs you unlocked, browsing and sharing optional Theme Library packs, verifying purchases, downloading the Google Fonts and emoji fonts you choose, checking the newest System UI module version (and, in the optional System UI module's settings screen, checking for and downloading module updates on tap), sending reports you file or authorize, optional AI requests, and optional private Google Drive app-data sync when you choose to sign in with Google.</td></tr>
@@ -118,6 +122,7 @@
   <tr><td>Appear on top and Usage access</td><td>Optional Edge lighting uses Appear on top to draw a border across apps. All apps is the default and does not read usage events. If you choose Samsung apps only, Usage access lets Hex One Themer check recent foreground activity changes on this phone to decide when to show the border. Activity names stay in memory and are discarded. You can stop the effect in the One UI Applications section of Custom Theming or from its notification and revoke either permission in Android Settings.</td></tr>
   <tr><td>Photos and files (via the system picker)</td><td>Importing images and fonts you choose. The app only receives the files you pick.</td></tr>
 </table>
+</div>
 
 <h2 id="this-website">This website</h2>
 <p>Pages on <code>hex-one-themer.com</code> load Google Tag Manager (container <code>GTM-KT9432RC</code>) to measure website visits and page analytics. When your browser loads a page, Google may receive your IP address, page URL, and browser details, and may set cookies under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can block this tag using your browser's privacy or cookie settings, or a content blocker. The Android app itself does not load Google Tag Manager or any advertising or analytics tags.</p>
