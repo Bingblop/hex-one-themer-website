@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:11:14Z",
+  "generatedAt": "2026-12-30T22:59:29Z",
   "totalPacks": 55,
   "playBadgePath": "hex-next-bot/assets/google-play-badge.png",
   "packs": [
@@ -7,7 +7,7 @@
       "id": "heroes",
       "name": "Avengers",
       "description": "Bold comic-book reds, royal blues, and golden yellow accents bursting with heroic energy. Clean, punchy icons pop with sharp outlines and vivid color depth.",
-      "artVersion": "60683608",
+      "artVersion": "416a551e",
       "colors": {
         "bg": "#140A0B",
         "card": "#2A1416",
@@ -53,17 +53,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Avengers — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7e7d8e83"
+          "hash": "1662539e"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Avengers — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "15685097"
+          "hash": "987a08ab"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Avengers — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "a3f62a73"
+          "hash": "657b3644"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -98,7 +98,7 @@
         {
           "file": "15-more-custom-art.png",
           "caption": "Avengers — Phone Dialer, Volume/Brightness Bars, Nav Bar & Popup Dialog Box Art",
-          "hash": "f14addf4"
+          "hash": "c15fbec7"
         },
         {
           "file": "16-app-icons.png",
@@ -181,7 +181,7 @@
       "id": "galaxy",
       "name": "Star Wars",
       "description": "Deep-space blacks lit by vivid saber blues, electric yellows, and starry glow. Crisp, high-contrast multicolor icons stand out sharply across every dark and light screen.",
-      "artVersion": "f5541dff",
+      "artVersion": "63975e4b",
       "colors": {
         "bg": "#05070D",
         "card": "#141A24",
@@ -227,17 +227,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Star Wars — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "8cda7fac"
+          "hash": "73a54b89"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Star Wars — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "35f5f691"
+          "hash": "40941b98"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Star Wars — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "5b40a40c"
+          "hash": "b9e9796f"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -355,7 +355,7 @@
       "id": "kameha",
       "name": "Dragonball Z",
       "description": "Blazing orange and super-gold energy tones set against deep midnight navy. High-detail, vibrant icons bring bold contrast and crisp edges to every menu.",
-      "artVersion": "f44cb17a",
+      "artVersion": "68b9e955",
       "colors": {
         "bg": "#0B1530",
         "card": "#16264A",
@@ -401,17 +401,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Dragonball Z — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "036ee3c6"
+          "hash": "855323bc"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Dragonball Z — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b37c4737"
+          "hash": "a2678183"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Dragonball Z — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "a711231b"
+          "hash": "93491f1c"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -529,7 +529,7 @@
       "id": "anime",
       "name": "K-Pop",
       "description": "Vibrant neon pink, violet, and cyan stage glow paired with dreamy starlight accents. Glossy, colorful icons look crisp, playful, and sharp on every surface.",
-      "artVersion": "692f56df",
+      "artVersion": "284893f6",
       "colors": {
         "bg": "#140A24",
         "card": "#24143D",
@@ -580,7 +580,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "K-Pop — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b68443d4"
+          "hash": "9c892ddc"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -703,7 +703,7 @@
       "id": "athletics",
       "name": "Sports",
       "description": "Stadium-night navy energized with bright orange, electric blue, and crisp lime highlights. Clean, bold icons stay super legible and sharp in both dark and light modes.",
-      "artVersion": "2bd30a21",
+      "artVersion": "3df2a7b5",
       "colors": {
         "bg": "#08121F",
         "card": "#13233A",
@@ -754,12 +754,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Sports — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "cc651db5"
+          "hash": "6110d351"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Sports — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "182f8255"
+          "hash": "c09a7614"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -1051,7 +1051,7 @@
       "id": "medieval",
       "name": "Medieval",
       "description": "Rich torchlit oak, stone charcoal, royal crimson, and gleaming gold accents. Detailed crest-inspired icons bring warm depth and sharp clarity across the interface.",
-      "artVersion": "79500bd9",
+      "artVersion": "376767bf",
       "colors": {
         "bg": "#17110B",
         "card": "#2A2016",
@@ -1102,12 +1102,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Medieval — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "a9011b73"
+          "hash": "aae1a857"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Medieval — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "3085422f"
+          "hash": "8437c3ee"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -1225,7 +1225,7 @@
       "id": "aquatica",
       "name": "Water World",
       "description": "Deep ocean blues illuminated by glowing teal reefs and soft coral highlights. Luminous, crisp icons stay vivid and easy to spot on both dark and light panels.",
-      "artVersion": "ce94ec37",
+      "artVersion": "33370dfa",
       "colors": {
         "bg": "#021A2B",
         "card": "#082D45",
@@ -1276,7 +1276,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Water World — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "707718db"
+          "hash": "f390223a"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -1399,7 +1399,7 @@
       "id": "rainforest",
       "name": "Amazon",
       "description": "Deep canopy greens paired with bright lime foliage and warm tropical amber accents. Lush, sharp multicolor icons bring rich color and crisp detail to every screen.",
-      "artVersion": "ef0ee98c",
+      "artVersion": "fc2162ba",
       "colors": {
         "bg": "#08190F",
         "card": "#12301C",
@@ -1450,12 +1450,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Amazon — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b135a6bf"
+          "hash": "ae4e1f6f"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Amazon — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "bed98ca0"
+          "hash": "475df86d"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -1573,7 +1573,7 @@
       "id": "arcticfreeze",
       "name": "Antarctica",
       "description": "Crystalline ice blues, polar navy, and frosted aurora violet highlights. Clean, razor-sharp icons gleam with cool contrast across dark and light menus.",
-      "artVersion": "306f9121",
+      "artVersion": "946753e5",
       "colors": {
         "bg": "#061226",
         "card": "#10223F",
@@ -1624,12 +1624,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Antarctica — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "35f02949"
+          "hash": "065b9cdb"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Antarctica — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "6973269e"
+          "hash": "bbce6559"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -1747,7 +1747,7 @@
       "id": "fluffkins",
       "name": "Fluffy Pets",
       "description": "Cozy pastel pinks, soft lavender, and sky-blue cloud tones with warm plush charm. Cute, bright icons stay clean, sharp, and effortless to read everywhere.",
-      "artVersion": "947b387b",
+      "artVersion": "31d3b26b",
       "colors": {
         "bg": "#231A2A",
         "card": "#352841",
@@ -1793,7 +1793,7 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Fluffy Pets — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "fed04120"
+          "hash": "f10cdc7f"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
@@ -1803,7 +1803,7 @@
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Fluffy Pets — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "626e6ffd"
+          "hash": "8a1c6efc"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -1921,7 +1921,7 @@
       "id": "galactica",
       "name": "Galactica",
       "description": "Swirling violet nebulae, magenta starfields, and cosmic cyan accents on deep space black. Vivid, sharp icons shine with rich glow and crisp legibility.",
-      "artVersion": "d9f47c88",
+      "artVersion": "6b48fef2",
       "colors": {
         "bg": "#0A0520",
         "card": "#1A1038",
@@ -1972,12 +1972,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Galactica — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "34c5bde1"
+          "hash": "c78d5a90"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Galactica — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "0d123946"
+          "hash": "a613bd12"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2095,7 +2095,7 @@
       "id": "magical",
       "name": "Disney",
       "description": "Enchanted midnight purples accented with sparkling gold and dreamy pastel rose. Crisp, luminous icons give every menu a bright storybook shimmer.",
-      "artVersion": "c12b68cb",
+      "artVersion": "3460491a",
       "colors": {
         "bg": "#110A2C",
         "card": "#221748",
@@ -2146,12 +2146,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Disney — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9ecb35f4"
+          "hash": "9bbe4a52"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Disney — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "8ca8fb93"
+          "hash": "d54b4317"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2269,7 +2269,7 @@
       "id": "america",
       "name": "USA",
       "description": "Classic midnight blue, bold crimson red, and crisp starlight white with festive energy. Clean, high-contrast icons stand out sharply across every screen.",
-      "artVersion": "d26a1867",
+      "artVersion": "2321ce86",
       "colors": {
         "bg": "#0A1630",
         "card": "#14254A",
@@ -2320,12 +2320,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "USA — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "14eb0117"
+          "hash": "de02f197"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "USA — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "662243ad"
+          "hash": "31eeedd8"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2443,7 +2443,7 @@
       "id": "earth",
       "name": "Planet Earth",
       "description": "Deep orbital blues and lush emerald greens bathed in warm sunrise light. Crisp, natural multicolor icons bring clean balance and clarity to dark and light views.",
-      "artVersion": "a75f2a58",
+      "artVersion": "d6273ae3",
       "colors": {
         "bg": "#04121E",
         "card": "#0C2434",
@@ -2494,12 +2494,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Planet Earth — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b7efad1b"
+          "hash": "320ec9c1"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Planet Earth — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "ca74441d"
+          "hash": "93d768c3"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2617,7 +2617,7 @@
       "id": "bluedudes",
       "name": "Smurphs",
       "description": "Playful sky-blue and storybook forest tones accented with bright mushroom reds and soft white. Cheerful, sharp icons keep every row colorful and easy to scan.",
-      "artVersion": "53913cf9",
+      "artVersion": "22231f29",
       "colors": {
         "bg": "#071A33",
         "card": "#0F2B52",
@@ -2663,17 +2663,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Smurphs — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "15ee7039"
+          "hash": "1fb8242f"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Smurphs — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "3df870a4"
+          "hash": "a1f0ecf3"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Smurphs — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "ac28376c"
+          "hash": "6bd1637e"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2791,7 +2791,7 @@
       "id": "nostalgia",
       "name": "90's Nostalgia",
       "description": "Bold 90s throwback purples paired with electric orange, bright lime, and teal pops. Fun, high-contrast icons stay crisp and punchy across every menu.",
-      "artVersion": "f7b15e80",
+      "artVersion": "0749ded7",
       "colors": {
         "bg": "#1A0F2E",
         "card": "#2A1A4A",
@@ -2842,12 +2842,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "90's Nostalgia — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1519e6e0"
+          "hash": "7516e569"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "90's Nostalgia — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "554b1bd2"
+          "hash": "626890a3"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -2965,7 +2965,7 @@
       "id": "videogames1",
       "name": "Nintendo",
       "description": "Bright retro-arcade reds, sunny gold coins, and vivid primary colors on deep navy. Sharp, playful icons pop with crisp edges and cheerful clarity.",
-      "artVersion": "8820de1a",
+      "artVersion": "d982863c",
       "colors": {
         "bg": "#0E1B3D",
         "card": "#18295C",
@@ -3011,12 +3011,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Nintendo — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "1950620d"
+          "hash": "8ad2cfc6"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Nintendo — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d946fa2a"
+          "hash": "fbd6df3b"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3139,7 +3139,7 @@
       "id": "videogames2",
       "name": "Playstation",
       "description": "Cinematic midnight blues lit by electric cyan glow and cool metallic tones. Sleek, high-detail icons stay razor-sharp and readable on dark and light screens.",
-      "artVersion": "f6399488",
+      "artVersion": "e574019f",
       "colors": {
         "bg": "#05070F",
         "card": "#0E1630",
@@ -3190,12 +3190,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Playstation — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f81abd8b"
+          "hash": "f6a16a57"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Playstation — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "d0959c8a"
+          "hash": "454c93d3"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -3313,7 +3313,7 @@
       "id": "pocketmonsters",
       "name": "Pokémon",
       "description": "Energetic cobalt blues, bright lightning yellow, and fiery red adventure accents. Crisp, vibrant multicolor icons look lively and unmistakable across every screen.",
-      "artVersion": "ded6d461",
+      "artVersion": "ec09eb9c",
       "colors": {
         "bg": "#101426",
         "card": "#1C2340",
@@ -3364,7 +3364,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Pokémon — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "fa243691"
+          "hash": "ea48caa2"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -3487,7 +3487,7 @@
       "id": "weather",
       "name": "Weather",
       "description": "Stormy slate blues lit by sky cyan and bright golden sunbreaks. Clean, sharp icons bring crisp contrast and an airy, polished look to every menu.",
-      "artVersion": "9552d11e",
+      "artVersion": "60b0285e",
       "colors": {
         "bg": "#0B1626",
         "card": "#14263F",
@@ -3533,17 +3533,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Weather — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "94f8feb8"
+          "hash": "42fc3329"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Weather — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c75e2bfa"
+          "hash": "b2db49f3"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Weather — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "87ede474"
+          "hash": "0fd0cc07"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -3661,7 +3661,7 @@
       "id": "autumn",
       "name": "Autumn",
       "description": "Cozy espresso browns warmed by maple orange, crimson leaf reds, and golden amber. Rich, crisp icons deliver inviting seasonal color with sharp clarity.",
-      "artVersion": "cab1d42d",
+      "artVersion": "f08990ea",
       "colors": {
         "bg": "#1C0F08",
         "card": "#2E1A0F",
@@ -3712,12 +3712,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Autumn — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "2a6a8634"
+          "hash": "2753b9e7"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Autumn — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "2f7d2eec"
+          "hash": "31c99ebd"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -3835,7 +3835,7 @@
       "id": "junkfood",
       "name": "Candyland",
       "description": "Sweet berry plum paired with cotton-candy pink, mint, and glossy sprinkle colors. Bright, playful icons pop with clean shapes and crisp detail.",
-      "artVersion": "319303fa",
+      "artVersion": "2df51f7b",
       "colors": {
         "bg": "#24101E",
         "card": "#3A1A30",
@@ -3886,7 +3886,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Candyland — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "6a331dfd"
+          "hash": "59152129"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4009,7 +4009,7 @@
       "id": "luxurycars",
       "name": "Cars",
       "description": "Sleek carbon black accented with gleaming champagne gold and glossy crimson highlights. Ultra-clean, refined icons deliver sharp contrast and a high-end finish.",
-      "artVersion": "81646bc6",
+      "artVersion": "758e7746",
       "colors": {
         "bg": "#08080A",
         "card": "#16161A",
@@ -4060,12 +4060,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Cars — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "95a3c9d9"
+          "hash": "2901a177"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Cars — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "f14f834d"
+          "hash": "7697fc8b"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -4183,7 +4183,7 @@
       "id": "heartattack",
       "name": "Fast Food",
       "description": "Bold diner reds, warm cheddar gold, and rich dark espresso backdrops. Vivid, crisp icons pack punchy color and sharp detail into every menu.",
-      "artVersion": "41f2a29a",
+      "artVersion": "e16fc3a6",
       "colors": {
         "bg": "#1F0A08",
         "card": "#35130F",
@@ -4234,12 +4234,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fast Food — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4c282990"
+          "hash": "6968fc3b"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Fast Food — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "7b43f551"
+          "hash": "6f02381d"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -4357,7 +4357,7 @@
       "id": "sky",
       "name": "10,000 feet",
       "description": "Calm azure and powder blues brightened by soft cloud whites and warm golden sunbeams. Crisp, airy icons keep both dark and light screens clean and effortless to read.",
-      "artVersion": "167445e5",
+      "artVersion": "531847d8",
       "colors": {
         "bg": "#071A33",
         "card": "#102B4F",
@@ -4403,12 +4403,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "10,000 feet — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "5720d520"
+          "hash": "24a40878"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "10,000 feet — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "66a9d2f1"
+          "hash": "cb9d763c"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4531,7 +4531,7 @@
       "id": "upsetbirds",
       "name": "Angry Birds",
       "description": "Lively navy skies paired with bold cartoon red, sunny yellow, and sky-blue pops. Crisp, expressive icons stand out immediately with clean lines and vivid color.",
-      "artVersion": "0020ebed",
+      "artVersion": "45d642c6",
       "colors": {
         "bg": "#101A2E",
         "card": "#1C2B48",
@@ -4577,12 +4577,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Angry Birds — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9de55b9d"
+          "hash": "7a73a008"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Angry Birds — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "705c97b8"
+          "hash": "3bdad312"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -4705,7 +4705,7 @@
       "id": "zombieplanters",
       "name": "Plants vs Zombies",
       "description": "Playful midnight garden greens lit by neon leaf lime and sunny marigold accents. Bold, sharp icons bring punchy color and crisp clarity to every screen.",
-      "artVersion": "691afcd8",
+      "artVersion": "24d93bd7",
       "colors": {
         "bg": "#12201A",
         "card": "#1E3328",
@@ -4756,12 +4756,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Plants vs Zombies — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "29184429"
+          "hash": "da8ecc8a"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Plants vs Zombies — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "dc1f7892"
+          "hash": "9524d983"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -4879,7 +4879,7 @@
       "id": "fantasy",
       "name": "Fantasy",
       "description": "Deep emerald forest tones enriched with antique gold and warm ember orange. Rich, crisp icons pair atmospheric color with sharp, clean legibility.",
-      "artVersion": "015f2c75",
+      "artVersion": "5eadd342",
       "colors": {
         "bg": "#0F1A14",
         "card": "#1B2C22",
@@ -4930,12 +4930,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fantasy — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f06c5c03"
+          "hash": "4b4786bd"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Fantasy — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "5d1c9bb9"
+          "hash": "f624d13a"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -5053,7 +5053,7 @@
       "id": "mmo",
       "name": "World of Warcraft",
       "description": "Deep midnight navy paired with glowing quest gold, royal blue, and bold crimson banners. Crisp, chunky multicolor icons stand out clearly across dark and light screens.",
-      "artVersion": "2d0ddf06",
+      "artVersion": "5071f579",
       "colors": {
         "bg": "#0E1424",
         "card": "#1A2440",
@@ -5104,12 +5104,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "World of Warcraft — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "fd65046f"
+          "hash": "af8f03f4"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "World of Warcraft — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "1c25718f"
+          "hash": "c69fa8a0"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -5227,7 +5227,7 @@
       "id": "ff",
       "name": "Final Fantasy",
       "description": "Deep sapphire blues accented with luminous crystal cyan and soft silver-violet light. Crisp, elegant icons shine with clean contrast and refined detail.",
-      "artVersion": "800cede9",
+      "artVersion": "285e5923",
       "colors": {
         "bg": "#0A1030",
         "card": "#141E4A",
@@ -5273,17 +5273,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Final Fantasy — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d49d2d65"
+          "hash": "a47fb626"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Final Fantasy — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7bd50356"
+          "hash": "f248cd06"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Final Fantasy — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "42444e15"
+          "hash": "26ccad3e"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -5401,7 +5401,7 @@
       "id": "pixelized",
       "name": "Pixel",
       "description": "Clean dark charcoal and crisp light surfaces accented with soft sky blue and fresh mint green. Minimal, sharp icons keep every menu sleek, balanced, and easy to scan.",
-      "artVersion": "142a0cbb",
+      "artVersion": "bcfd30a0",
       "colors": {
         "bg": "#131314",
         "card": "#1E1F20",
@@ -5452,7 +5452,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Pixel — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "ccad9be8"
+          "hash": "ef1f0215"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -5580,7 +5580,7 @@
       "id": "miui",
       "name": "Miui",
       "description": "Smooth slate charcoal paired with lively tangerine orange and crisp aqua accents. Clean, bright icons stay bold, modern, and effortless to read.",
-      "artVersion": "8ede59fe",
+      "artVersion": "b0ceca58",
       "colors": {
         "bg": "#262A2E",
         "card": "#30353A",
@@ -5626,17 +5626,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Miui — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "a62ba5d3"
+          "hash": "131b6842"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Miui — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "0481825e"
+          "hash": "b7a54117"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Miui — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "c9fe4f77"
+          "hash": "256c9fb8"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -5759,7 +5759,7 @@
       "id": "apples",
       "name": "iOS",
       "description": "True-black dark mode and bright clean light mode paired with vibrant ocean blue and fresh green. Glossy, super-crisp icons bring sharp polish to every screen.",
-      "artVersion": "b517b640",
+      "artVersion": "a0fcf2f5",
       "colors": {
         "bg": "#000000",
         "card": "#1C1C1E",
@@ -5810,12 +5810,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "iOS — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c864bd94"
+          "hash": "a14d1b7e"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "iOS — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "f0720c90"
+          "hash": "8790b75e"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -5938,7 +5938,7 @@
       "id": "color",
       "name": "ColorOS",
       "description": "Crisp obsidian and pure white surfaces brightened with fresh emerald green and vivid sky blue. Clean, balanced icons pop with sharp shapes and high clarity.",
-      "artVersion": "fbf415bb",
+      "artVersion": "eec4d908",
       "colors": {
         "bg": "#0F1110",
         "card": "#1B1E1C",
@@ -5984,17 +5984,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "ColorOS — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f2bb943c"
+          "hash": "61525f90"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "ColorOS — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "8958bd3c"
+          "hash": "d106145a"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "ColorOS — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "2e8e3cca"
+          "hash": "398804d7"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -6117,7 +6117,7 @@
       "id": "hyper",
       "name": "HyperOS",
       "description": "Pure-black surfaces lit by electric royal blue and energetic orange accents. Smooth, glowing icons stay ultra-crisp and vibrant across both dark and light screens.",
-      "artVersion": "add59c01",
+      "artVersion": "a8105aae",
       "colors": {
         "bg": "#000000",
         "card": "#1A1A1C",
@@ -6168,12 +6168,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "HyperOS — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "046af575"
+          "hash": "ec140451"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "HyperOS — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "3693c1be"
+          "hash": "ea82b6c2"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -6296,7 +6296,7 @@
       "id": "computer",
       "name": "Windows",
       "description": "Cool graphite darks and clean light surfaces accented with luminous sky blue and fresh green. Frosted, sharp icons bring crisp clarity and a sleek desktop feel.",
-      "artVersion": "99fecb48",
+      "artVersion": "2899ca4c",
       "colors": {
         "bg": "#202020",
         "card": "#2B2B2B",
@@ -6347,12 +6347,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Windows — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9c17b025"
+          "hash": "a64d4602"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Windows — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "51ca9845"
+          "hash": "77081802"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -6475,7 +6475,7 @@
       "id": "mac",
       "name": "MacBook",
       "description": "Refined graphite gray paired with smooth periwinkle indigo and warm amber accents. Glossy, clean icons deliver razor-sharp detail and calm contrast everywhere.",
-      "artVersion": "385466f8",
+      "artVersion": "2b5d6f87",
       "colors": {
         "bg": "#1E1E1E",
         "card": "#2A2A2C",
@@ -6526,12 +6526,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "MacBook — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "74634f5b"
+          "hash": "1652273b"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "MacBook — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "69266a27"
+          "hash": "2b38c1bb"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -6654,7 +6654,7 @@
       "id": "fruity",
       "name": "Fruit Bowl",
       "description": "Deep berry purple energized with juicy citrus orange, zesty lime, and bright melon hues. Crisp, vibrant icons look fresh, colorful, and super clear on every screen.",
-      "artVersion": "eb5939c7",
+      "artVersion": "fd141e25",
       "colors": {
         "bg": "#1B1026",
         "card": "#291A37",
@@ -6705,7 +6705,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Fruit Bowl — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d1723117"
+          "hash": "8009e44f"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7012,7 +7012,7 @@
       "id": "stoneage",
       "name": "Cavemen",
       "description": "Warm earth browns and carved sandstone tones accented with fiery orange and turquoise. Bold, high-contrast icons stand out with crisp edges and rugged warmth.",
-      "artVersion": "f9d11205",
+      "artVersion": "eac28c5b",
       "colors": {
         "bg": "#231D17",
         "card": "#322A21",
@@ -7063,12 +7063,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Cavemen — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b60b7e92"
+          "hash": "cd51dcd2"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Cavemen — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "b0c2d91b"
+          "hash": "32438ba9"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -7191,7 +7191,7 @@
       "id": "future",
       "name": "Futuristic",
       "description": "Retro-futuristic midnight navy lit by bright atomic teal and warm coral accents. Sleek, sharp icons bring clean lines and vivid contrast across dark and light screens.",
-      "artVersion": "33e7b39e",
+      "artVersion": "a9f02059",
       "colors": {
         "bg": "#101A2E",
         "card": "#1A2740",
@@ -7242,12 +7242,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Futuristic — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7711293f"
+          "hash": "f4a504ef"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Futuristic — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "a32a960c"
+          "hash": "f8fd7782"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -7370,7 +7370,7 @@
       "id": "oz",
       "name": "Wizard of Oz",
       "description": "Deep emerald greens sparkling with vivid jewel tones, ruby red, and bright rose highlights. Crisp, radiant icons shine with rich color and sharp definition.",
-      "artVersion": "f1c1bb6f",
+      "artVersion": "751d4959",
       "colors": {
         "bg": "#0B1F16",
         "card": "#143024",
@@ -7416,17 +7416,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Wizard of Oz — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d598b3b5"
+          "hash": "5bf327c3"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Wizard of Oz — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4b51a711"
+          "hash": "0ba8a851"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Wizard of Oz — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "60f9e78a"
+          "hash": "8d3ba51e"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -7549,7 +7549,7 @@
       "id": "steroids",
       "name": "One UI 3D",
       "description": "Bold midnight slate energized by vivid electric blue and bright emerald accents. Chunky, glossy 3D-style icons pop with ultra-sharp depth and crystal-clear contrast.",
-      "artVersion": "b6113cf0",
+      "artVersion": "3ad0e589",
       "colors": {
         "bg": "#0B0E14",
         "card": "#171C26",
@@ -7600,12 +7600,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "One UI 3D — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7bd5c9c7"
+          "hash": "f69b86c9"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "One UI 3D — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "9fa63344"
+          "hash": "96523fa9"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -7728,7 +7728,7 @@
       "id": "oceanlife",
       "name": "Marine Life",
       "description": "Open-water navy illuminated by bright surf cyan and warm sunlit coral hues. Clean, crisp icons stay refreshing, colorful, and easy to read on every panel.",
-      "artVersion": "76dfb81f",
+      "artVersion": "7a2dcead",
       "colors": {
         "bg": "#061A2E",
         "card": "#0E2A45",
@@ -7779,7 +7779,7 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Marine Life — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "e2808535"
+          "hash": "f4ecab8d"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -7907,7 +7907,7 @@
       "id": "safari",
       "name": "Africa",
       "description": "Rich savanna earth tones accented with warm sunset amber and fresh acacia green. Warm, crisp icons bring bold contrast and natural clarity to every screen.",
-      "artVersion": "15f713b9",
+      "artVersion": "3d021483",
       "colors": {
         "bg": "#1F150D",
         "card": "#2E2116",
@@ -7953,12 +7953,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Africa — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "9d21b512"
+          "hash": "a5a83527"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Africa — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "7d88495b"
+          "hash": "5a5b1025"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -8086,7 +8086,7 @@
       "id": "overdrive",
       "name": "Need for Speed",
       "description": "Midnight black-navy charged with neon racing green and electric cyan highlights. Razor-sharp glowing icons deliver high-voltage contrast across dark and light modes.",
-      "artVersion": "b0762ec7",
+      "artVersion": "4933c3e3",
       "colors": {
         "bg": "#090B12",
         "card": "#151A26",
@@ -8137,12 +8137,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Need for Speed — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4f2a339f"
+          "hash": "fbc67d5c"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Need for Speed — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "dba3368d"
+          "hash": "922d4da8"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -8265,7 +8265,7 @@
       "id": "afterglow",
       "name": "Morning Glow",
       "description": "Smooth twilight charcoal glowing with soft periwinkle blue and warm coral-pink light. Sleek, crisp icons pair subtle neon edges with effortless readability.",
-      "artVersion": "e7e9239e",
+      "artVersion": "22cd9ae3",
       "colors": {
         "bg": "#1B1D22",
         "card": "#24272D",
@@ -8311,12 +8311,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Morning Glow — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "d61b42a7"
+          "hash": "941d9bd9"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Morning Glow — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "b650c7e0"
+          "hash": "3993b093"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -8444,7 +8444,7 @@
       "id": "rockpaperscissors",
       "name": "Rock Paper Scissors",
       "description": "Pure obsidian black cut through with punchy neon lime and warm gold accents. Ultra-sharp line icons glow brightly with bold contrast on every screen.",
-      "artVersion": "1a6443d0",
+      "artVersion": "3a603126",
       "colors": {
         "bg": "#050506",
         "card": "#16171F",
@@ -8490,17 +8490,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Rock Paper Scissors — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "85dfd96a"
+          "hash": "fb208a39"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Rock Paper Scissors — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "4766deac"
+          "hash": "f974849e"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Rock Paper Scissors — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "27e29a2c"
+          "hash": "7a680a5c"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -8623,7 +8623,7 @@
       "id": "titanium",
       "name": "Titanium",
       "description": "Stealth true black accented with brushed warm titanium gold and muted olive green. Ultra-clean, precision icons look crisp, understated, and razor-sharp.",
-      "artVersion": "76951da3",
+      "artVersion": "0056380e",
       "colors": {
         "bg": "#000000",
         "card": "#141412",
@@ -8674,12 +8674,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Titanium — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "175f6626"
+          "hash": "7bcde7da"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Titanium — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "90ac2312"
+          "hash": "2a14ae62"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -8802,7 +8802,7 @@
       "id": "parasite",
       "name": "Parasite",
       "description": "Moody charcoal ink-wash textures and deep teal smoke on pitch-black surfaces, sparked with electric cyan-blue and bright mint highlights. Razor-sharp neon icons leap off every dark and light screen.",
-      "artVersion": "31eff738",
+      "artVersion": "ec77a28a",
       "colors": {
         "bg": "#000000",
         "card": "#060F19",
@@ -9160,7 +9160,7 @@
       "id": "picasso",
       "name": "Gangum Style",
       "description": "Sleek dark monochrome geometry contrasted with bold neon lime, bright aqua, and vivid gallery colors. Striking, ultra-crisp multicolor icons bring high-energy clarity to every screen.",
-      "artVersion": "a491f102",
+      "artVersion": "ee6c5081",
       "colors": {
         "bg": "#060609",
         "card": "#16161B",
@@ -9206,12 +9206,12 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Gangum Style — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "f790a36b"
+          "hash": "db4b3993"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Gangum Style — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "66edcb88"
+          "hash": "ebb9adbe"
         },
         {
           "file": "08-settings-background-split.jpg",
@@ -9339,7 +9339,7 @@
       "id": "dc",
       "name": "Justice League",
       "description": "Midnight city blues energized by heroic crimson, bold cobalt, and gleaming gold comic highlights. Sharp, high-contrast multicolor icons pop with crisp ink lines across dark and light screens.",
-      "artVersion": "0afb5544",
+      "artVersion": "d097970f",
       "colors": {
         "bg": "#0A1120",
         "card": "#131F38",
@@ -9390,12 +9390,12 @@
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Justice League — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "730a6f4a"
+          "hash": "18014256"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Justice League — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "19b66b0a"
+          "hash": "2d540875"
         },
         {
           "file": "09-qs-tiles-3d.png",
@@ -9513,7 +9513,7 @@
       "id": "hogwart",
       "name": "Harry Potter",
       "description": "Gold light spills from the towers of a moonlit academy onto a deep blue lake. Emerald and sapphire icons echo the stained glass, with fine brass edges and tiny stars.",
-      "artVersion": "a7bcb2ad",
+      "artVersion": "0084c846",
       "colors": {
         "bg": "#090F23",
         "card": "#172540",
@@ -9559,17 +9559,17 @@
         {
           "file": "06-dark-keyboard-notif-header.jpg",
           "caption": "Harry Potter — Dark Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c931e0f3"
+          "hash": "f2dbd1df"
         },
         {
           "file": "07-light-keyboard-notif-header.jpg",
           "caption": "Harry Potter — Light Mode: Settings Header, Notification Card & Samsung Keyboard",
-          "hash": "c3ee54bd"
+          "hash": "e0696fdf"
         },
         {
           "file": "08-settings-background-split.jpg",
           "caption": "Harry Potter — Settings Background: Dark Mode & Light Mode Side-by-Side",
-          "hash": "06f418d9"
+          "hash": "953316aa"
         },
         {
           "file": "09-qs-tiles-3d.png",
