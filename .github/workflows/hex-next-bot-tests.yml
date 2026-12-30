@@ -47,7 +47,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
-          cache: npm
+          cache: ${{ github.ref == 'refs/heads/main' && 'npm' || '' }}
           cache-dependency-path: hex-next-bot/package-lock.json
 
       - name: Install bot dependencies & run TypeScript checks, unit tests, and build
