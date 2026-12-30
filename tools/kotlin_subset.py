@@ -177,8 +177,8 @@ WAITS = {"=", "+", "-", "*", "/", "%", "&&", "||", "?:", ".", "?.", ",", "->", "
 
 
 class Param:
-    def __init__(self, name, default, vararg):
-        self.name, self.default, self.vararg = name, default, vararg
+    def __init__(self, name, default, vararg, type_name=None):
+        self.name, self.default, self.vararg, self.type_name = name, default, vararg, type_name
 
 
 class Decl:
@@ -358,12 +358,12 @@ class Parser:
             self.accept("val") or self.accept("var")
             name = self.name()
             self.expect(":")
-            self.skip_type()
+            type_name = self.skip_type()
             default = None
             if self.accept("="):
                 default = self.at
                 self.skip_expression(listed=True)
-            found.append(Param(name, default, "vararg" in flags))
+            found.append(Param(name, default, "vararg" in flags, type_name))
             self.accept(",")
         return found
 
@@ -405,13 +405,16 @@ class Parser:
             self.skip_group()
             return None
         if self.accept("constructor"):
-            self.skip_group()
+            decl = Decl("constructor", "constructor", self.source, modifiers=flags, tokens=self.tokens, delegate=None)
+            decl.params = self.params()
             if self.accept(":"):
-                self.take()
+                target = self.take().value
+                decl.delegate = (target, self.at)
                 self.skip_group()
             if self.is_op("{"):
+                decl.body, decl.block = self.at, True
                 self.skip_group()
-            return None
+            return decl
         self.at = start
         self.fail(f"not a declaration: {self.token.value!r}")
 
@@ -1133,7 +1136,49 @@ class Evaluator:
             self.fail(scope, line, f"{name}() on {type_name(target)}: {error}")
 
     # -- calls
+    @staticmethod
+    def _arg_fits(value, type_name):
+        if value is None or type_name is None or type_name == "Any":
+            return True
+        if isinstance(value, Instance):
+            return value.decl.name == type_name
+        if isinstance(value, bool):
+            return type_name == "Boolean"
+        if isinstance(value, int):
+            return type_name in ("Int", "Long", "Short", "Byte", "Number")
+        if isinstance(value, float):
+            return type_name in ("Float", "Double", "Number")
+        if isinstance(value, str):
+            # R.string / R.plurals ids are represented as strings even where Kotlin declares @StringRes Int.
+            return type_name in ("String", "CharSequence", "Int")
+        return True
+
+    def _matches_types(self, decl, args):
+        params = decl.params
+        by_name = {p.name: p for p in params}
+        position = 0
+        for index, (key, value) in enumerate(args):
+            if key:
+                param = by_name.get(key)
+                if param is None or not self._arg_fits(value, param.type_name):
+                    return False
+                continue
+            trailing_block = callable(value) and index == len(args) - 1 and params and params[-1].name != key
+            if position < len(params) and params[position].vararg and not (trailing_block and not params[-1].vararg):
+                if not self._arg_fits(value, params[position].type_name):
+                    return False
+                continue
+            if trailing_block and position < len(params) - 1:
+                position = len(params) - 1
+            if position >= len(params):
+                return False
+            if not self._arg_fits(value, params[position].type_name):
+                return False
+            position += 1
+        return True
+
     def overload(self, found, args, scope, line):
+        candidates = []
         for decl in found:
             if decl.composable:
                 continue
@@ -1146,7 +1191,12 @@ class Evaluator:
             free = [p for p in decl.params if p.name not in named]
             required = [p for p in free if p.default is None and not p.vararg]
             if sum(1 for key, _ in args if not key) >= len(required):
+                candidates.append(decl)
+        for decl in candidates:
+            if self._matches_types(decl, args):
                 return decl
+        if candidates:
+            return candidates[0]
         self.fail(scope, line, f"no {found[0].name}() takes these {len(args)} arguments")
 
     def bind(self, decl, args, scope, line):
@@ -1204,8 +1254,18 @@ class Evaluator:
         if isinstance(value, TypeRef):
             if value.decl.kind != "class":
                 self.fail(scope, line, f"{value.decl.name} cannot be called")
+            ctors = [value.decl] + [m for m in value.decl.members if m.kind == "constructor"]
+            chosen = self.overload(ctors, args, scope, line) if len(ctors) > 1 else value.decl
+            if chosen is value.decl:
+                made = self.scope_of(value.decl)
+                return Instance(value.decl, dict(self.bind(value.decl, args, made, line).names))
+            ctor_scope = self.scope_of(chosen)
+            self.bind(chosen, args, ctor_scope, line)
+            if not chosen.delegate or chosen.delegate[0] != "this":
+                self.fail(scope, line, f"{value.decl.name} secondary constructor must delegate to this(...)")
+            delegated = self.arguments(Parser(chosen.tokens, chosen.source, chosen.delegate[1]).arguments(), ctor_scope)
             made = self.scope_of(value.decl)
-            return Instance(value.decl, dict(self.bind(value.decl, args, made, line).names))
+            return Instance(value.decl, dict(self.bind(value.decl, delegated, made, line).names))
         if callable(value):
             return value(*[a for _, a in args])
         self.fail(scope, line, f"{type_name(value)} cannot be called")

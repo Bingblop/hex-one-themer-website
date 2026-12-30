@@ -136,6 +136,7 @@ def read_guide(app: Path) -> list:
     android = app / "android" if (app / "android").is_dir() else app
     source = android / "app/src"
     shared = [p for p in sorted((android / "shared").glob("*/src/main/java")) if p.is_dir()]
+    engine = [p for p in (android / "engine/src/main/kotlin", android / "engine/src/main/java") if p.is_dir()]
     for needed in (source / "play/java", source / "main/java", source / "main/res/values"):
         if not needed.is_dir():
             raise GuideError(f"{needed} is missing: --app must be a checkout of the app's repository")
@@ -166,7 +167,7 @@ def read_guide(app: Path) -> list:
         }),
         "Locale": Native("Locale", {"US": locale, "ENGLISH": locale, "ROOT": locale, "getDefault": lambda: locale}),
     }
-    evaluator = Evaluator(SourceTree([source / "play/java", source / "main/java", *shared], android), natives)
+    evaluator = Evaluator(SourceTree([source / "play/java", source / "main/java", *shared, *engine], android), natives)
     chapters = evaluator.call(GUIDE_PACKAGE, "GuideContent", "chapters", resources)
     check_guide(chapters, other_editions(source, strings))
     return chapters
