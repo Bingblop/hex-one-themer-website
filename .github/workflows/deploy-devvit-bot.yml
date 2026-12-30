@@ -16,10 +16,10 @@ on:
         required: false
         default: "HexNext"
       submit_unlisted:
-        description: "Submit this version to Reddit as an unlisted app (sends its source code to Reddit's review team)"
+        description: "Publish this version to Reddit as an unlisted app (required for subreddits with 200+ members such as r/HexNext)"
         type: boolean
         required: false
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 15
     env:
       HAS_DEVVIT_TOKEN: ${{ secrets.DEVVIT_AUTH_TOKEN != '' || secrets.DEVVIT_TOKEN != '' }}
+      SUBMIT_UNLISTED: ${{ github.event_name == 'workflow_run' && 'true' || inputs.submit_unlisted }}
     defaults:
       run:
         working-directory: hex-next-bot
@@ -74,17 +75,18 @@ jobs:
 
       # From here the CLI uses the login that the check saved in ~/.devvit/token.
       - name: Upload bot to Reddit Devvit
-        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && !inputs.submit_unlisted }}
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && env.SUBMIT_UNLISTED != 'true' }}
         run: |
           if ! timeout -k 10s 5m ./node_modules/.bin/devvit upload --just-do-it </dev/null; then
             echo "::error::Devvit upload failed or timed out. Check Reddit before retrying the upload."
             exit 1
           fi
 
-      # Reddit installs a private version only in subreddits with fewer than 200 members. This uploads
-      # a new version, submits it for review and makes it unlisted. Only a manual run can ask for it.
+      # Reddit installs a private version only in subreddits with fewer than 200 members. Since
+      # r/HexNext has 200+ members, automatic deploys and default manual runs publish as an unlisted
+      # version so `devvit install r/HexNext` succeeds.
       - name: Submit bot to Reddit as an unlisted app
-        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && inputs.submit_unlisted }}
+        if: ${{ env.HAS_DEVVIT_TOKEN == 'true' && env.SUBMIT_UNLISTED == 'true' }}
         env:
           DEVVIT_ALLOW_SOURCE_UPLOAD: "1"
         run: |
