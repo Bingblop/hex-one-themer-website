@@ -69,8 +69,8 @@
 
 <h2 id="modules">2. Install Zygisk and Vector</h2>
 <ol>
-  <li>Download any one Zygisk variant: <a href="https://github.com/Dr-TSNG/ZygiskNext" rel="noopener">Zygisk Next</a>, <a href="https://github.com/JingMatrix/NeoZygisk" rel="noopener">NeoZygisk</a>, or <a href="https://github.com/PerformanC/ReZygisk" rel="noopener">ReZygisk</a>. Whichever you like. Install it in KernelSU › Modules, then reboot.</li>
-  <li>Download <a href="https://github.com/JingMatrix/Vector" rel="noopener">Vector</a> (the current LSPosed), install it in KernelSU › Modules, then reboot again.</li>
+  <li>Download any one Zygisk variant: <a href="https://github.com/Dr-TSNG/ZygiskNext" rel="noopener">Zygisk Next</a>, <a href="https://github.com/JingMatrix/NeoZygisk" rel="noopener">NeoZygisk</a>, or <a href="https://github.com/PerformanC/ReZygisk" rel="noopener">ReZygisk</a>. Whichever you like. Install it in KernelSU › Modules, then soft reboot.</li>
+  <li>Download <a href="https://github.com/JingMatrix/Vector" rel="noopener">Vector</a> (the current LSPosed), install it in KernelSU › Modules, then soft reboot again.</li>
 </ol>
 <div class="card note"><p style="margin:0"><b>Soft reboot every time you grant root.</b> With temporary root, root comes back only after you run your root method again following a restart. Each time you do, perform a soft reboot so Zygisk loads. Every other module, Vector included, depends on it.</p></div>
 
@@ -92,7 +92,7 @@
   </li>
   <li>Once your chosen apps are checked, switch the module on with the toggle in the top right corner. Then force stop Hex One Themer from its app settings page (Settings › Apps › Hex One Themer › <b>Force stop</b>) and open it again. No reboot is needed.<br><b>Note:</b> Vector loads hooks when each scoped app starts, so on some phones a force stop is not enough. If the module card in Hex One Themer's Settings stays yellow (<b>Module Hook Installed but Not Running</b>), do a soft reboot.</li>
 </ol>
-<div class="card note"><p style="margin:0"><b>Updating the module?</b> When a newer version is out, the module card in Hex One Themer's Settings says so, and the main screen of owner builds shows <b>Module update available</b>: tap <b>Update module</b> and Android asks before it installs the new version. You can also install the new APK over the old one yourself. Either way, do a soft reboot before you apply a theme again, because System UI and scoped companion apps keep running the old version until they restart.</p></div>
+<div class="card note"><p style="margin:0"><b>Updating the module?</b> When a newer version is out, the module card in Hex One Themer's Settings says so, and the main screen of owner builds shows <b>Module update available</b>: tap <b>Update module</b> and Android asks before it installs the new version. You can also install the new APK over the old one yourself. Either way, do a soft reboot before you apply a theme again, because System UI and scoped companion apps keep running the old version until they soft reboot.</p></div>
 
 <h2 id="done">You're set</h2>
 <p>For Samsung Weather, check <b>Additional Widgets</b> in Hex One Themer Settings. In the Samsung Weather widget editor, open <b>Extra Widgets</b> and choose Samsung Default, At-a-Glance Pill, Weather Card or Forecast Card.</p>
