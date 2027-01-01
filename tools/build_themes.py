@@ -58,10 +58,10 @@ APP_ICONS_FILE = "app-icons.webp"
 FLAT_QS_TILE = 60
 FLAT_QS_COLS = ATLAS_W // FLAT_QS_TILE
 ICON_LOOKS: list[tuple[str, str, tuple[str, ...]]] = [
-    ("unique-frameless", "Frameless Icons (Unique)", ("-unique-frameless", "-frameless", "-unique", "")),
     ("regular-frameless", "Frameless Icons (Generic)", ("-frameless", "")),
-    ("unique-framed", "Framed Icons (Unique)", ("-unique", "")),
+    ("unique-frameless", "Frameless Icons (Unique)", ("-unique-frameless", "-frameless", "-unique", "")),
     ("regular-framed", "Framed Icons (Generic)", ("",)),
+    ("unique-framed", "Framed Icons (Unique)", ("-unique", "")),
 ]
 ICON_LOOK_SUFFIXES: dict[str, tuple[str, ...]] = {k: suffixes for k, _, suffixes in ICON_LOOKS}
 SWITCH_SPAN = 2      # a switch takes two tiles

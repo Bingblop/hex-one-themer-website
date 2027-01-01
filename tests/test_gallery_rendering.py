@@ -64,6 +64,10 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertEqual(lock[pack_id]["entry"]["name"], expected)
                 self.assertEqual(pack["name"], expected)
                 self.assertEqual(theme.get("free", False), pack_id == "heroes")
+                self.assertEqual(
+                    [look["k"] for look in manifest["layouts"][theme["l"]]["looks"]],
+                    [key for key, _, _ in gallery.ICON_LOOKS],
+                )
                 self.assertEqual(theme["v"], pack["artVersion"])
                 self.assertEqual(len(pack["slides"]), 16)
                 self.assertEqual(len({slide["file"] for slide in pack["slides"]}), 16)
@@ -109,6 +113,10 @@ class GalleryRenderingTest(unittest.TestCase):
         self.assertEqual([entry["c"]["qs-light-on"], entry["c"]["qs-light-off"]], ["#112233", "#445566"])
         self.assertEqual([entry["c"]["qs-dark-on"], entry["c"]["qs-dark-off"]], ["#DDEEFF", "#AABBCC"])
         self.assertEqual(entry["c"]["qsTile"], "#DDEEFF")
+        self.assertEqual(
+            [look["k"] for look in layout["looks"]],
+            ["regular-frameless", "unique-frameless", "regular-framed", "unique-framed"],
+        )
         self.assertEqual([look["k"] for look in layout["looks"]], [key for key, _, _ in gallery.ICON_LOOKS])
         settings, light, dark = layout["parts"]
         self.assertTrue(settings["hasLooks"])

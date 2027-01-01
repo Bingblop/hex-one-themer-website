@@ -114,7 +114,7 @@ class RenderPreviewsTest(unittest.TestCase):
             look_keys = [look["k"] for look in layout["looks"]]
             self.assertEqual(
                 look_keys,
-                ["unique-frameless", "regular-frameless", "unique-framed", "regular-framed"],
+                ["regular-frameless", "unique-frameless", "regular-framed", "unique-framed"],
             )
 
             # Verify source sprite sheets preserve real alpha transparency (no opaque tile squares)
