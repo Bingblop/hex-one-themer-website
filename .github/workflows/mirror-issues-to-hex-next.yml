@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: "Website issue number to mirror into Bingblop/Hex-Next"
+        description: "Website issue number to mirror into Bingblop/Hex-Next and remove from this repo"
         type: string
         required: true
 
@@ -20,11 +20,11 @@ concurrency:
 
 jobs:
   mirror:
-    name: Copy issue to Bingblop/Hex-Next
+    name: Mirror and remove website issue
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Mirror website issue to Bingblop/Hex-Next
+      - name: Mirror website issue and delete source issue
         shell: bash
         env:
           HEX_NEXT_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
@@ -45,16 +45,22 @@ jobs:
           import urllib.request
 
           API = "https://api.github.com"
-          hex_next_token = os.environ.get("HEX_NEXT_TOKEN", "").strip()
-          source_token = os.environ.get("SOURCE_TOKEN", "").strip()
-          source_repo = os.environ["SOURCE_REPO"].strip()
-          target_repo = os.environ["TARGET_REPO"].strip()
-          event_name = os.environ["EVENT_NAME"].strip()
+          DELETE_ISSUE_MUTATION = """
+          mutation($issueId: ID!) {
+            deleteIssue(input: { issueId: $issueId }) {
+              clientMutationId
+            }
+          }
+          """
 
-          if not hex_next_token:
-              sys.exit("Error: PERSONAL_ACCESS_TOKEN secret is not configured in this repository.")
 
-          def api_request(method, path, token, payload=None):
+          class GitHubApiError(RuntimeError):
+              def __init__(self, message, status=None):
+                  super().__init__(message)
+                  self.status = status
+
+
+          def api_request(method, path, token, payload=None, *, operation="request", redact_errors=False):
               url = f"{API}{path}"
               data = None if payload is None else json.dumps(payload).encode("utf-8")
               headers = {
@@ -70,81 +76,184 @@ jobs:
                   with urllib.request.urlopen(req, timeout=20) as resp:
                       return resp.status, json.loads(resp.read().decode("utf-8"))
               except urllib.error.HTTPError as exc:
-                  err_body = exc.read().decode("utf-8", errors="replace")[:500]
-                  raise RuntimeError(f"GitHub API {method} {path} returned HTTP {exc.code}: {err_body}") from exc
+                  if redact_errors:
+                      raise GitHubApiError(
+                          f"GitHub API {operation} failed with HTTP {exc.code}.",
+                          status=exc.code,
+                      ) from None
+                  err_body = exc.read().decode("utf-8", errors="replace")[:300]
+                  raise GitHubApiError(
+                      f"GitHub API {operation} returned HTTP {exc.code}: {err_body}",
+                      status=exc.code,
+                  ) from None
 
-          if event_name == "workflow_dispatch":
-              raw_num = os.environ.get("MANUAL_ISSUE_NUMBER", "").strip()
-              if not re.fullmatch(r"[1-9][0-9]*", raw_num):
-                  sys.exit(f"Error: issue_number must be a positive integer, got {raw_num!r}")
-              _, issue = api_request("GET", f"/repos/{source_repo}/issues/{raw_num}", source_token)
-          else:
-              event_path = os.environ.get("GITHUB_EVENT_PATH", "")
-              with open(event_path, "r", encoding="utf-8") as fh:
-                  event = json.load(fh)
-              issue = event.get("issue")
 
-          if not isinstance(issue, dict) or not issue.get("number"):
-              sys.exit("Error: no issue payload found.")
-          if issue.get("pull_request") is not None:
-              print("Skipping pull request event.")
-              sys.exit(0)
+          def neutralize_markers(text):
+              return re.sub(r"(?i)website-issue:", "website&#45;issue:", text)
 
-          number = int(issue["number"])
-          title_raw = (issue.get("title") or "").strip() or f"Issue #{number}"
-          body_raw = issue.get("body") or ""
-          html_url = issue.get("html_url") or f"https://github.com/{source_repo}/issues/{number}"
-          user = issue.get("user") or {}
-          author = (user.get("login") or "unknown").strip()
-          labels_raw = [
-              lbl.get("name", "").strip()
-              for lbl in (issue.get("labels") or [])
-              if isinstance(lbl, dict) and lbl.get("name")
-          ]
 
-          marker = f"website-issue:{source_repo}#{number}"
-          query = urllib.parse.quote(f'repo:{target_repo} is:issue "{marker}"', safe="")
-          _, search = api_request("GET", f"/search/issues?q={query}&per_page=1", hex_next_token)
-          if int(search.get("total_count", 0)) > 0:
-              existing = search["items"][0]["number"]
-              print(f"Website issue #{number} is already mirrored in {target_repo} as #{existing}; skipping.")
-              sys.exit(0)
+          def is_canonical_mirror(item, prefix, canonical_marker):
+              title = item.get("title") or ""
+              if not title.startswith(prefix):
+                  return False
+              body = item.get("body") or ""
+              return any(line.strip() == canonical_marker for line in body.splitlines())
 
-          prefix = f"[Website #{number}] "
-          max_title_len = 256 - len(prefix)
-          mirror_title = prefix + (title_raw if len(title_raw) <= max_title_len else title_raw[: max_title_len - 1] + "…")
 
-          max_body_len = 60000
-          body_clipped = body_raw if len(body_raw) <= max_body_len else (
-              body_raw[:max_body_len] + f"\n\n*(Truncated — see full report at {html_url})*"
-          )
-          label_line = f"**Labels:** {', '.join(f'`{name}`' for name in labels_raw)}\n" if labels_raw else ""
-          mirror_body = (
-              f"Mirrored automatically from {source_repo}#{number} ({html_url}).\n"
-              f"**Reported by:** `@{author}`\n"
-              f"{label_line}\n"
-              f"---\n\n"
-              f"{body_clipped}\n\n"
-              f"<!-- {marker} -->\n"
-          )
+          def delete_source_issue(node_id, number, token):
+              _, result = api_request(
+                  "POST",
+                  "/graphql",
+                  token,
+                  {
+                      "query": DELETE_ISSUE_MUTATION,
+                      "variables": {"issueId": node_id},
+                  },
+                  operation="delete source issue",
+                  redact_errors=True,
+              )
+              errors = result.get("errors") or []
+              if errors:
+                  if all(err.get("type") == "NOT_FOUND" for err in errors):
+                      print(f"Website issue #{number} was already deleted.")
+                      return
+                  err_types = ", ".join(str(err.get("type") or "ERROR") for err in errors)
+                  raise GitHubApiError(
+                      f"Mirror succeeded, but deleting website issue #{number} failed ({err_types}). "
+                      "Ensure PERSONAL_ACCESS_TOKEN has permission to delete issues in the website repository."
+                  )
+              if not (result.get("data") or {}).get("deleteIssue"):
+                  raise GitHubApiError(
+                      f"Mirror succeeded, but deleting website issue #{number} returned an empty response."
+                  )
+              print(f"Deleted website issue #{number}.")
 
-          mirror_labels = ["from-website"]
-          for name in labels_raw:
-              if name not in mirror_labels and len(name) <= 50:
-                  mirror_labels.append(name)
 
-          payload = {
-              "title": mirror_title,
-              "body": mirror_body,
-              "labels": mirror_labels,
-          }
-          try:
-              _, created = api_request("POST", f"/repos/{target_repo}/issues", hex_next_token, payload)
-          except RuntimeError as exc:
-              if "HTTP 422" not in str(exc):
-                  raise
-              payload.pop("labels", None)
-              _, created = api_request("POST", f"/repos/{target_repo}/issues", hex_next_token, payload)
+          def main():
+              hex_next_token = os.environ.get("HEX_NEXT_TOKEN", "").strip()
+              source_token = os.environ.get("SOURCE_TOKEN", "").strip()
+              source_repo = os.environ["SOURCE_REPO"].strip()
+              target_repo = os.environ["TARGET_REPO"].strip()
+              event_name = os.environ["EVENT_NAME"].strip()
 
-          print(f"Mirrored {source_repo}#{number} -> {target_repo}#{created['number']}.")
+              if not hex_next_token:
+                  sys.exit("Error: PERSONAL_ACCESS_TOKEN secret is not configured in this repository.")
+
+              if event_name == "workflow_dispatch":
+                  raw_num = os.environ.get("MANUAL_ISSUE_NUMBER", "").strip()
+                  if not re.fullmatch(r"[1-9][0-9]*", raw_num):
+                      sys.exit(f"Error: issue_number must be a positive integer, got {raw_num!r}")
+                  _, issue = api_request(
+                      "GET",
+                      f"/repos/{source_repo}/issues/{raw_num}",
+                      source_token,
+                      operation="fetch source issue",
+                  )
+              else:
+                  event_path = os.environ.get("GITHUB_EVENT_PATH", "")
+                  with open(event_path, "r", encoding="utf-8") as fh:
+                      event = json.load(fh)
+                  issue = event.get("issue")
+
+              if not isinstance(issue, dict) or not issue.get("number"):
+                  sys.exit("Error: no issue payload found.")
+              if issue.get("pull_request") is not None:
+                  print("Skipping pull request event.")
+                  return 0
+
+              number = int(issue["number"])
+              node_id = (issue.get("node_id") or "").strip()
+              if not node_id:
+                  sys.exit(f"Error: website issue #{number} is missing node_id; cannot delete after mirroring.")
+
+              title_raw = " ".join((issue.get("title") or "").split()) or f"Issue #{number}"
+              body_raw = issue.get("body") or ""
+              user = issue.get("user") or {}
+              author = neutralize_markers((user.get("login") or "unknown").strip())
+              labels_raw = [
+                  lbl.get("name", "").strip()
+                  for lbl in (issue.get("labels") or [])
+                  if isinstance(lbl, dict) and lbl.get("name")
+              ]
+
+              prefix = f"[Website #{number}] "
+              marker = f"website-issue:{source_repo}#{number}"
+              canonical_marker = f"<!-- {marker} -->"
+              query = urllib.parse.quote(f'repo:{target_repo} is:issue in:body "{marker}"', safe="")
+              _, search = api_request(
+                  "GET",
+                  f"/search/issues?q={query}&per_page=100",
+                  hex_next_token,
+                  operation="search mirror target",
+                  redact_errors=True,
+              )
+              already_mirrored = any(
+                  is_canonical_mirror(item, prefix, canonical_marker)
+                  for item in (search.get("items") or [])
+              )
+
+              if already_mirrored:
+                  print(f"Website issue #{number} was already mirrored; skipping creation.")
+              else:
+                  max_title_len = 256 - len(prefix)
+                  mirror_title = prefix + (
+                      title_raw if len(title_raw) <= max_title_len else title_raw[: max_title_len - 1] + "…"
+                  )
+
+                  max_body_len = 64000
+                  safe_body = neutralize_markers(body_raw)
+                  body_clipped = safe_body if len(safe_body) <= max_body_len else (
+                      safe_body[:max_body_len] + "\n\n*(Truncated to fit GitHub issue body size limit)*"
+                  )
+                  safe_labels = [neutralize_markers(name) for name in labels_raw]
+                  label_line = f"**Labels:** {', '.join(f'`{name}`' for name in safe_labels)}\n" if safe_labels else ""
+                  mirror_body = (
+                      f"Mirrored automatically from `{source_repo}#{number}` (original website issue deleted after transfer).\n"
+                      f"**Reported by:** `@{author}`\n"
+                      f"{label_line}\n"
+                      f"---\n\n"
+                      f"{body_clipped}\n\n"
+                      f"{canonical_marker}\n"
+                  )
+
+                  mirror_labels = ["from-website"]
+                  for name in labels_raw:
+                      if name not in mirror_labels and len(name) <= 50:
+                          mirror_labels.append(name)
+
+                  payload = {
+                      "title": mirror_title,
+                      "body": mirror_body,
+                      "labels": mirror_labels,
+                  }
+                  try:
+                      api_request(
+                          "POST",
+                          f"/repos/{target_repo}/issues",
+                          hex_next_token,
+                          payload,
+                          operation="create mirror issue",
+                          redact_errors=True,
+                      )
+                  except GitHubApiError as exc:
+                      if exc.status != 422:
+                          raise
+                      payload.pop("labels", None)
+                      api_request(
+                          "POST",
+                          f"/repos/{target_repo}/issues",
+                          hex_next_token,
+                          payload,
+                          operation="create mirror issue",
+                          redact_errors=True,
+                      )
+
+                  print(f"Mirrored website issue #{number}.")
+
+              delete_source_issue(node_id, number, hex_next_token)
+              return 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
           PY
