@@ -8,9 +8,10 @@ WebP files to assets/themes/<id>/:
     card.webp, card-night.webp         the notification card art
     qs-bg.webp, qs-bg-night.webp       optional Quick panel backgrounds
     look-<key>.webp                    one RGBA sprite sheet per multicolor icon look in order
-                                       (Unique frameless, Unique framed, Regular frameless, Regular
-                                       framed): Settings, My Files, Quick panel, power menu,
-                                       navigation bar, App info, and lock screen art
+                                       (Frameless Icons (Generic), Frameless Icons (Unique),
+                                       Framed Icons (Generic), Framed Icons (Unique)): Settings,
+                                       My Files, Quick panel, power menu, navigation bar,
+                                       App info, and lock screen art
     parts.webp                         switches (composed from track and thumb), checkboxes,
                                        radios and the dialer buttons, light and dark mode
     dialpad.webp, dialpad-night.webp   the picture behind the Phone keypad
@@ -52,7 +53,7 @@ TILE = 96            # tile of the controls sheet, px
 ATLAS_W = 720        # width of a look's sprite sheet, px
 ICON_SHARE = 0.9     # how much of its tile an icon fills; the rest is transparent padding around it
 PARTS_COLS = 8
-BUILD_SCHEMA_VERSION = 8  # Refresh previously cached layouts with the new background slots.
+BUILD_SCHEMA_VERSION = 9  # Refresh previously cached layouts with Generic icon tabs ordered before Unique.
 OWNED = re.compile(r"(wallpaper|card|card-night|qs-bg|qs-bg-night|settings-bg|settings-bg-night|settings-header|settings-header-night|keyboard|keyboard-night|dialpad|dialpad-night|dial-key|dial-key-night|gesture-hints|bar|bar-night|dialog-box|dialog-box-night|lock-clock|lock-pin|lock-pattern|status-bar|flat-qs|parts|look-[a-z0-9-]+)\.webp")
 APP_ICONS_FILE = "app-icons.webp"
 FLAT_QS_TILE = 60

@@ -62,6 +62,7 @@ class GalleryRenderingTest(unittest.TestCase):
             with self.subTest(pack=pack_id):
                 self.assertEqual(theme["name"], expected)
                 self.assertEqual(lock[pack_id]["entry"]["name"], expected)
+                self.assertEqual(lock[pack_id]["schemaVersion"], gallery.BUILD_SCHEMA_VERSION)
                 self.assertEqual(pack["name"], expected)
                 self.assertEqual(theme.get("free", False), pack_id == "heroes")
                 self.assertEqual(
@@ -281,6 +282,19 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertEqual(lock3["entry"]["name"], "Pokémon")
                 self.assertNotEqual(lock1["appIconsSha256"], lock3["appIconsSha256"])
                 self.assertNotEqual(lock1["entry"]["v"], lock3["entry"]["v"])
+
+                # A stale schemaVersion (e.g. schema-8 cache after look-order bump) must force a rebuild.
+                stale_lock = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))
+                stale_lock["demo"]["schemaVersion"] = gallery.BUILD_SCHEMA_VERSION - 1
+                stale_lock["demo"]["layout"]["looks"] = []
+                (tools_dir / "themes.lock.json").write_text(json.dumps(stale_lock), "utf-8")
+                buf4 = io.StringIO()
+                with redirect_stdout(buf4):
+                    gallery.main()
+                self.assertIn("1 rebuilt, 0 unchanged", buf4.getvalue())
+                lock4 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+                self.assertEqual(lock4["schemaVersion"], gallery.BUILD_SCHEMA_VERSION)
+                self.assertEqual(lock4["layout"]["looks"], lock3["layout"]["looks"])
 
 
     def test_miscellaneous_shows_dark_then_light_and_strips_nine_patch_guides(self):
