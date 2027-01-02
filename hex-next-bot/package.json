@@ -23,7 +23,7 @@
     "@types/node": "^24.13.3",
     "devvit": "0.15.9",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.6"
   },
   "overrides": {
     "@devvit/cli@0.15.9": {
