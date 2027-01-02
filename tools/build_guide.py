@@ -192,7 +192,13 @@ def check_guide(chapters: list, foreign: set[str]) -> None:
         for topic in chapter["topics"]:
             if not topic["blocks"]:
                 raise GuideError(f"the topic {topic['title']!r} has no text")
-            texts += [topic["title"], *(b["text"] for b in topic["blocks"]), *(link["label"] for link in topic["links"])]
+            search_words = topic.fields.get("searchWords") or []
+            texts += [
+                topic["title"],
+                *(b["text"] for b in topic["blocks"]),
+                *(link["label"] for link in topic["links"]),
+                *search_words,
+            ]
         for text in texts:
             if not text.strip():
                 raise GuideError(f"an empty text in {chapter['title']!r}")
@@ -234,7 +240,7 @@ def link_html(link) -> str:
     return f'<a class="btn btn-tonal" href="{html.escape(url)}" rel="noopener">{label}</a>'
 
 
-def blocks_html(topic) -> list[str]:
+def blocks_html(topic, anchor=None) -> list[str]:
     lines, bullets = [], []
 
     def close_list():
@@ -250,6 +256,10 @@ def blocks_html(topic) -> list[str]:
         close_list()
         if kind == "TIP":
             lines.append(f'<p class="guide-tip"><b>Tip:</b> {rich(block["text"])}</p>')
+        elif kind == "SUBHEADING":
+            part_anchor = block.fields.get("anchor")
+            id_attr = f' id="{anchor(part_anchor, block["text"])}"' if (anchor and part_anchor) else ""
+            lines.append(f'<h3 class="guide-subhead"{id_attr}>{rich(block["text"])}</h3>')
         elif kind == "TEXT":
             lines += [f"<p>{rich(part)}</p>" for part in block["text"].split("\n\n") if part.strip()]
         else:
@@ -281,10 +291,12 @@ def guide_html(chapters: list) -> str:
             f'<p class="guide-intro">{rich(chapter["intro"])}</p>',
         ]
         for topic in chapter["topics"]:
+            search_words = topic.fields.get("searchWords") or []
+            search_attr = f' data-search="{html.escape(" ".join(search_words), quote=True)}"' if search_words else ""
             lines += [
-                f'<details class="guide-topic" id="{anchor(topic["id"], topic["title"])}">',
+                f'<details class="guide-topic" id="{anchor(topic["id"], topic["title"])}"{search_attr}>',
                 f'<summary>{rich(topic["title"])}</summary>',
-                *blocks_html(topic),
+                *blocks_html(topic, anchor),
                 "</details>",
             ]
         lines.append("</details>")

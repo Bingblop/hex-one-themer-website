@@ -10,10 +10,18 @@ from tools.build_guide import KotlinError
 PACKAGE = "package com.hexnext.themer.ui.guide\n"
 MODEL = PACKAGE + '''
 data class GuideLink(val label: String, val url: String)
-enum class GuideParagraphKind { TEXT, BULLET, TIP }
-data class GuideParagraph(val text: String, val kind: GuideParagraphKind = GuideParagraphKind.TEXT)
+enum class GuideParagraphKind { TEXT, BULLET, TIP, SUBHEADING }
+data class GuideParagraph(
+    val text: String,
+    val kind: GuideParagraphKind = GuideParagraphKind.TEXT,
+    val anchor: String? = null,
+)
 data class GuideTopic(
-    val title: String, val blocks: List<GuideParagraph>, val links: List<GuideLink> = emptyList(), val id: String = "",
+    val title: String,
+    val blocks: List<GuideParagraph>,
+    val links: List<GuideLink> = emptyList(),
+    val id: String = "",
+    val searchWords: List<String> = emptyList(),
 )
 data class GuideChapter(val id: String, val title: String, val intro: String, val topics: List<GuideTopic>)
 '''
@@ -30,10 +38,12 @@ object GuideContent {
             GuideChapter(id = "start", title = str(R.string.title), intro = str(R.string.intro), topics = buildList {
                 add(topic(TOPIC_ONE, "One",
                     GuideParagraph(str(R.string.where, path)),
+                    GuideParagraph("Section A", GuideParagraphKind.SUBHEADING, anchor = "part_a"),
                     GuideParagraph("1. First", GuideParagraphKind.BULLET),
                     GuideParagraph("2. Second", GuideParagraphKind.BULLET),
                     GuideParagraph("Try it", GuideParagraphKind.TIP),
-                ).linked(GuideLink("Questions (hex-one-themer.com)", "https://hex-one-themer.com/faq.html")))
+                ).copy(searchWords = listOf("Alias"))
+                    .linked(GuideLink("Questions (hex-one-themer.com)", "https://hex-one-themer.com/faq.html")))
                 for (name in Edition.extras()) add(topic(name, name, GuideParagraph(name)))
                 if (BuildConfig.POWER_EXEMPTION) add(topic("root", "Root", GuideParagraph("root only")))
             }),
@@ -82,6 +92,8 @@ class BuildGuideTest(unittest.TestCase):
         self.assertIn("Start &amp; go", page)
         self.assertIn("It's easy – really", page)
         self.assertIn("<p>Open Settings › Look, 100% safe</p>", page)
+        self.assertIn('<h3 class="guide-subhead" id="guide-part-a">Section A</h3>', page)
+        self.assertIn('data-search="Alias"', page)
         self.assertIn("<ol><li>First</li><li>Second</li></ol>", page)
         self.assertIn('<p class="guide-tip"><b>Tip:</b> Try it</p>', page)
         self.assertIn('href="faq.html">Questions</a>', page)

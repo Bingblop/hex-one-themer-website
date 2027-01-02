@@ -1545,6 +1545,15 @@ details p { color: var(--md-muted); margin: 12px 0 0; }
 .guide-topic > summary { min-height: 48px; padding: 10px 0; font-size: 16px; color: var(--md-primary); }
 .guide-topic[open] { padding-bottom: 18px; }
 .guide-topic > summary + p { margin-top: 2px; }
+.guide-topic > summary + .guide-subhead { margin-top: 6px; }
+.guide-subhead {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-fg);
+  scroll-margin-top: 76px;
+}
+.guide-subhead + ul, .guide-subhead + ol, .guide-subhead + p { margin-top: 8px; }
 .guide-chapter .guide-topic:not([open]) > summary::after { content: "+"; transform: none; }
 .guide-topic ul, .guide-topic ol { margin: 12px 0 0; padding-left: 22px; color: var(--md-muted); }
 .guide-topic li + li { margin-top: 8px; }
