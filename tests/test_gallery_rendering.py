@@ -62,8 +62,13 @@ class GalleryRenderingTest(unittest.TestCase):
             with self.subTest(pack=pack_id):
                 self.assertEqual(theme["name"], expected)
                 self.assertEqual(lock[pack_id]["entry"]["name"], expected)
+                self.assertEqual(lock[pack_id]["schemaVersion"], gallery.BUILD_SCHEMA_VERSION)
                 self.assertEqual(pack["name"], expected)
                 self.assertEqual(theme.get("free", False), pack_id == "heroes")
+                self.assertEqual(
+                    [look["k"] for look in manifest["layouts"][theme["l"]]["looks"]],
+                    [key for key, _, _ in gallery.ICON_LOOKS],
+                )
                 self.assertEqual(theme["v"], pack["artVersion"])
                 self.assertEqual(len(pack["slides"]), 16)
                 self.assertEqual(len({slide["file"] for slide in pack["slides"]}), 16)
@@ -109,6 +114,10 @@ class GalleryRenderingTest(unittest.TestCase):
         self.assertEqual([entry["c"]["qs-light-on"], entry["c"]["qs-light-off"]], ["#112233", "#445566"])
         self.assertEqual([entry["c"]["qs-dark-on"], entry["c"]["qs-dark-off"]], ["#DDEEFF", "#AABBCC"])
         self.assertEqual(entry["c"]["qsTile"], "#DDEEFF")
+        self.assertEqual(
+            [look["k"] for look in layout["looks"]],
+            ["regular-frameless", "unique-frameless", "regular-framed", "unique-framed"],
+        )
         self.assertEqual([look["k"] for look in layout["looks"]], [key for key, _, _ in gallery.ICON_LOOKS])
         settings, light, dark = layout["parts"]
         self.assertTrue(settings["hasLooks"])
@@ -273,6 +282,19 @@ class GalleryRenderingTest(unittest.TestCase):
                 self.assertEqual(lock3["entry"]["name"], "Pokémon")
                 self.assertNotEqual(lock1["appIconsSha256"], lock3["appIconsSha256"])
                 self.assertNotEqual(lock1["entry"]["v"], lock3["entry"]["v"])
+
+                # A stale schemaVersion (e.g. schema-8 cache after look-order bump) must force a rebuild.
+                stale_lock = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))
+                stale_lock["demo"]["schemaVersion"] = gallery.BUILD_SCHEMA_VERSION - 1
+                stale_lock["demo"]["layout"]["looks"] = []
+                (tools_dir / "themes.lock.json").write_text(json.dumps(stale_lock), "utf-8")
+                buf4 = io.StringIO()
+                with redirect_stdout(buf4):
+                    gallery.main()
+                self.assertIn("1 rebuilt, 0 unchanged", buf4.getvalue())
+                lock4 = json.loads((tools_dir / "themes.lock.json").read_text("utf-8"))["demo"]
+                self.assertEqual(lock4["schemaVersion"], gallery.BUILD_SCHEMA_VERSION)
+                self.assertEqual(lock4["layout"]["looks"], lock3["layout"]["looks"])
 
 
     def test_miscellaneous_shows_dark_then_light_and_strips_nine_patch_guides(self):

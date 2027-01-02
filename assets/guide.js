@@ -19,7 +19,8 @@
       countText: count.textContent,
       text: words(node.querySelector('.guide-title')) + ' ' + words(intro),
       topics: [].map.call(node.querySelectorAll('.guide-topic'), function (topic) {
-        return { node: topic, text: words(topic) };
+        var extra = topic.getAttribute('data-search');
+        return { node: topic, text: words(topic) + (extra ? ' ' + plain(extra) : '') };
       })
     };
   });
